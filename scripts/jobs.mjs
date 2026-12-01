@@ -1,8 +1,8 @@
-import { CULTIVATIONS } from "./rules.mjs?v=0.3.8";
-import {grantedItems} from './job-grants.mjs?v=0.3.8';
-import {reconcileCosts} from './equipment.mjs?v=0.3.8';
-import {fashionResources} from './fashion.mjs?v=0.3.8';
-import {refundInstallation} from './ability-state.mjs?v=0.3.8';
+import { CULTIVATIONS } from "./rules.mjs?v=0.3.11";
+import {grantedItems} from './job-grants.mjs?v=0.3.11';
+import {reconcileCosts} from './equipment.mjs?v=0.3.11';
+import {fashionResources} from './fashion.mjs?v=0.3.11';
+import {refundInstallation} from './ability-state.mjs?v=0.3.11';
 
 export function jobCultivations(current, previousBase, previousAdjustments, nextBase) {
   const cultivations = {}, adjustments = {};

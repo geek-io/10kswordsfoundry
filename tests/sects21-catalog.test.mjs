@@ -34,7 +34,9 @@ for (const name of ["sects-21", "sect-gear-21"]) {
         assert.match(item.system.source, /^Rules 2\.2, p\.\d{3}$/, item.name);
         const page = Number(item.system.source.slice(-3));
         assert.ok(page >= 117 && page <= 195, item.name);
-        assert.match(flag.board, /^[ABC][123]$/, item.name);
+        // 0.3.10: the Dragonsteel Gauntlet, Helm and Plate are printed on the Greaves card (p.131) and have no tile of their own.
+        if (flag.companionOf) assert.ok(items.some(other => other._id === flag.companionOf && other.flags["10kswordsfoundry"].sect21.companions.some(row => row.id === item._id)), item.name);
+        else assert.match(flag.board, /^[ABC][123]$/, item.name);
       } else {
         assert.equal(name, "sect-gear-21", item.name);
         assert.match(item.system.source, /^Rules 2\.1 \(2\.1 rulebook\), p\.\d{3}$/);
@@ -108,8 +110,8 @@ test("2.1 Sect Gear: profiles, grips, mods and Soak use the 2.1 data model", () 
   const byName = Object.fromEntries(items.map(item => [item.name, item]));
   // Soak is printed as shield glyphs: one glyph = 1 Soak on each covered Part.
   assert.equal(byName["Golden Chainmail Shirt"].system.r21.coverage.torso, 0, "[SAGE BODY], set by hand");
-  assert.deepEqual(Object.values(byName["Ultramystic Revolt Suit"].system.r21.coverage), [1, 1, 1, 1, 1, 1]);
-  assert.equal(byName["Ultramystic Revolt Suit"].system.r21.morale, 2);
+  assert.deepEqual(PART_KEYS.map(key => byName["Ultramystic Revolt Suit"].system.r21.coverage[key]), PART_KEYS.map(key => ["torso", "rarm", "larm"].includes(key) ? 1 : 0), "2.2 p.187: Torso + Arms");
+  assert.equal(byName["Ultramystic Revolt Suit"].system.r21.morale, 1);
   assert.equal(byName["Nezha Huojianqiang"].system.r21.rate, 15);
   assert.equal(byName["Nezha Huojianqiang"].system.r21.mods.auto, false);
   assert.ok(!byName["Sword Runner Trousers"] && !byName["Sword Runner Jacket"], "not printed in the 2.1 rulebook");
@@ -117,8 +119,8 @@ test("2.1 Sect Gear: profiles, grips, mods and Soak use the 2.1 data model", () 
   assert.equal(byName["Zhongkui Dharma Robe"].system.r21.coverage.torso, 1);
   assert.equal(byName["Immanent White Robes"].system.r21.coverage.larm, 1);
   assert.deepEqual([byName["Interlocking Dragonsteel Helm"].system.r21.coverage.head, byName["Phoenix Feather Cap"].system.r21.coverage.head], [2, 2]);
-  assert.deepEqual([byName["Katalonan Shrine Raiments"].system.ardor, byName["Katalonan Shrine Raiments"].system.r21.morale], [2, 2]);
-  assert.deepEqual([byName["Asuri Kalikhadga"].system.r21.ferocious, byName["Houyi Tonggong"].system.r21.ferocious, byName["Atardar's Fang"].system.r21.ferocious], [3, 2, 2]);
+  assert.deepEqual([byName["Katalonan Shrine Raiments"].system.ardor, byName["Katalonan Shrine Raiments"].system.r21.morale], [1, 2], "2.2 p.163: +1 Max Flame, +2 Max Morale");
+  assert.deepEqual([byName["Asuri Kalikhadga"].system.r21.ferocious, byName["Houyi Tonggong"].system.r21.ferocious, byName["Atardar's Fang"].system.r21.ferocious], [2, 2, 2]);
   assert.deepEqual([byName["Personal Vajra"].system.r21.reach, byName["Personal Vajra"].system.r21.range, byName["Personal Vajra"].system.r21.mods.almighty, byName["Personal Vajra"].system.r21.mods.focus], [3, 0, true, true]);
   // 0.2.46: the Chakra Rod and Adamantine Noose Technicks print their weapons' cards (final book p.288).
   const rod = byName["Metomian Chakra Rod"].system, noose = byName["Metomian Adamantine Noose"].system;
@@ -182,4 +184,43 @@ test("2.2 Barang: one per Advanced Job with its Cultivation, and one per Basic J
   }
   const cultivations = Object.fromEntries(items.map(item => [item.system.sect, item.system.cultivation]));
   for (const item of load("sects-21").items.filter(item => !item.flags["10kswordsfoundry"].sect21.preview && !item.flags["10kswordsfoundry"].sect21.basic)) assert.equal(item.flags["10kswordsfoundry"].sect21.cultivation, cultivations[item.system.sect], item.name);
+});
+
+test("0.3.10 Job Gear carries the statistics of its 2.2 card: Board price, weight, mods and Soak", async () => {
+  const {JOB_BOARDS_22} = await import("../scripts/licenses22.mjs");
+  const {companions22} = await import("../scripts/rules21.mjs");
+  const {items} = load("sect-gear-21"), byName = Object.fromEntries(items.map(item => [item.name, item]));
+  const board = items.filter(item => item.flags["10kswordsfoundry"].sect21.board);
+  assert.equal(board.length, 31);
+  const tiles = Object.values(JOB_BOARDS_22).flatMap(row => row.tiles).filter(tile => tile.kind === "Gear");
+  for (const item of board) {
+    const tile = tiles.find(row => row.id === item._id);
+    assert.ok(tile, item.name);
+    assert.equal(item.system.magCost, tile.price, `${item.name}: the price is the Board tile's`);
+    assert.match(item.system.description, /Catalog note: Rules 2\.2 statistics, read from the card\./, item.name);
+    assert.doesNotMatch(item.system.description, /Gear step|statistics on this item/, item.name);
+  }
+  const r21 = name => byName[name].system.r21, on = name => Object.keys(r21(name).mods).filter(key => r21(name).mods[key]);
+  assert.deepEqual([r21("Asuri Kalikhadga").weight, r21("Asuri Kalikhadga").grade, byName["Asuri Kalikhadga"].system.damageType, r21("Asuri Kalikhadga").mods.crushing], [10, "refined", "impact", false], "CRUSH DAMAGE is the damage type");
+  assert.deepEqual(on("Asuri Kalikhadga").toSorted(), ["doublehand", "great"]);
+  assert.deepEqual(on("Eskatonian Trismegistus").toSorted(), ["doublehand", "focus", "ritual"]);
+  assert.deepEqual(on("Nezha Huojianqiang").toSorted(), ["doublehand", "holy", "smashing"]);
+  assert.deepEqual([r21("Nezha Huojianqiang").morph.split(", ").at(-1), r21("Houyi Tonggong").damageBonus, r21("Wukong Ruyi Jingu Bang").reach, r21("Benzaiten's Drum").affinity], ["polearm", 1, 1, "lyrical"]);
+  assert.deepEqual(on("Wukong Ruyi Jingu Bang").toSorted(), ["concealable", "crushing"]);
+  const soak = name => PART_KEYS.filter(key => r21(name).coverage[key]).map(key => `${key}${r21(name).coverage[key]}`).toSorted();
+  assert.deepEqual(soak("Interlocking Dragonsteel Greaves"), ["lleg2", "rleg2"]);
+  assert.deepEqual(soak("Cloud Walking Boots"), ["lleg2", "rleg2"]);
+  assert.deepEqual(soak("Nezha San Tou Liu Bi"), ["larm1", "lleg1", "rarm1", "rleg1", "torso1"]);
+  assert.deepEqual([soak("Liver-Eater's Raiment"), soak("Hermetic Robes"), soak("Apsara's Flowing Hagoromo")], [[], [], []], "clothing: no Soak printed");
+  assert.deepEqual([r21("Five Thunder Talisman").weight, r21("Adamantite Shell").weight, r21("Cloud Walking Boots").weight], [0.15, 0, 0.25]);
+  // The Greaves card prints three more pieces with no price: they come with the License.
+  const greaves = byName["Interlocking Dragonsteel Greaves"];
+  assert.deepEqual(companions22(greaves).map(row => row.name), ["Interlocking Dragonsteel Gauntlet", "Interlocking Dragonsteel Helm", "Interlocking Dragonsteel Plate"]);
+  for (const row of companions22(greaves)) {
+    const piece = items.find(item => item._id === row.id);
+    assert.deepEqual([row.pack, piece.name, piece.system.source, piece.system.magCost], ["sect-gear-21", row.name, "Rules 2.2, p.131", 0]);
+  }
+  assert.deepEqual([soak("Interlocking Dragonsteel Gauntlet"), soak("Interlocking Dragonsteel Helm"), soak("Interlocking Dragonsteel Plate")], [["larm2", "rarm2"], ["head2"], ["torso2"]]);
+  assert.deepEqual([r21("Interlocking Dragonsteel Gauntlet").weight, r21("Interlocking Dragonsteel Helm").weight, r21("Interlocking Dragonsteel Plate").weight], [1, 1.5, 2]);
+  assert.deepEqual([companions22(byName["Cloud Walking Boots"]), companions22(null), companions22({flags: {"10kswordsfoundry": {sect21: {companions: [{pack: "", id: "x"}, null]}}}})], [[], [], []]);
 });

@@ -1,16 +1,41 @@
-// Rules 2.1 World Being stat blocks (2.1 rulebook Bestiary, pp.345-373 of the final book). Pure: no Foundry globals.
+// World Being stat blocks of the Rules 2.2 Bestiary (pp.372-396; format on p.371) and of the 2.1 one before it. Pure: no Foundry globals.
 //   NAME ✦ genus            SIDHI X   (or X/Y/Z: one World Being per printed Sidhi version)
 //   lore, then Move · Dash · Step, Speed · Flame · Morale, Parts HP
 //   ARMOR(S), WEAPONS, CORES, CULTIVATIONS, LICENSES, ASSETS, TRAITS, DROPS
 // Short blocks (final book pp.372-373) have no "✦ genus": NAME, lore, "Move Nm · Speed N", "Sidhi N · Flame N · Morale N",
 //   "Parts HP N · Block Nd Dodge Nd", "WEAPONS Name (pool, range, damage)", then the same sections. They are rewritten into the long form first.
+// Rules 2.2 prints a License as "NAME (Technick · Meridian · ❂ · [3+]) — text" (a Magick adds "Cast N"), gates armor and weapons with
+//   "[0+]", "[3+]", "[0]" or "[3/5]" (the Sidhi versions that carry them) and marks Job Gear "(Gear · 0 Meridians)".
 // Printed numbers are authoritative: Part HP, Soak, Move, Morale and Flame are stored so the sheet shows them.
-import {CORES, PARTS, PART_KEYS, PROFILES, ASSETS_21, BASE_PART_HP, ticksSpeed21, flameMaximum21} from "./rules21.mjs?v=0.3.8";
-import {rating21, titleName21} from "./import21.mjs?v=0.3.8";
+import {CORES, PARTS, PART_KEYS, PROFILES, ASSETS_21, BASE_PART_HP, MERIDIANS_22, ticksSpeed21, flameMaximum21} from "./rules21.mjs?v=0.3.11";
+import {rating21, titleName21} from "./import21.mjs?v=0.3.11";
 
 const HEADER = /^([A-Z][A-Z0-9 '’,.\-]*?)\s*✦\s*([a-z][a-z \-?]*?)(?:\s+SIDHI\s+(\d+(?:\/\d+)*))?$/;
 const SECTION = /^(ARMORS?|WEAPONS|CORES(?: & CULTIVATIONS)?|CULTIVATIONS|LICENSES|ASSETS|TRAITS|DROPS)(?:\s*\[[^\]]*\])?$/;
-const ENTRY = /^([A-Z0-9][A-Z0-9 '’"“”,.\-\/&]*?)\s*(✦+)?\s*(?:\[(\d+)\+\])?\s*(?:·\s*([✹❂]+))?\s*—\s*(.*)$/;
+const ENTRY = /^([A-Z0-9][A-Z0-9 '’"“”,.:\-\/&]*?)\s*(✦+)?\s*(?:\[(\d+)\+\])?\s*(?:·\s*([✹❂]+))?\s*—\s*(.*)$/;
+const LICENSE_22 = /^([A-Z0-9][A-Z0-9 '’:,.\-\/&]*?)\s*\(\s*(Technick|Magick|Gear)\b\s*(?:·\s*([^)]*))?\)\s*—\s*(.*)$/;
+const LICENSE_22_START = /^[A-Z0-9][A-Z0-9 '’:,.\-\/&]*?\s*\((?:Technick|Magick|Gear)\b/;
+/** The bracketed part of a 2.2 License: Meridian, Flame cost, Cast Time and the Sidhi it is carried from. Exported for tests. */
+export function licenseSpec22(inside) {
+  const parts = String(inside ?? "").split("·").map(part => part.trim()).filter(Boolean), spec = {meridian: "", meridianLabel: "", burn: 0, install: 0, cast: 0, gate: null, cost: ""};
+  for (const part of parts) {
+    const gate = part.match(/^\[(\d+)\+\]$/), cast = part.match(/^Cast\s+(\d+)$/i);
+    if (gate) spec.gate = int(gate[1]);
+    else if (cast) spec.cast = int(cast[1]);
+    else if (/^[✹❂\/ ]+$/u.test(part)) { const first = part.split("/")[0]; spec.cost = part; spec.burn = glyphs(first, "✹"); spec.install = glyphs(first, "❂"); }
+    else if (/^0\s*Flame$/i.test(part)) spec.cost = part;
+    else { const key = Object.keys(MERIDIANS_22).find(k => norm(MERIDIANS_22[k].label) === norm(part)); if (key && !spec.meridian) { spec.meridian = key; spec.meridianLabel = MERIDIANS_22[key].label; } }
+  }
+  return spec;
+}
+/** Does a printed gate ("3+", "0", "3/5") cover this Sidhi version? */
+export function gateApplies22(gate, sidhi, sidhiList = [], index = 0) {
+  if (!gate) return true;
+  const text = String(gate).trim();
+  if (text.endsWith("+")) return int(sidhi) >= (parseInt(text, 10) || 0);
+  const list = text.split("/").map(Number);
+  return list.some(n => sidhiList.map(int).includes(n)) ? list.includes(int(sidhi)) : list.includes(index + 1);
+}
 const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const norm = value => String(value ?? "").normalize("NFKD").toLowerCase().replace(/[’'ʼ]s\b/g, "").replace(/[^a-z0-9]/g, "");
 const int = value => Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : 0;
@@ -112,7 +137,8 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
     const m = line.match(SECTION);
     if (m) { current = m[1].replace(/^ARMORS$/, "ARMOR").replace(/^CORES.*$/, "CORES"); sections[current] ??= []; continue; }
     // A lone number is a page number, unless it is a one-digit rating wrapped off the end of a Cultivation line.
-    const wrapped = current === "CULTIVATIONS" && /^\d$/.test(line) && /[A-Za-z]$/.test(sections[current].at(-1) ?? "");
+    const wrapped = (current === "CULTIVATIONS" && /^\d$/.test(line) && /[A-Za-z]$/.test(sections[current].at(-1) ?? ""))
+      || (current === "CORES" && /^\d(?:\/\d)*$/.test(line) && /\b(?:PHYS|MOT|WIT|MND|HRT|FAC)$/.test(sections[current].at(-1) ?? ""));
     if (current && (wrapped || !/^\d{1,3}$/.test(line))) sections[current].push(line);
   }
   // Cores and Cultivations.
@@ -145,20 +171,22 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
   } else if (uniform) { const hp = number(uniform[1] ?? uniform[2], index, total); for (const key of PART_KEYS) parts[key].hpBonus = hp - derivedHP; }
   else warnings.push(`No Parts HP found; the sheet shows ${derivedHP} HP per Part (5 + Physique + Sidhi).`);
   // Armor: Soak is stored on the Parts; the piece itself is carried, unequipped, so it is not counted twice.
-  const find = (name, types) => worldItems.filter(item => types.includes(item.type) && norm(item.name) === norm(name))
+  // 2.2 shortens some card names in stat blocks ("VATAC ADAMANT BREASTPLATE 'KONGO'" for the Ballistic Breastplate).
+  const same = (item, name) => norm(item.name) === norm(name) || norm(item.name).replace("ballistic", "") === norm(name);
+  const find = (name, types) => worldItems.filter(item => types.includes(item.type) && same(item, name))
     .sort((a, b) => (a.importPriority ?? 0) - (b.importPriority ?? 0) || String(a._importUuid ?? a._id ?? "").localeCompare(String(b._importUuid ?? b._id ?? "")))[0];
-  const applies = gate => { if (!gate) return true; const list = gate.split("/").map(Number); return list.some(n => sidhiList.map(int).includes(n)) ? list.includes(sidhi) : list.includes(index + 1); };
+  const applies = gate => gateApplies22(gate, sidhi, sidhiList, index);
   const armorNotes = [];
-  for (const entry of entries(sections.ARMOR ?? [], line => /^[A-Z0-9][A-Z0-9 '’"“”\-]*?(?:\s*\[[\d/]+\])?\s*(?:—|\()/.test(line))) {
-    const m = entry.match(/^(.+?)\s*(?:\[([\d/]+)\])?\s*—\s*([A-Z/ ]+?)\s+Soak\s+(\d+(?:\/\d+)*)\s*(?:·\s*(.*))?$/);
-    const name = (m?.[1] ?? entry.split(/\s*[—(]/)[0]).trim(), gate = m?.[2] ?? entry.match(/\[([\d/]+)\]/)?.[1];
+  for (const entry of entries(sections.ARMOR ?? [], line => /^[\p{Lu}0-9][\p{Lu}0-9 '’"“”\-]*?(?:\s*\[[\d/]+\+?\])?\s*(?:—|\()/u.test(line))) {
+    const m = entry.match(/^(.+?)\s*(?:\[([\d/]+\+?)\])?\s*(?:\([^)]*\))?\s*—\s*([A-Za-z/ ]+?)\s+Soak\s+(\d+(?:\/\d+)*)\s*(?:\([^)]*\))?\s*(?:[·;]\s*(.*))?$/);
+    const name = (m?.[1] ?? entry.split(/\s*[—(\[]/)[0]).trim(), gate = m?.[2] ?? entry.match(/\[([\d/]+\+?)\]/)?.[1];
     if (!applies(gate)) continue;
     armorNotes.push(entry);
     const coverage = Object.fromEntries(PART_KEYS.map(key => [key, 0]));
     if (m) {
       const soak = number(m[4], index, total);
-      for (const word of m[3].split("/").map(part => part.trim())) {
-        const keys = word === "ALL" ? PART_KEYS : /HEAD|HELM/.test(word) ? ["head"] : /TORSO|BODY/.test(word) ? ["torso"] : /ARM/.test(word) ? ["rarm", "larm"] : /LEG/.test(word) ? ["rleg", "lleg"] : [];
+      for (const word of m[3].toUpperCase().split("/").map(part => part.trim())) {
+        const keys = word === "ALL" ? PART_KEYS : /HEAD|HELM/.test(word) ? ["head"] : /TORSO|BODY/.test(word) ? ["torso"] : /LIMB/.test(word) ? ["rarm", "larm", "rleg", "lleg"] : /ARM/.test(word) ? ["rarm", "larm"] : /LEG/.test(word) ? ["rleg", "lleg"] : [];
         if (!keys.length) warnings.push(`${titleName21(name)}: "${word}" is not a Part the sheet has; its Soak was not placed.`);
         for (const key of keys) { coverage[key] = soak; parts[key].soakBase += soak; }
       }
@@ -171,28 +199,35 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
   }
   // Weapons: readied, with the printed pool and damage noted. Damage is matched through the item's Extra damage.
   let poolNotes = 0, hand = 0, casting = "";
-  for (const entry of entries(sections.WEAPONS ?? [], line => /^[A-Z0-9][A-Z0-9 '’"“”\-.]*?\s*(?:\((?:\d|\))|\[SIDHI\s*\d+\+\]\s*—)/.test(line) || /^CASTING\b/.test(line))) {
+  for (const entry of entries(sections.WEAPONS ?? [], line => /^[A-Z0-9][A-Z0-9 '’"“”\-.]*?\s*(?:\((?:\d|\))|\[SIDHI\s*\d+\+\]\s*—|\[\d+\+\]\s*(?:\(|—))/.test(line) || /^CASTING\b/.test(line))) {
     if (/^CASTING\b/.test(entry)) { casting = entry; continue; }
-    const gated = entry.match(/^(.+?)\s*\[SIDHI\s*(\d+)\+\]\s*—\s*(.*)$/);
+    // 2.1: "NAME [SIDHI 3+] — text". 2.2: "NAME [3+] (Staff · FOCUS · RITUAL) — text": carried from that Sidhi, no pool or damage printed.
+    const gated = entry.match(/^(.+?)\s*\[SIDHI\s*(\d+)\+\]\s*—\s*(.*)$/) ?? entry.match(/^(.+?)\s*\[(\d+)\+\]\s*(?:\(([^)]*)\))?\s*—\s*(.*)$/)?.filter((part, at) => at !== 3);
+    const kindHint = entry.match(/^.+?\s*\[\d+\+\]\s*\(([^)]*)\)/)?.[1] ?? "";
     if (gated && sidhi < int(gated[2])) continue;
     const m = gated ? [entry, gated[1], "", gated[3]] : entry.match(/^(.+?)\s*\(([\dd/]*)\)\s*·\s*(.*)$/);
     if (!m) { warnings.push(`Weapon not read: "${entry}".`); continue; }
     const isRange = part => /^\d[\d,]*\s*m\b/.test(part);
     const name = m[1].trim(), pool = m[2] ? number(m[2].replaceAll("d", ""), index, total) : null, segments = m[3].split("·").map(part => part.trim());
-    const dmg = segments.find(part => !isRange(part) && /^\d+(?:\/\d+)*\s+[A-Za-z]+$/.test(part))?.match(/^(\d+(?:\/\d+)*)\s+(.+)$/), range = segments.find(isRange);
+    // "5 cut", and 2.2's "5 cut (6 cut to a Limb)" or "4 true (NOETIC)": the first figure is the damage.
+    let dmg = segments.find(part => !isRange(part) && /^\d+(?:\/\d+)*\s+[A-Za-z]+(?:\s*\(.*\))?$/.test(part))?.match(/^(\d+(?:\/\d+)*)\s+([A-Za-z]+)/), range = segments.find(isRange);
+    // 2.2 Healer: "2 + Sidhi pierce".
+    const scaled = dmg ? null : segments.map(part => part.match(/^(\d+)\s*\+\s*Sidhi\s+([A-Za-z]+)$/i)).find(Boolean);
+    if (scaled) dmg = [scaled[0], String(int(scaled[1]) + sidhi), scaled[2]];
     const damage = dmg ? number(dmg[1], index, total) : 0, kind = (dmg?.[2] ?? "").toLowerCase(), metres = range ? int(range.replace(/,/g, "")) : 0;
     const rounds = segments.map(part => part.match(/^(\d+)\s+(.*rounds?|arrows?|bolts?|shots?)$/i)).find(Boolean);
-    const hinted = segments.map(part => part.match(/^profile (\w+)$/)?.[1]).find(Boolean);
+    const hinted = segments.map(part => part.match(/^profile (\w+)$/)?.[1]).find(Boolean) ?? WEAPON_WORDS.find(([pattern]) => pattern.test(kindHint.toUpperCase()))?.[1];
     const profile = WEAPON_WORDS.find(([pattern]) => pattern.test(name.toUpperCase()))?.[1] ?? (PROFILES[hinted] ? hinted : "empty"), base = PROFILES[profile];
     const expected = cores[base.dmgCore === "used" ? base.core : base.dmgCore] + base.dmgAdd, bonus = dmg ? damage - expected : 0;
     const expectedPool = cores[base.core] + int(skills[base.skill]);
     if (pool !== null && expectedPool !== pool) poolNotes++;
-    const noetic = /noetic|morale/.test(kind);
+    const noetic = /noetic|morale/.test(kind) || /\(NOETIC\)/i.test(m[3]);
     const match = find(name, ["weapon"]);
     const item = match ? embedded(typeof match.toObject === "function" ? match.toObject() : match) : {name: titleName21(name), type: "weapon", system: {description: "", source: "World Being stat block",
       weaponType: base.ranged || metres > 5 ? "ranged" : "melee", range: Math.max(1, metres || base.range), ammoFamily: "none", ...(DAMAGE_20[kind] ? {damageType: DAMAGE_20[kind]} : {}),
       r21: {profile, grip: "", damage: 2, damageBonus: Math.max(0, bonus), range: metres && metres !== base.range ? metres : 0, rate: 1, capacity: rounds ? int(rounds[1]) : 0, ferocious: 0, shield: 0, reach: 0, affinity: "", grade: "", morph: "", mods: noetic ? {noetic: true} : {}, weight: 0}}};
-    if (!match && !dmg) warnings.push(`${titleName21(name)}: no damage figure read; the sheet shows its ${base.label} profile (${expected}).`);
+    if (!match && !dmg && gated) warnings.push(`${titleName21(name)}: carried from Sidhi ${int(gated[2])}; the block prints no pool or damage for it.`);
+    else if (!match && !dmg) warnings.push(`${titleName21(name)}: no damage figure read; the sheet shows its ${base.label} profile (${expected}).`);
     if (!match && bonus < 0) warnings.push(`${titleName21(name)}: prints ${damage} damage, less than its ${base.label} profile gives (${expected}); the sheet will show ${expected}.`);
     if (match) warnings.push(`${titleName21(name)}: matched ${match.name} from ${match.importSource ?? "World items"}; its own damage rules apply.`);
     if (!match && kind && !/cut|crush|pierce|blast|true|noetic|morale/.test(kind)) warnings.push(`${titleName21(name)}: deals "${dmg[2]}", not a damage type; apply it by hand.`);
@@ -203,7 +238,23 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
   if (poolNotes) warnings.push(`${poolNotes} weapon pool${poolNotes > 1 ? "s differ" : " differs"} from Core + Cultivation; the printed pool is on each weapon. Add the difference as a modifier when rolling.`);
   // Licenses, Assets and Traits.
   const named = (list, starts = line => ENTRY.test(line)) => entries(list ?? [], starts).map(entry => ({entry, m: entry.match(ENTRY)}));
-  for (const {entry, m} of named(sections.LICENSES)) {
+  for (const {entry, m} of named(sections.LICENSES, line => ENTRY.test(line) || LICENSE_22_START.test(line) || /^CASTING\b/.test(line))) {
+    if (/^CASTING\b/.test(entry)) { casting = entry; continue; }
+    const m22 = entry.match(LICENSE_22);
+    if (m22) {
+      // Rules 2.2 (p.371): the Yantra's own card is taken from the Job catalogs when the name is there; the stat block's short text is added.
+      const spec = licenseSpec22(m22[3]);
+      if (spec.gate !== null && sidhi < spec.gate) continue;
+      const name = m22[1].trim(), type = m22[2] === "Magick" ? "magick" : "technique", match = find(name, [type]) ?? find(name, ["technique", "magick"]);
+      const item = match ? embedded(typeof match.toObject === "function" ? match.toObject() : match)
+        : {name: titleName21(name), type, system: {description: "", source: "World Being stat block", apCost: 0, burnArdor: spec.burn, installArdor: spec.install, ...(type === "magick" ? {r21: {castTime: String(spec.cast || 0)}} : {})},
+          flags: spec.meridian ? {"10kswordsfoundry": {meridian22: spec.meridian}} : {}};
+      const printed = [m22[2], spec.meridianLabel, spec.cost, spec.cast ? `Cast ${spec.cast}` : ""].filter(Boolean).join(" · ");
+      item.system = {...item.system, equipped: false, description: `${item.system?.description ?? ""}<p><strong>Stat block (${esc(printed)}):</strong> ${esc(m22[4])}</p>`};
+      warnings.push(match ? `${titleName21(name)}: matched ${match.name} from ${match.importSource ?? "World items"}.` : `${titleName21(name)}: no ${m22[2]} by that name; made one from the stat-block text.`);
+      items.push(item);
+      continue;
+    }
     if (!m) { warnings.push(`License not read: "${entry.slice(0, 50)}".`); continue; }
     if (m[3] && sidhi < int(m[3])) continue;
     const name = m[1].trim(), match = find(name, ["technique", "magick"]);
@@ -213,7 +264,9 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
     warnings.push(match ? `${titleName21(name)}: matched ${match.name} from ${match.importSource ?? "World items"}.` : `${titleName21(name)}: no Technick or Magick by that name; made a Technick from the stat-block text.`);
     items.push(item);
   }
-  for (const {entry, m} of named(sections.ASSETS)) {
+  // 2.2 prints some Assets as a bare "NAME ✦✦✦" with no text.
+  for (const {entry, m: read} of named(sections.ASSETS, line => ENTRY.test(line) || /^[A-Z][A-Z '’\-]+\s*✦+$/.test(line))) {
+    const bare = read ? null : entry.match(/^([A-Z][A-Z '’\-]+?)\s*(✦+)$/), m = read ?? (bare ? [entry, bare[1], bare[2], undefined, undefined, ""] : null);
     if (!m) { warnings.push(`Asset not read: "${entry.slice(0, 50)}".`); continue; }
     const name = m[1].trim(), key = Object.entries(ASSETS_21).find(([, info]) => norm(info.label) === norm(name))?.[0] ?? "custom", match = find(name, ["asset"]);
     const item = match ? embedded(typeof match.toObject === "function" ? match.toObject() : match) : {name: titleName21(name), type: "asset", system: {description: "", source: "World Being stat block", key}};
@@ -252,7 +305,7 @@ export function parseWorldBeings21(text, worldItems = [], {versions = "all"} = {
   if (text.length > 2000000) throw new Error("Import at most 2 MB at a time.");
   const lines = longForm(text.replace(/­/g, "").replaceAll("\r", "").split("\n").map(line => line.replace(/[ \t]+/g, " ").trim()).filter(Boolean));
   const starts = lines.map((line, index) => HEADER.test(line) ? index : -1).filter(index => index >= 0);
-  if (!starts.length) throw new Error("No 2.1 stat block found. Each one starts with a line such as: BANDIT ✦ human   SIDHI 0/3/5 (short blocks: a NAME line followed by Move, Sidhi and Parts lines)");
+  if (!starts.length) throw new Error("No stat block found. Each one starts with a line such as: BANDIT ✦ human   SIDHI 0/3/5 (short blocks: a NAME line followed by Move, Sidhi and Parts lines)");
   const records = [];
   starts.forEach((start, n) => {
     const block = lines.slice(start, starts[n + 1] ?? lines.length);

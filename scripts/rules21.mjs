@@ -714,16 +714,16 @@ export function qualifiesForLicense21(system, license) {
   return int(system.sidhi) >= int(needs.sidhi);
 }
 
-/** 2.1 book p.202: each Armor Piece can have one fitted Mod (Left and Right pieces separately; a garment covering several
+/** 2.2 p.336 (2.1 p.202; BREAKAWAY, RETRIBUTIVE SCRIPT and MAGNETIC are the 2.2 wording): each Armor Piece can have one fitted Mod (Left and Right pieces separately; a garment covering several
  *  Parts fits only one). Even at Soak 0 an intact Mod still works. `limbs` Mods fit Arm / Torso / Leg pieces only. */
 export const ARMOR_MODS_21 = Object.freeze({
-  breakaway: {label: "BREAKAWAY", fits: "any", soak: 0, text: "The book's entry is cut off (\"When this Part is\"); recorded on the piece, no effect applied."},
+  breakaway: {label: "BREAKAWAY", fits: "any", soak: 0, text: "When this Part is Controlled or Aflame, you may shed this armor piece immediately to break Control or extinguish Aflame on that Part."},
   sheathe: {label: "SHEATHE", fits: "limbs", soak: 0, text: "Conceals one designated hand tool or CONCEALABLE weapon; it can be drawn at any point."},
   reinforced: {label: "REINFORCED", fits: "any", soak: 1, text: "+1 Soak and doubled Durability."},
   silent: {label: "SILENT", fits: "any", soak: 0, text: "This Part does not make noise."},
   mourningLacquer: {label: "MOURNING LACQUER", fits: "any", soak: 1, text: "+1 Soak. When this armor reduces damage with its Soak, the attacker cannot Step on the next Tick.", onSoak: "the attacker cannot Step on the next Tick"},
-  retributiveScript: {label: "RETRIBUTIVE SCRIPT", fits: "limbs", soak: 1, text: "+1 Soak. When this piece reduces damage with its Soak, deal 1 true damage back at the attacker.", onSoak: "deal 1 true damage back at the attacker"},
-  magnetic: {label: "MAGNETIC", fits: "any", soak: 1, text: "+1 Soak. When this piece reduces damage with its Soak, a magnetic weapon is Controlled by the armor until another Action removes it.", onSoak: "if the weapon used was magnetic, it is Controlled by the armor until another Action is taken to remove it"},
+  retributiveScript: {label: "RETRIBUTIVE SCRIPT", fits: "limbs", soak: 1, text: "+1 Soak. Once per Tick, when this armor's Soak reduces incoming melee damage, deal 1 Blast damage back to the attacker.", onSoak: "once per Tick, if this was melee damage, deal 1 Blast damage back to the attacker"},
+  magnetic: {label: "MAGNETIC", fits: "any", soak: 1, text: "+1 Soak. Once per Tick, when this armor's Soak reduces damage from a metal or magnetic weapon, the attacker must pass DEMAND 2 PHYS + THEWS AND SINEWS or have their weapon Controlled by the armor until they spend an Act to wrench it free.", onSoak: "once per Tick, if the weapon was metal or magnetic, the attacker must pass DEMAND 2 PHYS + THEWS AND SINEWS or the weapon is Controlled by the armor until they spend an Act to wrench it free"},
   featherweight: {label: "FEATHERWEIGHT", fits: "any", soak: 0, text: "This Part's weight is halved."}
 });
 export const ARMOR_MOD_KEYS = Object.freeze(Object.keys(ARMOR_MODS_21));
@@ -798,6 +798,20 @@ export const TEMP_FLAME_MAX_22 = 3;
 export function gainTempFlame22(current, gain) {
   const total = Math.max(0, int(current)) + Math.max(0, int(gain)), temp = Math.min(TEMP_FLAME_MAX_22, total);
   return {temp, scorch: total - temp};
+}
+
+/** What using a consumable gives in Flame. A card that prints both ("Recover 1 Burnt Flame ..., or gain +2 Temp Flame", Chakra Pill
+ *  2.2 p.320) gives one of the two (`either`): `mode` "temp" takes the Temp Flame, anything else the recovery. Fuel (p.201) only has Temp Flame. */
+export function consumableUse22(consumable, mode = "") {
+  const recover = Math.max(0, int(consumable?.burntArdor)), temp = Math.max(0, int(consumable?.tempFlame)), either = recover > 0 && temp > 0;
+  if (!either) return {either, recover, temp};
+  return mode === "temp" ? {either, recover: 0, temp} : mode ? {either, recover, temp: 0} : {either, recover, temp};
+}
+
+/** The pieces a Gear card prints beside its own (2.2 p.131: the Dragonsteel Gauntlet, Helm and Plate come with the Greaves License). */
+export function companions22(item) {
+  const list = item?.flags?.["10kswordsfoundry"]?.sect21?.companions;
+  return Array.isArray(list) ? list.filter(row => row && typeof row.pack === "string" && typeof row.id === "string" && row.pack && row.id).map(row => ({pack: row.pack, id: row.id, name: String(row.name ?? "")})) : [];
 }
 
 /** Rules 2.2 p.202: twelve Meridians, the slots Yantras go into. Sidhi 0 Cultivators have four open; the rest are opened

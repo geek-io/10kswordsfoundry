@@ -144,8 +144,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>Three serrated blades that can be worn and used for striking. A favorite of Exdead Assassins.</p><p><strong>Common Base Empty Hand · 1 kg · 50 ♄</strong></p><p><strong>Empty Hand · Physique + Beast Shrine · 1 m · Physique crush damage</strong></p><p><strong>Mods:</strong> RAZOR ✦ WORN</p><p><strong>Profile:</strong> Empty Hand is the unarmed option. It is a fatal weapon in its own right, especially in the hands of Cultivators.</p><p><em>Catalog note: RAZOR (p.195): choose MOT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.196",
+    "description": "<p>Three serrated blades that can be worn and used for striking. A favorite of Exdead Assassins.</p><p><strong>Common Base Empty Hand · 1 kg · 50 ♄</strong></p><p><strong>Empty Hand · Physique + Beast Shrine · 1 m · Physique crush damage</strong></p><p><strong>Mods:</strong> RAZOR ✦ WORN</p><p><strong>Profile:</strong> Empty Hand is the unarmed option. It is a fatal weapon in its own right, especially in the hands of Cultivators.</p><p><em>Catalog note: RAZOR (p.329): choose MOT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
+    "source": "Rules 2.2, p.330",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -156,7 +156,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Empty Hand, RAZOR, WORN",
+    "tags": "2.2, Weapon, Empty Hand, RAZOR, WORN",
     "r21": {
      "profile": "empty",
      "grip": "",
@@ -219,8 +219,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>BLACK SORCERY wraps with talisman gauzes and steel BLACK SORCERY beads for striking and dealing damage. The ability to pray while striking is integral to cultivators of the Luminous Mind and Divine Communion.</p><p><strong>Enhanced Base Empty Hand · 1 kg · 150 ♄</strong></p><p><strong>Empty Hand · Physique + Beast Shrine · 1 m · Physique crush damage</strong></p><p><strong>Mods:</strong> WORN</p><p>PSIOBLITZ [❂] Attacks with the wraps extend to 3m and can use HRT.</p><p><strong>Profile:</strong> Empty Hand is the unarmed option. It is a fatal weapon in its own right, especially in the hands of Cultivators.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.196",
+    "description": "<p>Prayer wraps with talisman gauzes and steel Prayer beads for striking and dealing damage. The ability to pray while striking is integral to cultivators of the Luminous Mind and Divine Communion.</p><p><strong>Enhanced Base Empty Hand · 1 kg · 150 ♄</strong></p><p><strong>Empty Hand · Physique + Beast Shrine · 1 m · Physique crush damage</strong></p><p><strong>Mods:</strong> WORN</p><p>PSIOBLITZ [❂] Attacks with the wraps extend to 3m and can use HRT.</p><p><strong>Profile:</strong> Empty Hand is the unarmed option. It is a fatal weapon in its own right, especially in the hands of Cultivators.</p>",
+    "source": "Rules 2.2, p.330",
     "rarity": "enhanced",
     "quantity": 1,
     "slots": 1,
@@ -231,7 +231,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Empty Hand, WORN",
+    "tags": "2.2, Weapon, Empty Hand, WORN",
     "r21": {
      "profile": "empty",
      "grip": "",
@@ -294,8 +294,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>Should you encounter God on your travels, then you should know that God will be subject to photonic ablation.</p><p><strong>Deluxe Refined Empty Hand · 0.5 kg · 3,999 ♄</strong></p><p><strong>Empty Hand · Physique + Beast Shrine · 1 m · Physique crush damage</strong></p><p><strong>Mods:</strong> PSIONIC</p><p>Attacks deal blast damage. STARFIRE PULSE [✹] Shoot a blast of starfire from your hands to deal damage, equal to [HRT] blast damage.</p><p><strong>Profile:</strong> Empty Hand is the unarmed option. It is a fatal weapon in its own right, especially in the hands of Cultivators.</p><p><em>Catalog note: PSIONIC (p.195): choose HRT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.196",
+    "description": "<p>Should you encounter God on your travels, then you should know that God will be subject to photonic ablation.</p><p><strong>Deluxe Refined Empty Hand · 0.5 kg · 3,999 ♄</strong></p><p><strong>Empty Hand · Physique + Beast Shrine · 1 m · Physique crush damage</strong></p><p><strong>Mods:</strong> PSIONIC</p><p>Attacks deal blast damage. STARFIRE PULSE [✹] Shoot a blast of starfire from your hands to deal damage, equal to [HRT] blast damage.</p><p><strong>Profile:</strong> Empty Hand is the unarmed option. It is a fatal weapon in its own right, especially in the hands of Cultivators.</p><p><em>Catalog note: PSIONIC (p.329): choose HRT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
+    "source": "Rules 2.2, p.330",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
@@ -306,7 +306,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Empty Hand, PSIONIC",
+    "tags": "2.2, Weapon, Empty Hand, PSIONIC",
     "r21": {
      "profile": "empty",
      "grip": "",
@@ -370,7 +370,7 @@
    "effects": [],
    "system": {
     "description": "<p>Utility knife and thrusting weapon. Single-edged. Proficient for close-ranged fighting.</p><p><strong>Common Base Dagger · 1 kg · 10 ♄</strong></p><p><strong>Hilt · Dagger · Motorics + Beast Shrine · 1 m · Motorics cut/pierce damage</strong></p><p><strong>Profile:</strong> +0 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.196",
+    "source": "Rules 2.2, p.330",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -381,7 +381,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Dagger",
+    "tags": "2.2, Weapon, Dagger",
     "r21": {
      "profile": "dagger",
      "grip": "hilt",
@@ -444,19 +444,19 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>A push dagger. For quick stabbing. Often dipped in toxins and so on.</p><p><strong>Uncommon Base Dagger · 1 kg · 20 ♄</strong></p><p><strong>Hilt · Dagger · Motorics + Beast Shrine · 1 m · Motorics cut/pierce damage</strong></p><p><strong>Mods:</strong> TOXIC</p><p>The weapon is sheathed in a Naga Neurotoxin and outfitted with a hilt that re-sheathes the dagger with the same venom.</p><p><strong>Profile:</strong> +0 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.196",
+    "description": "<p>A push dagger. For quick stabbing. Often dipped in toxins and so on.</p><p><strong>Uncommon Base Dagger · 1 kg · 120 ♄</strong></p><p><strong>Hilt · Dagger · Motorics + Beast Shrine · 1 m · Motorics cut/pierce damage</strong></p><p><strong>Mods:</strong> TOXIC</p><p>The weapon is sheathed in a Naga Neurotoxin and outfitted with a hilt that re-sheathes the dagger with the same venom.</p><p><strong>Profile:</strong> +0 SPD.</p>",
+    "source": "Rules 2.2, p.330",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
-    "magCost": 20,
+    "magCost": 120,
     "equipped": false,
     "gearSlot": "carry",
     "weaponType": "melee",
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Dagger, TOXIC",
+    "tags": "2.2, Weapon, Dagger, TOXIC",
     "r21": {
      "profile": "dagger",
      "grip": "hilt",
@@ -519,8 +519,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>All kerises are dipped in venoms and blessed. The resonant consciousnesses of kerises make them particularly susceptible to Spirit-Generation. Souls live within ancient old kerises. The strongest ones are the ones not made by factories.</p><p><strong>Deluxe Divine Dagger · 2 kg · 10,000 ♄</strong></p><p><strong>Hilt · Dagger · Motorics + Beast Shrine · 1 m · Motorics cut/pierce damage</strong></p><p><strong>Mods:</strong> RITUAL ✦ FOCUS</p><p>Can wield HRT + SUSURRATION to attack with this. SOUL HERALD [✹✹] Summon ancestral souls to caster's side. They can materialize and fight to the best of their ability. The ancestral soul has the same Cultivations as the caster but only have a shared Part HP of 3.</p><p><strong>Profile:</strong> +0 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.196",
+    "description": "<p>All kerises are dipped in venoms and blessed. The resonant consciousnesses of kerises make them particularly susceptible to Spirit-Generation. Souls live within ancient old kerises. The strongest ones are the ones not made by factories.</p><p><strong>Deluxe Divine Dagger · 2 kg · 10,000 ♄</strong></p><p><strong>Hilt · Dagger · Motorics + Beast Shrine · 1 m · Motorics cut/pierce damage</strong></p><p><strong>Mods:</strong> RITUAL ✦ FOCUS</p><p>Can wield HRT + SUSURRATION to attack with this. SOUL HERALD [✹✹] For 1 incense, +1 to all Checks as an ancestor helps you.</p><p><strong>Profile:</strong> +0 SPD.</p>",
+    "source": "Rules 2.2, p.330",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
@@ -531,7 +531,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Dagger, RITUAL, FOCUS",
+    "tags": "2.2, Weapon, Dagger, RITUAL, FOCUS",
     "r21": {
      "profile": "dagger",
      "grip": "hilt",
@@ -595,7 +595,7 @@
    "effects": [],
    "system": {
     "description": "<p>The everyman's tool. For chopping, cutting, clearing weeds, opening coconuts, jamming machines, and so on. Also good for killing people.</p><p><strong>Common Base Saber · 1 kg · 5 ♄</strong></p><p><strong>Hilt · Saber · Physique + Beast Shrine · 1 m · Physique + 1 cut damage</strong></p><p><strong>Profile:</strong> +2 SPD. +1 damage against Limbs.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "source": "Rules 2.2, p.331",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -606,7 +606,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Saber",
+    "tags": "2.2, Weapon, Saber",
     "r21": {
      "profile": "saber",
      "grip": "hilt",
@@ -670,7 +670,7 @@
    "effects": [],
    "system": {
     "description": "<p>Weapon built from mass produced black iron or carbon steel. Made from MORTAR Divine Blueprints. Sharp and robust, perfect for mass production and outfitting armies and paramilitaries.</p><p><strong>Common Base Saber · 1.5 kg · 5 ♄</strong></p><p><strong>Hilt · Saber · Physique + Beast Shrine · 1 m · Physique + 1 cut damage</strong></p><p><strong>Profile:</strong> +2 SPD. +1 damage against Limbs.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "source": "Rules 2.2, p.331",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -681,7 +681,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Saber",
+    "tags": "2.2, Weapon, Saber",
     "r21": {
      "profile": "saber",
      "grip": "hilt",
@@ -744,8 +744,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>A gun curved sword from the prestigious REAPING HILDEMEJ line of weaponry from Masando Atelier. Famously fashioned after the weapon of Murasamo Makai of the Makai Clan, who wielded six gunblades on both hands.</p><p><strong>Enhanced Base Saber · 3 kg · 330 ♄</strong></p><p><strong>Hilt · Saber · Physique + Beast Shrine · 1 m · Physique + 1 cut damage</strong></p><p><strong>Mods:</strong> RAZOR ✦ FEROCIOUS 2 ✦ VISCERAL</p><p>REV-BLAST CHAMBER [✹] Fire off a chamber that launches the blade forward, making it UNBLOCKABLE.</p><p><strong>Profile:</strong> +2 SPD. +1 damage against Limbs.</p><p><em>Catalog note: Price printed as 330MAG. RAZOR (p.195): choose MOT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "description": "<p>A gun curved sword from the prestigious REAPING HILDEMEJ line of weaponry from Masando Atelier. Famously fashioned after the weapon of Murasamo Makai of the Makai Clan, who wielded six gunblades on both hands.</p><p><strong>Enhanced Base Saber · 3 kg · 330 ♄</strong></p><p><strong>Hilt · Saber · Physique + Beast Shrine · 1 m · Physique + 1 cut damage</strong></p><p><strong>Mods:</strong> RAZOR ✦ FEROCIOUS 2 ✦ VISCERAL</p><p>REV-BLAST CHAMBER [✹] Fire off a chamber that launches the blade forward, making it UNBLOCKABLE.</p><p><strong>Profile:</strong> +2 SPD. +1 damage against Limbs.</p><p><em>Catalog note: Price printed as 330MAG. RAZOR (p.329): choose MOT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
+    "source": "Rules 2.2, p.331",
     "rarity": "enhanced",
     "quantity": 1,
     "slots": 1,
@@ -756,7 +756,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Saber, RAZOR, FEROCIOUS 2, VISCERAL",
+    "tags": "2.2, Weapon, Saber, RAZOR, FEROCIOUS 2, VISCERAL",
     "r21": {
      "profile": "saber",
      "grip": "hilt",
@@ -820,7 +820,7 @@
    "effects": [],
    "system": {
     "description": "<p>The Buddhocommunists are a strand of Masangwanist-Wairinists who fight for the Liberation of all Sentient Beings across the entire Cosmos. Much of them have been expelled from Hingsajagra, but they have left a few of their iconic ginunting—with blades made of captured supernovae—to inspire the Masangwanists to aspire for the Heavens.</p><p><strong>Prestige Immortal Saber · 1 kg · 1,000,000 ♄</strong></p><p><strong>Hilt · Saber · Physique + Beast Shrine · 1 m · Physique + 1 cut damage</strong></p><p><strong>Mods:</strong> BLAZE</p><p>SWORD ORBIT [❂] Let go of the saber and let it orbit the Cultivator. While orbiting, +1 to all ATK and DEF.</p><p><strong>Profile:</strong> +2 SPD. +1 damage against Limbs.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "source": "Rules 2.2, p.331",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
@@ -831,7 +831,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Saber, BLAZE",
+    "tags": "2.2, Weapon, Saber, BLAZE",
     "r21": {
      "profile": "saber",
      "grip": "hilt",
@@ -895,7 +895,7 @@
    "effects": [],
    "system": {
     "description": "<p>Once a spiritual symbol, it has turned into a factory reproduced weapon and the most common Sword in the Islands. Serpentine blade variants are rarer and more expensive than the straight variants.</p><p><strong>Common Base Sword · 1 kg · 5 ♄</strong></p><p><strong>Hilt · Sword · Physique or Motorics + Beast Shrine · 1 m · Physique or Motorics + 1 cut/pierce damage</strong></p><p><strong>Profile:</strong> +1 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "source": "Rules 2.2, p.331",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -906,7 +906,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Sword",
+    "tags": "2.2, Weapon, Sword",
     "r21": {
      "profile": "sword",
      "grip": "hilt",
@@ -970,7 +970,7 @@
    "effects": [],
    "system": {
     "description": "<p>Weapon mass produced by Thousand Dragons Forge, made from ancient Revolutionist blueprints, ran through a Gossammer Loom to fabricate it with feathersteel. Extremely light and flexible, able to be used for biting striking attacks and sudden cutting angles.</p><p><strong>Common Base Sword · 0.25 kg · 5 ♄</strong></p><p><strong>Hilt · Sword · Physique or Motorics + Beast Shrine · 1 m · Physique or Motorics + 1 cut/pierce damage</strong></p><p><strong>Profile:</strong> +1 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "source": "Rules 2.2, p.331",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -981,7 +981,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Sword",
+    "tags": "2.2, Weapon, Sword",
     "r21": {
      "profile": "sword",
      "grip": "hilt",
@@ -1045,7 +1045,7 @@
    "effects": [],
    "system": {
     "description": "<p>The People's Kiem '592 is so named due to its availability, ease of production, and factory make. Any person in the Oxomese Republic walks around with one, alongside an umbrella.</p><p><strong>Enhanced Base Sword · 1 kg · 330 ♄</strong></p><p><strong>Hilt · Sword · Physique or Motorics + Beast Shrine · 1 m · Physique or Motorics + 1 cut/pierce damage</strong></p><p><strong>Mods:</strong> FEROCIOUS</p><p>Battle Meditation [✹] Use this to BLOCK.</p><p><strong>Profile:</strong> +1 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "source": "Rules 2.2, p.331",
     "rarity": "enhanced",
     "quantity": 1,
     "slots": 1,
@@ -1056,7 +1056,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Sword, FEROCIOUS",
+    "tags": "2.2, Weapon, Sword, FEROCIOUS",
     "r21": {
      "profile": "sword",
      "grip": "hilt",
@@ -1119,8 +1119,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>A jian—double-edged shennin sword—with a thaumaturgical system that senses a thrust with violent-intent, and displaces them, refracting in and out of reality. The HDF harnesses esoteric thaumaturgies to match the savagery of the bourgeoisie.</p><p><strong>Enhanced Base Sword · 1 kg · 3,000 ♄</strong></p><p><strong>Hilt · Sword · Physique or Motorics + Beast Shrine · 1 m · Physique or Motorics + 1 cut/pierce damage</strong></p><p><strong>Mods:</strong> ESOTERIC</p><p>Before dealing damage, may teleport 1m. May also KILL THE BUDDHA with MND.</p><p><strong>Profile:</strong> +1 SPD.</p><p><em>Catalog note: ESOTERIC (p.195): choose MND in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.197",
+    "description": "<p>A jian—double-edged shennin sword—with a thaumaturgical system that senses a thrust with violent-intent, and displaces them, refracting in and out of reality. The HDF harnesses esoteric thaumaturgies to match the savagery of the bourgeoisie.</p><p><strong>Enhanced Base Sword · 1 kg · 3,000 ♄</strong></p><p><strong>Hilt · Sword · Physique or Motorics + Beast Shrine · 1 m · Physique or Motorics + 1 cut/pierce damage</strong></p><p><strong>Mods:</strong> ESOTERIC</p><p>Before dealing damage, may teleport 1m. May also KILL THE BUDDHA with MND.</p><p><strong>Profile:</strong> +1 SPD.</p><p><em>Catalog note: ESOTERIC (p.329): choose MND in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
+    "source": "Rules 2.2, p.331",
     "rarity": "enhanced",
     "quantity": 1,
     "slots": 1,
@@ -1131,7 +1131,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Sword, ESOTERIC",
+    "tags": "2.2, Weapon, Sword, ESOTERIC",
     "r21": {
      "profile": "sword",
      "grip": "hilt",
@@ -1195,7 +1195,7 @@
    "effects": [],
    "system": {
     "description": "<p>Sticks made of pliable and strong rattan. Surprisingly effective, against modern metal.</p><p><strong>Common Base Bludgeon · 0.25 kg · 2 ♄</strong></p><p><strong>Haft · Bludgeon · Physique + Beast Shrine · 1 m · Physique + 1 crush damage</strong></p><p><strong>Profile:</strong> +2 SPD. Has innate [CRUSHING].</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.198",
+    "source": "Rules 2.2, p.332",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -1206,7 +1206,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Bludgeon",
+    "tags": "2.2, Weapon, Bludgeon",
     "r21": {
      "profile": "bludgeon",
      "grip": "haft",
@@ -1269,8 +1269,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>The only thing that is constant in this world is war. It never… ever changes.</p><p><strong>Uncommon Base Bludgeon · 1 kg · 150 ♄</strong></p><p><strong>Haft · Bludgeon · Physique + Beast Shrine · 1 m · Physique + 1 crush damage</strong></p><p><strong>Mods:</strong> SHIELD ✦ FEROCIOUS</p><p>+2, to all Knockback.</p><p><strong>Profile:</strong> +2 SPD. Has innate [CRUSHING].</p><p><em>Catalog note: Printed with a SHIELD mod, which the mod list (p.194) does not define. The earlier book's reading is kept: blocking with the shield only reduces its Durability by 1 (3 from a SMASHING item).</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.198",
+    "description": "<p>The only thing that is constant in this world is war. It never… ever changes.</p><p><strong>Uncommon Base Bludgeon · 1 kg · 150 ♄</strong></p><p><strong>Haft · Bludgeon · Physique + Beast Shrine · 1 m · Physique + 1 crush damage</strong></p><p><strong>Mods:</strong> SHIELD ✦ FEROCIOUS</p><p>+2, to all Knockback.</p><p><strong>Profile:</strong> +2 SPD. Has innate [CRUSHING].</p><p><em>Catalog note: Printed with a SHIELD mod, which the mod list (p.328) does not define. The earlier book's reading is kept: blocking with the shield only reduces its Durability by 1 (3 from a SMASHING item).</em></p>",
+    "source": "Rules 2.2, p.332",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -1281,7 +1281,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Bludgeon, SHIELD, FEROCIOUS",
+    "tags": "2.2, Weapon, Bludgeon, SHIELD, FEROCIOUS",
     "r21": {
      "profile": "bludgeon",
      "grip": "haft",
@@ -1345,7 +1345,7 @@
    "effects": [],
    "system": {
     "description": "<p>MORTAR’s highest and most premium weapon line is their AT-CR line, which stands for “Anti-Terrorism Counter Revolution.” It is made to break the wills of revolutionaries and to counter the strength of Cultivators. The Cudgel is the most common and cheapest weapon: the majority of bodyguards wield cudgels.</p><p><strong>Uncommon Base Bludgeon · 2 kg · 500 ♄</strong></p><p><strong>Haft · Bludgeon · Physique + Beast Shrine · 1 m · Physique + 1 crush damage</strong></p><p><strong>Mods:</strong> CONCEALABLE ✦ SMASHING ✦ CRUSHING</p><p> </p><p><strong>Profile:</strong> +2 SPD. Has innate [CRUSHING].</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.198",
+    "source": "Rules 2.2, p.332",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -1356,7 +1356,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Bludgeon, CONCEALABLE, SMASHING, CRUSHING",
+    "tags": "2.2, Weapon, Bludgeon, CONCEALABLE, SMASHING, CRUSHING",
     "r21": {
      "profile": "bludgeon",
      "grip": "haft",
@@ -1420,7 +1420,7 @@
    "effects": [],
    "system": {
     "description": "<p>WHO AMONGST YOU YET STILL DOUBTS? WHAT GREAT GOD MUST YOU SEE IN THE FLESH TO BELIEVE IN THE MOMENTUM OF THE WORKING CLASS? THERE IS NO GOD ABOVE, THERE IS NO SATAN BELOW. THERE IS ONLY YOU!</p><p><strong>Rare Base Bludgeon · 8 kg · 150,000 ♄</strong></p><p><strong>Haft · Bludgeon · Physique + Beast Shrine · 1 m · Physique + 1 crush damage</strong></p><p><strong>Mods:</strong> COLOSSAL ✦ FEROCIOUS ✦ CRUSHING</p><p>Giant two-handed war-mace that is 2m long and has a head the size of a shield.</p><p><strong>Profile:</strong> +2 SPD. Has innate [CRUSHING].</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.198",
+    "source": "Rules 2.2, p.332",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
@@ -1431,7 +1431,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Bludgeon, COLOSSAL, FEROCIOUS, CRUSHING",
+    "tags": "2.2, Weapon, Bludgeon, COLOSSAL, FEROCIOUS, CRUSHING",
     "r21": {
      "profile": "bludgeon",
      "grip": "haft",
@@ -1495,7 +1495,7 @@
    "effects": [],
    "system": {
     "description": "<p>Useful single-edged axe. Commonly thrown.</p><p><strong>Common Base Cleaver · 0.5 kg · 10 ♄</strong></p><p><strong>Haft · Cleaver · Physique + Beast Shrine · 1 m · Physique + 2 cut damage</strong></p><p>Can be thrown. Can KILL THE BUDDHA with MOT.</p><p><strong>Profile:</strong> +2 SPD. x2 damage when chopping wood.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.198",
+    "source": "Rules 2.2, p.332",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -1506,7 +1506,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Cleaver",
+    "tags": "2.2, Weapon, Cleaver",
     "r21": {
      "profile": "cleaver",
      "grip": "haft",
@@ -1570,7 +1570,7 @@
    "effects": [],
    "system": {
     "description": "<p>Erlang Shen was an Archeprimval Deity who stood toe to toe and had an intense rivalry with the Great Sage Equal To Heaven, Wukong. His Mountain-Maneuvering Axe was a highlight of his inventory and repertoire.</p><p><strong>Uncommon Base Cleaver · 2 kg · 500 ♄</strong></p><p><strong>Haft · Cleaver · Physique + Beast Shrine · 1 m · Physique + 2 cut damage</strong></p><p><strong>Mods:</strong> GREAT ✦ FEROCIOUS</p><p>DESTROY HEAVEN'S PILLARS [✹] When dealing damage to a weapon, deal triple damage immediately, even before SMASHING.</p><p><strong>Profile:</strong> +2 SPD. x2 damage when chopping wood.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.198",
+    "source": "Rules 2.2, p.332",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -1581,7 +1581,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Cleaver, GREAT, FEROCIOUS",
+    "tags": "2.2, Weapon, Cleaver, GREAT, FEROCIOUS",
     "r21": {
      "profile": "cleaver",
      "grip": "haft",
@@ -1645,7 +1645,7 @@
    "effects": [],
    "system": {
     "description": "<p>SHE SAW THE UNIVERSAL FORM WITH UNLIMITED MOUTHS AND EYES AND IT WAS WONDROUS. A GARLANDED BODY, EVER EXPANDING, UNLIMITED. A THOUSAND SUNS RISING INTO THE SKY CAN NEVER COMPARE TO THE EFFULGENCE OF THE SUPREME OVERSOUL. AND THE OVERSOUL SAID: “I AM TIME AND I AM DEATH. I AM THE DESTROYER OF WORLDS. ALL OF REALITY IS THIS: TREMENDOUS AUTOPHAGOUS VIOLENCE.”</p><p><strong>Rare Base Cleaver · 5 kg · 100,000 ♄</strong></p><p><strong>Haft · Cleaver · Physique + Beast Shrine · 1 m · Physique + 2 cut damage</strong></p><p><strong>Mods:</strong> CRUSHING</p><p>UNIVERSAL SLAUGHTER [✹✹✹] Upon dealing damage, activate this to apply the damage all chosen entities and the environment up to 10m from the target.</p><p><strong>Profile:</strong> +2 SPD. x2 damage when chopping wood.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.198",
+    "source": "Rules 2.2, p.332",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
@@ -1656,7 +1656,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Cleaver, CRUSHING",
+    "tags": "2.2, Weapon, Cleaver, CRUSHING",
     "r21": {
      "profile": "cleaver",
      "grip": "haft",
@@ -1720,7 +1720,7 @@
    "effects": [],
    "system": {
     "description": "<p>A long spear. Perfect soldier’s tool. Factory made lances have carbon fiber shafts and springsteel.</p><p><strong>Common Base Polearm · 1 kg · 5 ♄</strong></p><p><strong>Haft · Polearm · Physique + Beast Shrine · 3 m · Physique + 1 cut/pierce damage</strong></p><p> </p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.199",
+    "source": "Rules 2.2, p.333",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -1731,7 +1731,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Polearm",
+    "tags": "2.2, Weapon, Polearm",
     "r21": {
      "profile": "polearm",
      "grip": "haft",
@@ -1795,7 +1795,7 @@
    "effects": [],
    "system": {
     "description": "<p>The premiere infantry weapon line of Vajra Tactical. Made for striking from afar and for carrying into any theater through its collapsing capabilities.</p><p><strong>Common Base Polearm · 1 kg · 90 ♄</strong></p><p><strong>Haft · Polearm · Physique + Beast Shrine · 3 m · Physique + 1 cut/pierce damage</strong></p><p><strong>Mods:</strong> CONCEALABLE</p><p> </p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.199",
+    "source": "Rules 2.2, p.333",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -1806,7 +1806,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Polearm, CONCEALABLE",
+    "tags": "2.2, Weapon, Polearm, CONCEALABLE",
     "r21": {
      "profile": "polearm",
      "grip": "haft",
@@ -1870,7 +1870,7 @@
    "effects": [],
    "system": {
     "description": "<p>Folding Spears are commonly used by Law Knights of Selorong, Soreh, and Uzu. Those with Folding Spears are often at a higher rank than those only wielding Folding Swords.</p><p><strong>Enhanced Base Polearm · 1 kg · 1,000 ♄</strong></p><p><strong>Haft · Polearm · Physique + Beast Shrine · 3 m · Physique + 1 cut/pierce damage</strong></p><p><strong>Mods:</strong> CONCEALABLE ✦ VISCERAL</p><p> </p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.199",
+    "source": "Rules 2.2, p.333",
     "rarity": "enhanced",
     "quantity": 1,
     "slots": 1,
@@ -1881,7 +1881,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Polearm, CONCEALABLE, VISCERAL",
+    "tags": "2.2, Weapon, Polearm, CONCEALABLE, VISCERAL",
     "r21": {
      "profile": "polearm",
      "grip": "haft",
@@ -1945,7 +1945,7 @@
    "effects": [],
    "system": {
     "description": "<p>The Deities of the Heaven wield weapons made of strange fibers. Their blades look like they’re woven from astral heavenly white stone. They call this Numenweave, and it is crafted by Akasha Spiders, constructs that tend to all Fabrication.</p><p><strong>Rare Base Polearm · 2.5 kg · 170,990 ♄</strong></p><p><strong>Haft · Polearm · Physique + Beast Shrine · 3 m · Physique + 1 cut/pierce damage</strong></p><p><strong>Mods:</strong> PRECISE</p><p>SKYFEATHER MODE [❂❂] to activate the naginata’s Sky Feather mode, where its blade unravels into a scything numenweave pattern, giving it the VISCERAL AND REACH mods.</p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.199",
+    "source": "Rules 2.2, p.333",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
@@ -1956,7 +1956,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Polearm, PRECISE",
+    "tags": "2.2, Weapon, Polearm, PRECISE",
     "r21": {
      "profile": "polearm",
      "grip": "haft",
@@ -2020,7 +2020,7 @@
    "effects": [],
    "system": {
     "description": "<p>A common long ranged weapon that can whip, strike, and wrap around.</p><p><strong>Common Base Whip · 0.5 kg · 50 ♄</strong></p><p><strong>Hilt · Whip · Motorics + Thews and Sinews · 3 m · Physique cut/crush damage</strong></p><p>You can Wind Up as an Action get +1 dice on the next KILL THE BUDDHA with this weapon.</p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.199",
+    "source": "Rules 2.2, p.333",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -2031,7 +2031,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Whip",
+    "tags": "2.2, Weapon, Whip",
     "r21": {
      "profile": "whip",
      "grip": "hilt",
@@ -2095,7 +2095,7 @@
    "effects": [],
    "system": {
     "description": "<p>The Stingray Tail has a sidhic infusion in it that functions greatly as a purificatory or exorcizing tool. Similarly to salt.</p><p><strong>Uncommon Base Whip · 1 kg · 200 ♄</strong></p><p><strong>Hilt · Whip · Motorics + Thews and Sinews · 3 m · Physique cut/crush damage</strong></p><p><strong>Mods:</strong> FEROCIOUS ✦ HOLY</p><p> </p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.199",
+    "source": "Rules 2.2, p.333",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -2106,7 +2106,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Whip, FEROCIOUS, HOLY",
+    "tags": "2.2, Weapon, Whip, FEROCIOUS, HOLY",
     "r21": {
      "profile": "whip",
      "grip": "hilt",
@@ -2170,7 +2170,7 @@
    "effects": [],
    "system": {
     "description": "<p>Part of Akashic War Wear’s high fashion “TENNOJIN” line, these sleeves make real the high kung fu concept of fighting with nothing but your clothe-sleeves.</p><p><strong>Rare Base Polearm · 2.5 kg · 400,999 ♄</strong></p><p><strong>Hilt · Whip · Motorics + Thews and Sinews · 3 m · Physique cut/crush damage</strong></p><p><strong>Mods:</strong> WORN ✦ CRUSHING</p><p>Long sleeves worn around the wrist. Extends farther than one thinks. Can use FAC to attack.</p><p><strong>Profile:</strong> +2 SPD.</p><p><em>Catalog note: Printed as a Base Polearm in the Whips list; recorded as a Whip (3 m).</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.199",
+    "source": "Rules 2.2, p.333",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
@@ -2181,7 +2181,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Whip, WORN, CRUSHING",
+    "tags": "2.2, Weapon, Whip, WORN, CRUSHING",
     "r21": {
      "profile": "whip",
      "grip": "hilt",
@@ -2245,7 +2245,7 @@
    "effects": [],
    "system": {
     "description": "<p>Classic longbow made of wood.</p><p><strong>Common Base Bow · 1 kg · 2 ♄</strong></p><p><strong>Riser · Bow · Motorics + Hand/Eye Coordination · 250 m · Motorics + 1 damage</strong></p><p><strong>Profile:</strong> +2 SPD. Needs PHYS 2+ to attack with. Always DOUBLEHANDED. Requires Arrows as ammunition. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.200",
+    "source": "Rules 2.2, p.334",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -2256,7 +2256,7 @@
     "range": 250,
     "damageType": "cut",
     "ammoFamily": "bow",
-    "tags": "2.1, Weapon, Bow",
+    "tags": "2.2, Weapon, Bow",
     "r21": {
      "profile": "bow",
      "grip": "riser",
@@ -2320,7 +2320,7 @@
    "effects": [],
    "system": {
     "description": "<p>Yumi are used for Kyudo, but AWW created compound complex yumi for long range sniping.</p><p><strong>Uncommon Base Bow · 2 kg · 200 ♄</strong></p><p><strong>Riser · Bow · Motorics + Hand/Eye Coordination · 300 m · Motorics + 1 damage</strong></p><p><strong>Mods:</strong> PRECISE</p><p>2m long compound bow. Does not need PHYS 2 to wield. +50m range.</p><p><strong>Profile:</strong> +2 SPD. Needs PHYS 2+ to attack with. Always DOUBLEHANDED. Requires Arrows as ammunition. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.200",
+    "source": "Rules 2.2, p.334",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -2331,7 +2331,7 @@
     "range": 300,
     "damageType": "cut",
     "ammoFamily": "bow",
-    "tags": "2.1, Weapon, Bow, PRECISE",
+    "tags": "2.2, Weapon, Bow, PRECISE",
     "r21": {
      "profile": "bow",
      "grip": "riser",
@@ -2395,7 +2395,7 @@
    "effects": [],
    "system": {
     "description": "<p>A giant longbow made of meteor-fiber and with bowstrings made of hard-photon. There are monsters that lurk in the heavens and we have called them Gods. There is justice to be yet had from the Mountains. Let the workers, let the people judge. We are the final arbiters, not the Gods and their bourgeois-first morality.</p><p><strong>Rare Base Bow · 2 kg · 100,000 ♄</strong></p><p><strong>Riser · Bow · Motorics + Hand/Eye Coordination · 250 m · Motorics + 1 damage</strong></p><p><strong>Mods:</strong> COLOSSAL ✦ FEROCIOUS ✦ PRECISE</p><p>LIGHT JAVELIN [✹] Fire without ammo, dealing blast damage.</p><p><strong>Profile:</strong> +2 SPD. Needs PHYS 2+ to attack with. Always DOUBLEHANDED. Requires Arrows as ammunition. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.200",
+    "source": "Rules 2.2, p.334",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
@@ -2406,7 +2406,7 @@
     "range": 250,
     "damageType": "cut",
     "ammoFamily": "bow",
-    "tags": "2.1, Weapon, Bow, COLOSSAL, FEROCIOUS, PRECISE",
+    "tags": "2.2, Weapon, Bow, COLOSSAL, FEROCIOUS, PRECISE",
     "r21": {
      "profile": "bow",
      "grip": "riser",
@@ -2470,7 +2470,7 @@
    "effects": [],
    "system": {
     "description": "<p>Useful carbon crossbow. Sturdy but simple.</p><p><strong>Common Base Crossbow · 1 kg · 100 ♄</strong></p><p><strong>Stock · Crossbow · Motorics + Hand/Eye Coordination · 125 m · Motorics + 1 damage</strong></p><p><strong>Profile:</strong> +2 SPD. Requires Bolts as ammunition. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.200",
+    "source": "Rules 2.2, p.334",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -2481,7 +2481,7 @@
     "range": 125,
     "damageType": "cut",
     "ammoFamily": "crossbow",
-    "tags": "2.1, Weapon, Crossbow",
+    "tags": "2.2, Weapon, Crossbow",
     "r21": {
      "profile": "crossbow",
      "grip": "stock",
@@ -2545,7 +2545,7 @@
    "effects": [],
    "system": {
     "description": "<p>Huge arbalests with self-reloading mechanisms instead of needing a cranequein. Common among Shennin and Selorongian private armies, due to the quieter nature of the Arblast compared to a Gun.</p><p><strong>Uncommon Base Crossbow · 3 kg · 300 ♄</strong></p><p><strong>Stock · Crossbow · Motorics + Hand/Eye Coordination · 125 m · Motorics + 1 damage</strong></p><p><strong>Mods:</strong> FEROCIOUS</p><p>Targets that are within 3m cannot BLOCK this weapon's attacks. Automatically reloads after firing.</p><p><strong>Profile:</strong> +2 SPD. Requires Bolts as ammunition. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.200",
+    "source": "Rules 2.2, p.334",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -2556,7 +2556,7 @@
     "range": 125,
     "damageType": "cut",
     "ammoFamily": "crossbow",
-    "tags": "2.1, Weapon, Crossbow, FEROCIOUS",
+    "tags": "2.2, Weapon, Crossbow, FEROCIOUS",
     "r21": {
      "profile": "crossbow",
      "grip": "stock",
@@ -2619,8 +2619,8 @@
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "effects": [],
    "system": {
-    "description": "<p>OH, CULTIVATOR. WHY DO YOU NOT INGEST THE GESTATING BLOOD MATTER? DO YOU FEAR ATTAINING ENLIGHTENMENT? IS THE TRUTH BEYOND YOUR GRASP? WE ARE HERE TO HELP YOU AND SUPPORT YOU. WE ARE HERE TO TELL YOU THAT THERE ARE THINGS WORSE THAN US. COME AND PARTAKE. A FESTIVAL OF VIOLENCE AWAITS US.</p><p><strong>Rare Base Crossbow · 5 kg · 696,969 ♄</strong></p><p><strong>Stock · Crossbow · Motorics + Hand/Eye Coordination · 125 m · Motorics + 1 damage</strong></p><p><strong>Mods:</strong> COLOSSAL ✦ PSIONIC</p><p>PURIFICATORY MANTRAS [❂] Attacks gain HOLY and cannot be BLOCKED.</p><p><strong>Profile:</strong> +2 SPD. Requires Bolts as ammunition. Ammo determines damage type.</p><p><em>Catalog note: PSIONIC (p.195): choose HRT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.200",
+    "description": "<p>OH, CULTIVATOR. WHY DO YOU NOT INGEST THE GESTATING BLOOD MATTER? DO YOU FEAR ATTAINING ENLIGHTENMENT? IS THE TRUTH BEYOND YOUR GRASP? WE ARE HERE TO HELP YOU AND SUPPORT YOU. WE ARE HERE TO TELL YOU THAT THERE ARE THINGS WORSE THAN US. COME AND PARTAKE. A FESTIVAL OF VIOLENCE AWAITS US.</p><p><strong>Rare Base Crossbow · 5 kg · 696,969 ♄</strong></p><p><strong>Stock · Crossbow · Motorics + Hand/Eye Coordination · 125 m · Motorics + 1 damage</strong></p><p><strong>Mods:</strong> COLOSSAL ✦ PSIONIC</p><p>PURIFICATORY MANTRAS [❂] Attacks gain HOLY and cannot be BLOCKED.</p><p><strong>Profile:</strong> +2 SPD. Requires Bolts as ammunition. Ammo determines damage type.</p><p><em>Catalog note: PSIONIC (p.329): choose HRT in the KILL THE BUDDHA dialog to roll and deal damage with it.</em></p>",
+    "source": "Rules 2.2, p.334",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
@@ -2631,7 +2631,7 @@
     "range": 125,
     "damageType": "cut",
     "ammoFamily": "crossbow",
-    "tags": "2.1, Weapon, Crossbow, COLOSSAL, PSIONIC",
+    "tags": "2.2, Weapon, Crossbow, COLOSSAL, PSIONIC",
     "r21": {
      "profile": "crossbow",
      "grip": "stock",
@@ -2695,7 +2695,7 @@
    "effects": [],
    "system": {
     "description": "<p>A common, almost childish launching implement.</p><p><strong>Common Base Launcher · 0.5 kg · 10 ♄</strong></p><p><strong>Haft · Launcher · Motorics + Hand/Eye Coordination · 20 m · Motorics damage</strong></p><p><strong>Profile:</strong> +1 SPD. Anything used to throw items, such as slingshots, slings, slingstaffs, and so on. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -2706,7 +2706,7 @@
     "range": 20,
     "damageType": "cut",
     "ammoFamily": "launcher",
-    "tags": "2.1, Weapon, Launcher",
+    "tags": "2.2, Weapon, Launcher",
     "r21": {
      "profile": "launcher",
      "grip": "haft",
@@ -2770,7 +2770,7 @@
    "effects": [],
    "system": {
     "description": "<p>Blowguns used to be the prime way to perform assassinations in the Charnel Isles. Often they are outfitted with darts that have toxic payloads.</p><p><strong>Uncommon Base Launcher · 0.5 kg · 200 ♄</strong></p><p><strong>Haft · Launcher · Motorics + Hand/Eye Coordination · 20 m · Motorics damage +1</strong></p><p>Can only use Darts, but +1 damage with them.</p><p><strong>Profile:</strong> +1 SPD. Anything used to throw items, such as slingshots, slings, slingstaffs, and so on. Ammo determines damage type.</p><p><em>Catalog note: The +1 damage with Darts is recorded as a damage bonus.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -2781,7 +2781,7 @@
     "range": 20,
     "damageType": "cut",
     "ammoFamily": "launcher",
-    "tags": "2.1, Weapon, Launcher",
+    "tags": "2.2, Weapon, Launcher",
     "r21": {
      "profile": "launcher",
      "grip": "haft",
@@ -2845,7 +2845,7 @@
    "effects": [],
    "system": {
     "description": "<p>The Deities of the Heaven wield weapons made of strange fibers. The HDF only has access to Numenweave through their connection with the 10,000 Dragons. This Slingstaff they have is exceedingly rare and in short supply, but is exceedingly effective.</p><p><strong>Prestige Divine Launcher · 1 kg · 11,999 ♄</strong></p><p><strong>Haft · Launcher · Motorics + Hand/Eye Coordination · 50 m · Motorics damage</strong></p><p><strong>Mods:</strong> FEROCIOUS</p><p>Can launch almost anything. Increased range +30m.</p><p><strong>Profile:</strong> +1 SPD. Anything used to throw items, such as slingshots, slings, slingstaffs, and so on. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
@@ -2856,7 +2856,7 @@
     "range": 50,
     "damageType": "cut",
     "ammoFamily": "launcher",
-    "tags": "2.1, Weapon, Launcher, FEROCIOUS",
+    "tags": "2.2, Weapon, Launcher, FEROCIOUS",
     "r21": {
      "profile": "launcher",
      "grip": "haft",
@@ -2920,7 +2920,7 @@
    "effects": [],
    "system": {
     "description": "<p>MORTAR’s common mass manufactured pistol line, found across the Trichiliocosm indiscriminately.</p><p><strong>Uncommon Base Handgun · 0.5 kg · 800 ♄</strong></p><p><strong>Stock · Handgun · Motorics + Hand/Eye Coordination · 30 m · Motorics + 1 damage</strong></p><p><strong>Capacity</strong> 12 rounds</p><p> </p><p><strong>Profile:</strong> +1 SPD. Needs short bullets as ammo. Revolvers count by the bullet, while modern handguns work with 12 round magazines. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -2931,7 +2931,7 @@
     "range": 30,
     "damageType": "cut",
     "ammoFamily": "gun",
-    "tags": "2.1, Weapon, Handgun",
+    "tags": "2.2, Weapon, Handgun",
     "r21": {
      "profile": "handgun",
      "grip": "stock",
@@ -2995,7 +2995,7 @@
    "effects": [],
    "system": {
     "description": "<p>The great equalizer. Service gun given to Law Knights and gangbangers alike. Sold like contraband.</p><p><strong>Uncommon Base Handgun · 0.5 kg · 800 ♄</strong></p><p><strong>Stock · Handgun · Motorics + Hand/Eye Coordination · 30 m · Motorics + 1 damage</strong></p><p><strong>Capacity</strong> 18 rounds</p><p> </p><p><strong>Profile:</strong> +1 SPD. Needs short bullets as ammo. Revolvers count by the bullet, while modern handguns work with 12 round magazines. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -3006,7 +3006,7 @@
     "range": 30,
     "damageType": "cut",
     "ammoFamily": "gun",
-    "tags": "2.1, Weapon, Handgun",
+    "tags": "2.2, Weapon, Handgun",
     "r21": {
      "profile": "handgun",
      "grip": "stock",
@@ -3070,7 +3070,7 @@
    "effects": [],
    "system": {
     "description": "<p>Wielded by high impact javelin-head battalions in Amatsu and Ressen Nalenji, these are outfitted with special magicite stones within their barrels that, when infused with Sidhi, activate an automatic reloading sequence. Often wielders of this also carry around a Sidhi Pack to power such a device.</p><p><strong>Enhanced Base Longgun · 1 kg · 1,200 ♄</strong></p><p><strong>Stock · Longgun · Motorics + Hand/Eye Coordination · 400 m · Motorics + 2 damage</strong></p><p><strong>Mods:</strong> FEROCIOUS ✦ HOLY ✦ AUTO</p><p><strong>Capacity</strong> 36 rounds</p><p>MAGICITE ROUNDS: Has 36 magicite bullets that are always loaded and can be fired as normal ammo if jammed or out of ammo.</p><p><strong>Profile:</strong> +2 SPD. Always DOUBLEHANDED. Needs appropriate long gun bullets to shoot, and often uses magazines. Reloading replaces magazines. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "enhanced",
     "quantity": 1,
     "slots": 1,
@@ -3081,7 +3081,7 @@
     "range": 400,
     "damageType": "cut",
     "ammoFamily": "gun",
-    "tags": "2.1, Weapon, Longgun, FEROCIOUS, HOLY, AUTO",
+    "tags": "2.2, Weapon, Longgun, FEROCIOUS, HOLY, AUTO",
     "r21": {
      "profile": "longgun",
      "grip": "stock",
@@ -3145,7 +3145,7 @@
    "effects": [],
    "system": {
     "description": "<p>MORTAR’s common mass manufactured rifle line, found across the Trichiliocosm indiscriminately.</p><p><strong>Uncommon Base Longgun · 4 kg · 1,000 ♄</strong></p><p><strong>Stock · Longgun · Motorics + Hand/Eye Coordination · 400 m · Motorics + 2 damage</strong></p><p><strong>Mods:</strong> AUTO</p><p><strong>Capacity</strong> 32 rounds</p><p> </p><p><strong>Profile:</strong> +2 SPD. Always DOUBLEHANDED. Needs appropriate long gun bullets to shoot, and often uses magazines. Reloading replaces magazines. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -3156,7 +3156,7 @@
     "range": 400,
     "damageType": "cut",
     "ammoFamily": "gun",
-    "tags": "2.1, Weapon, Longgun, AUTO",
+    "tags": "2.2, Weapon, Longgun, AUTO",
     "r21": {
      "profile": "longgun",
      "grip": "stock",
@@ -3220,7 +3220,7 @@
    "effects": [],
    "system": {
     "description": "<p>And we shall call upon Fire from heaven, and the East Wind shall set even these fiery red cliffs ablaze. And upon their defeat, we shall reach far past the Astral Limit, and find those selfsame Celestial Spheres, and conquer them too. Do you not see? That across the heavens, there is no God but the Proletariat?</p><p><strong>Deluxe Divine Longgun · 7 kg · 5,000,000 ♄</strong></p><p><strong>Stock · Longgun · Motorics + Hand/Eye Coordination · 400 m · Motorics + 2 damage</strong></p><p><strong>Mods:</strong> COLOSSAL</p><p>Only works with specific Dragon Fire Meteor Ammo. Can otherwise be used like a Colossal Reach Bludgeon.</p><p><strong>Profile:</strong> +2 SPD. Always DOUBLEHANDED. Needs appropriate long gun bullets to shoot, and often uses magazines. Reloading replaces magazines. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
@@ -3231,7 +3231,7 @@
     "range": 400,
     "damageType": "cut",
     "ammoFamily": "gun",
-    "tags": "2.1, Weapon, Longgun, COLOSSAL",
+    "tags": "2.2, Weapon, Longgun, COLOSSAL",
     "r21": {
      "profile": "longgun",
      "grip": "stock",
@@ -3295,7 +3295,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Dagger · 0 kg · 0 ♄</strong></p><p><strong>Hilt · Dagger · Motorics + Beast Shrine · 1 m · Motorics cut/pierce damage</strong></p><p><strong>Profile:</strong> +0 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3306,7 +3306,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Dagger",
+    "tags": "2.2, Weapon, Dagger",
     "r21": {
      "profile": "dagger",
      "grip": "hilt",
@@ -3370,7 +3370,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Saber · 0 kg · 0 ♄</strong></p><p><strong>Hilt · Saber · Physique + Beast Shrine · 1 m · Physique + 1 cut damage</strong></p><p><strong>Profile:</strong> +2 SPD. +1 damage against Limbs.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3381,7 +3381,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Saber",
+    "tags": "2.2, Weapon, Saber",
     "r21": {
      "profile": "saber",
      "grip": "hilt",
@@ -3445,7 +3445,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Sword · 0 kg · 0 ♄</strong></p><p><strong>Hilt · Sword · Physique or Motorics + Beast Shrine · 1 m · Physique or Motorics + 1 cut/pierce damage</strong></p><p><strong>Profile:</strong> +1 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3456,7 +3456,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Sword",
+    "tags": "2.2, Weapon, Sword",
     "r21": {
      "profile": "sword",
      "grip": "hilt",
@@ -3520,7 +3520,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Whip · 0 kg · 0 ♄</strong></p><p><strong>Hilt · Whip · Motorics + Thews and Sinews · 3 m · Physique cut/crush damage</strong></p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3531,7 +3531,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Whip",
+    "tags": "2.2, Weapon, Whip",
     "r21": {
      "profile": "whip",
      "grip": "hilt",
@@ -3595,7 +3595,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Bludgeon · 0 kg · 0 ♄</strong></p><p><strong>Haft · Bludgeon · Physique + Beast Shrine · 1 m · Physique + 1 crush damage</strong></p><p><strong>Profile:</strong> +2 SPD. Has innate [CRUSHING].</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3606,7 +3606,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Bludgeon",
+    "tags": "2.2, Weapon, Bludgeon",
     "r21": {
      "profile": "bludgeon",
      "grip": "haft",
@@ -3670,7 +3670,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Cleaver · 0 kg · 0 ♄</strong></p><p><strong>Haft · Cleaver · Physique + Beast Shrine · 1 m · Physique + 2 cut damage</strong></p><p><strong>Profile:</strong> +2 SPD. x2 damage when chopping wood.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3681,7 +3681,7 @@
     "range": 1,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Cleaver",
+    "tags": "2.2, Weapon, Cleaver",
     "r21": {
      "profile": "cleaver",
      "grip": "haft",
@@ -3745,7 +3745,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Polearm · 0 kg · 0 ♄</strong></p><p><strong>Haft · Polearm · Physique + Beast Shrine · 3 m · Physique + 1 cut/pierce damage</strong></p><p><strong>Profile:</strong> +2 SPD.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3756,7 +3756,7 @@
     "range": 3,
     "damageType": "cut",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Polearm",
+    "tags": "2.2, Weapon, Polearm",
     "r21": {
      "profile": "polearm",
      "grip": "haft",
@@ -3820,7 +3820,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Shield · 0 kg · 0 ♄</strong></p><p><strong>Shield · Physique + Beast Shrine · 1 m · Physique crush damage</strong></p><p><strong>Profile:</strong> +0 SPD. Innate [COVER].</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.192",
+    "source": "Rules 2.2, p.326",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3831,7 +3831,7 @@
     "range": 1,
     "damageType": "impact",
     "ammoFamily": "none",
-    "tags": "2.1, Weapon, Shield",
+    "tags": "2.2, Weapon, Shield",
     "r21": {
      "profile": "shield",
      "grip": "",
@@ -3895,7 +3895,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Launcher · 0 kg · 0 ♄</strong></p><p><strong>Haft · Launcher · Motorics + Hand/Eye Coordination · 20 m · Motorics damage</strong></p><p><strong>Profile:</strong> +1 SPD. Anything used to throw items, such as slingshots, slings, slingstaffs, and so on. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3906,7 +3906,7 @@
     "range": 20,
     "damageType": "cut",
     "ammoFamily": "launcher",
-    "tags": "2.1, Weapon, Launcher",
+    "tags": "2.2, Weapon, Launcher",
     "r21": {
      "profile": "launcher",
      "grip": "haft",
@@ -3970,7 +3970,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Bow · 0 kg · 0 ♄</strong></p><p><strong>Riser · Bow · Motorics + Hand/Eye Coordination · 250 m · Motorics + 1 damage</strong></p><p><strong>Profile:</strong> +2 SPD. Needs PHYS 2+ to attack with. Always DOUBLEHANDED. Requires Arrows as ammunition. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -3981,7 +3981,7 @@
     "range": 250,
     "damageType": "cut",
     "ammoFamily": "bow",
-    "tags": "2.1, Weapon, Bow",
+    "tags": "2.2, Weapon, Bow",
     "r21": {
      "profile": "bow",
      "grip": "riser",
@@ -4045,7 +4045,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Crossbow · 0 kg · 0 ♄</strong></p><p><strong>Stock · Crossbow · Motorics + Hand/Eye Coordination · 125 m · Motorics + 1 damage</strong></p><p><strong>Profile:</strong> +2 SPD. Requires Bolts as ammunition. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -4056,7 +4056,7 @@
     "range": 125,
     "damageType": "cut",
     "ammoFamily": "crossbow",
-    "tags": "2.1, Weapon, Crossbow",
+    "tags": "2.2, Weapon, Crossbow",
     "r21": {
      "profile": "crossbow",
      "grip": "stock",
@@ -4120,7 +4120,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Handgun · 0 kg · 0 ♄</strong></p><p><strong>Stock · Handgun · Motorics + Hand/Eye Coordination · 30 m · Motorics + 1 damage</strong></p><p><strong>Profile:</strong> +1 SPD. Needs short bullets as ammo. Revolvers count by the bullet, while modern handguns work with 12 round magazines. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -4131,7 +4131,7 @@
     "range": 30,
     "damageType": "cut",
     "ammoFamily": "gun",
-    "tags": "2.1, Weapon, Handgun",
+    "tags": "2.2, Weapon, Handgun",
     "r21": {
      "profile": "handgun",
      "grip": "stock",
@@ -4195,7 +4195,7 @@
    "effects": [],
    "system": {
     "description": "<p>A blank weapon of this Profile to rename and customize.</p><p><strong>Common Base Longgun · 0 kg · 0 ♄</strong></p><p><strong>Stock · Longgun · Motorics + Hand/Eye Coordination · 400 m · Motorics + 2 damage</strong></p><p><strong>Profile:</strong> +2 SPD. Always DOUBLEHANDED. Needs appropriate long gun bullets to shoot, and often uses magazines. Reloading replaces magazines. Ammo determines damage type.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -4206,7 +4206,7 @@
     "range": 400,
     "damageType": "cut",
     "ammoFamily": "gun",
-    "tags": "2.1, Weapon, Longgun",
+    "tags": "2.2, Weapon, Longgun",
     "r21": {
      "profile": "longgun",
      "grip": "stock",
@@ -4573,6 +4573,81 @@
    "effects": [],
    "sort": 0,
    "folder": "7cbc96d9a6bbb24b",
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "weapons-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "bc4e2c9799c2a548",
+   "name": "Acupoint Needles",
+   "type": "weapon",
+   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+   "effects": [],
+   "system": {
+    "description": "<p>A set of 108 needles forged from Celestine, a kind of silk-like gold that, when woven together, becomes a flexible steel-like mesh and can take on shapes.</p><p><strong>Uncommon Base Dagger · 0.5 kg · 200 ♄</strong></p><p><strong>Hilt · Dagger · Motorics + Beast Shrine · 1 m · Motorics cut/pierce damage</strong></p><p><strong>Mods:</strong> FOCUS ✦ RITUAL ✦ CONCEALABLE</p><p>The wielder can burn ✹ to convert the damage dealt to HP healed on that part, to a maximum of [wielder's HRT]. Can be thrown up to 15m away and always return by spiritsilk strands.</p><p><strong>Profile:</strong> +0 SPD.</p>",
+    "source": "Rules 2.2, p.330",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 200,
+    "equipped": false,
+    "gearSlot": "carry",
+    "weaponType": "melee",
+    "range": 1,
+    "damageType": "cut",
+    "ammoFamily": "none",
+    "tags": "2.2, Weapon, Dagger, FOCUS, RITUAL, CONCEALABLE",
+    "r21": {
+     "profile": "dagger",
+     "grip": "hilt",
+     "damage": 2,
+     "damageBonus": 0,
+     "range": 0,
+     "rate": 1,
+     "capacity": 0,
+     "ferocious": 0,
+     "shield": 0,
+     "reach": 0,
+     "affinity": "",
+     "grade": "",
+     "morph": "",
+     "mods": {
+      "auto": false,
+      "crushing": false,
+      "great": false,
+      "colossal": false,
+      "doublehand": false,
+      "focus": true,
+      "blaze": false,
+      "artifact": false,
+      "smashing": false,
+      "piercing": false,
+      "lacerating": false,
+      "precise": false,
+      "shock": false,
+      "worn": false,
+      "concealable": true,
+      "holy": false,
+      "noetic": false,
+      "ritual": true,
+      "almighty": false,
+      "thundering": false,
+      "toxic": false,
+      "cover": false,
+      "wall": false,
+      "unblockable": false,
+      "undodgeable": false,
+      "visceral": false
+     },
+     "weight": 0.5
+    }
+   },
+   "folder": "02fb6d356286f705",
+   "sort": 3000,
    "flags": {
     "10kswordsfoundry": {
      "rules21": {

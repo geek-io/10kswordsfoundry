@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {textItems21,splitText21,rating21,titleName21,SECT_OF_CULTIVATION_21} from '../scripts/import21.mjs';
 import {parseImport,importTypes,IMPORT_TYPES} from '../scripts/import-data.mjs';
-import {parseWorldBeings21,isWorldBeing21} from '../scripts/worldbeing-import21.mjs';
+import {parseWorldBeings21,isWorldBeing21,licenseSpec22,gateApplies22} from '../scripts/worldbeing-import21.mjs';
 import {manualWorldBeing21,manualCultivations21} from '../scripts/worldbeing-manual.mjs';
 import {pdfText,pdfGutter} from '../scripts/pdf-reader.mjs';
 
@@ -192,7 +192,7 @@ test('2.1 World Beings: one actor per printed Sidhi version, with the printed nu
  assert.match(wasp.system.notes,/Printed Parts \[d6\]: 1 WINGS 9 HP/);assert.match(wasp.system.notes,/Drops:<\/strong> 30♄ a wing/);
  assert.deepEqual(wasp.items.filter(i=>i.type==='trait').map(i=>i.name),['Test Wings','The Swarm']);assert.equal(wasp.system.skills.beastShrine,3);
  assert.equal(parseWorldBeings21(WB,[],{versions:'2'}).length,2);assert.equal(parseWorldBeings21(WB,[],{versions:'2'})[0].actor.system.sidhi,3);
- assert.throws(()=>parseWorldBeings21('HEALTH 6\nVIO 3'),/No 2\.1 stat block/);
+ assert.throws(()=>parseWorldBeings21('HEALTH 6\nVIO 3'),/No stat block found/);
 });
 test('2.1 World Beings take matching Technicks and armor from the world or compendiums',()=>{
  const world=[{name:'Red Ajna',type:'technique',system:{description:'<p>Full rules.</p>',installArdor:1},flags:{[SYSTEM]:{sect21:{cultivation:'Red Gun',stars:1}}},_id:'abc',importSource:'2.1 Sects'}];
@@ -222,7 +222,7 @@ test('World Being preview under Rules 2.1 uses the 2.1 reader and refuses a 2.0.
  globalThis.game={user:{isGM:true},items:{contents:[item]},packs:[]};
  const records=await previewWorldBeings([WB],{rules21:true,versions:'1'});
  assert.equal(records.length,2);const ajna=records[0].actor.items.find(i=>i.name==='Red Ajna');assert.match(ajna.system.description,/World copy\./);assert.equal(ajna._importUuid,undefined);
- await assert.rejects(previewWorldBeings(['ASURI\nHEALTH 6\n[TRAITS] Rage'],{rules21:true}),/No Rules 2\.1 stat block/);
+ await assert.rejects(previewWorldBeings(['ASURI\nHEALTH 6\n[TRAITS] Rage'],{rules21:true}),/No Rules 2\.2 stat block/);
  const legacy=await previewWorldBeings(['ASURI\nHEALTH 6\n[TRAITS] Rage']);assert.equal(legacy[0].actor.system.health.max,6);
  delete globalThis.game;
 });
@@ -236,4 +236,76 @@ test('2.1 short World Being blocks (no genus line) are read like the long form',
  assert.deepEqual(a.actor.items.filter(i=>i.type==='technique').map(i=>[i.name,i.system.burnArdor,i.system.installArdor]),[['Whistle',1,0],['Lid Slam',0,2],['Boil',0,0]]);
  assert.match(s.notes,/CASTING 4d/);assert.match(s.notes,/Block 5d Dodge 4d/);
  assert.equal(b.actor.name,'Second Imp');assert.equal(b.actor.items[0].name,'Rusty Spoon');assert.match(b.actor.items[0].system.description,/No pool printed/);
+});
+
+// 0.3.11: the Rules 2.2 Bestiary layout (p.371). A made-up block in that layout; not rulebook text.
+const WB22=`TEST WARDEN ✦ human SIDHI 0/3/5
+A made-up lore line.
+Move 2/3/3 · Dash 4/6/6 · Step 1/1/1
+Speed 4 (6 with the Helm) · Flame 1/4/6 · Morale 4/8/10
+Parts HP 7/11/14
+ARMORS
+TEST PLATE 'KONGO' [0+] — Torso Soak 2 · DR 18 · -1m Basic
+Move
+TEST HELM 'KONGO' [0+] — Head Soak 2 · DR 11
+TEST VEST [0] — Torso Soak 1 · DR 18
+TEST ROBES [3+] (Gear · 0
+Meridians) — Torso/Limbs Soak 1 · Never dirties
+TEST PUTERĲASA COWL [3/5] — Head Soak 1 · DR 11
+WEAPONS
+HOOK SABER (4d/7d/9d) · 3/4/5 cut (6 cut to a Limb) · 2m
+SURGICAL ROD (5d/8d/9d) ·
+2 + Sidhi pierce · 15m · FOCUS
+TEST STAFF [3+] (Staff · FOCUS ·
+RITUAL) — 4 Test Sorcery Flame; one-handed
+Mudras.
+CORES
+PHYS 2/3/4 · MOT 2/3/3 · WIT 3/5/5 · MND 3/5/5 · HRT 2/4/5 · FAC
+2/3/4
+CULTIVATIONS
+BLACK SORCERY 2/4/5 · STILLNESS 1/3/4
+LICENSES
+CASTING: MND + Black Sorcery (5d/9d/10d)
+TEST BOLT (Magick · Crown · 0 Flame · Cast 1 · [0+])
+— MND + Black Sorcery vs. Dodge · A made-up
+bolt.
+TEST FURNACE (Technick · Solar Plexus · ❂ ·
+[3+]) — A made-up passive.
+TEST ARROWS (Technick ·
+Heart · ✹/✹✹ · [3+]) — Burn one or two.
+ASSETS
+JADE COMPLEXION BEAUTY ✦✦✦
+TRAITS
+DOMAIN: THE FORD — Inside: +2d all Checks.`;
+test('0.3.11 Rules 2.2 stat blocks: Licenses with Meridian and gate, gated armor and weapons, mixed-case Parts',()=>{
+ assert.deepEqual(licenseSpec22('Crown · 0 Flame · Cast 1 · [0+]'),{meridian:'crown',meridianLabel:'Crown',burn:0,install:0,cast:1,gate:0,cost:'0 Flame'});
+ assert.deepEqual(licenseSpec22('Solar Plexus · ✹✹✹ · Cast 3'),{meridian:'solar',meridianLabel:'Solar Plexus',burn:3,install:0,cast:3,gate:null,cost:'✹✹✹'});
+ assert.deepEqual([licenseSpec22('Heart · ✹/✹✹ · [3+]').burn,licenseSpec22('Hand · ❂❂ · [3+]').install,licenseSpec22('Hand · ❂❂ · [3+]').gate],[1,2,3],'an "either" cost is charged at the lower figure');
+ assert.deepEqual([gateApplies22('3+',3),gateApplies22('3+',0),gateApplies22('0',0,['0','3','5'],0),gateApplies22('0',3,['0','3','5'],1),gateApplies22('3/5',5,['0','3','5'],2),gateApplies22('',0)],[true,false,true,false,true,true]);
+ assert.ok(isWorldBeing21(WB22));
+ const [low,mid,high]=parseWorldBeings21(WB22).map(r=>r.actor),notes=parseWorldBeings21(WB22).map(r=>r.warnings);
+ const soak=a=>Object.fromEntries(Object.entries(a.system.parts).map(([k,p])=>[k,p.soakBase]));
+ assert.deepEqual(low.items.filter(i=>i.type==='fashion').map(i=>i.name),["Test Plate 'Kongo'","Test Helm 'Kongo'",'Test Vest']);
+ assert.deepEqual(mid.items.filter(i=>i.type==='fashion').map(i=>i.name),["Test Plate 'Kongo'","Test Helm 'Kongo'",'Test Robes','Test Puterĳasa Cowl']);
+ assert.deepEqual(soak(low),{rleg:0,lleg:0,rarm:0,larm:0,torso:3,head:2},'[0+] and [0] pieces; no gate text in the names');
+ assert.deepEqual(soak(mid),{rleg:1,lleg:1,rarm:1,larm:1,torso:3,head:3},'[3+] Robes on Torso/Limbs and the [3/5] Cowl; the [0] Vest is gone');
+ assert.ok(low.items.every(i=>!/\[|\(Gear/.test(i.name)));
+ // Printed HP 7 = 5 + PHYS 2 + Sidhi 0 and Flame 1 = 1 + Sidhi: nothing to adjust under 2.2.
+ assert.ok(Object.values(low.system.parts).every(p=>p.hpBonus===0));assert.deepEqual([low.system.ardor.max,mid.system.ardor.max,high.system.ardor.max],[1,4,6]);
+ assert.deepEqual([low.system.cores.voc,mid.system.cores.voc,high.system.cores.voc],[2,3,4],'a Core rating wrapped onto its own line is read');
+ const saber=mid.items.find(i=>i.name==='Hook Saber'),rod=high.items.find(i=>i.name==='Surgical Rod');
+ assert.equal(saber.system.r21.profile,'saber');assert.ok(!notes[1].some(w=>/Hook Saber: no damage figure/.test(w)));
+ assert.equal(rod.system.r21.damageBonus,Math.max(0,2+5-high.system.cores.phy),'"2 + Sidhi pierce" is 7 at Sidhi 5');
+ assert.ok(!low.items.some(i=>i.name==='Test Staff'));assert.equal(mid.items.find(i=>i.name==='Test Staff').system.r21.profile,'polearm');
+ assert.deepEqual(low.items.filter(i=>['technique','magick'].includes(i.type)).map(i=>[i.name,i.type]),[['Test Bolt','magick']]);
+ assert.deepEqual(mid.items.filter(i=>['technique','magick'].includes(i.type)).map(i=>[i.name,i.type,i.system.burnArdor,i.system.installArdor,i.flags[SYSTEM].meridian22]),
+  [['Test Bolt','magick',0,0,'crown'],['Test Furnace','technique',0,1,'solar'],['Test Arrows','technique',1,0,'heart']]);
+ assert.equal(mid.items.find(i=>i.name==='Test Bolt').system.r21.castTime,'1');assert.match(mid.items.find(i=>i.name==='Test Bolt').system.description,/Stat block \(Magick · Crown · 0 Flame · Cast 1\):<\/strong> MND \+ Black Sorcery vs\. Dodge/);
+ assert.match(low.system.notes,/CASTING: MND \+ Black Sorcery/);
+ const asset=low.items.find(i=>i.type==='asset');assert.deepEqual([asset.name,asset.system.key,asset.system.stars],['Jade Complexion Beauty','jadeComplexion',3],'an Asset printed as a bare name and Stars');
+ assert.deepEqual(low.items.filter(i=>i.type==='trait').map(i=>i.name),['Domain: the Ford'],'a colon in a Trait name');
+ // A 2.2 License takes the Yantra's own card when the catalog has it, and the kind printed decides between two of one name.
+ const world=[{name:'Test Bolt',type:'magick',system:{description:'<p>Full card.</p>',mudra:'Spear → Dragon'},flags:{[SYSTEM]:{meridian22:'crown'}},_id:'m1',importSource:'2.2 Job Yantras'},{name:"Test Plate \"Kongo\" Ballistic",type:'fashion',system:{description:''},_id:'f1'}];
+ const [rec]=parseWorldBeings21(WB22,world,{versions:'1'}),bolt=rec.actor.items.find(i=>i.name==='Test Bolt');
+ assert.match(bolt.system.description,/Full card\..*Stat block \(Magick/);assert.equal(bolt.system.mudra,'Spear → Dragon');assert.ok(rec.warnings.some(w=>/Test Bolt: matched Test Bolt from 2\.2 Job Yantras/.test(w)));
 });

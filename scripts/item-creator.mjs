@@ -1,17 +1,17 @@
-import {readPdf,cancelPdf} from './pdf-reader.mjs?v=0.3.8';
-import {rememberImport,changeImportTab,previewImport,commitImport} from './import-workflow.mjs?v=0.3.8';
-import {MANUAL_STATS,MANUAL_STATS_21,rememberManual,createManualWorldBeing,browseManualItems,dropManualItem,removeManualItem} from './worldbeing-manual.mjs?v=0.3.8';
-import {itemFolders,checkedFolder} from "./import-folders.mjs?v=0.3.8";
-import {IMPORT_TYPES,importTypes} from './import-data.mjs?v=0.3.8';
-import {usesRules21} from './rules-version.mjs?v=0.3.8';
-import {CORES,PARTS,PROFILES,ASSETS_21,WEAPON_MODS_21} from './rules21.mjs?v=0.3.8';
-import {validateImport,openImporter} from './importer.mjs?v=0.3.8';
-import {escapeHTML} from './resolution.mjs?v=0.3.8';
-import {LICENSE_CHOICES} from './licenses.mjs?v=0.3.8';
-import {UPGRADE_CHOICES} from './weapons.mjs?v=0.3.8';
-import {AMMO_CHOICES,AMMO_FAMILIES} from './ammunition.mjs?v=0.3.8';
-import {MODIFIER_CHOICES,AFFINITIES} from './modifiers.mjs?v=0.3.8';
-import {clearLibraryCache} from './library-service.mjs?v=0.3.8';
+import {readPdf,cancelPdf} from './pdf-reader.mjs?v=0.3.11';
+import {rememberImport,changeImportTab,previewImport,commitImport} from './import-workflow.mjs?v=0.3.11';
+import {MANUAL_STATS,MANUAL_STATS_21,rememberManual,createManualWorldBeing,browseManualItems,dropManualItem,removeManualItem} from './worldbeing-manual.mjs?v=0.3.11';
+import {itemFolders,checkedFolder} from "./import-folders.mjs?v=0.3.11";
+import {IMPORT_TYPES,importTypes} from './import-data.mjs?v=0.3.11';
+import {usesRules21} from './rules-version.mjs?v=0.3.11';
+import {CORES,PARTS,PROFILES,ASSETS_21,WEAPON_MODS_21} from './rules21.mjs?v=0.3.11';
+import {validateImport,openImporter} from './importer.mjs?v=0.3.11';
+import {escapeHTML} from './resolution.mjs?v=0.3.11';
+import {LICENSE_CHOICES} from './licenses.mjs?v=0.3.11';
+import {UPGRADE_CHOICES} from './weapons.mjs?v=0.3.11';
+import {AMMO_CHOICES,AMMO_FAMILIES} from './ammunition.mjs?v=0.3.11';
+import {MODIFIER_CHOICES,AFFINITIES} from './modifiers.mjs?v=0.3.11';
+import {clearLibraryCache} from './library-service.mjs?v=0.3.11';
 
 const hidden=new Set(['description','equipped','paidCarry','paidMeridians','paidArdor','ammoId','mods']);
 const labels={burntArdor:'Recover burnt Ardor',allBurntArdor:'Recover all burnt Ardor',allHealth:'Heal all Health',health:'Health restored',bonus:'Base bonus',slots:'Carry cost',meridianCost:'Meridian cost',apCost:'AP cost (✦)',installArdor:'Install Ardor (❂)',burnArdor:'Burn Ardor (✹)',mudraHands:'Hands required',areaSize:'Area size (m)',magCost:'Magnetite (Mag) cost',gearSlot:'Equipment slot',category:'Body / Mind',sect:'Sect',range:'Base range (m)',properties:'Inherent modifiers',ammo:'Inline ammo',cultivations:'Cultivations',prerequisites:'Prerequisites',vio:'VIO',dia:'DIA',grc:'GRC',sav:'SAV',wrd:'WRD',spi:'SPI'};
@@ -19,7 +19,7 @@ const title=key=>labels[key]??key.replace(/([A-Z])/g,' $1').replace(/^./,s=>s.to
 const choices={affinity:{"":"None",...Object.fromEntries(Object.keys(AFFINITIES).map(key=>[title(key),title(key)]))},upgrade:UPGRADE_CHOICES,ammoType:AMMO_CHOICES,ammoFamily:AMMO_FAMILIES,rule:{'':'None',...MODIFIER_CHOICES}};
 // Rules 2.1: the form shows the fields 2.1 uses, under the book's names, and leaves the 2.0.3-only ones out.
 const hidden21=new Set(['system.slots','system.bonus','system.apCost','system.armor','system.ardor','system.attackPool','system.defensePool','system.damageType','system.upgrade','system.affinity','system.properties','system.enhancement','system.meridianCost','system.rank','system.consumable.apCost','system.r21.damage']);
-const labels21={'system.magCost':'Price (♄)','system.installArdor':'Install Flame (❂)','system.burnArdor':'Burn Flame (✹)','system.range':'Range (m)','system.ammo':'Loaded ammo','system.r21':'Rules 2.1','system.r21.profile':'Profile','system.r21.grip':'Grip','system.r21.damageBonus':'Extra damage','system.r21.range':'Range override (m; 0 = Profile range)','system.r21.rate':'Rate of fire','system.r21.capacity':'Magazine size','system.r21.ferocious':'FEROCIOUS rating','system.r21.shield':'SHIELD rating','system.r21.reach':'REACH (m)','system.r21.affinity':'Affinity','system.r21.grade':'Material Grade','system.r21.morph':'MORPH Profiles','system.r21.mods':'Mods','system.r21.weight':'Weight (kg)','system.r21.coverage':'Soak by Part','system.r21.morale':'Morale bonus','system.r21.mod':'Armor Mod','system.r21.potency':'Charges needed (Charge Time)','system.r21.castTime':'Charge Time note','system.r21.core':'Casting Core','system.r21.skill':'Casting Cultivation','system.r21.bonus':'Casting bonus dice','system.key':'Printed Asset','system.stars':'Stars','system.detail':'Detail','system.cultivation':'Sect Cultivation','system.weapons':'Sect weapons','system.ingested':'Ingested','system.consumable':'Consumable','system.consumable.burntArdor':'Recover burnt Flame','system.consumable.allBurntArdor':'Recover all burnt Flame','system.consumable.health':'HP healed','system.consumable.allHealth':'Heal every Part'};
+const labels21={'system.magCost':'Price (♄)','system.installArdor':'Install Flame (❂)','system.burnArdor':'Burn Flame (✹)','system.range':'Range (m)','system.ammo':'Loaded ammo','system.r21':'Rules 2.1','system.r21.profile':'Profile','system.r21.grip':'Grip','system.r21.damageBonus':'Extra damage','system.r21.range':'Range override (m; 0 = Profile range)','system.r21.rate':'Rate of fire','system.r21.capacity':'Magazine size','system.r21.ferocious':'FEROCIOUS rating','system.r21.shield':'SHIELD rating','system.r21.reach':'REACH (m)','system.r21.affinity':'Affinity','system.r21.grade':'Material Grade','system.r21.morph':'MORPH Profiles','system.r21.mods':'Mods','system.r21.weight':'Weight (kg)','system.r21.coverage':'Soak by Part','system.r21.morale':'Morale bonus','system.r21.mod':'Armor Mod','system.r21.potency':'Potency (2.1 only; not used by Rules 2.2)','system.r21.castTime':'Cast Time (Ticks)','system.r21.core':'Casting Core','system.r21.skill':'Casting Cultivation','system.r21.bonus':'Casting bonus dice','system.key':'Printed Asset','system.stars':'Stars','system.detail':'Detail','system.cultivation':'Sect Cultivation','system.weapons':'Sect weapons','system.ingested':'Ingested','system.consumable':'Consumable','system.consumable.burntArdor':'Recover burnt Flame','system.consumable.allBurntArdor':'Recover all burnt Flame','system.consumable.health':'HP healed','system.consumable.allHealth':'Heal every Part'};
 const label21=name=>labels21[name]??(name.startsWith('system.r21.coverage.')?PARTS[name.split('.').at(-1)]?.label:name.startsWith('system.r21.mods.')?WEAPON_MODS_21[name.split('.').at(-1)]?.split(' — ')[0]:undefined);
 const choices21={'system.r21.core':()=>Object.fromEntries(Object.entries(CORES).map(([key,core])=>[key,core.label])),'system.r21.profile':()=>({'':'—',...Object.fromEntries(Object.entries(PROFILES).map(([key,profile])=>[key,profile.label]))}),'system.key':()=>Object.fromEntries(Object.entries(ASSETS_21).map(([key,asset])=>[key,asset.label??title(key)]))};
 function fieldsHTML(fields,values,prefix='system',type='',rules21=false) {

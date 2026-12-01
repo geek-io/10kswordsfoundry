@@ -17,6 +17,15 @@
    "sorting": "m",
    "sort": 100000,
    "color": null
+  },
+  {
+   "_id": "35d76dc0d16f7c8c",
+   "name": "Fuel",
+   "folder": null,
+   "type": "Item",
+   "sorting": "m",
+   "sort": 200000,
+   "color": null
   }
  ],
  "items": [
@@ -27,14 +36,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Thaumaturgicals. Difficult to come by. Hoarded by Cultivators, who face violence on a daily basis. Extremely rare, with a supply controlled by professional Fangshi.</p><p><strong>Common Consumable · 0.25 kg · 50 ♄</strong> · d6: 1</p><p><strong>Heal 1 HP from a random Part.</strong></p><p><em>Catalog note: Use asks which Part to heal; roll the Part at random.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.186",
+    "source": "Rules 2.2, p.320",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 50,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Consumable",
+    "tags": "2.2, Consumable",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -75,14 +84,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>A super strong latte that ejects energizing Sidhi into a mortal's nervous system, ensuring wakefulness.</p><p><strong>Common Consumable · 0.3 kg · 10 ♄</strong> · d6: 2</p><p><strong>For 1 hour: +1 MOT; immune to Sleep and Stun. Suffer 1 true damage to a random Part.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.186",
+    "source": "Rules 2.2, p.320",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 10,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Consumable",
+    "tags": "2.2, Consumable",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -123,14 +132,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>People drink this when they feel like they need a quick pick me up. An up and coming product in ELIXIR. Lets people control themselves more. Gives mortals better volition. Self-control. Morale.</p><p><strong>Uncommon Consumable · 0.25 kg · 500 ♄</strong> · d6: 3</p><p><strong>Heal 1 Morale.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.186",
+    "source": "Rules 2.2, p.320",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 500,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Consumable",
+    "tags": "2.2, Consumable",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -170,15 +179,15 @@
    "type": "gear",
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
-    "description": "<p>The recipe for this Chakra Pill was only found when the Divine Mountain Sect's only temple on Mount Aratan was burnt down.</p><p><strong>Enhanced Consumable · 0.25 kg · 1,000 ♄</strong> · d6: 4</p><p><strong>Recover 1 burnt Flame.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.186",
+    "description": "<p>The recipe for this Chakra Pill was only found when the Divine Mountain Sect's only temple on Mount Aratan was burnt down.</p><p><strong>Enhanced Consumable · 0.25 kg · 1,000 ♄</strong> · d6: 4</p><p><strong>Recover 1 Burnt Flame (max 1/Day), or gain +2 Temp Flame for 1 incense.</strong></p><p><em>Catalog note: Use asks which of the two. The once-a-day limit and the incense are the table's to keep.</em></p>",
+    "source": "Rules 2.2, p.320",
     "rarity": "enhanced",
     "quantity": 1,
     "slots": 1,
     "magCost": 1000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Consumable",
+    "tags": "2.2, Consumable",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -198,7 +207,8 @@
      "burntArdor": 1,
      "morale": 0,
      "allHealth": false,
-     "allBurntArdor": false
+     "allBurntArdor": false,
+     "tempFlame": 2
     }
    },
    "effects": [],
@@ -218,15 +228,15 @@
    "type": "gear",
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
-    "description": "<p>Drinking this sends one into a violent frenzy. Asura are another name for Devils, the oppressed earthbound superhumans thrown down by the Deities. In modern folklore, they are depicted as black-skinned, red-eyed, war-obsessed freaks.</p><p><strong>Deluxe Consumable · 0.25 kg · 1,000,000 ♄</strong> · d6: 5</p><p><strong>Suffer 3 true Damage to a random Part. +1 to to all outgoing Damage for 30 minutes.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.186",
+    "description": "<p>Drinking this sends one into a violent frenzy. Asura are another name for Devils, the oppressed earthbound superhumans thrown down by the Deities. In modern folklore, they are depicted as black-skinned, red-eyed, war-obsessed freaks.</p><p><strong>Deluxe Consumable · 0.25 kg · 1,000,000 ♄</strong> · d6: 5</p><p><strong>Suffer 3 TRUE damage to a random Part; gain +1 to all outgoing damage for 10 minutes.</strong></p>",
+    "source": "Rules 2.2, p.320",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
     "magCost": 1000000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Consumable",
+    "tags": "2.2, Consumable",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -267,14 +277,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Soma is the food of the gods in old Razrunan folklore. Soma is said to have the \"Essence of True-Rest\" distilled within. Alchemizing one requires high level thaumaturgicals or external alchemy cauldrons fired by Samadhi Flames. Rare to make, even among the Immortals of the Orbital Heaven.</p><p><strong>Prestige Consumable · 0.5 kg · 3,000,000 ♄</strong> · d6: 6</p><p><strong>Restore all HP to every Part and recover all burnt Flame.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.186",
+    "source": "Rules 2.2, p.320",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
     "magCost": 3000000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Consumable",
+    "tags": "2.2, Consumable",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -736,6 +746,330 @@
     "10kswordsfoundry": {
      "rules21": {
       "pack": "consumables-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "4725230d060b8acb",
+   "name": "Harimau Extra Strong",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>An energy drink latte mixture sold directly by Renge-Koenig in all convenience stores.</p><p><strong>Common Fuel · 0.3 kg · 4 ♄</strong> · d6: 1</p><p><strong>+1 Temp Flame (1 Hour) · 1 Torso damage</strong></p><p><em>Catalog note: Use adds the Temp Flame (at most 3 are held; more becomes Scorch, 2.2 p.199). How long it lasts and the 1 Torso damage are the table's to keep.</em></p>",
+    "source": "Rules 2.2, p.201",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Consumable, Fuel",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.3
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 1
+    }
+   },
+   "effects": [],
+   "folder": "35d76dc0d16f7c8c",
+   "sort": 5000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "consumables-21"
+     },
+     "fuel22": {
+      "d6": 1,
+      "lasts": "1 Hour",
+      "extra": "1 Torso damage"
+     }
+    }
+   }
+  },
+  {
+   "_id": "d7d6a303e7ad1656",
+   "name": "MAGI Cigarettes",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>Pack of 5. MAGI is a popular cigarette brand. Known to be made of a mix of tobacco and magicite shavings on the factory floor. Works. Barely.</p><p><strong>Common Fuel · 0.1 kg · 12 ♄</strong> · d6: 2</p><p><strong>+1 Temp Flame (4 hours) · strong smell</strong></p><p><em>Catalog note: Use adds the Temp Flame (at most 3 are held; more becomes Scorch, 2.2 p.199). How long it lasts and the strong smell are the table's to keep.</em></p>",
+    "source": "Rules 2.2, p.201",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 12,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Consumable, Fuel",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 1
+    }
+   },
+   "effects": [],
+   "folder": "35d76dc0d16f7c8c",
+   "sort": 5000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "consumables-21"
+     },
+     "fuel22": {
+      "d6": 2,
+      "lasts": "4 hours",
+      "extra": "strong smell"
+     }
+    }
+   }
+  },
+  {
+   "_id": "04ea40c8398c1bb8",
+   "name": "Night-Market Bone-Broth & Chili Rice",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>Common food, but only commonly available from stalls open during 2200 to 0600.</p><p><strong>Common Fuel · 0.5 kg · 3 ♄</strong> · d6: 3</p><p><strong>+1 Temp Flame (1 minute)</strong></p><p><em>Catalog note: Use adds the Temp Flame (at most 3 are held; more becomes Scorch, 2.2 p.199). How long it lasts is the table's to keep.</em></p>",
+    "source": "Rules 2.2, p.201",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Consumable, Fuel",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.5
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 1
+    }
+   },
+   "effects": [],
+   "folder": "35d76dc0d16f7c8c",
+   "sort": 5000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "consumables-21"
+     },
+     "fuel22": {
+      "d6": 3,
+      "lasts": "1 minute",
+      "extra": ""
+     }
+    }
+   }
+  },
+  {
+   "_id": "4eb50e7b94fca6f4",
+   "name": "Red Eye Ampoule",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>Shitty speed. Like lighter crack. Works, but it's not the best. Most plugs have it.</p><p><strong>Common Fuel · 0.5 kg · 35 ♄</strong> · d6: 4</p><p><strong>+1 Temp Flame (8 Hours)</strong></p><p><em>Catalog note: Use adds the Temp Flame (at most 3 are held; more becomes Scorch, 2.2 p.199). How long it lasts is the table's to keep.</em></p>",
+    "source": "Rules 2.2, p.201",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 35,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Consumable, Fuel",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.5
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 1
+    }
+   },
+   "effects": [],
+   "folder": "35d76dc0d16f7c8c",
+   "sort": 5000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "consumables-21"
+     },
+     "fuel22": {
+      "d6": 4,
+      "lasts": "8 Hours",
+      "extra": ""
+     }
+    }
+   }
+  },
+  {
+   "_id": "7a2010ae577f5221",
+   "name": "Devotion Tonic",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>A tonic developed by CAISHEN&amp;CO. Gives extra energy. Damn addicting, though.</p><p><strong>Common Fuel · 0.5 kg · 50 ♄</strong> · d6: 5</p><p><strong>+1 Temp Flame (8 Hours)</strong></p><p><em>Catalog note: Use adds the Temp Flame (at most 3 are held; more becomes Scorch, 2.2 p.199). How long it lasts is the table's to keep.</em></p>",
+    "source": "Rules 2.2, p.201",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 50,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Consumable, Fuel",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.5
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 1
+    }
+   },
+   "effects": [],
+   "folder": "35d76dc0d16f7c8c",
+   "sort": 5000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "consumables-21"
+     },
+     "fuel22": {
+      "d6": 5,
+      "lasts": "8 Hours",
+      "extra": ""
+     }
+    }
+   }
+  },
+  {
+   "_id": "e846f023ebdd9d0b",
+   "name": "Disposable Magicite Cell",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>Shard. Once cracked and stabbed into a Meridian, supercharges.</p><p><strong>Uncommon Fuel · 0.2 kg · 60 ♄</strong> · d6: 6</p><p><strong>+2 Temp Flame (30 ticks)</strong></p><p><em>Catalog note: Use adds the Temp Flame (at most 3 are held; more becomes Scorch, 2.2 p.199). How long it lasts is the table's to keep.</em></p>",
+    "source": "Rules 2.2, p.201",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 60,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Consumable, Fuel",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.2
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 2
+    }
+   },
+   "effects": [],
+   "folder": "35d76dc0d16f7c8c",
+   "sort": 5000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "consumables-21"
+     },
+     "fuel22": {
+      "d6": 6,
+      "lasts": "30 ticks",
+      "extra": ""
      }
     }
    }

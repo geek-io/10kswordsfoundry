@@ -101,3 +101,23 @@ test("Combat classes use Ticks only under 2.1 and leave 2.0.3 untouched", async 
   assert.deepEqual(calls, ["round", "prevRound", "turn", "prevTurn"]);
   rules = "2.1";
 });
+
+test("Casting on the tracker: READY moves to the Cast Tick, then Recovery from the Tick it resolves; a broken cast leaves READY alone (2.2 p.281)", async () => {
+  const {castTickNow22, castStart22, castEnd22, castBreak22} = await import("../scripts/swords21.mjs");
+  const actor = {uuid: "Actor.a", system: {r21: {ticks: {recovery: 4}}}};
+  const combatant = {name: "Adept", actor, initiative: 5, isOwner: true, flags: {},
+    getFlag(scope, key) { return this.flags[key]; },
+    async update(changes) { this.initiative = changes.initiative; this.flags.ticks21 = changes["flags.10kswordsfoundry.ticks21"]; }};
+  assert.equal(castTickNow22(actor), null, "no encounter: nothing to count");
+  globalThis.game.combat = {started: true, round: 5, combatants: {find: test => [combatant].find(test)}};
+  assert.equal(castTickNow22(actor), 5);
+  assert.deepEqual(await castStart22(actor, 2), {tick: 5, castTick: 7}, "a Cast Time 2 Magick begun on Tick 5 resolves on Tick 7");
+  assert.deepEqual([combatant.initiative, combatant.flags.ticks21.casting], [7, 7]);
+  game.combat.round = 7;
+  assert.deepEqual(await castEnd22(actor), {tick: 7, recovery: 4, ready: 11});
+  assert.deepEqual([combatant.initiative, combatant.flags.ticks21.casting], [11, null]);
+  assert.equal(await castBreak22(actor), null, "nothing is being cast");
+  await castStart22(actor, 3);
+  assert.deepEqual(await castBreak22(actor), {ready: 10}); assert.equal(combatant.flags.ticks21.casting, null);
+  delete globalThis.game.combat;
+});

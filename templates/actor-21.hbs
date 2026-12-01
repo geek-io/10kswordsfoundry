@@ -115,9 +115,10 @@
 </fieldset>
 
 <section data-panel="combat"><h2>Magick Casting</h2>
-  {{#if castingName}}<p><strong>Casting {{castingName}}:</strong> {{castingCharges}} Charges held. <button type="button" data-action="abandonCast21">Abandon casting</button></p>{{/if}}
-  <ul class="inventory">{{#each magickRows21}}<li data-item-id="{{id}}"><span><strong>{{name}}</strong><small>Potency {{potency}} · Burn {{burn}} ✹{{#if castTime}} · Cast {{castTime}}{{/if}}{{#if charges}} · {{charges}} Charges{{/if}}</small></span><button type="button" data-action="editItem" data-item-id="{{id}}">Edit</button><button type="button" data-action="cast21" data-item-id="{{id}}">Cast</button></li>{{else}}<li>No Magicks yet.</li>{{/each}}</ul>
-  <p class="hint">Each Strike adds a Charge; at Potency the Magick unleashes and burns its Flame (p.50).</p>
+  {{#if castingName}}<p><strong>Casting {{castingName}}</strong>{{#if castingTick}} · resolves on <strong>Tick {{castingTick}}</strong>{{/if}} · Basic Move halved to {{castingMove}} m/s · defense dice halved in KILL THE BUDDHA. <button type="button" data-action="abandonCast21">Break concentration</button></p>{{/if}}
+  <ul class="inventory">{{#each magickRows21}}<li data-item-id="{{id}}"><span><strong>{{name}}</strong><small>{{#if ritual}}Ritual {{ritual}}{{else}}Cast Time {{castTime}}{{/if}} · {{check}}{{#if burn}} · Burn {{burn}} ✹{{/if}}{{#if install}} · Install {{install}} ❂{{/if}}{{#if installed}} · <strong>Installed ({{paid}} ❂)</strong>{{/if}}{{#if casting}} · <strong>casting</strong>{{/if}}</small></span><button type="button" data-action="editItem" data-item-id="{{id}}">Edit</button>{{#if installed}}<button type="button" data-action="releaseMagick22" data-item-id="{{id}}">Release</button>{{else}}<button type="button" data-action="cast21" data-item-id="{{id}}">{{castLabel}}</button>{{/if}}</li>{{else}}<li>No Magicks yet.</li>{{/each}}</ul>
+  <p><button type="button" data-action="counter22">Countermagick</button> <span class="hint">Opposed MND + Cultivation against a Magick you know, declared before its Cast Tick (2.2 p.282).</span></p>
+  <p class="hint">Cast declares the Magick: its Cast Time is added to the current Tick to give the Cast Tick. Resolve on that Tick spends the Flame and rolls the Casting Check: against the target for an Opposed Magick, against DEMAND = the number of Mudras otherwise (a failure still casts for +1 Flame, or fizzles for nothing). True damage, a Stun, a Controlled Hand or silence drops the Magick with no Flame spent (2.2 p.281).</p>
 </section>
 
 <section data-panel="combat" class="r21-technicks"><h2>Technicks</h2>

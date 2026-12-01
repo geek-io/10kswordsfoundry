@@ -1,8 +1,8 @@
 // Rules 2.1 chat card actions: a targeted defender responds with KILL THE BUDDHA, or damage is applied to a target's Part.
-import {killTheBuddha, damagePart, resolveDefenseStrikes21, resolveManeuver21, spendStrikes21, stunCheck, incapacitationCheck} from "./roll21.mjs?v=0.3.8";
-import {PARTS} from "./rules21.mjs?v=0.3.8";
-import {joinExchangeFor21} from "./exchange21.mjs?v=0.3.8";
-import {noteFlurry21} from "./swords21.mjs?v=0.3.8";
+import {killTheBuddha, damagePart, resolveDefenseStrikes21, resolveManeuver21, spendStrikes21, stunCheck, incapacitationCheck, countermagick22} from "./roll21.mjs?v=0.3.11";
+import {PARTS} from "./rules21.mjs?v=0.3.11";
+import {joinExchangeFor21} from "./exchange21.mjs?v=0.3.11";
+import {noteFlurry21} from "./swords21.mjs?v=0.3.11";
 
 const SYSTEM = "10kswordsfoundry";
 const resolveUuid = uuid => uuid ? globalThis.fromUuid?.(uuid) ?? null : null;
@@ -77,8 +77,24 @@ export async function runHeadCheck21(flag, kind, {resolve = resolveUuid, isGM = 
   throw new Error("Unknown Check.");
 }
 
+/** The Countermagick button on a "Casting begins" card (2.2 p.282): rolled by the clicking user's selected token, or their own character. */
+export async function runCountermagick22(flag, {actor = globalThis.canvas?.tokens?.controlled?.[0]?.actor ?? globalThis.game?.user?.character ?? null, isGM = !!globalThis.game?.user?.isGM} = {}) {
+  if (!actor) throw new Error("Select the token of the Cultivator who counters the Magick first.");
+  if (!actor.isOwner && !isGM) throw new Error(`A GM or the owner of ${actor.name} must roll this.`);
+  if (flag?.actor && actor.uuid === flag.actor) throw new Error("The caster cannot counter their own Magick: select the countermagicker's token.");
+  return countermagick22(actor, {name: flag?.name ?? "", caster: flag?.caster ?? "", skill: flag?.skill ?? ""});
+}
+
 export function registerChat21() {
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    const casting = message.getFlag?.(SYSTEM, "cast22");
+    if (casting) for (const button of html.querySelectorAll("[data-r21-counter]")) button.addEventListener("click", async event => {
+      event.preventDefault();
+      button.disabled = true;
+      try { await runCountermagick22(casting); }
+      catch (error) { ui.notifications.warn(error.message); }
+      finally { button.disabled = false; }
+    });
     const head = message.getFlag?.(SYSTEM, "headHit21");
     if (head) for (const button of html.querySelectorAll("[data-r21-check]")) button.addEventListener("click", async event => {
       event.preventDefault();

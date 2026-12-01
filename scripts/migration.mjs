@@ -1,5 +1,5 @@
-import { reconcileCosts } from "./equipment.mjs?v=0.3.8";
-import { assignSlot } from "./slots.mjs?v=0.3.8";
+import { reconcileCosts } from "./equipment.mjs?v=0.3.11";
+import { assignSlot } from "./slots.mjs?v=0.3.11";
 export function migrateInventory(source) {
   if((source.flags?.['10kswordsfoundry']?.inventoryVersion??0)>=28) return false;
   const oldItems=structuredClone(source.items);

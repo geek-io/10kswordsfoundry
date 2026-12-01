@@ -1,15 +1,15 @@
 // Cultivator Discovery tool (Rules 2.2 p.56): the starting Sidhi and the Sutras in one window, opened from the Actors tab.
 // Nothing is written to the world while a draft is being worked on. "Save to chat" puts the draft on a whispered chat
 // card; the player who saved it and any GM can reopen it from there, and a GM turns the finished draft into an Actor.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21} from "./rules21.mjs?v=0.3.8";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21, companions22} from "./rules21.mjs?v=0.3.11";
 import {CLASSES_21, CLASS_KEYS_21, STEPS_21, SUTRA_KEYS_21, stars21, rollLabel21, classFromRoll21, subtypeFromRoll21, startingMacca21,
   nameSyllable21, nameFromSyllables21, emptyDraft21, normalizeDraft21, corePool21, cultivationPool21, assetBudget21, supplyBudget21, discoveryCheck21, actorSystem21,
   discoveryCard21, canOpenDiscovery21, carryCheck21, coreChoices21, cultivationChoices21, AJNA_FORMS_21, SIDHI_COLORS_21, shuffle21, randomCores21, randomCultivations21,
   FIRST_STEP_21, SIDHI_STAGES_21, MAX_START_XP_21, xpBudget21, finalCores21, finalSkills21, sectStars21, nextStarCost21, sectStarsFor21, freeLicenses21, MAX_EXTRA_SECTS_21,
-  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.8";
-import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.8";
-import {usesRules21} from "./rules-version.mjs?v=0.3.8";
-import {escapeHTML} from "./resolution.mjs?v=0.3.8";
+  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.11";
+import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.11";
+import {usesRules21} from "./rules-version.mjs?v=0.3.11";
+import {escapeHTML} from "./resolution.mjs?v=0.3.11";
 
 const SYSTEM = "10kswordsfoundry";
 const FLAG = "discovery21";
@@ -53,7 +53,7 @@ export function discoveryCatalog21() {
     const basics = Object.entries(BASIC_JOBS_22).map(([job, row]) => ({job, ...row, barangUuid: uuidOf("barang-21", row.barangId), yantraUuid: uuidOf("sects-21", row.yantraId), yantraText: text[uuidOf("sects-21", row.yantraId)] ?? ""}))
       .toSorted((a, b) => a.code.localeCompare(b.code));
     const shop = [];
-    // Only what the 2.1 rulebook prints is for sale at creation, with its page. Catalog entries kept from the Red Kalpa one-shot or the
+    // Only what the 2.2 rulebook prints (pp.312-341, and Fuel on p.201) is for sale at creation, with its page. Catalog entries kept from the Red Kalpa one-shot or the
     // playtest Sects stay in the compendiums for the GM but are not offered here.
     for (const name of SHOP_PACKS) for (const entry of await index(name, ["system.magCost", "system.rarity", "system.quantity", "system.description", "system.source", "system.r21.weight", "system.r21.coverage", "system.r21.profile"])) {
       const page = bookPage21(entry.system?.source);
@@ -518,7 +518,7 @@ export class Discovery21 extends HandlebarsApp {
   /** "One item, randomly rolled" (p.58) names no table: one Common market entry is drawn, free, for the GM to confirm. */
   static async randomSupply() {
     const pool = this.catalog.shop.filter(row => row.rarity === "common");
-    if (!pool.length) return ui.notifications.warn("No Common items were found in the 2.1 market catalogs.");
+    if (!pool.length) return ui.notifications.warn("No Common items were found in the 2.2 market catalogs.");
     const roll = await dice(`1d${pool.length}`, "Random Supply item"), row = pool[roll.total - 1], before = carryCheck21(this.draft).tier;
     this.addSupplyRow(row, {free: true, note: "Class Supply (random)"});
     this.warnCarry(before);
@@ -663,7 +663,7 @@ export async function verifyDraft21(input, catalog) {
   const shop = new Map(catalog.shop.map(row => [row.uuid, row])), licenses = new Map(catalog.licenses.map(row => [row.uuid, row]));
   for (const line of draft.supply) {
     const row = shop.get(line.uuid);
-    if (!row) { missing.push(`${line.name} (not a 2.1 rulebook market item)`); continue; }
+    if (!row) { missing.push(`${line.name} (not a Rules 2.2 market item)`); continue; }
     line.kg = row.kg;
     if (row.price !== line.price) { changed.push(`${row.name} costs ${macca(row.price)} Macca in the catalog, not ${macca(line.price)}; the price was corrected.`); line.price = row.price; }
     line.name = row.name;
@@ -709,7 +709,13 @@ export async function exportDiscovery21(input, catalog, {ownerId = ""} = {}) {
   // Capital and Land the Class starts with (pp.60-62), then the Assets bought with its Stars.
   for (const row of info.grants) await add(catalog.assets[row.key], data => { data.system.stars = row.stars; data.system.detail = `${info.label} (2.2 p.${info.page})`; });
   for (const row of draft.assets) await add(catalog.assets[row.key], data => { data.system.stars = row.stars; data.system.detail = row.detail; });
-  for (const row of draft.licenses) await add(row.uuid);
+  // Gear whose card prints further pieces (the Dragonsteel Greaves, 2.2 p.131) brings them along.
+  for (const row of draft.licenses) {
+    const first = await copy(row.uuid);
+    if (!first) continue;
+    items.push(first);
+    for (const piece of companions22(first)) await add(`Compendium.${SYSTEM}.${piece.pack}.Item.${piece.id}`);
+  }
   // Ammunition weighs per stack on the sheet, so each magazine or quiver bought stays its own Item; everything else stacks.
   for (const row of draft.supply) {
     const first = await copy(row.uuid);

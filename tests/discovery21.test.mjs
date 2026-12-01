@@ -463,7 +463,7 @@ test("prices and Licenses are re-read from the compendia before a character is c
   const result = await tool.verifyDraft21(draft, catalog);
   assert.equal(result.draft.supply[0].price, 10); assert.equal(result.draft.supply[0].kg, 1, "weights are re-read too");
   assert.deepEqual([result.draft.licenses[0].stars, result.draft.licenses[0].pos], [1, "B2"], "Stars and the Board tile come from the catalog");
-  assert.equal(result.changed.length, 2); assert.deepEqual(result.missing, ["Ghost Blade (not a 2.1 rulebook market item)"]);
+  assert.equal(result.changed.length, 2); assert.deepEqual(result.missing, ["Ghost Blade (not a Rules 2.2 market item)"]);
   assert.deepEqual(discoveryCheck21(result.draft).issues.sect, []);
 });
 
@@ -517,6 +517,7 @@ test("Job Gear is a License tile; the market hides profile templates and filters
   assert.equal(catalog.shop.some(row => row.name === "M8 Rifle"), false, "gear not printed in the 2.1 rulebook is not for sale");
   assert.equal(catalog.shop.find(row => row.name === "Gunong").page, 212, "the page is the final book's (357-page p.198 + 14)");
   assert.deepEqual([rules.bookPage21("Rules 2.1 (2.1 rulebook), p.193"), rules.bookPage21("Rules 2.1 (2.1 rulebook), p.20"), rules.bookPage21("Rules 2.1 (2.1 playtest Sects), p.147"), rules.bookPage21("")], [207, 22, null, null]);
+  assert.deepEqual([rules.bookPage21("Rules 2.2, p.330"), rules.bookPage21("Rules 2.2, p.201"), rules.bookPage21("Rules 2.1 (Red Kalpa Manuscript), p.4")], [330, 201, null], "0.3.10: a 2.2 source is the page as printed");
   as("player1");
   const app = new tool.Discovery21(); await app._prepareContext();
   app.draft = {...bourgeois(), start: {mode: "xp", xp: 300, agreed: true}, xpSect: 3};
@@ -613,4 +614,14 @@ test("Roll all comes in two forms, and each step has its own roll", async () => 
   const draft = {...finished(), start: {mode: "xp", xp: 40, agreed: true}};
   const bought = rules.spendXpRandom21(draft, {kinds: ["cultivations"], random: seed()});
   assert.ok(bought.length > 0 && rules.xpBudget21(draft).left >= 0 && rules.xpBudget21(draft).left < 3 + 3, bought.join(", "));
+});
+
+test("0.3.10: a Gear License whose card prints more pieces brings them along (Dragonsteel Greaves, 2.2 p.131)", async () => {
+  as("gm1");
+  const catalog = await tool.discoveryCatalog21(), greaves = catalog.licenses.find(row => row.name === "Interlocking Dragonsteel" && row.gear);
+  assert.ok(greaves?.gear);
+  const draft = bourgeois();
+  draft.licenses.push({...rules.licenseRow22(greaves), uuid: greaves.uuid});
+  const actor = await tool.exportDiscovery21(draft, catalog), names = actor.items.contents.map(item => item.name).filter(name => name.includes("Dragonsteel"));
+  assert.deepEqual(names, ["Interlocking Dragonsteel Greaves", "Interlocking Dragonsteel Gauntlet", "Interlocking Dragonsteel Helm", "Interlocking Dragonsteel Plate"]);
 });

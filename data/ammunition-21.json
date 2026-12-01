@@ -19,7 +19,7 @@
    "effects": [],
    "system": {
     "description": "<p>15 Arrows. ARROW — 0.2 kg; 2 ♄ each; works on Bows; pierce damage.</p><p><em>Catalog note: Weight and price are for the full quiver of 15.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 15,
     "slots": 1,
@@ -27,7 +27,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "arrow",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -59,7 +59,7 @@
    "effects": [],
    "system": {
     "description": "<p>15 Bolts. BOLT — 0.2 kg; 2 ♄ each; works on Crossbows; pierce damage.</p><p><em>Catalog note: Weight and price are for the full quiver of 15.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 15,
     "slots": 1,
@@ -67,7 +67,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bolt",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -99,7 +99,7 @@
    "effects": [],
    "system": {
     "description": "<p>12 Pistol Bullets. PISTOL BULLET — 0.1 kg; 1 ♄ each; works on Handguns; pierce damage. Modern handguns work with 12 round magazines; revolvers count by the bullet.</p><p><em>Catalog note: Weight and price are for a full magazine of 12. The HaeCo Dragonhead holds 18.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 12,
     "slots": 1,
@@ -107,7 +107,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bullet",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -139,7 +139,7 @@
    "effects": [],
    "system": {
     "description": "<p>32 Rifle Bullets. RIFLE BULLET — 0.2 kg; 2 ♄ each; works on Longguns; pierce damage. Reloading replaces magazines.</p><p><em>Catalog note: Weight and price are for a full magazine of 32 (MORTAR TD-7 Ruyi). The system groups handgun and longgun bullets together as Gun.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 32,
     "slots": 1,
@@ -147,7 +147,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bullet",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -179,7 +179,7 @@
    "effects": [],
    "system": {
     "description": "<p>FIRESHOT — 0.2 kg; 100 ♄; works on Handguns and Longguns; sets on fire; blast damage.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -187,7 +187,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "fireshot",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -219,7 +219,7 @@
    "effects": [],
    "system": {
     "description": "<p>FREEZESHOT — 0.2 kg; 200 ♄; works on Handguns and Longguns; chills upon hit, halving BASIC MOVE for 1 minute; blast damage.</p><p><em>Catalog note: Recorded with the Bullet type; the chill and blast damage are applied at the table.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
@@ -227,7 +227,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bullet",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -259,7 +259,7 @@
    "effects": [],
    "system": {
     "description": "<p>BLUNT BOLT — 0.2 kg; 30 ♄; works on Crossbows; crush damage.</p><p><em>Catalog note: Recorded with the Bolt type; apply crush damage at the table.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -267,7 +267,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bolt",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -299,7 +299,7 @@
    "effects": [],
    "system": {
     "description": "<p>IMPACT ARROW — 0.2 kg; 10 ♄; works on Bows; inflicts KNOCKBACK 10M; crush damage.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -307,7 +307,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bluntArrow",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -339,7 +339,7 @@
    "effects": [],
    "system": {
     "description": "<p>SLINGSHOT — 0.2 kg; 1 ♄; works on Launchers; crush damage.</p><p><em>Catalog note: Recorded with the launcher crush type (Blunt Dart).</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -347,7 +347,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bluntDart",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -379,7 +379,7 @@
    "effects": [],
    "system": {
     "description": "<p>DART — 0.1 kg; 1 ♄; works on Launchers; can be outfitted with Poisons or other ailment toxins; pierce damage.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.193",
+    "source": "Rules 2.2, p.327",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
@@ -387,7 +387,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "dart",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -419,7 +419,7 @@
    "effects": [],
    "system": {
     "description": "<p>Deluxe Divine Longgun ammunition · 1 kg · 1,000,000 ♄. DEALS BLAST DAMAGE ✦ BLAZE ✦ KNOCKBACK 10M ✦ EXPLODES IN A 1M RADIUS FULMINATION UPON IMPACT, DEALING DAMAGE TO EVERYTHING IN RADIUS.</p><p><em>Catalog note: The only ammunition the HDF Dragon Fire Cannon fires.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.201",
+    "source": "Rules 2.2, p.335",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
@@ -427,7 +427,7 @@
     "equipped": false,
     "gearSlot": "carry",
     "ammoType": "bullet",
-    "tags": "2.1, Ammunition",
+    "tags": "2.2, Ammunition",
     "r21": {
      "coverage": {
       "rleg": 0,

@@ -7,9 +7,9 @@
 // and cultivate it (p.108). The book prints no price for that Barang, so the tool charges what p.198 does print: the Job Cultivation's
 // Stars past the ✦ that ingesting gives (3 × the new rating) and 10 XP for each License.
 // Nothing here touches Foundry, so the creation tool, the chat card and the tests all read the same rules.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.3.8";
-import {escapeHTML} from "./resolution.mjs?v=0.3.8";
-import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.3.8";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.3.11";
+import {escapeHTML} from "./resolution.mjs?v=0.3.11";
+import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.3.11";
 
 const int = value => Math.trunc(Number(value) || 0);
 const text = value => String(value ?? "").trim();
@@ -94,11 +94,13 @@ export const finalSkills21 = draft => Object.fromEntries(CULTIVATION_KEYS_21.map
 /** The Advanced Job's Cultivation: ✦ from Sutra 7 or ✦✦ from Sutra 9, plus any Stars bought with XP. */
 export const sectStars21 = draft => advancedStart22(draft) ? sectBase21(draft) + capped(sectBase21(draft), draft.xpSect) : 0;
 /**
- * The page of the final 423-page 2.1 rulebook that prints a catalog entry, read from its `source` ("Rules 2.1 (2.1 rulebook), p.198").
- * null when the entry comes from anything else (the Red Kalpa Manuscript one-shot, the playtest Sects). Catalog sources still carry the
+ * The rulebook page that prints a catalog entry, read from its `source`. "Rules 2.2, p.330" is the 2.2 page as printed.
+ * A source still on 2.1 ("Rules 2.1 (2.1 rulebook), p.198") gives the page of the final 423-page 2.1 rulebook. null when the entry comes from anything else (the Red Kalpa Manuscript one-shot, the playtest Sects). Catalog sources still carry the
  * 357-page numbering, which the final book shifts by +2 for pp.3–36 and +14 from p.37 on (see rules-basis-2.1.md, 0.2.44).
  */
 export function bookPage21(source) {
+  const now = /^Rules 2\.2,\s*p\.(\d+)/i.exec(String(source ?? ""));
+  if (now) return int(now[1]) || null;
   const match = /\(2\.1 rulebook\),\s*p\.(\d+)/i.exec(String(source ?? ""));
   if (!match) return null;
   const page = int(match[1]);

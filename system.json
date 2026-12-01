@@ -2,7 +2,7 @@
   "id": "10kswordsfoundry",
   "title": "10,000 Swords Against Heaven",
   "description": "A Foundry VTT v14 game system for 10,000 Swords Against Heaven, using the 2.2 rulebook by default, with the earlier 2.0.3 ruleset still selectable.",
-  "version": "0.3.8",
+  "version": "0.3.11",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367",
@@ -14,7 +14,7 @@
     }
   ],
   "esmodules": [
-    "scripts/entry-0.3.8.mjs"
+    "scripts/entry-0.3.11.mjs"
   ],
   "styles": [
     "styles/system.css",
@@ -244,7 +244,7 @@
     },
     {
       "name": "weapons-21",
-      "label": "2.1 Weapons",
+      "label": "2.2 Weapons",
       "path": "packs/weapons-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -255,7 +255,7 @@
     },
     {
       "name": "armor-21",
-      "label": "2.1 Armor",
+      "label": "2.2 Armor",
       "path": "packs/armor-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -266,7 +266,7 @@
     },
     {
       "name": "consumables-21",
-      "label": "2.1 Consumables",
+      "label": "2.2 Consumables",
       "path": "packs/consumables-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -277,7 +277,7 @@
     },
     {
       "name": "accessories-21",
-      "label": "2.1 Accessories",
+      "label": "2.2 Accessories",
       "path": "packs/accessories-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -288,7 +288,7 @@
     },
     {
       "name": "ammunition-21",
-      "label": "2.1 Ammunition",
+      "label": "2.2 Ammunition",
       "path": "packs/ammunition-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -299,7 +299,7 @@
     },
     {
       "name": "assets-21",
-      "label": "2.1 Assets",
+      "label": "2.2 Assets",
       "path": "packs/assets-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -321,7 +321,7 @@
     },
     {
       "name": "goods-21",
-      "label": "2.1 Market Goods",
+      "label": "2.2 Market Goods",
       "path": "packs/goods-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -332,7 +332,7 @@
     },
     {
       "name": "options-21",
-      "label": "2.1 Cultivator Discovery",
+      "label": "2.2 Cultivator Discovery",
       "path": "packs/options-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -343,7 +343,7 @@
     },
     {
       "name": "worldbeings-21",
-      "label": "2.1 World Beings",
+      "label": "2.2 World Beings",
       "path": "packs/worldbeings-21",
       "type": "Item",
       "system": "10kswordsfoundry",
@@ -354,7 +354,7 @@
     },
     {
       "name": "bestiary-21",
-      "label": "2.1 World Beings · Bestiary",
+      "label": "2.2 World Beings · Bestiary",
       "path": "packs/bestiary-21",
       "type": "Actor",
       "system": "10kswordsfoundry",
@@ -366,7 +366,7 @@
   ],
   "url": "https://github.com/geek-io/10kswordsfoundry",
   "manifest": "https://github.com/geek-io/10kswordsfoundry/releases/latest/download/system.json",
-  "download": "https://github.com/geek-io/10kswordsfoundry/releases/download/v0.3.8/10kswordsfoundry-0.3.8.zip",
+  "download": "https://github.com/geek-io/10kswordsfoundry/releases/download/v0.3.11/10kswordsfoundry-0.3.11.zip",
   "bugs": "https://github.com/geek-io/10kswordsfoundry/issues",
-  "changelog": "https://github.com/geek-io/10kswordsfoundry/releases/tag/v0.3.8"
+  "changelog": "https://github.com/geek-io/10kswordsfoundry/releases/tag/v0.3.11"
 }

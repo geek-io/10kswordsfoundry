@@ -1,17 +1,18 @@
 // Rules 2.1 character sheet context and actions. Used only when the GM selects the 2.1 ruleset.
 import {CORES, CULTIVATIONS_21, ASSETS_21, PARTS, PART_KEYS, CONDITIONS_21, ATTACHMENT_STRENGTHS, MAX_STARS,
-  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, abilityLimit21, recoverFlame21, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.8";
-import {rollCheck21, killTheBuddha, findOpening21, castMagick21, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.8";
-import {escapeHTML} from "./resolution.mjs?v=0.3.8";
+  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, abilityLimit21, recoverFlame21, consumableUse22, companions22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.11";
+import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.11";
+import {escapeHTML} from "./resolution.mjs?v=0.3.11";
 const SYSTEM_ID = "10kswordsfoundry";
-import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.8";
-import {changeGodsMind21, rollDisposition21} from "./social21.mjs?v=0.3.8";
-import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.8";
-import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.8";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.8";
-import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.8";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.8";
-import {namedRating21} from "./rules21.mjs?v=0.3.8";
+import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.11";
+import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.11";
+import {changeGodsMind21, rollDisposition21} from "./social21.mjs?v=0.3.11";
+import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.11";
+import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.11";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.11";
+import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.11";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.11";
+import {namedRating21} from "./rules21.mjs?v=0.3.11";
 
 export const ACTOR_TEMPLATE_21 = "systems/10kswordsfoundry/templates/actor-21.hbs";
 const int = value => Math.trunc(Number(value) || 0);
@@ -132,9 +133,10 @@ export function prepareActor21(document, context) {
       return {id: item.id, name: item.name, profile: profile.label, damage: `${profile.damage} (${profile.damageText})`, range: profile.range, ranged: profile.ranged, rate: profile.rate,
         ammo: ammo ? `${ammo.count} ${ammo.label}` : null, ammoOut: ammo ? ammo.count <= 0 : false, morph: profile.morph.length > 0};
     }),
-    magickRows21: magicks.map(item => ({id: item.id, name: item.name, potency: Math.max(1, int(item.system.r21?.potency) || 1), burn: int(item.system.burnArdor),
-      charges: item.id === source.casting?.itemId ? int(source.casting?.charges) : 0, castTime: item.system.r21?.castTime ?? ""})),
-    castingName: casting?.name ?? "", castingCharges: int(source.casting?.charges),
+    magickRows21: magicks.map(item => { const profile = castProfile22(item), installed = !!item.system.equipped && int(item.system.paidArdor) > 0, mine = item.id === source.casting?.itemId;
+      return {id: item.id, name: item.name, burn: profile.burn, install: profile.install, installed, paid: int(item.system.paidArdor), casting: mine, castTime: profile.castTime, ritual: profile.ritual,
+        check: profile.opposed ? `vs ${profile.versus}` : `DEMAND ${profile.demand}`, castLabel: mine ? "Resolve" : "Cast"}; }),
+    castingName: casting?.name ?? "", castingTick: int(source.casting?.castTick), castingMove: castingMove22(derived.movement?.basic),
     technickRows21: technickRows21(document),
     dispositionChoices21: Object.fromEntries(Object.entries(DISPOSITIONS21).map(([key, entry]) => [key, `${entry.label} (${entry.range}: ${entry.modifier >= 0 ? "+" : ""}${entry.modifier})`])),
     realmChoices21: Object.fromEntries(Object.entries(SIDHI_REALMS).map(([key, realm]) => [key, `${realm.label} (${realm.limit} Esoteric Techniques)`])),
@@ -182,19 +184,33 @@ async function useConsumable21(actor, item) {
   const source = actor.toObject().system;
   const wounded = PART_KEYS.filter(key => int(source.parts?.[key]?.damage) > 0).toSorted((a, b) => int(source.parts[b].damage) - int(source.parts[a].damage));
   let part = "";
-  if (int(consumable.health)) {
+  // 2.2 Fuel (p.201) and the Chakra Pill (p.320): Temp Flame. A card that prints "recover ..., or gain ... Temp Flame" gives one of the two.
+  const plan = consumableUse22(consumable);
+  let mode = plan.either ? "recover" : "";
+  if (int(consumable.health) || plan.either) {
     const input = await foundry.applications.api.DialogV2.prompt({window: {title: `Use ${item.name}`},
-      content: `<label>Heal which Part?<select name="part">${PART_KEYS.map(key => `<option value="${key}" ${key === wounded[0] ? "selected" : ""}>${PARTS[key].label} (damage ${int(source.parts?.[key]?.damage)})</option>`).join("")}</select></label>`,
-      ok: {label: "Use", callback: (event, button) => button.form.elements.part.value}, rejectClose: false});
+      content: `${int(consumable.health) ? `<label>Heal which Part?<select name="part">${PART_KEYS.map(key => `<option value="${key}" ${key === wounded[0] ? "selected" : ""}>${PARTS[key].label} (damage ${int(source.parts?.[key]?.damage)})</option>`).join("")}</select></label>` : ""}
+        ${plan.either ? `<label class="attack-option"><input type="radio" name="mode" value="recover" checked> Recover ${plan.recover} burnt Flame</label><label class="attack-option"><input type="radio" name="mode" value="temp"> Gain ${plan.temp} Temp Flame (held: ${Math.max(0, int(source.tempFlame))} of ${TEMP_FLAME_MAX_22})</label>` : ""}`,
+      ok: {label: "Use", callback: (event, button) => ({part: button.form.elements.part?.value ?? "", mode: button.form.elements.mode?.value ?? ""})}, rejectClose: false});
     if (!input) return null;
-    part = input;
+    part = input.part; mode = input.mode || mode;
   } else if (!await foundry.applications.api.DialogV2.confirm({window: {title: `Use ${item.name}`}, content: `<p>Use one ${escapeHTML(item.name)}?</p>`, rejectClose: false})) return null;
-  const changes = consumableRecovery21(source, consumable, part);
+  const used = consumableUse22(consumable, mode);
+  const changes = consumableRecovery21(source, {health: consumable.health, morale: consumable.morale, burntArdor: used.recover}, part);
+  let overflow = 0;
+  if (used.temp) {
+    const next = gainTempFlame22(source.tempFlame, used.temp);
+    changes["system.tempFlame"] = next.temp;
+    overflow = next.scorch;
+    if (overflow) changes["system.scorch"] = Math.max(0, int(changes["system.scorch"] ?? source.scorch)) + overflow;
+  }
   if (changes["system.morale.value"] !== undefined) changes["system.morale.value"] = Math.min(changes["system.morale.value"], Math.max(actor.system.r21?.moraleMax ?? 0, int(source.morale?.value)));
   await actor.update(changes);
   await actor.updateEmbeddedDocuments("Item", [{_id: item.id, "system.quantity": int(item.system.quantity) - 1}]);
-  const healed = part ? ` Healed ${int(consumable.health)} on ${PARTS[part].label}.` : "";
-  return foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content: `<p><strong>${escapeHTML(item.name)}</strong> used.${healed}${int(consumable.burntArdor) ? ` Recovered ${int(consumable.burntArdor)} burnt Flame.` : ""}${int(consumable.morale) ? ` Recovered ${int(consumable.morale)} Morale.` : ""}</p>`});
+  const healed = part && int(consumable.health) ? ` Healed ${int(consumable.health)} on ${PARTS[part].label}.` : "";
+  const message = await foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content: `<p><strong>${escapeHTML(item.name)}</strong> used.${healed}${used.recover ? ` Recovered ${used.recover} burnt Flame.` : ""}${used.temp ? ` Gained ${used.temp} Temp Flame${overflow ? ` (${overflow} over the ${TEMP_FLAME_MAX_22} that can be held became Scorch, 2.2 p.199)` : ""}.` : ""}${int(consumable.morale) ? ` Recovered ${int(consumable.morale)} Morale.` : ""}</p>`});
+  if (overflow) await deviationCheck21(actor, int(changes["system.scorch"]));
+  return message;
 }
 
 /** The compendium entry behind a License Board tile, ready to be created on an actor. */
@@ -204,6 +220,12 @@ async function licensedItemData22(tile) {
   const data = entry.toObject();
   delete data._id;
   return data;
+}
+/** A Gear tile with the pieces its card prints beside it (the Dragonsteel Gauntlet, Helm and Plate on the Greaves card, 2.2 p.131). */
+async function licensedItems22(tile) {
+  const first = await licensedItemData22(tile), list = [first];
+  for (const row of companions22(first)) list.push(await licensedItemData22(row));
+  return list;
 }
 
 const guard = async (sheet, task) => {
@@ -287,7 +309,9 @@ export const ACTIONS_21 = {
     });
   },
   useConsumable21(event, target) { return guard(this, () => useConsumable21(this.document, this.document.items.get(target.dataset.itemId))); },
-  abandonCast21() { return guard(this, () => this.document.update({"system.casting": {itemId: "", charges: 0}})); },
+  abandonCast21() { return guard(this, () => breakCasting22(this.document, "choice")); },
+  counter22() { return guard(this, () => countermagick22(this.document)); },
+  releaseMagick22(event, target) { return guard(this, () => releaseTechnick21(this.document, this.document.items.get(target.dataset.itemId))); },
   damage21(event, target) { return guard(this, () => damagePart(this.document, target.dataset.part)); },
   stun21() { return guard(this, () => stunCheck(this.document)); },
   incap21() { return guard(this, () => incapacitationCheck(this.document)); },
@@ -429,9 +453,9 @@ export const ACTIONS_21 = {
       const rows = recorded22(actor), row = rows.find(entry => entry.job === job) ?? rows[rows.push({job, owned: []}) - 1];
       if (!row.owned.includes(pos)) row.owned.push(pos);
       let data = null;
-      if (input.buy) data = await licensedItemData22(tile);
+      if (input.buy) data = await licensedItems22(tile);
       await actor.update({[`flags.${SYSTEM_ID}.licenses22`]: rows, "system.xp": int(source.xp) - cost, ...(input.buy ? {"system.mag": mag - tile.price} : {})});
-      if (data) await actor.createEmbeddedDocuments("Item", [data]);
+      if (data) await actor.createEmbeddedDocuments("Item", data);
       await getDocumentClass("ChatMessage").create({speaker: getDocumentClass("ChatMessage").getSpeaker({actor}),
         content: `<div class="r21-chat"><h3>${escapeHTML(actor.name)}: new License</h3><p><strong>${escapeHTML(tile.name)}</strong> (${escapeHTML(tile.kind)} · ${STAR_22(tile.stars)}) on the ${escapeHTML(job)} License Board, tile ${pos}.</p><p>${cost ? `${cost} XP spent${input.manual ? " (Yantra Manual)" : ""}` : "No XP spent (GM grant)"}${input.buy ? ` · ${int(tile.price).toLocaleString("en-US")}♄ paid for the ${kind}` : ` · the ${kind} is not bought yet`}.</p></div>`});
       return null;
@@ -522,9 +546,9 @@ export const ACTIONS_21 = {
         ok: {label: `Get ${kind}`, callback: (event, button) => ({pay: button.form.elements.pay.checked})}, rejectClose: false});
       if (!input) return null;
       if (input.pay && mag < tile.price) throw new Error(`${tile.name} costs ${int(tile.price).toLocaleString("en-US")}♄; you carry ${mag.toLocaleString("en-US")}♄.`);
-      const data = await licensedItemData22(tile);
+      const data = await licensedItems22(tile);
       if (input.pay) await actor.update({"system.mag": mag - tile.price});
-      await actor.createEmbeddedDocuments("Item", [data]);
+      await actor.createEmbeddedDocuments("Item", data);
       return null;
     });
   },
