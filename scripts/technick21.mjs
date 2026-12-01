@@ -1,14 +1,14 @@
 // Rules 2.1 Technick activation: License and weapon checks, burning (✹) or installing (❂) Flame, areas and targets.
 // The 2.1 manuscript has no separate Technick chapter; costs and Licenses follow the Sect entries (NEEDS, LICENSE) and pp.100–101.
-import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.2.50";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.2.50";
-import {escapeHTML} from "./resolution.mjs?v=0.2.50";
-import {saveChanges} from "./save-changes.mjs?v=0.2.50";
-import {occupiedSlots} from "./slots.mjs?v=0.2.50";
-import {installationChanges} from "./ability-state.mjs?v=0.2.50";
-import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.2.50";
-import {collectTargets} from "./targeting21.mjs?v=0.2.50";
-import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.2.50";
+import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.8";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.8";
+import {escapeHTML} from "./resolution.mjs?v=0.3.8";
+import {saveChanges} from "./save-changes.mjs?v=0.3.8";
+import {occupiedSlots} from "./slots.mjs?v=0.3.8";
+import {installationChanges} from "./ability-state.mjs?v=0.3.8";
+import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.8";
+import {collectTargets} from "./targeting21.mjs?v=0.3.8";
+import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.8";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -60,7 +60,8 @@ export async function activateTechnick21(actor, item, {sheet = null} = {}) {
   if (!Object.hasOwn(AREA_SHAPES, input.shape) || !Number.isFinite(input.size) || input.size < 0 || !Number.isFinite(input.range) || input.range < 0) throw new Error("Choose a valid area.");
   const burn = info.burn + input.extra, install = info.install;
   const source = actor.toObject().system;
-  const available = int(source.ardor?.max) - int(source.ardor?.burnt) - int(source.ardor?.installed);
+  const temp = Math.max(0, int(source.tempFlame));
+  const available = int(source.ardor?.max) - int(source.ardor?.burnt) - int(source.ardor?.installed) + temp;
   // Alpha p.52: past 0 Flame the Cultivator goes into Scorch.
   if (burn + install > available && !await confirmScorch21(actor, {burn, install, name: item.name})) return null;
 
@@ -68,16 +69,20 @@ export async function activateTechnick21(actor, item, {sheet = null} = {}) {
     const placed = await placeAbilityArea({sheet: sheet ?? {}, actor, name: item.name, shape: input.shape, size: input.size, range: input.range});
     if (placed === null) return null;
   }
-  const spent = spendFlame21(source.ardor, source.scorch, {burn, install});
+  // Rules 2.2 p.199: Temp Flame is spent first. Temp Flame powering an Install is tracked apart from the Cultivator's own Installed Flame.
+  const spent = spendFlame21(source.ardor, source.scorch, {burn, install, temp});
   const update = {"system.ardor.burnt": spent.burnt, "system.ardor.installed": spent.installed, "system.scorch": spent.scorch};
-  if (install) update.items = installationChanges(actor.toObject(), item.id, install);
+  if (temp) Object.assign(update, {"system.tempFlame": spent.temp, "system.tempInstalled": Math.max(0, int(source.tempInstalled)) + spent.tempInstall});
+  const tempUsed = spent.tempBurn + spent.tempInstall;
   if (!await saveChanges(actor, update)) throw new Error("Flame could not be saved.");
+  // The Technick itself is updated on its own document, never through the actor's item list (0.3.3: that route could drop the item).
+  if (install) await setInstalled21(item, install);
 
   const targets = collectTargets(actor);
   const description = globalThis.foundry?.utils?.cleanHTML ? foundry.utils.cleanHTML(item.system.description ?? "") : item.system.description ?? "";
   const content = `<section class="r21-chat"><h3>${escapeHTML(item.name)} · ${install ? "Installed" : "Activated"}</h3>
-    <p>${burn ? `Burnt ${burn} ✹` : ""}${burn && install ? " · " : ""}${install ? `Installed ${install} ❂ (release it from the sheet to recover)` : ""}${!burn && !install ? "No Flame spent" : ""}${spent.added ? ` · ${spent.added} into Scorch` : ""}${input.shape !== "none" && input.size > 0 ? ` · ${escapeHTML(AREA_SHAPES[input.shape])} ${input.size} m` : ""}.</p>
-    ${burn + install ? `<p class="hint">Self-Flame: ${escapeHTML(selfFlame21(burn + install))} (Alpha p.51)</p>` : ""}
+    <p>${burn ? `Burnt ${burn} ✹` : ""}${burn && install ? " · " : ""}${install ? `Installed ${install} ❂ (release it from the sheet to recover)` : ""}${!burn && !install ? "No Flame spent" : ""}${tempUsed ? ` · ${tempUsed} from Temp Flame` : ""}${spent.added ? ` · ${spent.added} into Scorch` : ""}${input.shape !== "none" && input.size > 0 ? ` · ${escapeHTML(AREA_SHAPES[input.shape])} ${input.size} m` : ""}.</p>
+    ${burn + install - tempUsed > 0 ? `<p class="hint">Self-Flame: ${escapeHTML(selfFlame21(burn + install - tempUsed))} (2.2 p.203${tempUsed ? "; Temp Flame does not count" : ""})</p>` : ""}
     ${values.length ? `<p class="r21-values">${values.map(entry => `[${escapeHTML(entry.expr)}] = <strong>${entry.value}</strong>`).join(" · ")}</p>` : ""}
     <details><summary>Effect</summary>${description}</details>${targetsHTML(targets, {respond: false})}</section>`;
   const message = await foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content,
@@ -87,15 +92,26 @@ export async function activateTechnick21(actor, item, {sheet = null} = {}) {
   return message;
 }
 
-/** Releases an installed Technick and returns its ❂ Flame. */
+/** Marks a Technick as Installed with `amount` Flame, or as released at 0. Only these two fields of the item are touched. */
+export async function setInstalled21(item, amount) {
+  const paid = Math.max(0, int(amount));
+  return item.update({"system.paidArdor": paid, "system.equipped": paid > 0});
+}
+
+/** Releases an installed Technick and returns its ❂ Flame. The Technick stays on the sheet. */
 export async function releaseTechnick21(actor, item) {
   if (item?.type !== "technique") throw new Error("Choose a Technick.");
   const paid = int(item.system.paidArdor);
   if (!item.system.equipped || paid <= 0) throw new Error(`${item.name} is not installed.`);
   const source = actor.toObject().system;
-  const back = recoverFlame21(source.ardor, source.scorch, {installed: paid}); // Scorch clears first (Alpha p.52)
-  if (!await actor.update({"system.ardor.installed": back.installed, "system.scorch": back.scorch, items: installationChanges(actor.toObject(), item.id, 0)})) throw new Error("Flame could not be saved.");
-  return foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content: `<section class="r21-chat"><p><strong>${escapeHTML(item.name)}</strong> released; ${paid} ❂ Flame returned.</p></section>`});
+  // Temp Flame that was powering Installs comes back as Temp Flame first (2.2 p.199); the rest is the Cultivator's own.
+  const tempBack = Math.min(paid, Math.max(0, int(source.tempInstalled)));
+  const back = recoverFlame21(source.ardor, source.scorch, {installed: paid - tempBack}); // Scorch clears first (Alpha p.52)
+  const changes = {"system.ardor.installed": back.installed, "system.scorch": back.scorch};
+  if (tempBack) Object.assign(changes, {"system.tempInstalled": int(source.tempInstalled) - tempBack, "system.tempFlame": Math.max(0, int(source.tempFlame)) + tempBack});
+  if (!await saveChanges(actor, changes)) throw new Error("Flame could not be saved.");
+  await setInstalled21(item, 0);
+  return foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content: `<section class="r21-chat"><p><strong>${escapeHTML(item.name)}</strong> released; ${paid} ❂ Flame returned${tempBack ? ` (${tempBack} of it Temp Flame)` : ""}.</p></section>`});
 }
 
 /** Sheet rows for the 2.1 Technick list. */
@@ -103,7 +119,8 @@ export function technickRows21(actor) {
   return (actor.items?.contents ?? []).filter(item => item.type === "technique").toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0)).map(item => {
     const {info, license, weapon, problems} = technickState21(actor, item);
     const needs = [info.burn ? "✹".repeat(info.burn) : "", info.install ? "❂".repeat(info.install) : ""].filter(Boolean).join(" ") || "—";
-    return {id: item.id, name: item.name, needs, weapon: info.weapon, license: info.cultivation ? `${info.cultivation} ${stars(info.stars)}` : "",
+    const card = item.flags?.["10kswordsfoundry"]?.sect21 ?? {};
+    return {id: item.id, name: item.name, needs, weapon: info.weapon, timing: card.timing ?? "", samadhi: card.samadhi ?? "", license: info.cultivation ? `${info.cultivation} ${stars(info.stars)}` : "",
       licenseMet: license.met, weaponMet: weapon.met, installed: info.installed, paid: info.paid, install: info.install > 0,
       ready: !problems.length, problem: problems[0] ?? "", action: info.install ? "Install" : "Activate"};
   });

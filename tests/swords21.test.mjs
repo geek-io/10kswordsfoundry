@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 // Pure 2.1 Ticks logic (2.1 book pp.22-23, 117, 129), plus the Combat class wrappers against stand-in base classes.
 let rules = "2.1";
 globalThis.game = {settings: {get: () => rules}};
-const {firstReady21, readyOrder21, parseGambit21, nextGambitReady21, actReady21, flashReady21, flurryStep21, flurryEndReady21, tickState21,
+const {firstReady21, readyOrder21, parseGambit21, nextGambitReady21, actReady21, flashReady21, flurryStep21, flurryEndReady21, stunReady21, tickState21,
   combatClass21, combatantClass21} = await import("../scripts/swords21.mjs");
 
 test("First READY is d6 + Speed, counted from the live Tick for late arrivals", () => {
@@ -41,24 +41,25 @@ test("Flash acts now during Recovery and never brings the next READY forward", (
   assert.throws(() => flashReady21({tick: 6, ready: null, recovery: 4}), /first READY/);
 });
 
-test("Flurry: no Recovery while it lasts, then Recovery + 2 per continuation (book: Speed 4, 3 Flurries, Tick 6 -> 16)", () => {
-  let state = flurryStep21({}, {tick: 6, ready: 6, motorics: 3});
+test("Flurry: 1 Opener and up to 2 Continuations, no Recovery while it lasts, then Recovery + 1 per continuation (2.2 p.231)", () => {
+  let state = flurryStep21({}, {tick: 6, ready: 6, motorics: 5});
   assert.deepEqual(state, {count: 1, from: 6, early: false, base: 6, ready: 7});
-  state = flurryStep21(state, {tick: 7, ready: 7, motorics: 3});
-  state = flurryStep21(state, {tick: 8, ready: 8, motorics: 3});
-  assert.equal(state.count, 3);
-  assert.equal(state.ready, 9);
-  assert.equal(flurryEndReady21(state, {tick: 9, recovery: 4}), 16);
-  assert.throws(() => flurryStep21(state, {tick: 9, ready: 9, motorics: 3}), /up to Motorics/);
+  state = flurryStep21(state, {tick: 7, ready: 7, motorics: 5});
+  assert.equal(state.count, 2);
+  assert.equal(state.ready, 8);
+  assert.equal(flurryEndReady21(state, {tick: 8, recovery: 4}), 12);
+  assert.throws(() => flurryStep21(state, {tick: 8, ready: 8, motorics: 5}), /up to 2 Continuations/);
+  assert.equal(stunReady21({tick: 16, ready: 20}), 23, "the book's example (p.241): READY 20 becomes 23");
+  assert.equal(stunReady21({tick: 16, ready: 12}), 19, "an overdue READY counts from the current Tick");
 });
 
 test("A Flurry started before the flurrier's READY adds to that READY; an Act already taken this Tick does not count as early", () => {
   const early = flurryStep21({}, {tick: 6, ready: 10, motorics: 4});
   assert.deepEqual(early, {count: 1, from: 6, early: true, base: 10, ready: 7});
-  assert.equal(flurryEndReady21(early, {tick: 7, recovery: 4}), 16);
+  assert.equal(flurryEndReady21(early, {tick: 7, recovery: 4}), 15);
   const acted = flurryStep21({}, {tick: 6, ready: 10, motorics: 4, acted: 6});
   assert.equal(acted.early, false);
-  assert.equal(flurryEndReady21(acted, {tick: 7, recovery: 4}), 12);
+  assert.equal(flurryEndReady21(acted, {tick: 7, recovery: 4}), 11);
 });
 
 test("Tick state lists who is READY, in Recovery, holding, and the next READY Tick", () => {
@@ -86,11 +87,11 @@ test("Combat classes use Ticks only under 2.1 and leave 2.0.3 untouched", async 
   const combatant = Object.assign(new Combatant(), {actor: {system: {r21: {ticks: {speed: 4, recovery: 6}}}}, combat: {round: 0}});
   rules = "2.1";
   assert.ok(combat._sortCombatants(early, late) < 0);
-  assert.equal(combatant._getInitiativeFormula(), "1d6 + 4");
+  assert.equal(combatant._getInitiativeFormula(), "1d6 + 6[Speed]", "d6 + Speed, and Speed includes the Speed Modifiers (2.2 pp.24, 241)");
   combatant.combat = {round: 5};
-  assert.equal(combatant._getInitiativeFormula(), "1d6 + 9");
+  assert.equal(combatant._getInitiativeFormula(), "1d6 + 6[Speed] + 5[Tick]", "rolled after the encounter began: counted from the live Tick, and labelled");
   combatant.actor.system.r21.assets = [{key: "hummingbirdPulse", stars: 3}];
-  assert.equal(combatant._getInitiativeFormula(), "2d6kl1 + 9", "Hummingbird Pulse: roll twice, keep the better (p.216)");
+  assert.equal(combatant._getInitiativeFormula(), "2d6kl1 + 6[Speed] + 5[Tick]", "Hummingbird Pulse: roll twice, keep the better (p.216)");
   combatant.actor.system.r21.assets = [];
   await combat.nextTurn(); await combat.previousTurn();
   rules = "2.0";

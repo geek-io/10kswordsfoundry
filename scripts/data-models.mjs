@@ -1,9 +1,9 @@
-import {RARITIES} from "./rarity.mjs?v=0.2.50";
-import {CONDITIONS} from "./conditions.mjs?v=0.2.50";
-import { MODIFIER_CHOICES } from "./modifiers.mjs?v=0.2.50";
-import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.2.50";
-import { LICENSE_CHOICES, RANKS, licenseIdentity } from "./licenses.mjs?v=0.2.50";
-import { CORE_KEYS, CULTIVATION_KEYS_21, PART_KEYS, CONDITIONS_21, ASSETS_21, PROFILES, GRIPS, WEAPON_MODS_21, SIDHI_REALMS, ARMOR_MOD_KEYS, AFFINITY_KEYS, GRADE_KEYS } from "./rules21.mjs?v=0.2.50";
+import {RARITIES} from "./rarity.mjs?v=0.3.8";
+import {CONDITIONS} from "./conditions.mjs?v=0.3.8";
+import { MODIFIER_CHOICES } from "./modifiers.mjs?v=0.3.8";
+import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.3.8";
+import { LICENSE_CHOICES, RANKS, licenseIdentity } from "./licenses.mjs?v=0.3.8";
+import { CORE_KEYS, CULTIVATION_KEYS_21, PART_KEYS, CONDITIONS_21, ASSETS_21, PROFILES, GRIPS, WEAPON_MODS_21, SIDHI_REALMS, ARMOR_MOD_KEYS, AFFINITY_KEYS, GRADE_KEYS, CLOSED_MERIDIAN_KEYS_22 } from "./rules21.mjs?v=0.3.8";
 const { NumberField, StringField, SchemaField, BooleanField, ArrayField, ObjectField, HTMLField } = foundry.data.fields;
 const integer = (initial = 0, extra = {}) => new NumberField({ required: true, nullable: false, integer: true, min: 0, initial, ...extra });
 const text = () => new StringField({ required: true, nullable: false, initial: "" });
@@ -16,13 +16,14 @@ const actor21Fields = () => ({
   cores:new SchemaField(Object.fromEntries(CORE_KEYS.map(key=>[key,integer(1)]))),
   skills:new SchemaField(Object.fromEntries(CULTIVATION_KEYS_21.map(key=>[key,integer(0)]))),
   esoteric:new ArrayField(new SchemaField({name:text(),value:integer(0),core:new StringField({required:true,nullable:false,initial:"spi",choices:CORE_KEYS})}),{initial:[]}),
-  parts:new SchemaField(Object.fromEntries(PART_KEYS.map(key=>[key,new SchemaField({damage:integer(0),hpBonus:signedInt(),soakBase:integer(0),soakLost:integer(0)})]))),
-  morale:new SchemaField({value:integer(1)}), moraleBonus:signedInt(), speedBonus:signedInt(), moveBonus:signedInt(), fatigue:integer(0), scorch:integer(0),
+  parts:new SchemaField(Object.fromEntries(PART_KEYS.map(key=>[key,new SchemaField({damage:integer(0),hpBonus:signedInt(),soakBase:integer(0),soakLost:integer(0),barrier:integer(0)})]))),
+  morale:new SchemaField({value:integer(1),barrier:integer(0)}), moraleBonus:signedInt(), speedBonus:signedInt(), moveBonus:signedInt(), fatigue:integer(0), scorch:integer(0),
   carriedKg:kilograms(), savings:integer(0),
   conditions21:new SchemaField(Object.fromEntries(Object.keys(CONDITIONS_21).map(key=>[key,new BooleanField({initial:false})]))),
   attachments:new ArrayField(new SchemaField({text:text(),strength:integer(1,{min:1,max:3})}),{initial:[]}),
   assets:new ArrayField(new SchemaField({key:new StringField({required:true,nullable:false,initial:"custom",choices:Object.keys(ASSETS_21)}),name:text(),stars:integer(1,{max:5}),notes:text()}),{initial:[]}),
   casting:new SchemaField({itemId:text(),charges:integer(0)}),
+  tempFlame:integer(0), tempInstalled:integer(0), meridians22:new SchemaField(Object.fromEntries(CLOSED_MERIDIAN_KEYS_22.map(key=>[key,new BooleanField({initial:false})]))),
   sidhiRealm:new StringField({required:true,nullable:false,initial:"desire",choices:Object.keys(SIDHI_REALMS)}),
   disposition21:new StringField({required:true,nullable:false,initial:"neutral",choices:["violent","hostile","neutral","friendly","enthusiastic"]})
 });
@@ -130,7 +131,7 @@ export class SwordsLicenseData extends SwordsItemData {
     };
   }
 }
-import { UPGRADE_CHOICES, weaponDetails } from "./weapons.mjs?v=0.2.50";
+import { UPGRADE_CHOICES, weaponDetails } from "./weapons.mjs?v=0.3.8";
 
 export class SwordsAmmoData extends SwordsEquipmentData {
   static defineSchema() {return {...super.defineSchema(),ammoType:new StringField({required:true,nullable:false,initial:"bullet",choices:Object.keys(AMMO_CHOICES)})};}

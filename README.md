@@ -1,6 +1,6 @@
 # 10,000 Swords Against Heaven for Foundry VTT
 
-A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use the **2.1 rulebook**; the earlier **2.0.3** ruleset stays selectable and unchanged (Configure Settings → System → Rules version).
+A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use the **2.2 rulebook** (built on the 2.1 implementation, see [what changed and the build plan](docs/rules-2.2-delta-and-plan.md)); the earlier **2.0.3** ruleset stays selectable and unchanged (Configure Settings → System → Rules version).
 
 - System by: Geek IO Dev Team
 
@@ -12,6 +12,123 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
+
+# v 0.3.8
+
+**Fix to Cultivator Discovery, Sutra 7** (2.2 p.56), from the 0.3.7 table test.
+
+- **Every Class takes a Basic Job.** 0.3.7 gave the Petit Bourgeoisie and the Classes above it an Advanced Job *instead of* a Basic Job. The book says to choose or roll a Basic Job and get its Yantra, and then, if Petit Bourgeois or higher, to choose an Advanced Job as well. Step 8 now always shows the Basic Job list and its d66 roll; the upper Classes see the Advanced Job list under it.
+- An upper-Class character is created with both: the Advanced Job's Barang ingested and its Cultivation at ✦ with the ★ License, plus the Basic Job's Barang (carried), its Yantra, its On-the-Job Training Star and its wage row. The Basic Job's Yantra uses one of the four open Meridians.
+- The Class entries in the compendium say the same on their Job line.
+
+Tests and the checklist: [docs/testing-0.3.8.md](docs/testing-0.3.8.md).
+
+# v 0.3.7
+
+**Rules 2.2, step 6 of 9: Cultivator Discovery** (2.2 pp.56–62, 95–102, 198).
+
+- **Step 8 is now Sutra 7, Job & Wage.** Lumpenproletariat, Semiproletariat and Proletariat choose or roll (d66) one of the 36 **Basic Jobs**. The character is created with its Barang ingested, its On-the-Job Training (+✦, never above ✦✦✦) already on the Cultivation, its Yantra, and the Basic License on record. The Petit Bourgeoisie and every Class above it choose an **Advanced Job** instead: its Barang ingested, its Job Cultivation at ✦, and its first License.
+- **Sutra 9 is a tick box** on the same step (optional, the Intercessor's call): an Advanced Job at ✦✦, two Licenses from its Board, and 46 Foundation. A Class with a Basic Job keeps it; the Advanced Job's Barang is the one ingested and the Basic Job's Barang is carried.
+- **Licenses follow the License Board.** The table lists all nine tiles in Board order with Stars and list price; the ★ tile comes first, then only tiles orthogonally next to one you hold. Removing a tile also removes whatever hung from it. Gear tiles need no Meridian; Yantras (the Basic Job's included) count against the four open ones. A License above the Job Cultivation can be taken and is marked ⚠: the sheet will not activate it yet.
+- **The character's sheet starts with its Boards filled in**, so the License Boards and Job & Wage rows from 0.3.4–0.3.5 show what was chosen here.
+- **Another Advanced Job for XP** (when the Intercessor agreed on starting XP): ingesting its Barang gives the first ✦ for nothing (p.107), further Stars cost 3 × the new rating, each License 10 XP. Any Class can do this.
+- **Classes follow pp.58–62.** Comprador Bourgeois and Bureaucrat Capitalists buy ✦✦✦✦✦ of Assets (was ✦✦✦✦). The six upper Classes start with **Capital** (and the Landlord and Heavenly Bourgeoisie with **Land ✦✦✦**) on top of the Stars to buy; these are added to the character for you. The Proletariat no longer rolls a sector: the Basic Job is the sector.
+- **The 36 Assets are the 2.2 list** (pp.95–102). New: **House** [6][3] and **Land** [6][6]. Gone from the d66 table: Wallflower and Cargo Line Slot (characters that have them keep them). Jade Complexion Beauty is now ✦–✦✦✦ and Python Grip ✦✦ only; Capital, Debt, Patron, Kin and others have new text. The compendium is still called "2.1 Assets" until the gear step renames the rest.
+- Page numbers in the tool now point at the 2.2 book. The market is unchanged and still lists 2.1 gear until step 8.
+
+Things the book leaves open are listed in the [plan](docs/rules-2.2-delta-and-plan.md) under Readings (0.3.7). Tests and the checklist: [docs/testing-0.3.7.md](docs/testing-0.3.7.md).
+
+# v 0.3.6
+
+**Fixes from the 0.3.5 table test.**
+
+- **Removing a Barang hides its License Board** (and a Basic Job's Job & Wage row). Before, a Board with Licenses recorded on it stayed after the Barang was gone. The Licenses are kept: put the Barang back and the Board returns as it was. **Show Board** still brings up any Board to look at, and **Hide** puts it away.
+- **Remove on a Barang now asks.** A box offers to also remove that Job's Yantras and Gear from the sheet and forget its Licenses. It is clear by default, because the book lets a Cultivator keep what they have cultivated after the Barang is ejected (2.2 p.108). No XP or Macca is returned either way.
+- **Esoteric Cultivation names are plain text**, not a field. **Add Esoteric Cultivation** asks for the name once; to correct a name, remove the row and add it again.
+
+Tests and the checklist: [docs/testing-0.3.6.md](docs/testing-0.3.6.md).
+
+# v 0.3.5
+
+**Rules 2.2, step 5 of 9: Basic Jobs and wages** (2.2 pp.105–114, 221).
+
+- **The 36 Basic Jobs are in the compendiums.** Their Yantras are in **2.2 Job Yantras** under *Basic Jobs*, in the six groups the book prints (State; Registered: Office, Service & Retail; Registered: Construction, Factory & Extraction; Registered: Transport, Docks & Utilities; Unregistered; Illegal). Their Barang are in **2.2 Barang** (was "2.1 Barang") under *Basic Job Barang*; the twenty Advanced Job Barang sit under *Advanced Job Barang*.
+- **Ingesting a Basic Job's Barang** offers its On-the-Job Training: +✦ in the listed Cultivation, never above ✦✦✦, once per Barang.
+- **Ingesting an Advanced Job's Barang** for the first time now adds its Cultivation at ✦ (2.2 p.107). It added ✦✦ before, which was the 2.1 creation rule.
+- **Job & Wage on the sheet** (Overview, under Barang): one row per Job whose Barang is on the sheet, with Basic or Advanced, Job Status, daily wage, the Cultivation and the Barang. The ingested Barang is the Job being worked.
+- **Collect wage** on the working Job: enter the days worked and the pay goes to Carried Mag, with a chat card. The dialog shows the Weekly Shift Pay (daily wage × 5). Extras the book prints as "+ cuts", "+ bounties" or "+ Pouches" are not counted.
+- **A Basic Job's Yantra**: **Take License (5 XP)** (3 with its Yantra Manual), with the option to buy the Yantra at the price for the Job's Status: 0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal. A box marks it as the starting Basic Job, which is free. The Intercessor can grant it or remove a recorded License. A Basic Yantra already on a sheet counts as Licensed.
+- A Basic Yantra names no Meridian: slot it with **Meridian…** in the Meridians panel (Combat tab) into any opened Meridian.
+
+Not in this step: choosing the Basic Job during Cultivator Discovery (Sutra 7) and Wage Tier by Class; rent, the Weekly Basket and Settlement Days; Job Status effects on Deviation and Attachments. Tests and the checklist: [docs/testing-0.3.5.md](docs/testing-0.3.5.md).
+
+# v 0.3.4
+
+**Rules 2.2, step 4 of 9: Advanced Jobs and License Boards** (2.2 pp.106, 115–195, 198), plus one table note.
+
+- **The 20 Advanced Jobs are re-imported from the 2.2 book.** The compendium **2.2 Job Yantras** (was "2.1 Sects") now holds the 149 Technicks and Magicks printed on the License Boards, each with its 2.2 card text, source page, Board position, Macca price, Meridian, timing, Flame cost and Samadhi effect. A Yantra taken from it arrives already slotted for its Meridian. Folders read Job → Cultivation ✦. "Imma" is now **Immanent**.
+- **2.2 Job Gear** (was "2.1 Sect Gear"): the 31 Gear tiles carry their 2.2 card text, page, price and Samadhi effect. Their weapon and armor statistics are still the 2.1 figures until the Gear step. The 15 pieces 2.2 no longer puts on a Board stay in the compendium, marked as 2.1 entries.
+- **Job License Boards on the sheet** (Overview tab, under Barang). A 3 × 3 Board appears for every Barang on the sheet; **Show Board** adds any other Job. Tiles are green (Licensed), gold (can be taken) or grey (locked). The ★ tile opens the Board; after that only tiles orthogonally next to a License you hold can be taken.
+- **Take License** spends 10 XP (5 with the Yantra Manual box ticked) and can buy the Yantra or Gear in the same step for the tile's Macca price, which puts it on the sheet. A License taken without buying shows **Get Technick / Magick / Gear** later. The Barang of that Job must be ingested. The Intercessor can grant any tile, with or without XP, and remove a recorded License.
+- **Yantras and Gear already on a sheet count as Licensed** on their Board, so existing characters do not have to be rebuilt. A 2.1 Technick that 2.2 dropped or renamed stays on the sheet and keeps working; it simply has no tile.
+- **Technick rows** show the timing (Act, Install [Act], On Hit, …) and the Samadhi effect.
+- **Scorch from too much Temp Flame now rolls the Deviation Check** by itself, as Technicks, Magicks and Flash already did.
+
+Removed from the compendium: 108 Technicks and Magicks of the 2.1 Sects that 2.2 does not print (2.1 had about 12 per Sect, 2.2 has 9 tiles). Copies already on characters are untouched.
+
+Not automated yet: the penalties for using a Yantra without its License (Encumbrance on Install, Flame to 0 on activation, p.106), Job Status effects on prices and Deviation, and wages. Cultivator Discovery still follows the 2.1 creation steps with the new catalog (step 6). Tests and the checklist: [docs/testing-0.3.4.md](docs/testing-0.3.4.md).
+
+# v 0.3.3
+
+Fixes from the 0.3.2 table test, ahead of the Jobs step.
+
+- **Release no longer takes the Technick off the sheet.** Install and Release now change the Technick's own two fields (Flame paid, Installed) directly. Before, they went through the character's whole item list, and a Release could drop the item. The Temp Flame behind an Install comes back on Release as intended.
+- **Flame numbers are figures, not boxes.** Players see Available, Maximum, Burnt, Installed, Scorch and Temp Flame as read-only tiles that follow activations, Releases and the buttons. The Intercessor (GM) still gets the editable boxes. New buttons for everyone who can use the sheet: **End Temp Flame** and **Recover 1 Burnt Flame** (Scorch clears first).
+- **The sheet no longer jumps to the top** when a button is pressed; it keeps its scroll position through the redraw (Rules 2.2 sheet only).
+
+# v 0.3.2
+
+**Rules 2.2, step 3 of 9: Meridians and Temp Flame** (2.2 pp.115, 198–199, 202), plus three table notes.
+
+- **Meridians.** A new Meridians panel on the Combat tab lists the twelve Meridians. Crown, Heart, Spine and Liver are open; the other eight show **Open (10 XP)**, which spends the XP. A Sidhi Stage no longer opens a Meridian. Each Technick and Magick has a **Meridian…** button to slot it into one. The sheet warns when a Yantra sits in a closed Meridian, when two share one, and when Yantras with no Meridian chosen outnumber the empty open Meridians. Entries from the 2.1 Sects name no Meridian; they are counted as "no Meridian chosen" until you pick one, or until the Jobs are re-imported in the next step.
+- **Temp Flame.** New number beside Flame, with +1 and +2 buttons. At most 3 is held; anything gained past that becomes Scorch. Temp Flame is spent before your own Flame by Technicks, Magicks and Flash, and does not count toward Self-Flame. Temp Flame behind an Installed Technick comes back as Temp Flame on Release.
+- **Timing key** (Act, Cast X, Install, On Kill The Buddha / Hit / Check, Reflex, Project, Passive) is on the sheet as a fold-out under Meridians.
+- **Character creation** counts four open Meridians at every starting Stage.
+- **Table notes.** The grey rules text on chat cards is darker (it now follows the chat's own text colour). The Ticks tracker has a **Flurry** button on each of your combatants, beside Act / Dash / Hold or Flash, and "Flurry again" beside End Flurry. A first-READY roll is labelled, for example `1d6 + 4[Speed] + 11[Tick]`, so a roll made after the encounter began explains itself.
+
+**Left to the table:** ending Temp Flame when its duration runs out (set it to 0, and Release what it was powering); the Macca and the day for opening a Meridian or swapping Yantras; the License prices of 5 / 10 XP and Yantra Manuals (with the Jobs step).
+
+# v 0.3.1
+
+**Rules 2.2, step 2 of 9: Kill The Buddha** (2.2 pp.231–238, 205). Applies to the Strikes engine; the older Openings engine is unchanged.
+
+- **Spending Strikes.** The 1st Net Strike lands weapon damage on a random Part, or on a Part you already Control. Every further Strike buys a Follow-Up: **Press** (1, once: +2 damage to the struck Part), **Split** (1, repeatable: half weapon damage, rounded down, at least 1, to a second Part or an adjacent foe; a ranged weapon needs AUTO) and **Break** (1 to steer the Hit onto the Torso or a Limb, 2 for the Head). The Spend Strikes window is rebuilt around these. The old prices (Hit 1, Body 2, Called 3, Head 4, Knockback 1) and "a Bow turns spare Strikes into damage" are gone.
+- **Flurry.** 1 Opener and up to 2 Continuations, whatever your Motorics. Ending it costs +1 Recovery per continuation (was +2) and the tracker sets Off-Balanced. Winning the 3rd Kill The Buddha of a Flurry is called out as Samadhi for that Tick.
+- **Starter.** Winning any Combat Maneuver (Feint, Onslaught, Control and the rest) now offers a Flurry button: it counts as the Opener.
+- **Counter-damage.** A Defender who wins while Off-Balanced deals none. A Defender who wins against a shot from outside their own reach only evades. Off-Balanced is now applied as −2 dice on Kill The Buddha attack and defense Checks.
+- **Stun.** A failed Stun Check moves the READY back 3 Ticks on the tracker by itself. A Stunned character can no longer be refused a defense: they Block or Dodge with halved dice. A second failed Check while Stunned does nothing.
+- **Samadhi.** 4 or more Net Strikes puts the winner in Samadhi (10 Ticks). It is +2 dice and ignores Bleeding, Winded, Fatigue and Off-Balanced only; encumbrance, Scorch, terrain and typed-in adjustments now still count. Fighting on with a Disabled Part after the Morale Check is called out as Samadhi.
+- **Barrier.** New number on each Part and on Morale. A Part's Barrier takes damage after Soak and before HP, and the cards report it.
+- **Killing** a being notes the 1 Morale cost on the damage card. **Winded** (Torso Disabled) is −1 to Checks (was −4).
+- **Ticks tracker.** Anticipate is gone; Hold asks "I act when…" and expires at your next READY.
+
+**Left to the table:** clearing Stunned, Off-Balanced and Samadhi when their Ticks are up; dropping Installed Flame on a Stun; taking Morale off the killer; Barrier on Morale (a number to edit by hand); Tag-Team Relay; handguns in melee within 2 m.
+
+# v 0.3.0
+
+**Rules 2.2, step 1 of 9: core numbers.** 2.2 is a mandatory update to 2.1, so the 2.1 ruleset becomes 2.2 in place; there is no third option in Rules version, and 2.0.3 is unchanged. The full list of changes and the order they are being built in is in [docs/rules-2.2-delta-and-plan.md](docs/rules-2.2-delta-and-plan.md). Page numbers are the 2.2 book's.
+
+- **Speed** is a Base Speed of 4 for everyone, plus Speed Modifiers (weapon SPD, encumbrance, the sheet's modifier), never below 3 (p.24). Wits and Mind no longer set it. The sheet shows one Speed figure, which is also the Recovery. The first READY on the Ticks tracker is d6 + that Speed, modifiers included.
+- **Part HP** is 5 + Physique + Sidhi Stage (p.54; was 7).
+- **Maximum Flame** is 1 + Sidhi Stage (pp.54, 199; was 3). The stored maximum on existing characters does not change until the button beside Flame is pressed.
+- **Damage types** (p.232): Pierce ignores 1 Soak (was 2); Blast ignores 2 Soak and strips 1 (was all Soak).
+- **Stun Check** is Demand 3 Heart + Adamance (p.235; was Heart + Stillness). Stunned now reads: READY pushed back 3 Ticks, Installed Flame drops, defense dice halved (p.238). The tracker does not move the READY by itself yet.
+- **Off-Balanced** also says it cannot deal counter-damage.
+- The sheet badge and the Rules version setting say **2.2**.
+
+**Not yet 2.2** (later steps): Follow-Ups and the Flurry cap, Meridians and Temp Flame, Jobs and License Boards, character creation, casting, gear prices, the Bestiary. Sect abilities, compendium names and the creation tool still show their 2.1 form.
+
+**Existing characters.** Part HP and Speed follow the new formulas at once. World Beings imported from 2.1 stat blocks before this version, and the ones in the Bestiary compendium, show 2 HP less per Part than printed.
 
 # v 0.2.50
 

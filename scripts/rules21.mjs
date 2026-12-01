@@ -3,7 +3,7 @@
 // The 2.0.3 rules never import this module.
 
 export const RULES_SETTING = "rulesVersion";
-export const RULES_CHOICES = Object.freeze({"2.1": "2.1 — current rulebook (default)", "2.0": "2.0.3 — earlier rulebook"});
+export const RULES_CHOICES = Object.freeze({"2.1": "2.2 — current rulebook (default)", "2.0": "2.0.3 — earlier rulebook"});
 
 // p.5: six Cores replace the six 2.0 Cultivations, one to one. The 2026-11 test run renamed Voice to Face and
 // Spirit to Heart (the 2.1 sect spoilers already print FACE and HEART). The data keys stay voc and spi.
@@ -56,44 +56,47 @@ export const CULTIVATIONS_21 = Object.freeze({
 export const CULTIVATION_KEYS_21 = Object.freeze(Object.keys(CULTIVATIONS_21));
 export const MAX_STARS = 5;
 
-// 2.1 rulebook pp.211–218: the 36 d36 starting Assets (codes 11–66) with their Star ranges and pages.
+// Rules 2.2 pp.95-102: the 36 d66 starting Assets (codes 11–66) with their Star ranges and pages.
 export const ASSETS_21 = Object.freeze({
-  debt: {code: "11", label: "Debt", min: 1, max: 5, page: 211},
-  capital: {code: "12", label: "Capital", min: 1, max: 5, page: 211},
-  jadeComplexion: {code: "13", label: "Jade Complexion Beauty", min: 1, max: 5, page: 212},
-  wroughtLimb: {code: "14", label: "Wrought Limb", min: 1, max: 5, page: 212},
-  standing: {code: "15", label: "Standing", min: 1, max: 5, page: 212},
-  reputation: {code: "16", label: "Reputation", min: 1, max: 5, page: 212},
-  loomAccess: {code: "21", label: "Loom Access", min: 2, max: 5, page: 213},
-  mountainFrame: {code: "22", label: "Mountain Frame", min: 1, max: 3, page: 213},
-  ghostEar: {code: "23", label: "Ghost Ear", min: 1, max: 3, page: 213},
-  patron: {code: "24", label: "Patron", min: 1, max: 5, page: 214},
-  intraIntBond: {code: "25", label: "Intra-Int Bond", min: 3, max: 3, page: 214},
-  hollowConscience: {code: "26", label: "Hollow Conscience", min: 1, max: 3, page: 214},
-  sheerStoneHeart: {code: "31", label: "Sheer Stone Heart", min: 1, max: 3, page: 214},
-  intriguist: {code: "32", label: "Intriguist", min: 1, max: 3, page: 214},
-  rawNerve: {code: "33", label: "Raw Nerve", min: 1, max: 3, page: 215},
-  narcissus: {code: "34", label: "Narcissus", min: 1, max: 3, page: 215},
-  wallflower: {code: "35", label: "Wallflower", min: 1, max: 3, page: 215},
-  ironHand: {code: "36", label: "Iron Hand", min: 1, max: 3, page: 215},
-  anvilHead: {code: "41", label: "Anvil Head", min: 1, max: 3, page: 215},
-  springTendonLegs: {code: "42", label: "Spring-Tendon Legs", min: 1, max: 3, page: 215},
-  pythonGrip: {code: "43", label: "Python Grip", min: 1, max: 3, page: 215},
-  beastlyClaws: {code: "44", label: "Beastly Claws", min: 1, max: 3, page: 215},
-  venomGlands: {code: "45", label: "Venom Glands", min: 1, max: 3, page: 216},
-  hummingbirdPulse: {code: "46", label: "Hummingbird Pulse", min: 3, max: 3, page: 216},
-  thirdEyeOpen: {code: "51", label: "Third Eye Open", min: 1, max: 1, page: 216},
-  spineTerminalPort: {code: "52", label: "Spine Terminal Port", min: 2, max: 2, page: 216},
-  tacticianSoul: {code: "53", label: "Tactician Soul", min: 2, max: 2, page: 216},
-  shadowPersonality: {code: "54", label: "Shadow Personality", min: 1, max: 3, page: 216},
-  adamantWill: {code: "55", label: "Adamant Will", min: 1, max: 3, page: 216},
-  archivalMemory: {code: "56", label: "Archival Memory", min: 1, max: 3, page: 216},
-  sleeplessSoul: {code: "61", label: "Sleepless Soul", min: 1, max: 5, page: 217},
-  gutterTongue: {code: "62", label: "Gutter Tongue", min: 1, max: 3, page: 217},
-  armory: {code: "63", label: "Armory", min: 1, max: 3, page: 217},
-  cargoLineSlot: {code: "64", label: "Cargo Line Slot", min: 1, max: 5, page: 217},
-  kin: {code: "65", label: "Kin", min: 1, max: 5, page: 218},
-  reincarnationInsurance: {code: "66", label: "Reincarnation Insurance", min: 2, max: 5, page: 218},
+  debt: {code: "11", label: "Debt", min: 1, max: 5, page: 95},
+  capital: {code: "12", label: "Capital", min: 1, max: 5, page: 95},
+  jadeComplexion: {code: "13", label: "Jade Complexion Beauty", min: 1, max: 3, page: 96},
+  wroughtLimb: {code: "14", label: "Wrought Limb", min: 1, max: 5, page: 96},
+  standing: {code: "15", label: "Standing", min: 1, max: 5, page: 96},
+  reputation: {code: "16", label: "Reputation", min: 1, max: 5, page: 96},
+  loomAccess: {code: "21", label: "Loom Access", min: 2, max: 5, page: 97},
+  mountainFrame: {code: "22", label: "Mountain Frame", min: 1, max: 3, page: 97},
+  ghostEar: {code: "23", label: "Ghost Ear", min: 1, max: 3, page: 97},
+  patron: {code: "24", label: "Patron", min: 1, max: 5, page: 98},
+  intraIntBond: {code: "25", label: "Intra-Int Bond", min: 3, max: 3, page: 98},
+  hollowConscience: {code: "26", label: "Hollow Conscience", min: 1, max: 3, page: 98},
+  sheerStoneHeart: {code: "31", label: "Sheer Stone Heart", min: 1, max: 3, page: 98},
+  intriguist: {code: "32", label: "Intriguist", min: 1, max: 3, page: 98},
+  rawNerve: {code: "33", label: "Raw Nerve", min: 1, max: 3, page: 99},
+  narcissus: {code: "34", label: "Narcissus", min: 1, max: 3, page: 99},
+  ironHand: {code: "35", label: "Iron Hand", min: 1, max: 3, page: 99},
+  anvilHead: {code: "36", label: "Anvil Head", min: 1, max: 3, page: 99},
+  springTendonLegs: {code: "41", label: "Spring-Tendon Legs", min: 1, max: 3, page: 99},
+  pythonGrip: {code: "42", label: "Python Grip", min: 2, max: 2, page: 99},
+  beastlyClaws: {code: "43", label: "Beastly Claws", min: 1, max: 3, page: 99},
+  venomGlands: {code: "44", label: "Venom Glands", min: 1, max: 3, page: 100},
+  hummingbirdPulse: {code: "45", label: "Hummingbird Pulse", min: 3, max: 3, page: 100},
+  thirdEyeOpen: {code: "46", label: "Third Eye Open", min: 1, max: 1, page: 100},
+  spineTerminalPort: {code: "51", label: "Spine Terminal Port", min: 2, max: 2, page: 100},
+  tacticianSoul: {code: "52", label: "Tactician Soul", min: 2, max: 2, page: 100},
+  shadowPersonality: {code: "53", label: "Shadow Personality", min: 1, max: 3, page: 100},
+  adamantWill: {code: "54", label: "Adamant Will", min: 1, max: 3, page: 100},
+  archivalMemory: {code: "55", label: "Archival Memory", min: 1, max: 3, page: 100},
+  sleeplessSoul: {code: "56", label: "Sleepless Soul", min: 1, max: 5, page: 101},
+  gutterTongue: {code: "61", label: "Gutter Tongue", min: 1, max: 3, page: 101},
+  armory: {code: "62", label: "Armory", min: 1, max: 3, page: 101},
+  house: {code: "63", label: "House", min: 1, max: 5, page: 101},
+  kin: {code: "64", label: "Kin", min: 1, max: 5, page: 102},
+  reincarnationInsurance: {code: "65", label: "Reincarnation Insurance", min: 2, max: 5, page: 102},
+  land: {code: "66", label: "Land", min: 3, max: 5, page: 102},
+  // Printed in 2.1 (pp.215, 217) but not in 2.2; kept so Assets already on characters stay valid.
+  wallflower: {code: "", label: "Wallflower", min: 1, max: 3, page: null, legacy: true},
+  cargoLineSlot: {code: "", label: "Cargo Line Slot", min: 1, max: 5, page: null, legacy: true},
   // No longer printed in the 2.1 book (2.1 Alpha, pp.46-48); kept so Assets already on characters stay valid.
   longCon: {code: "", label: "Long Con", min: 1, max: 3, page: null, legacy: true},
   karmicAgent: {code: "", label: "Karmic Agent", min: 1, max: 3, page: null, legacy: true},
@@ -111,8 +114,8 @@ export const PARTS = Object.freeze({
   head: {label: "Head", d6: 6, limb: false}
 });
 export const PART_KEYS = Object.freeze(Object.keys(PARTS));
-// 2.1 playtest (2026-11-15): each Part has [7 + PHYSIQUE + SIDHI STAGE] HP. (Was [3 + PHYSIQUE], Red Kalpa Manuscript p.14.)
-export const BASE_PART_HP = 7;
+// Rules 2.2 p.54: each Part has [5 + PHYS + SIDHI] HP. (2.1 playtest, 2026-11-15: 7 + PHYS + Sidhi; Red Kalpa Manuscript p.14: 3 + PHYS.)
+export const BASE_PART_HP = 5;
 
 // 2.1 playtest Sects (2026-11-06) renamed every Sect Cultivation. Older names (and the Alpha's own names, p.56)
 // still count for Licenses and formulas, so existing characters keep their Esoteric Cultivations.
@@ -144,25 +147,25 @@ export const partFromD6 = roll => PART_KEYS.find(key => PARTS[key].d6 === roll) 
 // pp.13, 32–36: states that alter Checks or Openings. Kept separate from the 2.0 conditions.
 export const CONDITIONS_21 = Object.freeze({
   bleeding: {label: "Bleeding", page: 34, text: "A Bleeding Part loses [10 - Physique] HP (at least 1) after a minute and gives -1 to physical Checks. Does not stack on the same Part, but each Bleeding Part adds its -1 penalty."},
-  offBalanced: {label: "Off-Balanced", page: "KTB 2.1", text: "-2 on the next Check in a KILL THE BUDDHA (lasts until the next turn ends). From Onslaught, Volley, or a Feint."},
+  offBalanced: {label: "Off-Balanced", page: 232, text: "-2 on the next Check in a KILL THE BUDDHA, and cannot deal counter-damage (lasts until the next turn ends). From Onslaught, Volley, a Feint, or the end of a Flurry."},
   control: {label: "Control", page: "KTB 2.1", text: "A Part is grappled or pinned and cannot be moved (which Part is noted when the Control is set). Breaking free costs an Action, or the Fiction."},
-  stunned: {label: "Stunned", page: 34, text: "Cannot do anything until the head clears (6 Ticks after a failed Stun Check, Demand 3; 2.1 p.121)."},
+  stunned: {label: "Stunned", page: 238, text: "READY is pushed back 3 Ticks. For those Ticks: no Acts or voluntary movement, any Magick being cast breaks, all Installed Flame drops, and defense dice in a KILL THE BUDDHA are halved. Does not stack. From a failed Stun Check (Demand 3 Heart + Adamance, p.235)."},
   knockdown: {label: "Knocked Down", page: 35, text: "Move only 2 m/s and -2 to Checks until you get up."},
   juggled: {label: "Juggled", page: 35, text: "Spinning in the air: lose all Openings and cannot Counter; attackers gain +2 dice."},
   burning: {label: "Aflame", page: 153, text: "Whole body, not per Part: 1 blast damage to a random Part every Tick; -1 to all Checks. Putting it out takes an Action and a fitting Check; water ends it. Inferno (burning oil, thermite, lava, magick fire): 2 blast damage per second, only drowned or starved of fuel."},
   suppressed: {label: "Suppressed", page: "Alpha 10", text: "Pinned by Suppression Fire: duck into cover or run out of the area; no other action for 3 seconds or until the Cut ends."},
-  samadhi: {label: "Samadhi", page: "Alpha 53", text: "+2 to all Checks and ignore all dice penalties; heal 1 burnt Flame per 3 seconds; Samadhi Technicks and Magicks are open."},
+  samadhi: {label: "Samadhi", page: 205, text: "+2 dice to all Checks; ignores Bleeding, Winded, Fatigue and Off-Balanced (encumbrance, terrain, darkness and the like still apply); heals 1 Burnt Flame on first entering it, once a day; Samadhi effects of Yantras are open. Flow lasts 10 Ticks, Concentration up to a minute, Violence 10 Ticks."},
   encumbered: {label: "Encumbered", page: 63, text: "-4 to all Checks."},
   drunk: {label: "Drunk", page: 14, text: "-2 to Checks until sober."},
   deviation: {label: "Sidhi Deviation", page: 18, text: "Every Cultivation falls to 1; learned Magicks and Technicks cannot be used."}
 });
 
-// KILL THE BUDDHA 2.1 damage types, chosen by weapon at the point of damage.
+// KILL THE BUDDHA damage types, chosen by weapon at the point of damage. Rules 2.2 p.232: Pierce ignores 1 Soak (was 2), Blast ignores 2 (was all).
 export const DAMAGE_TYPES_21 = Object.freeze({
   cut: {label: "Cut", text: "Inflicts Bleeding on the Part when it takes damage.", bleeds: true},
   crush: {label: "Crush", text: "Reduces the Part's Soak by 1 after dealing damage.", reduceSoak: 1},
-  pierce: {label: "Pierce", text: "Ignores up to 2 Soak.", ignoreSoakUpTo: 2},
-  blast: {label: "Blast", text: "Ignores all Soak and reduces the Part's Soak by 1 after dealing damage.", ignoreSoak: true, reduceSoak: 1},
+  pierce: {label: "Pierce", text: "Ignores 1 Soak.", ignoreSoakUpTo: 1},
+  blast: {label: "Blast", text: "Ignores 2 Soak and reduces the Part's Soak by 1 after dealing damage.", ignoreSoakUpTo: 2, reduceSoak: 1},
   true: {label: "True", text: "Ignores all Soak.", ignoreSoak: true}
 });
 export const DAMAGE_TYPE_KEYS = Object.freeze(Object.keys(DAMAGE_TYPES_21));
@@ -202,13 +205,15 @@ export const MANEUVERS_21 = Object.freeze({
 });
 export const MANEUVER_KEYS = Object.freeze(Object.keys(MANEUVERS_21));
 
-/** Ticks (2.1 book p.22): SPEED = 7 - the higher of Wits / Mind; after an Act, Speed + Speed Modifiers is the RECOVERY
- *  added to the current Tick. The book states no minimum; floored at 1 so a READY always advances (recorded assumption).
+/** Ticks (Rules 2.2 pp.24, 55): every Cultivator and mundane humanoid has a Base Speed of 4. SPEED = Base Speed + Speed
+ *  Modifiers, never below 3; after an Act it is the RECOVERY added to the current Tick. (2.1: 7 - the higher of Wits / Mind.)
+ *  The first two arguments are the Wits and Mind of the 2.1 rule; they are kept so callers need not change and are ignored.
  *  Note: distinct from the 2.0.x movement `speed` helper below. */
-export function ticksSpeed21(wit, mnd = 0, modifier = 0) { return Math.max(1, 7 - Math.max(0, int(wit), int(mnd)) + int(modifier)); }
-/** Flurry (2.1): after pressing the advantage `flurries` times, the next READY lands this many Ticks after
- *  the Tick you acted on: Speed + 2 x flurries (e.g. Speed 6, 3 flurries -> 12, so Tick 5 -> Tick 17). */
-export function flurryReadyDelay21(speed, flurries) { return Math.max(0, int(speed)) + 2 * Math.max(0, int(flurries)); }
+export const BASE_SPEED_22 = 4, MIN_SPEED_22 = 3;
+export function ticksSpeed21(wit, mnd = 0, modifier = 0) { return Math.max(MIN_SPEED_22, BASE_SPEED_22 + int(modifier)); }
+/** Flurry Overextension (Rules 2.2 p.231): when the Flurry ends, +1 Recovery per continuation on top of the normal Recovery.
+ *  (2.1 p.117: +2 per continuation.) */
+export function flurryReadyDelay21(speed, flurries) { return Math.max(0, int(speed)) + Math.max(0, int(flurries)); }
 
 /** Resolves a contested maneuver from the two Strike counts. Pure: the chat layer applies conditions
  *  and renders the text. `margin` = leftover Strikes; `applyToDefender` is a condition to set on the
@@ -261,7 +266,7 @@ export function allAssets21(system, items = []) {
   return [...(system?.assets ?? []), ...owned];
 }
 
-/** HP per Part: 7 + Physique + Sidhi Stage (2.1 playtest 2026-11-15), plus Mountain Frame (p.46) and Anvil Head (p.48). */
+/** HP per Part: 5 + Physique + Sidhi Stage (Rules 2.2 p.54), plus Mountain Frame and Anvil Head. */
 export function partMaximum(key, {bonus = 0, assets = [], physique = 0, sidhi = 0} = {}) {
   let max = BASE_PART_HP + Math.max(0, int(physique)) + Math.max(0, int(sidhi)) + int(bonus);
   const frame = assetStars(assets, "mountainFrame");
@@ -287,16 +292,18 @@ export function partState(max, damage) {
 }
 
 /** p.38/p.66: damage into an armoured Part removes Soak first. Crushing needs 2 Soak per point. */
-export function applyPartDamage({max, damage = 0, soak = 0}, amount, {crushing = false, ignoreSoak = false, soakPerPoint = null, ignoreSoakUpTo = 0} = {}) {
+export function applyPartDamage({max, damage = 0, soak = 0, barrier = 0}, amount, {crushing = false, ignoreSoak = false, soakPerPoint = null, ignoreSoakUpTo = 0} = {}) {
   const incoming = Math.max(0, int(amount));
   const cost = Math.max(1, int(soakPerPoint ?? (crushing ? 2 : 1)));
   // ignoreSoak ignores all Soak (TRUE/BLAST, Dagger Perfect); ignoreSoakUpTo ignores up to N (PIERCE = 2).
   const available = ignoreSoak ? 0 : Math.max(0, int(soak) - Math.max(0, int(ignoreSoakUpTo)));
   const absorbed = ignoreSoak ? 0 : Math.min(incoming, Math.floor(available / cost));
   const soakLoss = absorbed * cost;
+  // Rules 2.2 p.234 BARRIER: temporary HP on the Part, taking damage after Soak and before HP.
+  const barrierLoss = Math.min(Math.max(0, int(barrier)), incoming - absorbed);
   const before = partState(max, damage);
-  const after = partState(max, before.damage + incoming - absorbed);
-  return {absorbed, soakLoss, hpLoss: after.damage - before.damage, overflow: before.damage + incoming - absorbed - after.damage,
+  const after = partState(max, before.damage + incoming - absorbed - barrierLoss);
+  return {absorbed, soakLoss, barrierLoss, hpLoss: after.damage - before.damage, overflow: before.damage + incoming - absorbed - barrierLoss - after.damage,
     before, after, newlyDisabled: !before.disabled && after.disabled, newlyCleaved: !before.cleaved && after.cleaved};
 }
 
@@ -334,12 +341,13 @@ export function encumbrance21(carriedKg, limit) {
   const kg = Number(carriedKg) || 0, cap = Math.max(1, Number(limit) || 0);
   return kg > cap ? Math.max(2, Math.ceil(kg / cap)) : 0;
 }
-/** Ticks timing for an actor (2.1 book pp.21-23): Speed = 7 - higher of Wits / Mind; RECOVERY = Speed + Speed Modifiers
- *  (the heavier SPD of the readied weapons, encumbrance, and the sheet's Speed modifier `system.speedBonus`). First READY in a Structured Situation = d6 + Speed. */
+/** Ticks timing for an actor (Rules 2.2 p.24): `speed` is the Base Speed of 4; `recovery` is SPEED = Base Speed + Speed Modifiers
+ *  (the heavier SPD of the readied weapons, encumbrance, and the sheet's Speed modifier `system.speedBonus`), never below 3.
+ *  It is added after every Act, and the first READY in a Structured Situation is d6 + that Speed. */
 export function ticks21(system, {weaponSpd = 0, encumbrance = 0} = {}) {
-  const speed = ticksSpeed21(system.cores?.wit, system.cores?.mnd);
+  const speed = BASE_SPEED_22;
   const w = Math.max(0, int(weaponSpd)), e = Math.max(0, int(encumbrance)), modifier = int(system.speedBonus);
-  return {speed, weaponSpd: w, encumbrance: e, modifier, recovery: Math.max(1, speed + w + e + modifier)};
+  return {speed, weaponSpd: w, encumbrance: e, modifier, recovery: Math.max(MIN_SPEED_22, speed + w + e + modifier)};
 }
 
 /** 2.1 book p.132: Basic Move = Motorics m/s, Dash = Motorics + Physique, Step = Basic Move / 2 (rounded down; the book's
@@ -373,30 +381,35 @@ export function movement(system, {disabledLegs = 0, carriedKg = 0, cutSeconds = 
 }
 
 /** Automatic Check modifiers that follow from the character's state (pp.13–14, 32–35, 63; Alpha pp.16–17, 52–53). */
-export function stateModifiers(system, {core = "", disabledTorso = false, encumbrance = 0} = {}) {
+export function stateModifiers(system, {core = "", disabledTorso = false, encumbrance = 0, ktb = false} = {}) {
   const c = system.conditions21 ?? {};
   let parts = [];
-  if (disabledTorso) parts.push({label: "Torso Disabled (winded)", value: -4});
+  // Rules 2.2 p.235: a Disabled Torso leaves you Winded, -1 to all Checks (earlier books: -4).
+  if (disabledTorso) parts.push({label: "Torso Disabled (Winded)", value: -1, internal: true});
+  // Rules 2.2 p.232: Off-Balanced is -2 on the next Check in a KILL THE BUDDHA.
+  if (ktb && c.offBalanced) parts.push({label: "Off-Balanced", value: -2, internal: true});
   if (c.encumbered) parts.push({label: "Encumbered", value: -4});
   // 2.1 book p.182: carrying over the Carry Limit is -tier to all Checks. The Encumbered condition, when set by hand, stands in for it.
   else if (int(encumbrance) > 0) parts.push({label: "Over Carry Limit", value: -int(encumbrance)});
   if (c.knockdown) parts.push({label: "Knocked Down", value: -2});
   if (c.drunk) parts.push({label: "Drunk", value: -2});
   if (c.burning) parts.push({label: "Aflame", value: -1});
-  if (c.bleeding && ["phy", "mot"].includes(core)) parts.push({label: "Bleeding (physical Check)", value: -1});
+  if (c.bleeding && ["phy", "mot"].includes(core)) parts.push({label: "Bleeding (physical Check)", value: -1, internal: true});
   const fatigue = Math.max(0, int(system.fatigue) - assetStars(system.assets, "sleeplessSoul"));
-  if (fatigue) parts.push({label: "Fatigue", value: -fatigue});
+  if (fatigue) parts.push({label: "Fatigue", value: -fatigue, internal: true});
   const scorch = Math.max(0, int(system.scorch));
   if (scorch) parts.push({label: "Scorch", value: -scorch});
   const samadhi = !!c.samadhi;
-  if (samadhi) parts = [...parts.filter(part => part.value > 0), {label: "Samadhi (penalties ignored)", value: 2}];
-  return {total: parts.reduce((sum, part) => sum + part.value, 0), parts, ignorePenalties: samadhi};
+  // Rules 2.2 p.205: Samadhi gives +2 dice and ignores internal pain and strain (Bleeding, Winded, Fatigue, Off-Balanced).
+  // External realities (encumbrance, terrain, darkness) and everything else still apply. (Alpha p.53 ignored every penalty.)
+  if (samadhi) parts = [...parts.filter(part => !part.internal), {label: "Samadhi (+2; pain and strain ignored)", value: 2}];
+  return {total: parts.reduce((sum, part) => sum + part.value, 0), parts, ignorePenalties: false};
 }
 
-/** Alpha p.53: Samadhi ignores every dice penalty. Drops negative situational modifiers when it applies. */
+/** Alpha p.53 let Samadhi ignore every dice penalty. Rules 2.2 p.205 keeps external penalties, so stateModifiers no longer asks for this. */
 export const withoutPenalties = (mods, ignore) => ignore ? mods.filter(mod => mod.value >= 0) : mods;
 
-/** Alpha p.53 Flow: rolling Strikes equal to the Demand + 3 enters Samadhi for 3 seconds. */
+/** Rules 2.2 p.205 Flow: rolling 3 Strikes over the Demand enters Samadhi for 10 Ticks. */
 export const entersFlow = (strikes, demand) => int(strikes) >= int(demand) + 3;
 
 /** p.5: Core + Cultivation. Nonpositive pools keep the 2.0 two-dice keep-lowest fallback (see p.13's "0 Check"). */
@@ -630,45 +643,59 @@ export function advancementCost(kind, currentRating) {
 /** Book p.93: Suppression Fire needs a ranged weapon with AUTO (the Alpha's Rate 15+ still qualifies). */
 export const canSuppress = profile => !!profile?.ranged && (!!profile.auto || int(profile.rate) >= 15);
 
-// 2.1 book p.117: the Winner of a KILL THE BUDDHA buys effects with their Strikes. Each damaging effect deals the weapon's damage.
-export const STRIKE_BUYS_21 = Object.freeze({
-  hit: {cost: 1, label: "HIT", text: "a Random or Controlled Part"},
-  knockback: {cost: 1, label: "KNOCKBACK", text: "2 m"},
-  body: {cost: 2, label: "BODY HIT", text: "the Torso"},
-  called: {cost: 3, label: "CALLED HIT", text: "a Limb"},
-  head: {cost: 4, label: "HEAD HIT", text: "the Head"}
+// Rules 2.2 p.231: the 1st Net Strike of a KILL THE BUDDHA lands weapon damage on a Random Part (or a Part already Controlled).
+// Further Net Strikes buy Follow-Ups. (2.1 p.117 priced whole hits instead: Hit 1, Body 2, Called 3, Head 4, Knockback 1.)
+export const FOLLOW_UPS_22 = Object.freeze({
+  press: {cost: 1, label: "PRESS", text: "+2 damage to the struck Part; once per KILL THE BUDDHA"},
+  split: {cost: 1, label: "SPLIT", text: "half weapon damage (rounded down, at least 1) to a second Part or an adjacent foe; repeatable; ranged weapons need AUTO"},
+  break: {cost: 1, label: "BREAK", text: "steer the main Hit onto the Torso or a Limb"},
+  breakHead: {cost: 2, label: "BREAK", text: "steer the main Hit onto the Head"}
 });
 const LIMB_KEYS = Object.freeze(Object.keys(PARTS).filter(key => PARTS[key].limb));
+/** SPLIT damage: half the weapon's damage, rounded down, at least 1 (p.231). */
+export const splitDamage22 = damage => Math.max(1, Math.floor(Math.max(0, int(damage)) / 2));
 
-/** The choices one Strike-spending slot offers with `strikes` in hand: value, label, cost, and the Part hit ("random", a Part key, or "" for none). */
-export function strikeOptions21(strikes) {
-  const n = Math.max(0, int(strikes)), out = [];
-  const add = (value, buy, part, label) => { if (STRIKE_BUYS_21[buy].cost <= n) out.push({value, buy, part, cost: STRIKE_BUYS_21[buy].cost, label: `${STRIKE_BUYS_21[buy].label} [${STRIKE_BUYS_21[buy].cost}] — ${label}`}); };
-  add("hit:random", "hit", "random", "a random Part (rolls d6)");
-  for (const key of Object.keys(PARTS)) add(`hit:${key}`, "hit", key, `Controlled Part: ${PARTS[key].label}`);
-  add("knockback", "knockback", "", "Knockback 2 m, no damage");
-  add("body", "body", "torso", "the Torso");
-  for (const key of LIMB_KEYS) add(`called:${key}`, "called", key, PARTS[key].label);
-  add("head", "head", "head", "the Head");
+/** Where the main Hit can land with `strikes` Net Strikes: free on a random or Controlled Part, or steered with BREAK (1 Strike; 2 for the Head). */
+export function mainHitOptions22(strikes) {
+  const spare = Math.max(0, int(strikes)) - 1, out = [];
+  if (spare < 0) return out;
+  out.push({value: "random", part: "random", cost: 0, label: "A random Part (rolls d6)"});
+  for (const key of Object.keys(PARTS)) out.push({value: `controlled:${key}`, part: key, cost: 0, label: `A Part you Control: ${PARTS[key].label}`});
+  if (spare >= 1) for (const key of ["torso", ...LIMB_KEYS]) out.push({value: `break:${key}`, part: key, cost: 1, label: `BREAK [1] — ${PARTS[key].label}`});
+  if (spare >= 2) out.push({value: "break:head", part: "head", cost: 2, label: "BREAK [2] — Head"});
   return out;
 }
 
-/**
- * Checks a list of chosen effects against the Strikes won. Ranged weapons without AUTO (`single`) buy one effect only and
- * turn every Strike left over into +1 damage on it (p.117: a Bow with 3 Strikes hits a random Part for +2).
- */
-export function strikePlan21(strikes, picks = [], {single = false} = {}) {
-  const n = Math.max(0, int(strikes)), options = new Map(strikeOptions21(n).map(option => [option.value, option]));
-  const chosen = picks.filter(Boolean);
-  const unknown = chosen.find(value => !options.has(value));
-  if (unknown) return {ok: false, error: `${n} Strike${n === 1 ? "" : "s"} cannot buy that effect.`, effects: [], spent: 0, left: n, extraDamage: 0};
-  const effects = chosen.map(value => options.get(value)), spent = effects.reduce((sum, effect) => sum + effect.cost, 0);
-  if (!effects.length) return {ok: false, error: "Choose at least one effect.", effects, spent, left: n, extraDamage: 0};
-  if (single && effects.length > 1) return {ok: false, error: "A ranged weapon without AUTO buys a single effect; the other Strikes add damage.", effects, spent, left: n - spent, extraDamage: 0};
-  if (spent > n) return {ok: false, error: `Those effects cost ${spent} Strikes; only ${n} were won.`, effects, spent, left: n - spent, extraDamage: 0};
-  const extraDamage = single && effects[0].part ? n - spent : 0;
-  return {ok: true, error: "", effects, spent, left: single ? 0 : n - spent, extraDamage};
+/** What one SPLIT can land on: a second Part of the same target, or an adjacent foe (applied by hand on that foe's sheet). */
+export function splitOptions22() {
+  return [{value: "random", part: "random", label: "A random second Part (rolls d6)"}, ...Object.keys(PARTS).map(key => ({value: key, part: key, label: PARTS[key].label})),
+    {value: "foe", part: "", label: "An adjacent foe (apply on their sheet)"}];
 }
+
+/**
+ * Checks a spend of Net Strikes (p.231). The first Strike is the main Hit. `noSplit` is a ranged weapon without AUTO.
+ * Returns the main Hit, the PRESS bonus, the SPLITs and how many Strikes are left unspent.
+ */
+export function followUpPlan22(strikes, {main = "random", press = false, splits = []} = {}, {noSplit = false} = {}) {
+  const n = Math.max(0, int(strikes)), fail = error => ({ok: false, error, main: null, press: false, pressBonus: 0, splits: [], spent: 0, left: n});
+  if (n < 1) return fail("No Net Strikes were won.");
+  const hit = mainHitOptions22(99).find(option => option.value === main);
+  if (!hit) return fail("Choose where the main Hit lands.");
+  const chosen = splits.filter(Boolean), targets = splitOptions22();
+  if (chosen.some(value => !targets.some(option => option.value === value))) return fail("Unknown SPLIT target.");
+  if (noSplit && chosen.length) return fail("A ranged weapon without AUTO cannot SPLIT (p.231).");
+  const spent = 1 + hit.cost + (press ? 1 : 0) + chosen.length;
+  if (spent > n) return fail(`That costs ${spent} Strikes (1 for the Hit + ${spent - 1} in Follow-Ups); only ${n} were won.`);
+  return {ok: true, error: "", main: hit, press: !!press, pressBonus: press ? 2 : 0, splits: chosen.map(value => targets.find(option => option.value === value)), spent, left: n - spent};
+}
+
+/** Rules 2.2 p.205 Flow: 4 or more Net Strikes on a Conflict Check enters Samadhi for 10 Ticks. */
+export const flowFromNet22 = net => int(net) >= 4;
+export const SAMADHI_TICKS_22 = 10;
+/** Rules 2.2 p.231: a Flurry is 1 Opener and up to 2 Continuations. */
+export const FLURRY_CONTINUATIONS_22 = 2;
+/** Rules 2.2 p.238: a failed Stun Check pushes READY back 3 Ticks. */
+export const STUN_TICKS_22 = 3;
 
 /** p.31: Heart + Adamance vs 2 + Disabled Parts, costing 1 Morale. */
 export const incapacitationDemand = disabledParts => 2 + Math.max(0, int(disabledParts));
@@ -731,13 +758,13 @@ export function derive21(system, items = []) {
     const stored = system.parts?.[key] ?? {};
     const max = partMaximum(key, {bonus: stored.hpBonus, assets, physique: system.cores?.phy, sidhi: system.sidhi});
     const soakMax = Math.max(0, int(stored.soakBase)) + coverage(key);
-    parts[key] = {...partState(max, stored.damage), label: PARTS[key].label, soakMax, soak: Math.max(0, soakMax - Math.max(0, int(stored.soakLost))), armorMods: modsOn(key)};
+    parts[key] = {...partState(max, stored.damage), label: PARTS[key].label, barrier: Math.max(0, int(stored.barrier)), soakMax, soak: Math.max(0, soakMax - Math.max(0, int(stored.soakLost))), armorMods: modsOn(key)};
   }
   const disabledLegs = ["rleg", "lleg"].filter(key => parts[key].disabled).length;
   const moraleMax = moraleMaximum(system, gearMorale);
   const itemKg = itemWeight(items), carriedKg = Math.round((itemKg + Math.max(0, Number(system.carriedKg) || 0)) * 100) / 100;
   const sidhi = Math.max(0, int(system.sidhi));
-  return {parts, assets, flameMax: flameMaximum21(sidhi), meridians: meridians21(sidhi), scorch: Math.max(0, int(system.scorch)), speed: speed(system), moraleMax, morale: Math.max(0, Math.min(moraleMax, int(system.morale?.value))),
+  return {parts, assets, flameMax: flameMaximum21(sidhi), meridians: openMeridians22(system).length, tempFlame: Math.max(0, int(system.tempFlame)), scorch: Math.max(0, int(system.scorch)), speed: speed(system), moraleMax, morale: Math.max(0, Math.min(moraleMax, int(system.morale?.value))),
     shattered: int(system.morale?.value) <= 0, carryLimit: carryLimit(system),
     itemKg, carriedKg, movement: movement(system, {disabledLegs, carriedKg}),
     ticks: ticks21(system, {encumbrance: encumbrance21(carriedKg, carryLimit(system)),
@@ -747,19 +774,78 @@ export function derive21(system, items = []) {
 
 export {stars as clampStars};
 
-/** 2.1 rulebook p.90: "A Cultivator has [3 + Sidhi Level] max Flames." (Was 2 + Sidhi, Red Kalpa Manuscript p.52, until 0.2.42.) */
-export const flameMaximum21 = sidhi => 3 + Math.max(0, int(sidhi));
+/** Rules 2.2 pp.54, 199: "A Cultivator has [1 + Sidhi Stage] max Flames." (2.1 rulebook p.90: 3 + Sidhi; Red Kalpa Manuscript: 2 + Sidhi.) */
+export const flameMaximum21 = sidhi => 1 + Math.max(0, int(sidhi));
 
 /** Alpha p.52 Scorch: burning or installing past 0 Flame goes negative. Free Flame is used first; the rest becomes Scorch.
  * Returns the new totals and how much Scorch this spend added. */
-export function spendFlame21(ardor = {}, scorch = 0, {burn = 0, install = 0} = {}) {
+export function spendFlame21(ardor = {}, scorch = 0, {burn = 0, install = 0, temp = 0} = {}) {
   const max = Math.max(0, int(ardor.max)), burnt = Math.max(0, int(ardor.burnt)), installed = Math.max(0, int(ardor.installed));
-  let free = Math.max(0, max - burnt - installed);
-  const b = Math.max(0, int(burn)), i = Math.max(0, int(install));
+  let free = Math.max(0, max - burnt - installed), b = Math.max(0, int(burn)), i = Math.max(0, int(install));
+  // Rules 2.2 p.199: Temp Flame is spent first, for Burns or Installs. It is not the Cultivator's own Flame.
+  let t = Math.max(0, int(temp));
+  const tempBurn = Math.min(b, t); t -= tempBurn; b -= tempBurn;
+  const tempInstall = Math.min(i, t); t -= tempInstall; i -= tempInstall;
   const burnFree = Math.min(b, free); free -= burnFree;
   const installFree = Math.min(i, free);
   const added = (b - burnFree) + (i - installFree);
-  return {burnt: burnt + burnFree, installed: installed + installFree, scorch: Math.max(0, int(scorch)) + added, added, available: max - burnt - installed};
+  return {burnt: burnt + burnFree, installed: installed + installFree, scorch: Math.max(0, int(scorch)) + added, added, available: max - burnt - installed,
+    temp: t, tempBurn, tempInstall, own: burnFree + installFree + added};
+}
+
+/** Rules 2.2 p.199: at most 3 Temp Flame is held; anything gained past that is Scorch instead. */
+export const TEMP_FLAME_MAX_22 = 3;
+export function gainTempFlame22(current, gain) {
+  const total = Math.max(0, int(current)) + Math.max(0, int(gain)), temp = Math.min(TEMP_FLAME_MAX_22, total);
+  return {temp, scorch: total - temp};
+}
+
+/** Rules 2.2 p.202: twelve Meridians, the slots Yantras go into. Sidhi 0 Cultivators have four open; the rest are opened
+ *  by Soul Surgery for 10 XP each (p.198). A Yantra names the Meridian it slots into; Gear takes none (p.115). */
+export const MERIDIANS_22 = Object.freeze({
+  crown: {label: "Crown", open: true, text: "Sight, willpower, psychic projection, psyche, logic, intelligence"},
+  heart: {label: "Heart", open: true, text: "Attachments, emotions, empathy, morale"},
+  spine: {label: "Spine", open: true, text: "Movement, magick, extra limbs / wings, armors"},
+  liver: {label: "Liver", open: true, text: "Body, Sidhi, metabolism, body refinement"},
+  throat: {label: "Throat", open: false, text: "Speech, talking, expression, deception, savvy, mantra, rhetoric"},
+  solar: {label: "Solar Plexus", open: false, text: "Power, strength, damage, wrath, anger, explosive force"},
+  arm: {label: "Arm", open: false, text: "Weapons, close combat, striking, armor, defense and attack"},
+  hand: {label: "Hand", open: false, text: "Precision, mudras, manipulation, coordination, speed, finesse"},
+  navel: {label: "Navel", open: false, text: "Core, throwing, stance, gravity, stillness"},
+  root: {label: "Root", open: false, text: "Libido, antinomy, visceral stamina, hidden reserves"},
+  leg: {label: "Leg", open: false, text: "Movement, kicks, propulsion"},
+  feet: {label: "Feet", open: false, text: "Lightness, grounding, hovering, stealth"}
+});
+export const MERIDIAN_KEYS_22 = Object.freeze(Object.keys(MERIDIANS_22));
+export const CLOSED_MERIDIAN_KEYS_22 = Object.freeze(MERIDIAN_KEYS_22.filter(key => !MERIDIANS_22[key].open));
+export const OPEN_MERIDIAN_XP_22 = 10;
+/** The Meridians a character has open: the four everyone starts with plus the ones opened since. */
+export const openMeridians22 = system => MERIDIAN_KEYS_22.filter(key => MERIDIANS_22[key].open || !!system?.meridians22?.[key]);
+/** Rules 2.2 p.115 Timing Key. */
+export const TIMINGS_22 = Object.freeze({
+  act: {label: "Act", text: "Declared on your READY Tick (or from Hold / Flash); adds Recovery afterward."},
+  cast: {label: "Cast X", text: "Magick declared on READY; resolves on the current Tick + X, then adds Recovery. Rituals list Incenses or Hours."},
+  install: {label: "Install (Act)", text: "Activated on READY (adds Recovery); persists while the Flame stays Installed, or until Stunned or removed."},
+  on: {label: "On Kill The Buddha / On Hit / On Check", text: "Declared when rolling or landing the listed trigger; no extra Recovery."},
+  reflex: {label: "Reflex", text: "Fires at once on any Tick when its trigger occurs; no extra Recovery unless stated."},
+  project: {label: "Project / Downtime", text: "Performed out of Structured Situations."},
+  passive: {label: "Passive (Gear)", text: "Always active while worn or wielded; takes no Meridian."}
+});
+/**
+ * Lays Yantras out over the Meridians. `yantras` is [{id, name, meridian}]; a Yantra with no Meridian chosen (every 2.1 entry,
+ * until its Job is re-imported) is "unslotted" and still needs an open Meridian of its own.
+ */
+export function meridianLayout22(system, yantras = []) {
+  const open = new Set(openMeridians22(system)), slots = Object.fromEntries(MERIDIAN_KEYS_22.map(key => [key, []])), unslotted = [], problems = [];
+  for (const yantra of yantras) (slots[yantra.meridian] ?? unslotted).push(yantra);
+  for (const key of MERIDIAN_KEYS_22) {
+    if (slots[key].length && !open.has(key)) problems.push(`${slots[key].map(entry => entry.name).join(", ")}: the ${MERIDIANS_22[key].label} Meridian is closed.`);
+    if (slots[key].length > 1) problems.push(`${MERIDIANS_22[key].label} holds ${slots[key].length} Yantras (${slots[key].map(entry => entry.name).join(", ")}); a Meridian takes one.`);
+  }
+  const free = [...open].filter(key => !slots[key].length).length;
+  if (unslotted.length > free) problems.push(`${unslotted.length} Yantra${unslotted.length === 1 ? " has" : "s have"} no Meridian chosen and only ${free} open Meridian${free === 1 ? " is" : "s are"} empty.`);
+  return {open: [...open], slots, unslotted, free, problems,
+    rows: MERIDIAN_KEYS_22.map(key => ({key, ...MERIDIANS_22[key], isOpen: open.has(key), starting: MERIDIANS_22[key].open, yantras: slots[key]}))};
 }
 
 /** Recovering burnt Flame (1 per week, consumables, Samadhi) or releasing installed Flame clears Scorch first (Alpha p.52). */
@@ -795,7 +881,8 @@ export function selfFlame21(amount) {
   return "Divine Mien: an otherworldly change of appearance for 30 minutes.";
 }
 /** RK p.52: 2 open Meridians at Sidhi 0, +1 per Sidhi Stage; each Magick or Technick fills one. */
-export const meridians21 = sidhi => 2 + Math.max(0, int(sidhi));
+/** Rules 2.2 p.202: four Meridians are open at Sidhi 0 and a Stage no longer opens one (2.1: 2 + Sidhi). The argument is ignored. */
+export const meridians21 = sidhi => MERIDIAN_KEYS_22.filter(key => MERIDIANS_22[key].open).length;
 
 // pp.100–101 (RK p.52): a Sidhi Realm limits how many Esoteric Techniques (Magicks and Technicks) can be Cultivated.
 export const SIDHI_REALMS = Object.freeze({desire: {label: "Desire Realm", limit: 8}, form: {label: "Form Realm", limit: 16}, formless: {label: "Formless Realm", limit: 32}});

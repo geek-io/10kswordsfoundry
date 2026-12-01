@@ -1,14 +1,15 @@
-// Rules 2.1 Cultivator Discovery tool (2.1 rulebook p.42): the starting Sidhi and the eight Sutras in one window, opened from the Actors tab.
+// Cultivator Discovery tool (Rules 2.2 p.56): the starting Sidhi and the Sutras in one window, opened from the Actors tab.
 // Nothing is written to the world while a draft is being worked on. "Save to chat" puts the draft on a whispered chat
 // card; the player who saved it and any GM can reopen it from there, and a GM turns the finished draft into an Actor.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21} from "./rules21.mjs?v=0.2.50";
-import {CLASSES_21, CLASS_KEYS_21, STEPS_21, SUTRA_KEYS_21, SECT_START_STARS_21, START_LICENSES_21, stars21, rollLabel21, classFromRoll21, subtypeFromRoll21, startingMacca21,
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21} from "./rules21.mjs?v=0.3.8";
+import {CLASSES_21, CLASS_KEYS_21, STEPS_21, SUTRA_KEYS_21, stars21, rollLabel21, classFromRoll21, subtypeFromRoll21, startingMacca21,
   nameSyllable21, nameFromSyllables21, emptyDraft21, normalizeDraft21, corePool21, cultivationPool21, assetBudget21, supplyBudget21, discoveryCheck21, actorSystem21,
   discoveryCard21, canOpenDiscovery21, carryCheck21, coreChoices21, cultivationChoices21, AJNA_FORMS_21, SIDHI_COLORS_21, shuffle21, randomCores21, randomCultivations21,
   FIRST_STEP_21, SIDHI_STAGES_21, MAX_START_XP_21, xpBudget21, finalCores21, finalSkills21, sectStars21, nextStarCost21, sectStarsFor21, freeLicenses21, MAX_EXTRA_SECTS_21,
-  spendXpRandom21, bookPage21} from "./discovery-rules21.mjs?v=0.2.50";
-import {usesRules21} from "./rules-version.mjs?v=0.2.50";
-import {escapeHTML} from "./resolution.mjs?v=0.2.50";
+  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.8";
+import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.8";
+import {usesRules21} from "./rules-version.mjs?v=0.3.8";
+import {escapeHTML} from "./resolution.mjs?v=0.3.8";
 
 const SYSTEM = "10kswordsfoundry";
 const FLAG = "discovery21";
@@ -17,16 +18,16 @@ const SHOP_LIMIT = 80;
 // Weapon catalogs carry one "(profile)" entry per weapon type: a template for the item creator, not something on sale.
 const isProfileTemplate = name => /\(profile\)\s*$/i.test(String(name ?? ""));
 const starCount = value => (String(value ?? "").match(/✦/g) ?? []).length;
-// The steps with their own dice, and whether XP buys anything there (p.100). Assets past the Class's Stars are left to the player:
+// The steps with their own dice, and whether XP buys anything there (p.198). Assets past the Class's Stars are left to the player:
 // a new one must make sense in the fiction.
 const ROLL_STEPS_21 = Object.freeze({class: {label: "Class"}, cores: {label: "Cores", xp: true}, cultivations: {label: "Cultivations", xp: true}, assets: {label: "Assets"},
-  supply: {label: "Macca and Supply"}, identity: {label: "Name, Culture and Alignment"}, sect: {label: "Sect and Licenses", xp: true}, sidhi: {label: "Sidhi color and Ajna"}});
+  supply: {label: "Macca and Supply"}, identity: {label: "Name, Culture and Alignment"}, sect: {label: "Job and Licenses", xp: true}, sidhi: {label: "Sidhi color and Ajna"}});
 const int = value => Math.trunc(Number(value) || 0);
 const macca = value => int(value).toLocaleString("en-US");
 const option = (value, label, selected) => ({value, label, selected: String(value) === String(selected)});
 
 let catalogPromise = null;
-/** Everything the tool offers, read once from the 2.1 compendia: options, Assets, Sects, Licenses and the market. */
+/** Everything the tool offers, read once from the compendia: options, Assets, Jobs, Licenses and the market. */
 export function discoveryCatalog21() {
   catalogPromise ??= (async () => {
     const index = async (name, fields) => { const pack = game.packs.get(`${SYSTEM}.${name}`); return pack ? [...await pack.getIndex({fields})] : []; };
@@ -40,20 +41,17 @@ export function discoveryCatalog21() {
     const assetIndex = await index("assets-21", ["system.key", "system.description"]);
     const assets = Object.fromEntries(assetIndex.map(entry => [entry.system?.key, entry.uuid]));
     const assetText = Object.fromEntries(assetIndex.map(entry => [entry.system?.key, html(entry)]));
-    const sects = (await index("barang-21", ["system.sect", "system.cultivation"])).map(entry => ({sect: entry.system?.sect ?? "", cultivation: entry.system?.cultivation ?? "", barang: entry.name, uuid: entry.uuid})).filter(row => row.sect).toSorted((a, b) => a.sect.localeCompare(b.sect));
-    const licenses = (await index("sects-21", ["system.sect", "system.description", `flags.${SYSTEM}.sect21`])).map(entry => ({uuid: entry.uuid, name: entry.name, type: entry.type, description: html(entry), sect: entry.system?.sect ?? "", cultivation: flag(entry).sect21?.cultivation ?? "", stars: int(flag(entry).sect21?.stars), grants: []}));
-    // Sect Gear is learned as a License too ("License: Red Gun ✦✦✦✦ — Gain the San Tou Liu Bi"). Its Sect is the one whose Barang
-    // carries that Cultivation. Gear printed inside a Technick of the same name (Chakra Rod, Adamantine Noose) comes with that Technick.
-    const sectOf = Object.fromEntries(sects.map(row => [row.cultivation, row.sect]));
-    const bare = (name, sect) => { const low = name.toLowerCase(), prefix = `${sect.toLowerCase()} `; return (low.startsWith(prefix) ? low.slice(prefix.length) : low).trim(); };
-    for (const entry of await index("sect-gear-21", ["system.description", `flags.${SYSTEM}.sect21`])) {
-      const info = flag(entry).sect21 ?? {}, sect = sectOf[info.cultivation] ?? "";
-      if (!sect) continue;
-      const technick = licenses.find(row => row.sect === sect && row.name.toLowerCase() === bare(entry.name, sect));
-      if (technick) { technick.grants.push({uuid: entry.uuid, name: entry.name}); continue; }
-      licenses.push({uuid: entry.uuid, name: entry.name, type: entry.type, gear: true, description: html(entry), sect, cultivation: info.cultivation, stars: starCount(info.license), grants: []});
-    }
-    licenses.sort((a, b) => a.stars - b.stars || byName(a, b));
+    // Advanced Jobs are the Barang with a License Board (2.2 pp.116-195); Basic Job Barang (pp.110-114) are offered through BASIC_JOBS_22.
+    const sects = (await index("barang-21", ["system.sect", "system.cultivation", `flags.${SYSTEM}.barang21`])).filter(entry => !entry.flags?.[SYSTEM]?.barang21?.basic22 && JOB_BOARDS_22[entry.system?.sect])
+      .map(entry => ({sect: entry.system.sect, cultivation: JOB_BOARDS_22[entry.system.sect].cultivation, barang: entry.name, uuid: entry.uuid})).toSorted((a, b) => a.sect.localeCompare(b.sect));
+    // A License is one tile of its Job's Board: a Yantra (Technick or Magick), or Gear, which needs no Meridian.
+    const text = {};
+    for (const name of ["sects-21", "sect-gear-21"]) for (const entry of await index(name, ["system.description"])) text[entry.uuid] = html(entry);
+    const uuidOf = (pack, id) => `Compendium.${SYSTEM}.${pack}.Item.${id}`;
+    const licenses = Object.entries(JOB_BOARDS_22).flatMap(([job, board]) => board.tiles.map(tile => { const uuid = uuidOf(tile.pack, tile.id);
+      return {uuid, name: tile.name, kind: tile.kind, gear: tile.kind === "Gear", description: text[uuid] ?? "", sect: job, cultivation: board.cultivation, stars: int(tile.stars), pos: tile.pos, start: !!tile.start, price: int(tile.price)}; }));
+    const basics = Object.entries(BASIC_JOBS_22).map(([job, row]) => ({job, ...row, barangUuid: uuidOf("barang-21", row.barangId), yantraUuid: uuidOf("sects-21", row.yantraId), yantraText: text[uuidOf("sects-21", row.yantraId)] ?? ""}))
+      .toSorted((a, b) => a.code.localeCompare(b.code));
     const shop = [];
     // Only what the 2.1 rulebook prints is for sale at creation, with its page. Catalog entries kept from the Red Kalpa one-shot or the
     // playtest Sects stay in the compendiums for the GM but are not offered here.
@@ -68,7 +66,7 @@ export function discoveryCatalog21() {
         covers: PART_KEYS.filter(key => coverage[key] > 0).map(key => `${PARTS[key].label} ${coverage[key]}`).join(", "), packLabel: game.packs.get(`${SYSTEM}.${name}`)?.metadata?.label ?? name});
     }
     shop.sort((a, b) => a.price - b.price || byName(a, b));
-    return {cultures, alignments, classes, assets, assetText, sects, licenses, shop};
+    return {cultures, alignments, classes, assets, assetText, sects, licenses, basics, shop};
   })().catch(error => { catalogPromise = null; throw error; });
   return catalogPromise;
 }
@@ -87,12 +85,12 @@ function draftFromFlags(flags) {
 
 const HandlebarsApp = foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2);
 export class Discovery21 extends HandlebarsApp {
-  static DEFAULT_OPTIONS = {classes: ["swords", "discovery21"], window: {title: "Cultivator Discovery · Rules 2.1", resizable: true}, position: {width: 900, height: 760},
+  static DEFAULT_OPTIONS = {classes: ["swords", "discovery21"], window: {title: "Cultivator Discovery · Rules 2.2", resizable: true}, position: {width: 900, height: 760},
     actions: {goto: Discovery21.goto, rollClass: Discovery21.rollClass, rollSubtype: Discovery21.rollSubtype, clearCores: Discovery21.clearCores, clearCultivations: Discovery21.clearCultivations,
       addAsset: Discovery21.addAsset, rollAsset: Discovery21.rollAsset, removeAsset: Discovery21.removeAsset, rollMacca: Discovery21.rollMacca, addSupply: Discovery21.addSupply,
       removeSupply: Discovery21.removeSupply, randomSupply: Discovery21.randomSupply, inspect: Discovery21.inspect, rollSyllable: Discovery21.rollSyllable, rollCulture: Discovery21.rollCulture,
       rollAlignment: Discovery21.rollAlignment, addAttachment: Discovery21.addAttachment, removeAttachment: Discovery21.removeAttachment, toggleLicense: Discovery21.toggleLicense,
-      addSect: Discovery21.addSect, removeSect: Discovery21.removeSect, rollStep: Discovery21.rollStep,
+      addSect: Discovery21.addSect, rollBasicJob: Discovery21.rollBasicJob, removeSect: Discovery21.removeSect, rollStep: Discovery21.rollStep,
       rollEverything: Discovery21.rollEverything, save: Discovery21.save, createActor: Discovery21.createActor, openActor: Discovery21.openActor}};
   static PARTS = {main: {template: `systems/${SYSTEM}/templates/discovery-21.hbs`, scrollable: [".discovery21-main"]}};
 
@@ -125,12 +123,12 @@ export class Discovery21 extends HandlebarsApp {
       return {key, label, active: key === step, badge: count ? String(count) : "✓", state: count ? "todo" : "done"};
     });
     const context = {steps, is: {[step]: true}, locked: this.locked, isGM: game.user.isGM, dirty: this.dirty, saved: !!this.messageId, created: this.status === "created",
-      issues: check.issues[step] ?? [], notes: check.notes[step] ?? [], className: info.label, classPage: info.page, ownerName: this.ownerName, draft};
+      issues: check.issues[step] ?? [], notes: check.notes[step] ?? [], className: info.label, classPage: info.page, classGrants: info.grants.map(row => `${ASSETS_21[row.key].label} ${stars21(row.stars)}`).join(" and "), ownerName: this.ownerName, draft};
     const xp = xpBudget21(draft);
     context.xp = {...xp, any: xp.start > 0, over: xp.left < 0};
     // Every step but the first and the last has its own dice; the ones where XP buys something also offer a roll that spends it.
     context.roll = ROLL_STEPS_21[step] ? {step, label: ROLL_STEPS_21[step].label, xp: xp.start > 0 && !!ROLL_STEPS_21[step].xp} : null;
-    // XP Stars on top of a rating: 0 … up to 5 Stars total, each option showing what that many Stars cost (p.100).
+    // XP Stars on top of a rating: 0 … up to 5 Stars total, each option showing what that many Stars cost (p.198).
     const xpOptions = (base, extra, per) => Array.from({length: Math.max(0, 5 - int(base)) + 1}, (_, n) => {
       let cost = 0; for (let rating = int(base) + 1; rating <= int(base) + n; rating++) cost += per * rating;
       return option(n, n ? `+${n} (${cost} XP)` : "+0", Math.min(int(extra), Math.max(0, 5 - int(base))));
@@ -144,7 +142,7 @@ export class Discovery21 extends HandlebarsApp {
     }
     if (step === "class") {
       context.classes = CLASS_KEYS_21.map(key => { const row = CLASSES_21[key]; return {key, label: row.label, roll: rollLabel21(row.roll), selected: key === draft.classKey, cores: row.cores.map(stars21).join(", "),
-        cultivations: Object.entries(row.cultivations).toSorted((a, b) => b[0] - a[0]).map(([rating, count]) => `${stars21(rating)} × ${count}`).join(", "), assets: stars21(row.assets), macca: `${macca(row.maccaPerD6)} × d6`, supply: row.supply, page: row.page}; });
+        cultivations: Object.entries(row.cultivations).toSorted((a, b) => b[0] - a[0]).map(([rating, count]) => `${stars21(rating)} × ${count}`).join(", "), assets: [...row.grants.map(grant => `${ASSETS_21[grant.key].label} ${stars21(grant.stars)}`), `${stars21(row.assets)} to buy`].join(", "), macca: `${macca(row.maccaPerD6)} × d6`, supply: row.supply, page: row.page}; });
       context.subtypes = info.subtypes.length ? {label: info.subtypeLabel, options: [option("", "—", draft.subtype), ...info.subtypes.map(entry => option(entry.label, `${rollLabel21(entry.roll)} · ${entry.label}`, draft.subtype))]} : null;
     }
     if (step === "cores") {
@@ -199,25 +197,28 @@ export class Discovery21 extends HandlebarsApp {
       context.attachmentRows = draft.attachments.map((row, index) => ({index, text: row.text, options: Object.entries(ATTACHMENT_STRENGTHS).map(([value, label]) => option(value, `${label} (${value})`, row.strength))}));
     }
     if (step === "sect") {
-      context.sectChoices = [option("", "—", draft.sect), ...catalog.sects.map(row => option(row.sect, `${row.sect} — ${row.cultivation}`, draft.sect))];
-      const chosen = new Set(draft.licenses.map(row => row.uuid)), free = freeLicenses21(draft), open = draft.licenses.length < xp.meridians;
-      // One License table per Sect held: the Sutra 7 Sect first, then any bought with XP. Gear is learned as a License as well.
-      const block = (sect, stars, extra) => {
-        const mine = catalog.licenses.filter(row => row.sect === sect);
-        return {later: mine.filter(row => row.stars > stars).length, rows: mine.filter(row => row.stars <= stars).map(row => {
-          const isChosen = chosen.has(row.uuid), freePick = !extra && free < START_LICENSES_21;
-          return {...row, starText: stars21(row.stars), typeLabel: row.gear ? "Gear" : row.type === "magick" ? "Magick" : "Technick", grantText: (row.grants ?? []).map(entry => entry.name).join(", "),
-            chosen: isChosen, full: !isChosen && !freePick && (xp.left < 10 || !open), costsXp: !isChosen && !freePick};
-        })};
-      };
-      const have = draft.licenses.filter(row => row.sect === draft.sect).length;
-      context.sect = draft.sect ? {name: draft.sect, cultivation: draft.cultivation, barang: draft.barang, stars: stars21(sectStars21(draft)), want: START_LICENSES_21, have: Math.min(have, START_LICENSES_21), meridians: xp.meridians,
-        xpOptions: xpOptions(SECT_START_STARS_21, draft.xpSect, 3), extra: Math.max(0, draft.licenses.length - free), total: draft.licenses.length, ...block(draft.sect, sectStars21(draft), false)} : null;
-      const starOptions = stars => Array.from({length: 6}, (_, n) => { let cost = 0; for (let rating = 1; rating <= n; rating++) cost += 3 * rating; return option(n, n ? `${stars21(n)} (${cost} XP)` : "— (0 XP)", stars); });
-      context.extraSects = draft.extraSects.map((row, index) => ({...row, index, starText: stars21(row.stars) || "no Stars", starOptions: starOptions(row.stars), ...block(row.sect, row.stars, true)}));
-      const held = new Set([draft.sect, ...draft.extraSects.map(row => row.sect)]);
+      const advanced = advancedStart22(draft), base = sectBase21(draft), want = startLicenses21(draft), free = freeLicenses21(draft), room = yantraCount22(draft) < xp.meridians;
+      const basic = catalog.basics.find(row => row.job === draft.basicJob);
+      context.job = {basicStart: basicStart22(draft), advanced, sutra9: draft.sutra9, classLabel: info.label,
+        basicChoices: [option("", "—", draft.basicJob), ...catalog.basics.map(row => option(row.job, `[${row.code[0]}][${row.code[1]}] ${row.job} — ${row.status}`, draft.basicJob))],
+        basic: basic ? {...basic, wageText: jobInfo22(basic.job).wageText} : null};
+      context.sectChoices = [option("", "—", draft.sect), ...catalog.sects.map(row => { const pay = jobInfo22(row.sect); return option(row.sect, `${row.sect} — ${row.cultivation}${pay.status ? ` · ${pay.status}` : ""}`, draft.sect); })];
+      const chosen = new Set(draft.licenses.map(row => row.uuid));
+      // One License Board per Advanced Job held: the starting Job first, then any bought with XP. Tiles are listed in Board order.
+      const block = (sect, stars, extra) => { const next = new Set(openTiles22(draft, sect)), own = draft.licenses.filter(row => row.sect === sect).length;
+        return {rows: catalog.licenses.filter(row => row.sect === sect).toSorted((a, b) => a.pos.localeCompare(b.pos)).map(row => {
+          const isChosen = chosen.has(row.uuid), freePick = !extra && own < want, open = next.has(row.pos);
+          return {...row, starText: stars21(row.stars), priceText: `${macca(row.price)}♄`, typeLabel: row.kind, chosen: isChosen, locked: !isChosen && !open, weak: row.stars > stars,
+            full: !isChosen && (!open || (!freePick && xp.left < 10) || (!row.gear && !room)), costsXp: !isChosen && open && !freePick};
+        })}; };
+      const have = draft.licenses.filter(row => row.sect === draft.sect).length, pay = advanced && draft.sect ? jobInfo22(draft.sect) : null;
+      context.sect = advanced && draft.sect ? {name: draft.sect, cultivation: draft.cultivation, barang: draft.barang, stars: stars21(sectStars21(draft)), want, have: Math.min(have, want), meridians: xp.meridians, yantras: yantraCount22(draft),
+        status: pay?.status ?? "", wageText: pay?.wageText ?? "", xpOptions: xpOptions(base, draft.xpSect, 3), extra: Math.max(0, draft.licenses.length - free), ...block(draft.sect, sectStars21(draft), false)} : null;
+      const starOptions = stars => Array.from({length: 5}, (_, n) => { let cost = 0; for (let rating = 2; rating <= n + 1; rating++) cost += 3 * rating; return option(n + 1, `${stars21(n + 1)} (${cost} XP)`, stars); });
+      context.extraSects = draft.extraSects.map((row, index) => ({...row, index, starText: stars21(row.stars), starOptions: starOptions(row.stars), ...block(row.sect, row.stars, true)}));
+      const held = new Set([advanced ? draft.sect : "", ...draft.extraSects.map(row => row.sect)]);
       const others = catalog.sects.filter(row => !held.has(row.sect)).map(row => option(row.sect, `${row.sect} — ${row.cultivation}`, ""));
-      context.addSect = draft.sect && xp.start > 0 && draft.extraSects.length < MAX_EXTRA_SECTS_21 && others.length ? {choices: others} : null;
+      context.addSect = xp.start > 0 && draft.extraSects.length < MAX_EXTRA_SECTS_21 && others.length ? {choices: others} : null;
     }
     if (step === "review") {
       const supply = supplyBudget21(draft), cores = finalCores21(draft), skills = finalSkills21(draft);
@@ -226,12 +227,14 @@ export class Discovery21 extends HandlebarsApp {
         complete: check.complete, todo: `${check.count} thing${check.count === 1 ? "" : "s"} still to do.`,
         cores: CORE_KEYS.map(key => `${CORES[key].abbr} ${stars21(cores[key]) || "—"}`).join(" · "),
         cultivations: Object.keys(skills).toSorted((a, b) => skills[b] - skills[a]).map(key => `${CULTIVATIONS_21[key].label} ${stars21(skills[key])}`).join(", "),
-        sectStars: stars21(sectStars21(draft)), start: `Sidhi ${xp.sidhi} (${xp.stage.name})${xp.start ? ` · ${xp.start} XP agreed, ${xp.spent} spent, ${Math.max(0, xp.left)} left` : ""}`,
+        sectStars: stars21(sectStars21(draft)), advanced: advancedStart22(draft) && !!draft.sect, sutra9: draft.sutra9,
+        basicJob: (() => { const job = basicStart22(draft) ? BASIC_JOBS_22[draft.basicJob] : null; return job ? `${draft.basicJob} (${job.status}) · ${jobInfo22(draft.basicJob).wageText} · OJT ${job.ojt} · Barang: ${job.barang} · Yantra: ${job.yantra}` : ""; })(),
+        grants: info.grants.map(row => `${ASSETS_21[row.key].label} ${stars21(row.stars)}`).join(", "), start: `Sidhi ${xp.sidhi} (${xp.stage.name})${xp.start ? ` · ${xp.start} XP agreed, ${xp.spent} spent, ${Math.max(0, xp.left)} left` : ""}`,
         assets: draft.assets.map(row => `${ASSETS_21[row.key].label} ${stars21(row.stars)}${row.detail ? ` (${row.detail})` : ""}`).join(", "),
         supply: draft.supply.map(row => `${row.qty > 1 ? `${row.qty} × ` : ""}${row.name}${row.free ? " (free)" : ""}`).join(", "),
         macca: draft.maccaD6 ? `${macca(supply.total)} starting, ${macca(supply.spent)} spent, ${macca(Math.max(0, supply.left))} carried` : "",
         attachments: draft.attachments.filter(row => row.text.trim()).map(row => ({text: row.text, strength: ATTACHMENT_STRENGTHS[row.strength]})),
-        extraSects: draft.extraSects.map(row => `${row.sect} · ${row.cultivation} ${stars21(row.stars) || "(no Stars)"} · Barang: ${row.barang} (carried, not ingested)`).join("; "),
+        extraSects: draft.extraSects.map(row => `${row.sect} · ${row.cultivation} ${stars21(row.stars)} · Barang: ${row.barang} (carried, not ingested)`).join("; "),
         licenses: draft.licenses.map(row => `${row.name} ${stars21(row.stars)}`).join(", "), subtype: draft.subtype, log: draft.log, gmNote: this.gmNote, hasActor: !!this.actorUuid};
     }
     return context;
@@ -268,12 +271,21 @@ export class Discovery21 extends HandlebarsApp {
     note?.addEventListener("input", () => { this.gmNote = note.value; this.touch(); }, {signal});
   }
 
-  /** Writes one field of the draft; Class and Sect changes also clear what depended on the old choice. */
+  /** Drops what a Class or Sutra 9 change took away: the Advanced Job of a start that has none, an XP raise past the new cap. */
+  tidyJob() {
+    const draft = this.draft;
+    if (!advancedStart22(draft)) Object.assign(draft, {sect: "", cultivation: "", barang: "", xpSect: 0, licenses: draft.licenses.filter(license => draft.extraSects.some(extra => extra.sect === license.sect))});
+    draft.xpSect = Math.max(0, Math.min(5 - sectBase21(draft), int(draft.xpSect)));
+  }
+
+  /** Writes one field of the draft; Class and Job changes also clear what depended on the old choice. */
   setField(path, value) {
-    if (path === "classKey") { if (!CLASSES_21[value] || value === this.draft.classKey) return; this.draft.classKey = value; this.draft.subtype = ""; return; }
+    if (path === "classKey") { if (!CLASSES_21[value] || value === this.draft.classKey) return; this.draft.classKey = value; this.draft.subtype = ""; this.tidyJob(); return; }
+    if (path === "sutra9") { this.draft.sutra9 = !!value; this.tidyJob(); return; }
+    if (path === "basicJob") { this.draft.basicJob = BASIC_JOBS_22[value] ? value : ""; return; }
     if (path === "sect") {
       const row = this.catalog?.sects.find(entry => entry.sect === value);
-      // A new first Sect drops its old Licenses; Sects bought with XP keep theirs, unless the new choice is one of them.
+      // A new starting Job drops its old Licenses; Jobs bought with XP keep theirs, unless the new choice is one of them.
       const extraSects = this.draft.extraSects.filter(extra => extra.sect !== row?.sect);
       Object.assign(this.draft, {sect: row?.sect ?? "", cultivation: row?.cultivation ?? "", barang: row?.barang ?? "", extraSects,
         licenses: this.draft.licenses.filter(license => extraSects.some(extra => extra.sect === license.sect))});
@@ -287,7 +299,7 @@ export class Discovery21 extends HandlebarsApp {
     foundry.utils.setProperty(this.draft, path, value);
   }
 
-  /** A visible warning when the Supply first goes over the Carry Limit, or climbs a tier (p.182). Nothing is refused. */
+  /** A visible warning when the Supply first goes over the Carry Limit, or climbs a tier (p.315). Nothing is refused. */
   warnCarry(before = 0) {
     const carry = carryCheck21(this.draft);
     if (carry.tier > before) ui.notifications.warn(`Over Carry. ${carry.text} You can still take it.`, {permanent: false});
@@ -334,7 +346,7 @@ export class Discovery21 extends HandlebarsApp {
     if (key === "class") {
       const classRoll = await dice("3d6");
       draft.classKey = classFromRoll21(classRoll.total);
-      draft.subtype = "";
+      draft.subtype = ""; this.tidyJob();
       if (info().subtypes.length) { const roll = await dice("1d6"); draft.subtype = subtypeFromRoll21(draft.classKey, roll.total); }
       say(`Class 3d6 (${classRoll.results.join(", ")}) = ${classRoll.total}: ${info().label}${draft.subtype ? ` — ${draft.subtype}` : ""}`);
     }
@@ -391,12 +403,22 @@ export class Discovery21 extends HandlebarsApp {
       const alignment = catalog.alignments.find(row => { const [low, high = low] = row.roll.split("-").map(Number); return alignRoll.total >= low && alignRoll.total <= high; }) ?? pick(catalog.alignments);
       if (alignment) { draft.alignment = alignment.name; say(`Alignment 2d6 = ${alignRoll.total}: ${alignment.name}`); }
     }
-    if (key === "sect" && catalog.sects.length) {
-      const sect = pick(catalog.sects);
-      Object.assign(draft, {sect: sect.sect, cultivation: sect.cultivation, barang: sect.barang, xpSect: 0, extraSects: []});
-      draft.licenses = shuffle21(catalog.licenses.filter(row => row.sect === sect.sect && row.stars <= sectStars21(draft)), random).slice(0, START_LICENSES_21)
-        .map(row => ({uuid: row.uuid, name: row.name, stars: row.stars, cultivation: row.cultivation, sect: row.sect}));
-      say(`Sect: ${sect.sect} (${sect.cultivation} ${stars21(sectStars21(draft))}, ${sect.barang}); Licenses: ${draft.licenses.map(row => row.name).join(", ") || "none"}`);
+    if (key === "sect") {
+      Object.assign(draft, {sect: "", cultivation: "", barang: "", xpSect: 0, extraSects: [], licenses: []});
+      if (basicStart22(draft)) {
+        const roll = await dice("2d6"), job = catalog.basics.find(row => row.code === roll.results.join("")) ?? pick(catalog.basics);
+        if (job) { draft.basicJob = job.job; say(`Basic Job d66 [${roll.results[0]}][${roll.results[1]}]: ${job.job} (${job.status}, ${jobInfo22(job.job).wageText}); OJT ${job.ojt}, Yantra ${job.yantra}`); }
+      }
+      if (advancedStart22(draft) && catalog.sects.length) {
+        const sect = pick(catalog.sects);
+        Object.assign(draft, {sect: sect.sect, cultivation: sect.cultivation, barang: sect.barang});
+        // The ★ tile opens the Board; a second free License (Sutra 9) is drawn from the tiles next to it.
+        for (let n = 0; n < startLicenses21(draft); n++) {
+          const next = new Set(openTiles22(draft, sect.sect)), row = pick(catalog.licenses.filter(entry => entry.sect === sect.sect && next.has(entry.pos)));
+          if (row) draft.licenses.push(licenseRow22(row));
+        }
+        say(`Advanced Job: ${sect.sect} (${sect.cultivation} ${stars21(sectStars21(draft))}, ${sect.barang}); Licenses: ${draft.licenses.map(row => row.name).join(", ") || "none"}`);
+      }
       if (xp) spend(["sect", "licenses"]);
     }
     if (key === "sidhi") {
@@ -426,13 +448,13 @@ export class Discovery21 extends HandlebarsApp {
 
   /**
    * Pure chaos: every step at random, in order. "Roll all (spend XP)" then spends the XP left at random across Core, Cultivation
-   * and Sect Stars and extra Licenses; "Roll all (spend no XP)" leaves it all unspent. Attachments, the Sect story and notes are kept.
+   * and Job Stars and extra Licenses; "Roll all (spend no XP)" leaves it all unspent. Attachments, the Job story and notes are kept.
    */
   static async rollEverything(event, target) {
     if (this.locked) return;
     const xp = target?.dataset?.xp === "1";
     const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Pure chaos"},
-      content: `<p>Roll <strong>everything</strong> at random: Class, Cores, Cultivations, Assets, Macca and Supply, Name, Culture, Alignment, Sect, Licenses, Sidhi color and Ajna?</p><p>${xp ? "The XP left is then <strong>spent at random</strong> on Core, Cultivation and Sect Stars and extra Licenses." : "<strong>No XP is spent</strong>; XP purchases made so far are cleared."}</p><p class="hint">This replaces what is in those steps now. The starting Sidhi, Attachments, the Sect story and your notes are kept; nothing is saved until you press Save to chat.</p>`, rejectClose: false});
+      content: `<p>Roll <strong>everything</strong> at random: Class, Cores, Cultivations, Assets, Macca and Supply, Name, Culture, Alignment, Job, Licenses, Sidhi color and Ajna?</p><p>${xp ? "The XP left is then <strong>spent at random</strong> on Core, Cultivation and Sect Stars and extra Licenses." : "<strong>No XP is spent</strong>; XP purchases made so far are cleared."}</p><p class="hint">This replaces what is in those steps now. The starting Sidhi, Attachments, the Sect story and your notes are kept; nothing is saved until you press Save to chat.</p>`, rejectClose: false});
     if (!ok) return;
     const lines = [];
     for (const key of Object.keys(ROLL_STEPS_21)) lines.push(...await this.rollPart(key));
@@ -493,7 +515,7 @@ export class Discovery21 extends HandlebarsApp {
     return this.render();
   }
   static removeSupply(event, target) { this.draft.supply.splice(int(target.dataset.index), 1); this.touch(); return this.render(); }
-  /** "One item, randomly rolled" (p.44) names no table: one Common market entry is drawn, free, for the GM to confirm. */
+  /** "One item, randomly rolled" (p.58) names no table: one Common market entry is drawn, free, for the GM to confirm. */
   static async randomSupply() {
     const pool = this.catalog.shop.filter(row => row.rarity === "common");
     if (!pool.length) return ui.notifications.warn("No Common items were found in the 2.1 market catalogs.");
@@ -534,27 +556,40 @@ export class Discovery21 extends HandlebarsApp {
 
   static toggleLicense(event, target) {
     const uuid = target.dataset.uuid, at = this.draft.licenses.findIndex(row => row.uuid === uuid);
-    if (at >= 0) this.draft.licenses.splice(at, 1);
-    else {
+    if (at >= 0) {
+      // Removing a tile also removes the tiles that only it connected to the ★.
+      const [gone] = this.draft.licenses.splice(at, 1), mine = this.draft.licenses.filter(row => row.sect === gone.sect), stray = new Set(boardOrder22(gone.sect, mine.map(row => row.pos)).stray);
+      this.draft.licenses = this.draft.licenses.filter(row => row.sect !== gone.sect || !stray.has(row.pos));
+    } else {
       const row = this.catalog.licenses.find(entry => entry.uuid === uuid), draft = this.draft;
-      const held = row && (row.sect === draft.sect || draft.extraSects.some(extra => extra.sect === row.sect));
-      if (!held || row.stars > sectStarsFor21(draft, row.sect)) return;
-      // The two Sutra 7 Licenses of the first Sect are free. Every other License costs 10 XP (p.100) and needs an open Meridian.
-      const xp = xpBudget21(draft), free = row.sect === draft.sect && freeLicenses21(draft) < START_LICENSES_21;
-      if (!free && (xp.left < 10 || draft.licenses.length >= xp.meridians)) return ui.notifications.warn(xp.left < 10 ? "Another License costs 10 XP." : `Sidhi ${xp.sidhi} opens ${xp.meridians} Meridians.`);
-      draft.licenses.push({uuid: row.uuid, name: row.name, stars: row.stars, cultivation: row.cultivation, sect: row.sect});
+      const held = row && ((advancedStart22(draft) && row.sect === draft.sect) || draft.extraSects.some(extra => extra.sect === row.sect));
+      if (!held) return;
+      if (!openTiles22(draft, row.sect).includes(row.pos)) return ui.notifications.warn("Licenses follow the Board: the ★ tile first, then a tile orthogonally next to one you hold (2.2 p.115).");
+      // The Licenses Sutra 7 or 9 gives are free. Every other License costs 10 XP (p.198); a Yantra also needs an open Meridian, Gear does not.
+      const xp = xpBudget21(draft), free = row.sect === draft.sect && advancedStart22(draft) && freeLicenses21(draft) < startLicenses21(draft);
+      if (!free && xp.left < 10) return ui.notifications.warn("Another License costs 10 XP.");
+      if (!row.gear && yantraCount22(draft) >= xp.meridians) return ui.notifications.warn(`Only ${xp.meridians} Meridians are open at the start (2.2 p.202).`);
+      draft.licenses.push(licenseRow22(row));
     }
     this.touch();
     return this.render();
   }
 
-  /** Another Sect for XP: its Barang comes along (carried; the sheet keeps one ingested at a time) and its Cultivation starts at ✦. */
+  static async rollBasicJob() {
+    const roll = await dice("2d6", "Basic Job (d66)"), job = this.catalog.basics.find(row => row.code === roll.results.join(""));
+    if (!job) return;
+    this.draft.basicJob = job.job;
+    this.log(`Basic Job d66 = [${roll.results[0]}][${roll.results[1]}]: ${job.job}`); this.touch();
+    return this.render();
+  }
+
+  /** Another Advanced Job for XP: its Barang comes along (carried; the sheet keeps one ingested at a time) and ingesting it gives its Cultivation at ✦ (2.2 p.107). */
   static addSect(event, target) {
     const value = target.closest("[data-sect-add]")?.querySelector("select")?.value, row = this.catalog.sects.find(entry => entry.sect === value), draft = this.draft;
-    if (!row || row.sect === draft.sect || draft.extraSects.some(extra => extra.sect === row.sect) || draft.extraSects.length >= MAX_EXTRA_SECTS_21) return;
-    if (!xpBudget21(draft).start) return ui.notifications.warn("Another Sect is bought with XP; agree on starting XP in step 1 first.");
+    if (!row || (advancedStart22(draft) && row.sect === draft.sect) || draft.extraSects.some(extra => extra.sect === row.sect) || draft.extraSects.length >= MAX_EXTRA_SECTS_21) return;
+    if (!xpBudget21(draft).start) return ui.notifications.warn("Another Advanced Job is bought with XP; agree on starting XP in step 1 first.");
     draft.extraSects.push({sect: row.sect, cultivation: row.cultivation, barang: row.barang, stars: 1});
-    this.log(`Another Sect: ${row.sect} (${row.cultivation} ✦, 3 XP)`); this.touch();
+    this.log(`Another Advanced Job: ${row.sect} (${row.cultivation} ✦)`); this.touch();
     return this.render();
   }
   static removeSect(event, target) {
@@ -608,7 +643,7 @@ export class Discovery21 extends HandlebarsApp {
     const input = await foundry.applications.api.DialogV2.prompt({window: {title: "Create character"},
       content: `<p>Create <strong>${escapeHTML(draft.name || "Unnamed Cultivator")}</strong> in the Actors tab?</p>
         <label>Owner <select name="owner"><option value="">No player owner</option>${players.map(user => `<option value="${user.id}" ${user.id === this.ownerId ? "selected" : ""}>${escapeHTML(user.name)}</option>`).join("")}</select></label>
-        ${problems.length ? `<p><strong>Not complete yet:</strong></p><ul>${problems.map(text => `<li>${escapeHTML(text)}</li>`).join("")}</ul><p class="hint">Creating it now is the GM's call; the character can still be finished on its sheet.</p>` : `<p class="hint">All eight Sutras are performed.</p>`}`,
+        ${problems.length ? `<p><strong>Not complete yet:</strong></p><ul>${problems.map(text => `<li>${escapeHTML(text)}</li>`).join("")}</ul><p class="hint">Creating it now is the GM's call; the character can still be finished on its sheet.</p>` : `<p class="hint">All the Sutras are performed.</p>`}`,
       ok: {label: problems.length ? "Create anyway" : "Create character", callback: (event, button) => ({owner: button.form.elements.owner.value})}, rejectClose: false});
     if (!input) return;
     const actor = await exportDiscovery21(draft, catalog, {ownerId: input.owner});
@@ -637,7 +672,7 @@ export async function verifyDraft21(input, catalog) {
     const row = licenses.get(line.uuid);
     if (!row) { missing.push(line.name); continue; }
     if (row.stars !== line.stars || row.sect !== line.sect) changed.push(`${row.name} is a ${row.sect} License at ${stars21(row.stars)}; the entry was corrected.`);
-    Object.assign(line, {name: row.name, stars: row.stars, sect: row.sect, cultivation: row.cultivation});
+    Object.assign(line, licenseRow22(row));
   }
   const sect = catalog.sects.find(row => row.sect === draft.sect);
   if (draft.sect && sect) Object.assign(draft, {cultivation: sect.cultivation, barang: sect.barang});
@@ -658,15 +693,23 @@ export async function exportDiscovery21(input, catalog, {ownerId = ""} = {}) {
   };
   const items = [];
   const add = async (uuid, change) => { const data = await copy(uuid, change); if (data) items.push(data); };
-  await add(catalog.sects.find(row => row.sect === draft.sect)?.uuid, data => { data.system.ingested = true; });
-  // A Sect bought with XP brings its Barang, carried: the sheet keeps one Barang ingested at a time, and Licenses learned stay (p.236).
-  for (const extra of draft.extraSects) if (extra.sect !== draft.sect) await add(catalog.sects.find(row => row.sect === extra.sect)?.uuid, data => { data.system.ingested = false; });
+  const advanced = advancedStart22(draft) && !!draft.sect, basic = basicStart22(draft) ? catalog.basics.find(row => row.job === draft.basicJob) : null;
+  if (advanced) await add(catalog.sects.find(row => row.sect === draft.sect)?.uuid, data => { data.system.ingested = true; });
+  // Sutra 7: the Basic Job's Barang and Yantra. The sheet keeps one Barang ingested, so beside an Advanced Job it is carried.
+  // actorSystem21 already counted the On-the-Job Training, so the Barang is marked as having given it.
+  if (basic) {
+    await add(basic.barangUuid, data => { data.system.ingested = !advanced; foundry.utils.setProperty(data, `flags.${SYSTEM}.ojt22`, true); });
+    await add(basic.yantraUuid);
+  }
+  // A Job bought with XP brings its Barang, carried: the sheet keeps one Barang ingested at a time, and Licenses learned stay (p.108).
+  for (const extra of draft.extraSects) if (!advanced || extra.sect !== draft.sect) await add(catalog.sects.find(row => row.sect === extra.sect)?.uuid, data => { data.system.ingested = false; });
   await add(catalog.classes[info.label], data => { if (draft.subtype) foundry.utils.setProperty(data, `flags.${SYSTEM}.class21.subtype`, draft.subtype); });
   await add(catalog.cultures.find(row => row.name === draft.culture)?.uuid);
   await add(catalog.alignments.find(row => row.name === draft.alignment)?.uuid);
+  // Capital and Land the Class starts with (pp.60-62), then the Assets bought with its Stars.
+  for (const row of info.grants) await add(catalog.assets[row.key], data => { data.system.stars = row.stars; data.system.detail = `${info.label} (2.2 p.${info.page})`; });
   for (const row of draft.assets) await add(catalog.assets[row.key], data => { data.system.stars = row.stars; data.system.detail = row.detail; });
-  const grants = new Map(catalog.licenses.map(row => [row.uuid, row.grants ?? []]));
-  for (const row of draft.licenses) { await add(row.uuid); for (const gear of grants.get(row.uuid) ?? []) await add(gear.uuid); }
+  for (const row of draft.licenses) await add(row.uuid);
   // Ammunition weighs per stack on the sheet, so each magazine or quiver bought stays its own Item; everything else stacks.
   for (const row of draft.supply) {
     const first = await copy(row.uuid);
@@ -676,7 +719,10 @@ export async function exportDiscovery21(input, catalog, {ownerId = ""} = {}) {
   }
   const ownership = {default: 0};
   if (ownerId && game.users.get(ownerId)) ownership[ownerId] = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
-  const actor = await getDocumentClass("Actor").create({name: draft.name || "Unnamed Cultivator", type: "wanderer", system: actorSystem21(draft), ownership});
+  // The License Boards and the Basic License the sheet reads (flags.licenses22).
+  const licenses22 = [...new Set(draft.licenses.map(row => row.sect))].map(job => ({job, owned: draft.licenses.filter(row => row.sect === job && row.pos).map(row => row.pos)}));
+  if (basic) licenses22.push({job: basic.job, owned: ["Y"]});
+  const actor = await getDocumentClass("Actor").create({name: draft.name || "Unnamed Cultivator", type: "wanderer", system: actorSystem21(draft), ownership, flags: {[SYSTEM]: {licenses22}}});
   if (items.length) await actor.createEmbeddedDocuments("Item", items);
   // A new Cultivator starts with full Morale.
   await actor.update({"system.morale.value": derive21(actor.system, actor.items.contents).moraleMax});

@@ -1,4 +1,4 @@
-import {rating21} from './import21.mjs?v=0.2.50';
+import {rating21} from './import21.mjs?v=0.3.8';
 export function manualItemSource(item){
  const source=structuredClone(item);
  for(const key of ['_id','id','folder','ownership','sort','_stats'])delete source[key];
@@ -6,7 +6,7 @@ export function manualItemSource(item){
  if(source.system){for(const key of ['equipped','active'])if(key in source.system)source.system[key]=false;for(const key of ['paidCarry','paidMeridians','paidArdor'])if(key in source.system)source.system[key]=0;}
  return source;
 }
-export async function browseManualItems(){const {openLibrary}=await import('./browser.mjs?v=0.2.50');openLibrary();}
+export async function browseManualItems(){const {openLibrary}=await import('./browser.mjs?v=0.3.8');openLibrary();}
 export async function dropManualItem(event){
  event.preventDefault();if(this.busy)return;rememberManual(this);this.busy=true;
  try{
@@ -36,7 +36,7 @@ export function manualWorldBeing(draft){
 }
 // Rules 2.1: Cores, printed Part HP and Soak, Flame and Morale; Cultivations are typed as "Beast Shrine 3, Red Gun 2".
 export const MANUAL_STATS_21=[
- ['sidhi','Sidhi Stage',0,0,6],['flame','Flame (0 = 3 + Sidhi)',0,0],['partHp','HP per Part (0 = 7 + Physique + Sidhi)',0,0],
+ ['sidhi','Sidhi Stage',0,0,6],['flame','Flame (0 = 1 + Sidhi)',0,0],['partHp','HP per Part (0 = 5 + Physique + Sidhi)',0,0],
  ['soak','Soak on every Part',0,0],['morale','Morale (0 = 1 + Heart + Stillness)',0,0],['mag','Macca (♄)',0,0],
  ['phy','Physique (PHYS)',1,0],['mot','Motorics (MOT)',1,0],['mnd','Mind (MND)',1,0],
  ['wit','Wits (WIT)',1,0],['voc','Face (FAC)',1,0],['spi','Heart (HRT)',1,0]

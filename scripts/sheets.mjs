@@ -1,39 +1,39 @@
-import {WEAPON_REQUIREMENTS} from './special-abilities.mjs?v=0.2.50';
-import {animationContext,playItemAnimation} from './animations.mjs?v=0.2.50';
-import {useConsumable} from './consumables.mjs?v=0.2.50';
-import {CULTIVATION_DETAILS} from './cultivations.mjs?v=0.2.50';
-import {grantSnapshot} from './job-grants.mjs?v=0.2.50';
-import {defaultItemIcon} from './item-icons.mjs?v=0.2.50';
-import {abilityView,isAbility,isInternalized} from './ability-state.mjs?v=0.2.50';
-import {armorTrack} from './health.mjs?v=0.2.50';
-import {inflictedConditions,resolveOngoing} from './mod-conditions.mjs?v=0.2.50';
-import {useAbility,resourceSymbols,AREA_SHAPES} from "./abilities.mjs?v=0.2.50";
-import {RANKS,licenseIdentity,licenseLabel} from "./licenses.mjs?v=0.2.50";
-import {RARITIES} from "./rarity.mjs?v=0.2.50";
-import {interruptAttack} from "./interrupt.mjs?v=0.2.50";
-import {activatePanel,sheetPanel,openCompendium} from "./sheet-navigation.mjs?v=0.2.50";
-import {resolveDefense,recentAttacks,escapeHTML} from "./resolution.mjs?v=0.2.50";
-import {CONDITIONS,assertAction,restChanges} from "./conditions.mjs?v=0.2.50";
-import { sixesHTML, requireFreeHand, wieldedWeapons, tagBonus, inSamadhi, enterSamadhi } from "./roll-support.mjs?v=0.2.50";
-import { attackCultivation, combatModifiers } from "./combat.mjs?v=0.2.50";
-import { healthSutra } from "./health.mjs?v=0.2.50";
-import { createEffect, editEffect, toggleEffect, removeEffect, effectRows } from "./effects.mjs?v=0.2.50";
-import { editorValue, enriched } from "./rich-text.mjs?v=0.2.50";
-import { slotSummary } from "./slots.mjs?v=0.2.50";
-import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.2.50";
-import { MODIFIER_CHOICES, modifierProfile, AFFINITIES } from "./modifiers.mjs?v=0.2.50";
-import { UPGRADE_CHOICES, weaponDetails, validateWeapon, installMod } from "./weapons.mjs?v=0.2.50";
-import { LICENSE_CHOICES, LICENSE_DENIED, qualifiesForLicense } from "./licenses.mjs?v=0.2.50";
-import { applyJobToActor } from "./jobs.mjs?v=0.2.50";
-import { CULTIVATIONS, checkFormula, summarizeCheck } from "./rules.mjs?v=0.2.50";
+import {WEAPON_REQUIREMENTS} from './special-abilities.mjs?v=0.3.8';
+import {animationContext,playItemAnimation} from './animations.mjs?v=0.3.8';
+import {useConsumable} from './consumables.mjs?v=0.3.8';
+import {CULTIVATION_DETAILS} from './cultivations.mjs?v=0.3.8';
+import {grantSnapshot} from './job-grants.mjs?v=0.3.8';
+import {defaultItemIcon} from './item-icons.mjs?v=0.3.8';
+import {abilityView,isAbility,isInternalized} from './ability-state.mjs?v=0.3.8';
+import {armorTrack} from './health.mjs?v=0.3.8';
+import {inflictedConditions,resolveOngoing} from './mod-conditions.mjs?v=0.3.8';
+import {useAbility,resourceSymbols,AREA_SHAPES} from "./abilities.mjs?v=0.3.8";
+import {RANKS,licenseIdentity,licenseLabel} from "./licenses.mjs?v=0.3.8";
+import {RARITIES} from "./rarity.mjs?v=0.3.8";
+import {interruptAttack} from "./interrupt.mjs?v=0.3.8";
+import {activatePanel,sheetPanel,openCompendium} from "./sheet-navigation.mjs?v=0.3.8";
+import {resolveDefense,recentAttacks,escapeHTML} from "./resolution.mjs?v=0.3.8";
+import {CONDITIONS,assertAction,restChanges} from "./conditions.mjs?v=0.3.8";
+import { sixesHTML, requireFreeHand, wieldedWeapons, tagBonus, inSamadhi, enterSamadhi } from "./roll-support.mjs?v=0.3.8";
+import { attackCultivation, combatModifiers } from "./combat.mjs?v=0.3.8";
+import { healthSutra } from "./health.mjs?v=0.3.8";
+import { createEffect, editEffect, toggleEffect, removeEffect, effectRows } from "./effects.mjs?v=0.3.8";
+import { editorValue, enriched } from "./rich-text.mjs?v=0.3.8";
+import { slotSummary } from "./slots.mjs?v=0.3.8";
+import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.3.8";
+import { MODIFIER_CHOICES, modifierProfile, AFFINITIES } from "./modifiers.mjs?v=0.3.8";
+import { UPGRADE_CHOICES, weaponDetails, validateWeapon, installMod } from "./weapons.mjs?v=0.3.8";
+import { LICENSE_CHOICES, LICENSE_DENIED, qualifiesForLicense } from "./licenses.mjs?v=0.3.8";
+import { applyJobToActor } from "./jobs.mjs?v=0.3.8";
+import { CULTIVATIONS, checkFormula, summarizeCheck } from "./rules.mjs?v=0.3.8";
 
-import { boundedResources, resourceLimits } from "./resources.mjs?v=0.2.50";
+import { boundedResources, resourceLimits } from "./resources.mjs?v=0.3.8";
 
-import { preserveAndLinkWanderer } from "./token-linking.mjs?v=0.2.50";
-import { usesRules21 } from "./rules-version.mjs?v=0.2.50";
-import { class21, option21, OPTION_LABELS_21, applyClass21, recordOption21 } from "./options21.mjs?v=0.2.50";
-import { ACTIONS_21, ACTOR_TEMPLATE_21, prepareActor21, normalizeLists21, assetChoices } from "./sheet21.mjs?v=0.2.50";
-import { CORES, PARTS, PROFILES, GRIPS, WEAPON_MODS_21, ARMOR_MODS_21, AFFINITIES_21, GRADES_21, qualifiesForLicense21 } from "./rules21.mjs?v=0.2.50";
+import { preserveAndLinkWanderer } from "./token-linking.mjs?v=0.3.8";
+import { usesRules21 } from "./rules-version.mjs?v=0.3.8";
+import { class21, option21, OPTION_LABELS_21, applyClass21, recordOption21 } from "./options21.mjs?v=0.3.8";
+import { ACTIONS_21, ACTOR_TEMPLATE_21, prepareActor21, normalizeLists21, assetChoices } from "./sheet21.mjs?v=0.3.8";
+import { CORES, PARTS, PROFILES, GRIPS, WEAPON_MODS_21, ARMOR_MODS_21, AFFINITIES_21, GRADES_21, qualifiesForLicense21 } from "./rules21.mjs?v=0.3.8";
 // 2.0.3 keeps its established License check; 2.1 maps the same prerequisites onto Cores.
 const licenseQualified = (system, license) => usesRules21() ? qualifiesForLicense21(system, license) : qualifiesForLicense(system, license);
 
@@ -156,10 +156,18 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
 
   _itemContextOptions(){return [{label:'Remove',icon:'fa-solid fa-trash',visible:target=>this.isEditable&&!!this.document.items.get(target.dataset.itemId),onClick:(event,target)=>SwordsActorSheet.removeEquipment.call(this,event,target)}];}
 
+  // Rules 2.2 sheet: a button press re-renders the sheet; keep the reader where they were instead of jumping to the top.
+  _swordsScrollers(){return this.element?[this.element.querySelector('.window-content'),...this.element.querySelectorAll('.swords, form')].filter(Boolean):[];}
+  async _preRender(context, options) {
+    await super._preRender?.(context, options);
+    if (usesRules21()) this._swordsScroll=this._swordsScrollers().map(node=>node.scrollTop);
+  }
+
   async _onRender(context, options) {
 
     await super._onRender(context, options);
     activatePanel(this,this._swordsPanel??"overview");
+    if (usesRules21()&&this._swordsScroll){const tops=this._swordsScroll;this._swordsScrollers().forEach((node,index)=>{if(tops[index])node.scrollTop=tops[index];});}
 
     this._resourceInputController?.abort();
 
@@ -779,5 +787,5 @@ export class SwordsItemSheet extends HandlebarsApplicationMixin(foundry.applicat
 
 }
 
-import { queueEquipment, changeEquipment, EQUIPMENT_TYPES, attackBonus, useWeapon, addEquipment } from "./equipment.mjs?v=0.2.50";
+import { queueEquipment, changeEquipment, EQUIPMENT_TYPES, attackBonus, useWeapon, addEquipment } from "./equipment.mjs?v=0.3.8";
 

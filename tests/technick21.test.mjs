@@ -33,7 +33,9 @@ const {chatTargets21} = await import("../scripts/chat21.mjs");
 
 const sect21 = (cultivation, stars, needs, weaponRequirement = "") => ({"10kswordsfoundry": {sect21: {cultivation, stars, needs, weaponRequirement}}});
 const technick = (id, name, {burn = 0, install = 0, cultivation = "Devil Tiger Blade", stars = 1, needs = "✹", weapon = "", description = ""} = {}) =>
-  ({id, type: "technique", name, flags: sect21(cultivation, stars, needs, weapon), system: {burnArdor: burn, installArdor: install, paidArdor: 0, equipped: false, description}});
+  ({id, type: "technique", name, flags: sect21(cultivation, stars, needs, weapon), system: {burnArdor: burn, installArdor: install, paidArdor: 0, equipped: false, description},
+    // 0.3.3: Install and Release update the item itself, as Foundry's Item#update does.
+    async update(changes) { for (const [key, value] of Object.entries(changes)) this.system[key.replace(/^system\./, "")] = value; this.updated = (this.updated ?? 0) + 1; return this; }});
 
 function makeActor(items = [], {esoteric = [{name: "Devil Tiger Blade", value: 2, core: "spi"}], ardor = {max: 4, burnt: 0, installed: 0}} = {}) {
   const source = {cores: {phy: 2, mot: 2, mnd: 1, wit: 2, voc: 3, spi: 2}, skills: {beastShrine: 3}, esoteric,
@@ -107,6 +109,27 @@ test("Installing a ❂ Technick reserves Ardor until Release", async () => {
   assert.equal(actor.toObject().system.ardor.installed, 0);
   assert.deepEqual([item.system.paidArdor, item.system.equipped], [0, false]);
   await assert.rejects(() => releaseTechnick21(actor, item), /not installed/);
+});
+
+test("Release keeps the Technick on the sheet and gives Temp Flame back (0.3.3; 2.2 p.199)", async () => {
+  messages.length = 0;
+  const item = technick("t9", "Iron Skin", {install: 2, needs: "❂❂"}), other = technick("t8", "Other", {burn: 1});
+  const actor = makeActor([item, other], {ardor: {max: 2, burnt: 0, installed: 0}});
+  const sent = []; const update = actor.update.bind(actor);
+  actor.update = async changes => { sent.push(Object.keys(changes)); return update(changes); };
+  await actor.update({"system.tempFlame": 1, "system.tempInstalled": 0}); sent.length = 0;
+  formValues = noArea;
+  await activateTechnick21(actor, item);
+  let system = actor.toObject().system;
+  assert.deepEqual([system.tempFlame, system.tempInstalled, system.ardor.installed, item.system.paidArdor, item.system.equipped], [0, 1, 1, 2, true], "1 Temp Flame and 1 own Flame power the Install");
+  assert.match(messages.at(-1).content, /1 from Temp Flame/);
+  await releaseTechnick21(actor, item);
+  system = actor.toObject().system;
+  assert.deepEqual([system.tempFlame, system.tempInstalled, system.ardor.installed, item.system.paidArdor, item.system.equipped], [1, 0, 0, 0, false]);
+  assert.match(messages.at(-1).content, /2 ❂ Flame returned \(1 of it Temp Flame\)/);
+  assert.ok(!sent.flat().includes("items"), "the actor update never carries the item list");
+  assert.deepEqual(actor.items.contents.map(entry => entry.id), ["t9", "t8"], "both Technicks are still on the sheet");
+  assert.equal(item.updated, 2);
 });
 
 test("Licenses, weapons, Ardor and Sidhi Deviation block activation", async () => {

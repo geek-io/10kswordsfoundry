@@ -43,15 +43,16 @@ test("Gambits: one Opening per die in the sequence Quick → Quick → Solid →
   assert.equal(staticOpenings(0).total, 1);
 });
 
-test("Flame is 3 + Sidhi Stage (rulebook p.90) and Meridians 2 + Sidhi Stage; Face and Heart rename Voice and Spirit (RK p.52; 2026-11 test run)", () => {
-  assert.deepEqual([0, 3, 6].map(flameMaximum21), [3, 6, 9]);
-  assert.deepEqual([0, 3, 6].map(meridians21), [2, 5, 8]);
+test("Flame is 1 + Sidhi Stage (2.2 p.199) and four Meridians are open whatever the Stage (2.2 p.202); Face and Heart rename Voice and Spirit (RK p.52; 2026-11 test run)", () => {
+  assert.deepEqual([0, 3, 6].map(flameMaximum21), [1, 4, 7]);
+  assert.deepEqual([0, 3, 6].map(meridians21), [4, 4, 4]);
   assert.deepEqual([CORES.voc.label, CORES.spi.label], ["Face", "Heart"]);
   const system = actor({esoteric: []});
   assert.deepEqual(["Face", "VOICE", "Heart", "spirit"].map(name => namedRating21(system, name)), [1, 1, 2, 2]);
   assert.deepEqual(bracketValues21("[FACE x 5]m and [VOICE x 5]m", system).map(entry => entry.value), [5, 5]);
   const derived = derive21({...system, sidhi: 3}, []);
-  assert.deepEqual([derived.flameMax, derived.meridians], [6, 5]);
+  assert.deepEqual([derived.flameMax, derived.meridians], [4, 4]);
+  assert.equal(derive21({...system, sidhi: 3, meridians22: {throat: true, arm: true}}, []).meridians, 6);
 });
 
 test("Asset items count like the older Asset list", () => {
@@ -59,7 +60,7 @@ test("Asset items count like the older Asset list", () => {
   const assets = allAssets21(actor({assets: [{key: "anvilHead", stars: 2}]}), items);
   assert.deepEqual(assets.map(asset => [asset.key, asset.stars]), [["anvilHead", 2], ["mountainFrame", 1], ["hummingbirdPulse", 2]]);
   const derived = derive21(actor(), items);
-  assert.equal(derived.parts.torso.max, 7 + 3 + 1);
+  assert.equal(derived.parts.torso.max, 5 + 3 + 1);
   assert.equal(derived.speed, 9, "Hummingbird Pulse no longer adds to Speed (2.1 rulebook p.216)");
 });
 
@@ -88,17 +89,19 @@ test("Speed, Morale, Carry and Basic Move (pp.10, 39, 63; Alpha p.14)", () => {
   assert.equal(movement({...system, assets: [{key: "springTendonLegs", stars: 3}]}).basic, 5);
 });
 
-test("Damage types 2.1 (Cut/Crush/Pierce/Blast/True) and partial Soak-ignore", () => {
+test("Damage types (2.2 p.232: Pierce ignores 1 Soak, Blast ignores 2 and strips 1) and partial Soak-ignore", () => {
   assert.deepEqual(DAMAGE_TYPE_KEYS, ["cut", "crush", "pierce", "blast", "true"]);
   assert.deepEqual(damageOptions21("cut"), {ignoreSoak: false, ignoreSoakUpTo: 0, reduceSoak: 0, bleeds: true});
   assert.deepEqual(damageOptions21("crush"), {ignoreSoak: false, ignoreSoakUpTo: 0, reduceSoak: 1, bleeds: false});
-  assert.deepEqual(damageOptions21("pierce"), {ignoreSoak: false, ignoreSoakUpTo: 2, reduceSoak: 0, bleeds: false});
-  assert.deepEqual(damageOptions21("blast"), {ignoreSoak: true, ignoreSoakUpTo: 0, reduceSoak: 1, bleeds: false});
+  assert.deepEqual(damageOptions21("pierce"), {ignoreSoak: false, ignoreSoakUpTo: 1, reduceSoak: 0, bleeds: false});
+  assert.deepEqual(damageOptions21("blast"), {ignoreSoak: false, ignoreSoakUpTo: 2, reduceSoak: 1, bleeds: false});
   assert.deepEqual(damageOptions21("true"), {ignoreSoak: true, ignoreSoakUpTo: 0, reduceSoak: 0, bleeds: false});
   assert.deepEqual(damageOptions21("nonsense"), {ignoreSoak: false, ignoreSoakUpTo: 0, reduceSoak: 0, bleeds: false});
-  // Part max 10, Soak 4. PIERCE ignores up to 2 Soak: 2 Soak left absorbs 2, so 6 damage lands 4.
+  // Part max 10, Soak 4. PIERCE ignores 1 Soak: 3 Soak left absorbs 3, so 6 damage lands 3. BLAST ignores 2: 2 absorbed, 4 lands.
   const pierce = applyPartDamage({max: 10, damage: 0, soak: 4}, 6, damageOptions21("pierce"));
-  assert.deepEqual([pierce.absorbed, pierce.hpLoss], [2, 4]);
+  assert.deepEqual([pierce.absorbed, pierce.hpLoss], [3, 3]);
+  const blast = applyPartDamage({max: 10, damage: 0, soak: 4}, 6, damageOptions21("blast"));
+  assert.deepEqual([blast.absorbed, blast.hpLoss], [2, 4]);
   // Plain damage: all 4 Soak absorbs 4, so 6 lands 2.
   const plain = applyPartDamage({max: 10, damage: 0, soak: 4}, 6);
   assert.deepEqual([plain.absorbed, plain.hpLoss], [4, 2]);
@@ -107,19 +110,19 @@ test("Damage types 2.1 (Cut/Crush/Pierce/Blast/True) and partial Soak-ignore", (
   assert.deepEqual([trueHit.absorbed, trueHit.hpLoss], [0, 6]);
 });
 
-test("Parts: 7 + Physique + Sidhi Stage HP (2.1 playtest 2026-11-15), Disabled at 0, Cleaved at -half maximum (Alpha p.11); Assets add HP (pp.46, 48)", () => {
+test("Parts: 5 + Physique + Sidhi Stage HP (2.2 p.54), Disabled at 0, Cleaved at -half maximum (Alpha p.11); Assets add HP (pp.46, 48)", () => {
   assert.deepEqual(Object.values(PARTS).map(part => part.d6), [1, 2, 3, 4, 5, 6]);
   assert.equal(partFromD6(6), "head");
-  assert.equal(partMaximum("torso"), 7);
-  assert.equal(partMaximum("torso", {physique: 3}), 10);
-  assert.equal(partMaximum("torso", {physique: 3, sidhi: 2}), 12, "7 + Physique 3 + Sidhi Stage 2");
-  assert.equal(partMaximum("head", {physique: 2, sidhi: 1, assets: [{key: "anvilHead", stars: 2}]}), 11, "7 + 2 + 1 + Anvil Head 2★");
+  assert.equal(partMaximum("torso"), 5);
+  assert.equal(partMaximum("torso", {physique: 3}), 8);
+  assert.equal(partMaximum("torso", {physique: 3, sidhi: 2}), 10, "5 + Physique 3 + Sidhi Stage 2");
+  assert.equal(partMaximum("head", {physique: 2, sidhi: 1, assets: [{key: "anvilHead", stars: 2}]}), 9, "5 + 2 + 1 + Anvil Head 2★");
   const frame = n => [{key: "mountainFrame", stars: n}];
-  assert.deepEqual(["torso", "rarm", "head"].map(key => partMaximum(key, {assets: frame(1)})), [8, 7, 7]);
-  assert.deepEqual(["torso", "rarm", "head"].map(key => partMaximum(key, {assets: frame(2)})), [8, 8, 7]);
-  assert.deepEqual(["torso", "rarm", "head"].map(key => partMaximum(key, {assets: frame(3)})), [8, 8, 8]);
-  assert.equal(partMaximum("head", {assets: [{key: "anvilHead", stars: 3}]}), 9);
-  assert.equal(partMaximum("rarm", {bonus: 2}), 9, "SSA Red Eye Ring");
+  assert.deepEqual(["torso", "rarm", "head"].map(key => partMaximum(key, {assets: frame(1)})), [6, 5, 5]);
+  assert.deepEqual(["torso", "rarm", "head"].map(key => partMaximum(key, {assets: frame(2)})), [6, 6, 5]);
+  assert.deepEqual(["torso", "rarm", "head"].map(key => partMaximum(key, {assets: frame(3)})), [6, 6, 6]);
+  assert.equal(partMaximum("head", {assets: [{key: "anvilHead", stars: 3}]}), 7);
+  assert.equal(partMaximum("rarm", {bonus: 2}), 7, "SSA Red Eye Ring");
   assert.deepEqual([0, 2, 3, 4, 9].map(damage => partState(3, damage).status), ["Whole", "Wounded", "Disabled", "Cleaved", "Cleaved"]);
   assert.equal(partState(3, 9).damage, 4);
   assert.deepEqual([5, 6, 7].map(damage => partState(5, damage).status), ["Disabled", "Disabled", "Cleaved"], "-2 for 5 HP");
@@ -146,7 +149,7 @@ test("state modifiers: Torso Disabled, Encumbered, Knockdown, Drunk, Bleeding on
   const system = actor({conditions21: {bleeding: true, encumbered: true}, fatigue: 2});
   assert.equal(stateModifiers(system, {core: "phy"}).total, -1 - 4 - 2);
   assert.equal(stateModifiers(system, {core: "mnd"}).total, -4 - 2);
-  assert.equal(stateModifiers(actor(), {disabledTorso: true}).total, -4);
+  assert.equal(stateModifiers(actor(), {disabledTorso: true}).total, -1, "Winded is -1 (2.2 p.235)");
   assert.equal(stateModifiers(actor({fatigue: 2, assets: [{key: "sleeplessSoul", stars: 2}]})).total, 0);
 });
 
@@ -203,7 +206,7 @@ test("derived data reads equipped armor coverage and Morale gear", () => {
   const derived = derive21(actor({parts: {torso: {damage: 1, soakBase: 1, soakLost: 1}}}), items);
   assert.equal(derived.parts.torso.soakMax, 3);
   assert.equal(derived.parts.torso.soak, 2);
-  assert.equal(derived.parts.torso.hp, 9, "7 + Physique 3 + Sidhi 0 HP, 1 damage");
+  assert.equal(derived.parts.torso.hp, 7, "5 + Physique 3 + Sidhi 0 HP, 1 damage");
   assert.equal(derived.moraleMax, 7);
   assert.equal(derived.speed, 9);
   assert.deepEqual(derived.disabled, []);
@@ -261,19 +264,19 @@ test("maneuverOutcome21 resolves each maneuver's effect", () => {
   assert.equal(maneuverOutcome21("throw", 2, 3, {physique: 3}).throwDistance, null);
 });
 
-test("ticksSpeed21 is 7 - the higher of Wits / Mind, plus modifiers, floored at 1", () => {
-  assert.equal(ticksSpeed21(0, 0), 7);
-  assert.equal(ticksSpeed21(3, 1), 4);
-  assert.equal(ticksSpeed21(1, 4), 3);   // Mind counts when higher
-  assert.equal(ticksSpeed21(2, 2, 2), 7); // weapon SPD modifier
-  assert.equal(ticksSpeed21(9, 0), 1);   // floor
-  assert.equal(ticksSpeed21(-5, -5), 7); // negatives treated as 0
+test("Speed is Base Speed 4 plus modifiers, never below 3 (2.2 p.24); Wits and Mind no longer matter", () => {
+  assert.equal(ticksSpeed21(0, 0), 4);
+  assert.equal(ticksSpeed21(5, 5), 4);    // the 2.1 rule read Wits / Mind here
+  assert.equal(ticksSpeed21(2, 2, 2), 6); // weapon SPD modifier
+  assert.equal(ticksSpeed21(0, 0, 1), 5); // p.241: a Sword's +1 SPD makes Speed 5
+  assert.equal(ticksSpeed21(0, 0, -1), 3);
+  assert.equal(ticksSpeed21(0, 0, -4), 3, "minimum 3");
 });
 
-test("flurryReadyDelay21 is Speed + 2 x flurries", () => {
+test("flurryReadyDelay21 is Speed + 1 per continuation (2.2 p.231)", () => {
   assert.equal(flurryReadyDelay21(6, 0), 6);   // no flurry = normal Speed
-  assert.equal(flurryReadyDelay21(6, 3), 12);  // manuscript example: Tick 5 + 12 = 17
-  assert.equal(flurryReadyDelay21(2, 2), 6);
+  assert.equal(flurryReadyDelay21(6, 2), 8);
+  assert.equal(flurryReadyDelay21(4, 1), 5);
   assert.equal(flurryReadyDelay21(6, -1), 6);  // clamps
 });
 
@@ -286,8 +289,9 @@ test("weapon SPD, encumbrance and Recovery follow the 2.1 book", () => {
   assert.equal(encumbrance21(80, 40), 2);
   assert.equal(encumbrance21(81, 40), 3);
   assert.deepEqual(ticks21({cores: {wit: 1, mnd: 3}}, {weaponSpd: 2, encumbrance: 2}), {speed: 4, weaponSpd: 2, encumbrance: 2, modifier: 0, recovery: 8});
-  assert.deepEqual(ticks21({cores: {wit: 3, mnd: 0}, speedBonus: -1}, {weaponSpd: 2}), {speed: 4, weaponSpd: 2, encumbrance: 0, modifier: -1, recovery: 5});
-  assert.equal(ticks21({cores: {wit: 3, mnd: 0}}).recovery, 4);
+  assert.deepEqual(ticks21({cores: {wit: 5, mnd: 0}, speedBonus: -1}, {weaponSpd: 2}), {speed: 4, weaponSpd: 2, encumbrance: 0, modifier: -1, recovery: 5});
+  assert.equal(ticks21({cores: {wit: 0, mnd: 0}}).recovery, 4, "Base Speed 4 whatever the Cores");
+  assert.equal(ticks21({speedBonus: -3}).recovery, 3, "never below 3");
 });
 
 test("Firefight (2.1 pp.119, 122): Aim, cover, out of range, halved pools, Shield and the COVER / WALL / UNBLOCKABLE mods", async () => {

@@ -5,8 +5,8 @@
 // Short blocks (final book pp.372-373) have no "✦ genus": NAME, lore, "Move Nm · Speed N", "Sidhi N · Flame N · Morale N",
 //   "Parts HP N · Block Nd Dodge Nd", "WEAPONS Name (pool, range, damage)", then the same sections. They are rewritten into the long form first.
 // Printed numbers are authoritative: Part HP, Soak, Move, Morale and Flame are stored so the sheet shows them.
-import {CORES, PARTS, PART_KEYS, PROFILES, ASSETS_21, BASE_PART_HP, ticksSpeed21, flameMaximum21} from "./rules21.mjs?v=0.2.50";
-import {rating21, titleName21} from "./import21.mjs?v=0.2.50";
+import {CORES, PARTS, PART_KEYS, PROFILES, ASSETS_21, BASE_PART_HP, ticksSpeed21, flameMaximum21} from "./rules21.mjs?v=0.3.8";
+import {rating21, titleName21} from "./import21.mjs?v=0.3.8";
 
 const HEADER = /^([A-Z][A-Z0-9 '’,.\-]*?)\s*✦\s*([a-z][a-z \-?]*?)(?:\s+SIDHI\s+(\d+(?:\/\d+)*))?$/;
 const SECTION = /^(ARMORS?|WEAPONS|CORES(?: & CULTIVATIONS)?|CULTIVATIONS|LICENSES|ASSETS|TRAITS|DROPS)(?:\s*\[[^\]]*\])?$/;
@@ -143,7 +143,7 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
     partNotes.push(`On the sheet: ${PART_KEYS.filter(key => fit.map[key]).map(key => `${PARTS[key].label} = ${fit.map[key].label}`).join(", ")}.`);
     warnings.push(`This World Being has its own Parts (${listed.map(part => part.label).join(", ")}). The sheet has six fixed Parts; each printed Part was placed on one of them and the mapping is in the notes.${fit.extra.length ? ` No slot left for: ${fit.extra.map(part => part.label).join(", ")} — track it by hand.` : ""}`);
   } else if (uniform) { const hp = number(uniform[1] ?? uniform[2], index, total); for (const key of PART_KEYS) parts[key].hpBonus = hp - derivedHP; }
-  else warnings.push(`No Parts HP found; the sheet shows ${derivedHP} HP per Part (7 + Physique + Sidhi).`);
+  else warnings.push(`No Parts HP found; the sheet shows ${derivedHP} HP per Part (5 + Physique + Sidhi).`);
   // Armor: Soak is stored on the Parts; the piece itself is carried, unequipped, so it is not counted twice.
   const find = (name, types) => worldItems.filter(item => types.includes(item.type) && norm(item.name) === norm(name))
     .sort((a, b) => (a.importPriority ?? 0) - (b.importPriority ?? 0) || String(a._importUuid ?? a._id ?? "").localeCompare(String(b._importUuid ?? b._id ?? "")))[0];
@@ -237,7 +237,7 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
   if (printed.speed !== null && printed.speed !== ticksSpeed21(cores.wit, cores.mnd)) differs.push(`Speed ${printed.speed} (sheet: ${ticksSpeed21(cores.wit, cores.mnd)})`);
   if (differs.length) warnings.push(`Printed values the sheet works out differently: ${differs.join("; ")}. The printed line is in the notes.`);
   if (printed.move === null) warnings.push("No Move / Dash / Step line found.");
-  if (printed.flame === null) warnings.push("No Flame value found; using 3 + Sidhi.");
+  if (printed.flame === null) warnings.push("No Flame value found; using 1 + Sidhi.");
   const genus = header[2].trim();
   system.notes = [`<p><strong>${esc(titleName21(header[1]))}</strong> ✦ ${esc(genus)} · Sidhi ${sidhi}${total > 1 ? ` (printed as ${sidhiList.join("/")})` : ""}</p>`, lore && `<p><em>${esc(lore)}</em></p>`,
     stats && `<p><strong>Printed:</strong> ${esc(stats)}</p>`, ...partNotes.map(note => `<p>${esc(note)}</p>`), armorNotes.length && `<p><strong>Armor:</strong> ${armorNotes.map(esc).join("; ")}. Its Soak is on the Parts; the pieces are carried unequipped.</p>`,

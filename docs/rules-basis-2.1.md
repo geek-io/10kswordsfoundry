@@ -1,5 +1,7 @@
 # Rules basis — 2.1 (2.1 Alpha; earlier the Red Kalpa Manuscript)
 
+> **Rules 2.2 (0.3.0 onward).** 2.2 is a mandatory update built on this ruleset; the "2.1" mode is being converted to 2.2 step by step. What changed, with 2.2 page numbers, and what has been converted so far: [rules-2.2-delta-and-plan.md](rules-2.2-delta-and-plan.md). Where that document and this one disagree, 2.2 wins. From 0.3.4 the Sect catalogs (`sects-21`, `sect-gear-21`) hold the 2.2 Advanced Jobs (2.2 pp.116–195); the 2.1 Sect page references below describe the catalog as it was before that.
+
 From 0.2.50 the 2.1 ruleset is the **default for new worlds**. The GM chooses the ruleset in **Game Settings → Configure Settings → System → Rules version**. **2.0.3** stays selectable and unchanged; see [rules-basis.md](rules-basis.md). A world that already had Actors or Items and no stored choice is kept on 2.0.3 (it was running the old default).
 
 - Source (0.2.1–0.2.11): user-supplied `10000_SWORDS_AGAINST_HEAVEN_2.1_Manuscript.pdf` (title "RED KALPA MANUSCRIPT"), 150 PDF pages. SHA-256: `534B6B6FB6EE4946C6B371053B259CFB2D89BD55656B7586331FAF3EDF3BB1D8`.

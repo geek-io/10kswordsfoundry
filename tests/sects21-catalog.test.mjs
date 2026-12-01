@@ -8,8 +8,8 @@ const manifest = JSON.parse(readFileSync("system.json", "utf8"));
 
 test("2.1 sect compendiums are registered with their labels", () => {
   const packs = Object.fromEntries(manifest.packs.map(pack => [pack.name, pack.label]));
-  assert.equal(packs["sects-21"], "2.1 Sects");
-  assert.equal(packs["sect-gear-21"], "2.1 Sect Gear");
+  assert.equal(packs["sects-21"], "2.2 Job Yantras");
+  assert.equal(packs["sect-gear-21"], "2.2 Job Gear");
   for (const name of Object.keys(packs).filter(name => !name.endsWith("-21"))) assert.doesNotMatch(packs[name], /^2\.1/, "2.0.3 packs stay unchanged");
 });
 
@@ -21,52 +21,78 @@ for (const name of ["sects-21", "sect-gear-21"]) {
     for (const doc of [...folders, ...items]) assert.match(doc._id, /^[a-z0-9]{16}$/);
     for (const item of items) {
       assert.ok(folders.some(folder => folder._id === item.folder), item.name);
-      // Both catalogs come from the 303-page 2.1 rulebook (sects-21 in 0.2.31, Sect Gear in 0.2.32).
-      assert.match(item.system.source, /^Rules 2\.1 \(2\.1 rulebook\), p\.\d{3}$/);
-      const page = Number(item.system.source.slice(-3));
-      assert.ok(page >= 224 && page <= 303, item.name);
+      // 0.3.4: the Yantras and the Gear on a License Board come from the Rules 2.2 Jobs chapter (pp.116-195).
+      // Sect Gear that 2.2 no longer puts on a Board keeps its 2.1 source and is flagged legacy21.
+      const flag = item.flags["10kswordsfoundry"].sect21;
+      if (flag.basic) {
+        // 0.3.5: the 36 Basic Job Yantras (pp.110-114) have no Board, Cultivation or Star rating.
+        assert.match(item.system.source, /^Rules 2\.2, p\.11[0-4]$/, item.name);
+        assert.ok(item.system.description.length > 40, item.name);
+        continue;
+      }
+      if (flag.rules === "2.2") {
+        assert.match(item.system.source, /^Rules 2\.2, p\.\d{3}$/, item.name);
+        const page = Number(item.system.source.slice(-3));
+        assert.ok(page >= 117 && page <= 195, item.name);
+        assert.match(flag.board, /^[ABC][123]$/, item.name);
+      } else {
+        assert.equal(name, "sect-gear-21", item.name);
+        assert.match(item.system.source, /^Rules 2\.1 \(2\.1 rulebook\), p\.\d{3}$/);
+        assert.equal(flag.legacy21, true, item.name);
+      }
       assert.ok(item.system.description.length > 40, item.name);
       assert.ok(item.flags["10kswordsfoundry"].sect21.cultivation, item.name);
     }
   });
 }
 
-test("2.1 Sects (2.1 rulebook pp.224-303): 242 Technicks and Magicks across 20 Sects, costs from NEEDS", () => {
-  const {folders, items} = load("sects-21");
-  assert.equal(items.length, 242);
-  assert.deepEqual(folders.filter(folder => !folder.folder).map(folder => folder.name), ["Asuri", "Aswang", "Dracontine", "Eskatonian", "Fangshi", "Houyi", "Imma", "Jyotisha", "Katalonan", "Mendicant", "Nezha", "Sword Dialectician", "Techgnostic", "Ultramystic", "Wukong", "Zhongkui", "Bidadari", "Sapphire Star"].concat(["Luciferian", "Metomian"]));
-  assert.equal(items.filter(item => item.type === "magick").length, 67);
-  const byName = Object.fromEntries(items.map(item => [item.name, item]));
-  assert.deepEqual([byName["Dread Devil Cutter"].system.burnArdor, byName["Dread Devil Cutter"].system.installArdor], [2, 0]);
-  assert.deepEqual([byName["High Wind"].system.burnArdor, byName["High Wind"].system.installArdor], [1, 0], "the second spoilers drop the ❂");
-  assert.deepEqual([byName["Hell Ripped Through with Exit Wounds"].system.burnArdor, byName["Hell Ripped Through with Exit Wounds"].system.installArdor], [2, 1]);
-  assert.equal(byName["Vajra Guard"].flags["10kswordsfoundry"].sect21.stars, 2, "transcribed from the p.167 page image");
-  assert.equal(byName["Dog Laughs at God"].flags["10kswordsfoundry"].sect21.cultivation, "Vajra Fist", "renamed from Fist Laughs at Fist");
-  assert.deepEqual([byName["Mountain of Corpses, Seas of Blood"].system.burnArdor, byName["Mountain of Corpses, Seas of Blood"].flags["10kswordsfoundry"].sect21.stars], [6, 5], "split out of the Spiteful Disembowelment column");
-  assert.ok(byName["Between Raindrops Meditation"] && byName["Seven-Star Track"]?.type === "magick");
-  assert.ok(!byName["Ghost Hand Talisman"], "a talisman, filed under Sect Gear");
-  assert.match(byName["Man of Steel Meditation"].system.description, /\[FACE x 5\]/);
-  assert.ok(!byName["Adamantite Body"] && !byName["Lightness Technique"], "no longer printed in the 2.1 rulebook");
-  assert.deepEqual(byName["Akasha Palimpsest"].system.r21, {potency: 12, castTime: "", core: "mnd", skill: "Techgnosis", bonus: 0});
-  assert.equal(byName["Akasha Palimpsest"].flags["10kswordsfoundry"].sect21.weaponRequirement, "a functioning Terminal or COMP within reach", "a wrapped NEEDS row");
-  assert.deepEqual([byName["Empu Sword Possibility"].system.burnArdor, byName["Phantom Arrow Multiplication"].system.burnArdor, byName["Butterfly Eyes Discipline"].system.installArdor, byName["Twin Lotus Technique"].system.installArdor], [2, 1, 1, 1], "alternative costs charge the cheapest option");
-  assert.deepEqual([byName["Six Demon Cutting Sword"].system.burnArdor, byName["Six Demon Cutting Sword"].flags["10kswordsfoundry"].sect21.weaponRequirement], [1, "melee weapon"]);
-  assert.match(byName["Six Demon Cutting Sword"].system.description, /ignore the SPD Modifier of GREAT or COLOSSAL weapons/);
-  assert.equal(byName["On Earth We're Briefly Gorgeous"].type, "magick");
-  assert.equal(byName["On Earth We're Briefly Gorgeous"].system.r21.skill, "Dual Cultivation");
-  assert.equal(items.filter(item => item.system.sect === "Luciferian").length, 14);
-  assert.equal(items.filter(item => item.system.sect === "Metomian").length, 12);
-  assert.equal(byName["Samadhi Fire"].system.installArdor, 1);
-  assert.doesNotMatch(byName["Samadhi Fire"].system.description, /t r weapon/, "decorative page text removed");
-  assert.deepEqual(byName["Partition"].system.r21, {potency: 2, castTime: "", core: "spi", skill: "Spirit Binding", bonus: 0}, "Partition: Charge 2, no cast-time printed in the player-facing book");
+test("Rules 2.2 Jobs (pp.116-195): 149 Yantras across 20 License Boards, with Meridian, timing, Samadhi and Flame cost", async () => {
+  const {JOB_BOARDS_22} = await import("../scripts/job-boards22.mjs");
+  const {MERIDIANS_22} = await import("../scripts/rules21.mjs");
+  const all = load("sects-21"), items = all.items.filter(item => !item.flags["10kswordsfoundry"].sect21.basic), folders = all.folders.filter(folder => !folder.flags?.["10kswordsfoundry"]?.basic22);
+  assert.equal(items.length, 149);
+  assert.deepEqual(folders.filter(folder => !folder.folder).map(folder => folder.name), ["Asuri", "Aswang", "Dracontine", "Eskatonian", "Fangshi", "Houyi", "Immanent", "Jyotisha", "Katalonan", "Mendicant", "Nezha", "Sword Dialectician", "Techgnostic", "Ultramystic", "Wukong", "Zhongkui", "Bidadari", "Sapphire Star", "Luciferian", "Metomian"]);
+  assert.equal(items.filter(item => item.type === "magick").length, 43);
+  const byName = Object.fromEntries(items.map(item => [item.name, item])), flag = item => item.flags["10kswordsfoundry"].sect21;
+  // Boards: 20 Jobs x 9 tiles, one starred opening tile each, every tile pointing at a catalog entry.
+  assert.equal(Object.keys(JOB_BOARDS_22).length, 20);
+  const gear = load("sect-gear-21").items, ids = new Set([...items, ...gear].map(item => item._id));
+  for (const [job, board] of Object.entries(JOB_BOARDS_22)) {
+    assert.deepEqual(board.tiles.map(tile => tile.pos), ["A1", "B1", "C1", "A2", "B2", "C2", "A3", "B3", "C3"], job);
+    assert.equal(board.tiles.filter(tile => tile.start).length, 1, job);
+    for (const tile of board.tiles) {
+      assert.ok(ids.has(tile.id), `${job} ${tile.pos} ${tile.name}`);
+      assert.deepEqual([tile.price], [{1: 150, 2: 500, 3: 2000, 4: 5000, 5: 10000}[tile.stars]], `${job} ${tile.pos}: the price follows the Stars`);
+      if (tile.kind === "Gear") assert.equal(tile.pack, "sect-gear-21"); else assert.ok(MERIDIANS_22[tile.meridian], `${job} ${tile.pos}`);
+    }
+  }
+  assert.equal(Object.values(JOB_BOARDS_22).flatMap(board => board.tiles).filter(tile => tile.kind === "Gear").length, 31);
+  assert.deepEqual([JOB_BOARDS_22.Asuri.status, JOB_BOARDS_22.Aswang.status, JOB_BOARDS_22["Sapphire Star"].status, JOB_BOARDS_22.Mendicant.status], ["Registered", "Illegal", "State", "Unregistered"]);
+  // Entries.
+  const thews = byName["Black Red Demon Thews"];
+  assert.deepEqual([thews.system.burnArdor, thews.system.installArdor, thews.flags["10kswordsfoundry"].meridian22, flag(thews).board, flag(thews).start, flag(thews).timing, flag(thews).price], [0, 1, "liver", "B2", true, "Install [Act]", 150]);
+  assert.match(flag(thews).samadhi, /^Knockback doubles/);
+  assert.match(thews.system.description, /Pressurized dark Sidhi doubles Carry/);
+  assert.deepEqual([byName["Vajra-Sundering Vajra"].system.burnArdor, flag(byName["Vajra-Sundering Vajra"]).meridian, flag(byName["Vajra-Sundering Vajra"]).stars], [2, "solar", 5]);
+  assert.deepEqual([byName["Chthonian Seraph Body"].system.installArdor, flag(byName["Chthonian Seraph Body"]).needs], [2, "❂❂ [Burns on uninstall]"]);
+  assert.equal(byName["Exude Killing Intent"]._id, "bfd8cd73ac915638", "ids are kept where the name survives from 2.1");
+  assert.deepEqual([byName["Twin-Headed Butterfly"].system.installArdor, byName["Phantom Arrow Multiplication"].system.burnArdor], [1, 1], "a partner's Flame and an alternative cost are not charged");
+  assert.deepEqual(byName["Fulm"].system.r21, {potency: 1, castTime: "1", core: "mnd", skill: "Black Sorcery", bonus: 0});
+  assert.deepEqual([byName["Fulm"].system.mantra, byName["Fulm"].system.mudra], ["VARAM", "Spear → Dragon"]);
+  assert.equal(byName["On Earth we're Briefly Gorgeous"].system.r21.skill, "Dual Cultivation");
   assert.equal(byName["Copper Head Iron Limbs"].system.r21.core, "phy", "PHYS + SAGE BODY");
-  assert.equal(byName["Golden Bell Shield"].system.r21.core, "spi", "HEART + DIVINE COMMUNION");
-  for (const item of items) assert.doesNotMatch(item.system.description, /\bArdor\b/, item.name);
-  assert.deepEqual(byName["Calamity"].system.r21, {potency: 12, castTime: "", core: "mnd", skill: "Black Sorcery", bonus: 0});
-  assert.equal(byName["Scour"].system.r21.skill, "Black Sorcery", "Scour still prints the old name");
-  assert.equal(byName["Calamity"].system.burnArdor, 6);
+  assert.doesNotMatch(byName["Vajra Strike"].system.description, /THEREIS|KARMA/, "decorative page text removed");
+  assert.ok(byName["Emptiness Sealing Palm"] && byName["Black Star Breaker Vajra"] && byName["Savage Carving Fang"], "titles the page layout hides are taken from the Board");
+  assert.ok(!byName["Ghost Hand Talisman"] && !byName["Kalikhadga"], "Gear tiles are filed under Sect Gear");
+  assert.equal(items.filter(item => item.system.sect === "Immanent").length, 8);
+  for (const item of items) {
+    assert.doesNotMatch(item.system.description, /\bArdor\b/, item.name);
+    assert.ok(flag(item).stars >= 1 && flag(item).stars <= 5, item.name);
+    assert.ok(MERIDIANS_22[item.flags["10kswordsfoundry"].meridian22], item.name);
+    assert.ok(flag(item).timing && flag(item).samadhi.length > 20, item.name);
+    assert.ok(item.system.burnArdor + item.system.installArdor <= 5, item.name);
+  }
   for (const item of items.filter(item => item.type === "magick")) assert.ok(CORE_KEYS.includes(item.system.r21.core), item.name);
-  for (const item of items) assert.ok(item.flags["10kswordsfoundry"].sect21.stars >= 1 && item.flags["10kswordsfoundry"].sect21.stars <= 5, item.name);
 });
 
 test("2.1 Sect Gear: profiles, grips, mods and Soak use the 2.1 data model", () => {
@@ -113,7 +139,7 @@ test("2.1 Sect Gear: profiles, grips, mods and Soak use the 2.1 data model", () 
   assert.deepEqual(byName["Cloud Walking Boots"].effects[0].system.changes[0], {key: "system.moveBonus", type: "add", value: "3", phase: "initial", priority: 20});
 });
 
-test("2.1 Assets (2.1 rulebook pp.211-218): the 36 d36 Assets as Asset items with their Star ranges", () => {
+test("Assets (Rules 2.2 pp.95-102): the 36 d66 Assets as Asset items with their Star ranges", () => {
   const {folders, items} = load("assets-21");
   assert.equal(items.length, 36);
   assert.equal(folders.length, 6);
@@ -125,8 +151,8 @@ test("2.1 Assets (2.1 rulebook pp.211-218): the 36 d36 Assets as Asset items wit
     assert.equal(flag.code, info.code, item.name);
     assert.deepEqual([flag.minStars, flag.maxStars], [info.min, info.max], item.name);
     assert.equal(item.system.stars, info.min, item.name);
-    assert.match(item.system.source, /^Rules 2\.1 \(2\.1 rulebook\), p\.21[1-8]$/);
-    assert.equal(Number(item.system.source.slice(-3)), info.page, item.name);
+    assert.match(item.system.source, /^Rules 2\.2, p\.(9[5-9]|10[0-2])$/);
+    assert.equal(Number(item.system.source.split("p.")[1]), info.page, item.name);
     assert.ok(folders.some(folder => folder._id === item.folder));
   }
   const text = name => items.find(item => item.name === name).system.description;
@@ -134,13 +160,19 @@ test("2.1 Assets (2.1 rulebook pp.211-218): the 36 d36 Assets as Asset items wit
   assert.match(text("Hummingbird Pulse"), /twice and take the better result/);
   assert.match(text("Python Grip"), /Control and Throw Checks/);
   assert.match(text("Beastly Claws"), /deals cut damage/);
-  assert.match(text("Capital"), /\[STARS x 2000\]/);
+  assert.match(text("Capital"), /200♄\/mo/);
+  // 2.2 adds House [6][3] and Land [6][6]; Wallflower and Cargo Line Slot are no longer printed and stay only for older characters.
+  assert.deepEqual([ASSETS_21.house.code, ASSETS_21.land.code, ASSETS_21.land.min, ASSETS_21.jadeComplexion.max, ASSETS_21.pythonGrip.min, ASSETS_21.pythonGrip.max], ["63", "66", 3, 3, 2, 2]);
+  assert.match(text("Land"), /900♄/); assert.match(text("House"), /no Landlord collects Rent/);
+  assert.deepEqual([ASSETS_21.wallflower.legacy, ASSETS_21.cargoLineSlot.legacy, ASSETS_21.wallflower.code], [true, true, ""]);
 });
 
-test("2.1 Barang: one per Sect with its Esoteric Cultivation", () => {
-  const {folders, items} = load("barang-21");
+test("2.2 Barang: one per Advanced Job with its Cultivation, and one per Basic Job", () => {
+  const all = load("barang-21"), folders = all.folders, items = all.items.filter(item => !item.flags["10kswordsfoundry"].barang21.basic22);
+  assert.deepEqual(folders.map(folder => folder.name), ["Advanced Job Barang", "Basic Job Barang"]);
+  assert.equal(all.items.length - items.length, 36);
   const preview = new Set(load("sects-21").items.filter(item => item.flags["10kswordsfoundry"].sect21.preview).map(item => item.folder));
-  const sects = load("sects-21").folders.filter(folder => !folder.folder && !preview.has(folder._id)).map(folder => folder.name);
+  const sects = load("sects-21").folders.filter(folder => !folder.folder && !preview.has(folder._id) && !folder.flags?.["10kswordsfoundry"]?.basic22).map(folder => folder.name);
   assert.deepEqual(items.map(item => item.system.sect), sects);
   for (const item of items) {
     assert.equal(item.type, "barang");
@@ -149,5 +181,5 @@ test("2.1 Barang: one per Sect with its Esoteric Cultivation", () => {
     assert.ok(folders.some(folder => folder._id === item.folder));
   }
   const cultivations = Object.fromEntries(items.map(item => [item.system.sect, item.system.cultivation]));
-  for (const item of load("sects-21").items.filter(item => !item.flags["10kswordsfoundry"].sect21.preview)) assert.equal(item.flags["10kswordsfoundry"].sect21.cultivation, cultivations[item.system.sect], item.name);
+  for (const item of load("sects-21").items.filter(item => !item.flags["10kswordsfoundry"].sect21.preview && !item.flags["10kswordsfoundry"].sect21.basic)) assert.equal(item.flags["10kswordsfoundry"].sect21.cultivation, cultivations[item.system.sect], item.name);
 });

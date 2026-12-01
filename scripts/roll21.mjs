@@ -3,14 +3,16 @@ import {CORES, CULTIVATIONS_21, PARTS, PART_KEYS, ATTACHMENT_STRENGTHS, checkFor
   rangePenalty, firingMode, weaponProfile21, stateModifiers, addCharges, assetStars, incapacitationDemand, partFromD6,
   applyPartDamage, partState, targetReach, openingRank, sectCultivationNames21, withoutPenalties, entersFlow, canSuppress, spendFlame21,
   DAMAGE_TYPES_21, DAMAGE_TYPE_KEYS, damageOptions21, ARMOR_MODS_21, MANEUVERS_21, MANEUVER_KEYS, maneuverOutcome21, ticksSpeed21, flurryReadyDelay21,
-  COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, strikeOptions21, strikePlan21} from "./rules21.mjs?v=0.2.50";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.2.50";
-import {escapeHTML} from "./resolution.mjs?v=0.2.50";
-import {occupiedSlots} from "./slots.mjs?v=0.2.50";
-import {useWeapon} from "./equipment.mjs?v=0.2.50";
-import {actingToken, collectTargets} from "./targeting21.mjs?v=0.2.50";
-import {ammoSummary21} from "./ammunition.mjs?v=0.2.50";
-import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.2.50";
+  COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, mainHitOptions22, splitOptions22, splitDamage22, followUpPlan22,
+  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22} from "./rules21.mjs?v=0.3.8";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.8";
+import {stunPush21} from "./swords21.mjs?v=0.3.8";
+import {escapeHTML} from "./resolution.mjs?v=0.3.8";
+import {occupiedSlots} from "./slots.mjs?v=0.3.8";
+import {useWeapon} from "./equipment.mjs?v=0.3.8";
+import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.8";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.8";
+import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.8";
 
 const SYSTEM = "10kswordsfoundry";
 /** Which KILL THE BUDDHA engine the world uses: "openings" (default, the Quick/Solid/Perfect exchange) or "strikes" (the 2.1 Block/Dodge rewrite). */
@@ -63,11 +65,11 @@ export function disabledParts(actor) {
 }
 
 function blockedByState(actor) {
-  if (actor.system.conditions21?.stunned) throw new Error("Stunned: you cannot do anything until your head clears.");
+  if (actor.system.conditions21?.stunned) throw new Error("Stunned: no Acts or voluntary movement until the 3 Ticks are over (2.2 p.238). You can still defend, with halved dice.");
 }
 
-function stateFor(actor, core) {
-  return stateModifiers(actor.system, {core, disabledTorso: !!actor.system.r21?.parts?.torso?.disabled, encumbrance: actor.system.r21?.movement?.encumbrance});
+function stateFor(actor, core, {ktb = false} = {}) {
+  return stateModifiers(actor.system, {core, ktb, disabledTorso: !!actor.system.r21?.parts?.torso?.disabled, encumbrance: actor.system.r21?.movement?.encumbrance});
 }
 
 async function evaluate(pool) {
@@ -96,7 +98,7 @@ function strikesTargetsHTML(targets) {
 /** Strikes engine: a defender Blocks (Physique + Beast Shrine) or Dodges (Motorics + Thews And Sinews). Their Strikes
  *  cancel the attacker's; any leftover land and are posted with an Apply-damage button on the defender. */
 export async function resolveDefenseStrikes21(data, kind, defender, defenderToken) {
-  blockedByState(defender);
+  // A Stunned defender still defends, with halved dice (2.2 p.238).
   const system = defender.system;
   const block = kind === "block";
   if (block && data.unblockable) throw new Error("This attack is UNBLOCKABLE: Dodge instead.");
@@ -107,11 +109,11 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
   const defProfile = weaponProfile21(defWeapon?.system ?? null, {cores: system.cores});
   const core = block ? defProfile.core : "mot", skill = block ? defProfile.skill : "thewsSinews";
   const label = block ? `Block · ${defWeapon?.name ?? "Empty Hand"}` : "Dodge";
-  const rating = skillRating(system, skill), state = stateFor(defender, core);
+  const rating = skillRating(system, skill), state = stateFor(defender, core, {ktb: true});
   const weaponBonus = block ? int(defProfile.bonus) : 0;
   const pool = int(system.cores?.[core]) + rating.value + weaponBonus + state.total + int(system.checkBonus) + int(system.defenseBonus);
   // The target of an Ambush (p.124) and anyone attacked while Casting Magick (p.119) rolls a halved pool, rounded down.
-  const casting = int(system.casting?.charges) > 0, halved = !!data.ambush || casting;
+  const casting = int(system.casting?.charges) > 0, stunned = !!system.conditions21?.stunned, halved = !!data.ambush || casting || stunned;
   const rolled = halved ? halvedPool21(pool) : pool;
   const {roll, formula, results} = await evaluate(rolled);
   const defStrikes = results.filter(value => value >= 4).length, attackerStrikes = Math.max(0, int(data.strikes));
@@ -122,11 +124,18 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
   const loser = defenderWins ? attackerTarget : defenderTarget;
   const damage = defenderWins ? defProfile.damage : int(data.damage), damageText = defenderWins ? defProfile.damageText : data.damageText;
   const single = defenderWins ? (defProfile.ranged && !defProfile.auto) : !!data.singleEffect;
-  const buys = [net >= 1 ? "HIT — a Random or Controlled Part, or Knockback 2 m (1)" : "", net >= 2 ? "BODY HIT — the Torso (2)" : "", net >= 3 ? "CALLED HIT — a Limb (3)" : "", net >= 4 ? "HEAD HIT — the Head (4)" : ""].filter(Boolean).join(" · ");
+  // Rules 2.2 pp.231-232: an Off-Balanced winner of the defense deals no counter-damage, and a defense won against a
+  // ranged attack from outside the defender's own reach only evades the shot.
+  const hasDistance = data.distance !== "" && data.distance !== null && data.distance !== undefined && Number.isFinite(Number(data.distance)), distance = Number(data.distance);
+  const outOfReach = !!data.ranged && hasDistance && distance > Math.max(0, Number(defProfile.range) || 0);
+  const noCounter = defenderWins ? (system.conditions21?.offBalanced && !system.conditions21?.samadhi ? `${defender.name} is Off-Balanced and cannot deal counter-damage (2.2 p.232).`
+    : outOfReach ? `The shot came from ${distance} m, outside ${defender.name}'s reach (${defProfile.range} m): the defense evades it with no counter-damage (2.2 p.231).` : "") : "";
+  const buys = net >= 2 ? `The other ${net - 1} buy Follow-Ups: PRESS [1] +2 damage (once) · SPLIT [1] ${splitDamage22(damage)} to a second Part or an adjacent foe${single ? " (not for a ranged weapon without AUTO)" : ""} · BREAK [1] steer to the Torso or a Limb, [2] to the Head.` : "";
   const verdict = margin === 0
     ? `<p class="r21-result"><strong>Tie.</strong> ${defStrikes} Strike${defStrikes === 1 ? "" : "s"} cancel all ${attackerStrikes} — no damage. The attacker may Flurry.</p>`
-    : `<p class="r21-result ${defenderWins ? "success" : "failure"}"><strong>${escapeHTML(defenderWins ? defender.name : attackerTarget.name)} wins by ${net} Strike${net === 1 ? "" : "s"}</strong> — attacker ${attackerStrikes} vs ${escapeHTML(label)} ${defStrikes}.${defenderWins ? " The Defender deals the damage." : ""}</p>
-       <p>Spend them: ${buys}. <strong>${damage} damage</strong> (${escapeHTML(damageText)}) per damaging Strike; choose the type when you apply it.${single ? ` Ranged without AUTO: buy one effect only — the other ${Math.max(0, net - 1)} Strike${net - 1 === 1 ? "" : "s"} add that much damage.` : ""}</p>`;
+    : `<p class="r21-result ${defenderWins ? "success" : "failure"}"><strong>${escapeHTML(defenderWins ? defender.name : attackerTarget.name)} wins by ${net} Strike${net === 1 ? "" : "s"}</strong> — attacker ${attackerStrikes} vs ${escapeHTML(label)} ${defStrikes}.${defenderWins && !noCounter ? " The Defender deals the damage." : ""}</p>
+       ${noCounter ? `<p><strong>No counter-damage.</strong> ${escapeHTML(noCounter)}</p>`
+         : `<p>The 1st Net Strike lands <strong>${damage} damage</strong> (${escapeHTML(damageText)}) on a Random Part, or a Part already Controlled. ${buys} Choose the damage type when you apply it (2.2 p.231).</p>${defenderWins && data.ranged && !hasDistance ? `<p class="hint">Ranged attack with no distance on the card: if the shooter is outside ${escapeHTML(defender.name)}'s reach, this defense only evades and deals no counter-damage.</p>` : ""}`}`;
   // Cover (p.122): each instance of ranged damage has a 2-in-6 (Light) or 4-in-6 (Heavy) chance of hitting the cover instead.
   let coverHTML = "";
   if (!defenderWins && net > 0 && data.ranged && COVER_21[data.cover]) {
@@ -134,23 +143,36 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
     const faces = activeResults(await new foundry.dice.Roll(`${count}d6`).evaluate()), hits = coverHits21(faces, data.cover);
     coverHTML = `<p><strong>${spec.label}</strong> (${spec.chance}-in-6 per instance of ranged damage): ${faces.map((value, index) => `<span class="r21-die r21-die-${hits[index] ? "whiff" : "quick"}">${value}</span> ${hits[index] ? "hits the cover" : "gets through"}`).join(" · ")}.${count > 1 ? " Use them in order, one per instance of damage bought." : ""} ${spec.parts} Body Part${spec.parts === 1 ? "" : "s"} cannot be hit, following the fiction.</p>`;
   }
-  // FLURRY (p.117): the Winner — or the Attacker on a Tie — may KILL THE BUDDHA again next Tick, up to MOT times;
-  // each continuation adds 2 to the RECOVERY afterwards. A winning Defender starts their own count.
+  // FLURRY (2.2 p.231): the Winner — or the Attacker on a Tie — may KILL THE BUDDHA again next Tick: 1 Opener and up to
+  // 2 Continuations. Each continuation adds 1 to the RECOVERY afterwards. A winning Defender starts their own count.
   const speed = defenderWins ? (int(system.r21?.ticks?.recovery) || ticksSpeed21(system.cores?.wit, system.cores?.mnd, defProfile.spd)) : Math.max(0, int(data.attackerSpeed));
   const mot = defenderWins ? Math.max(0, int(system.cores?.mot)) : Math.max(0, int(data.attackerMot));
   const flurry = defenderWins ? 0 : Math.max(0, int(data.flurry));
-  const canFlurry = flurry < mot;
+  const canFlurry = flurry < FLURRY_CONTINUATIONS_22;
   const readyDelay = flurryReadyDelay21(speed, flurry);
   const presser = defenderWins ? defender.name : attackerTarget.name;
-  const flurryHTML = `<p class="hint">Flurry (${escapeHTML(presser)}): pressed ${flurry} of ${mot} (MOT). Stop now and the next READY lands <strong>${readyDelay}</strong> Tick${readyDelay === 1 ? "" : "s"} after the Tick acted on (Recovery ${speed} + 2 × ${flurry}).${canFlurry ? "" : " No Flurry left."}</p>${canFlurry ? `<p><button type="button" data-r21-action="flurry" data-target="0">Flurry — ${escapeHTML(presser)} KILLS THE BUDDHA again</button></p>` : ""}`;
+  const flurryHTML = `<p class="hint">Flurry (${escapeHTML(presser)}): ${flurry} of ${FLURRY_CONTINUATIONS_22} continuations used. Stop now and the next READY lands <strong>${readyDelay}</strong> Tick${readyDelay === 1 ? "" : "s"} after the Tick acted on (Recovery ${speed} + ${flurry})${flurry ? ", Off-Balanced until then" : ""}.${canFlurry ? " On a continuation you may move up to Basic Move and swap weapons." : " No continuation left."}</p>${canFlurry ? `<p><button type="button" data-r21-action="flurry" data-target="0">Flurry — ${escapeHTML(presser)} KILLS THE BUDDHA again</button></p>` : ""}`;
+  // Samadhi (2.2 pp.205, 231): 4+ Net Strikes is Flow for 10 Ticks; winning the 3rd KILL THE BUDDHA of a Flurry is Samadhi for that Tick.
+  let samadhiHTML = "";
+  if (margin !== 0) {
+    const winnerName = defenderWins ? defender.name : attackerTarget.name;
+    if (flowFromNet22(net)) {
+      let set = "";
+      try {
+        const winnerActor = defenderWins ? defender : ((await globalThis.fromUuid?.(data.attackerToken))?.actor ?? await globalThis.fromUuid?.(data.attacker));
+        if (winnerActor?.isOwner && !winnerActor.system?.conditions21?.samadhi) { await winnerActor.update({"system.conditions21.samadhi": true}); set = " The condition is now on their sheet; clear it when the Ticks are up."; }
+      } catch { /* the note below still tells the table */ }
+      samadhiHTML = `<p><strong>Samadhi (Flow).</strong> ${net} Net Strikes: ${escapeHTML(winnerName)} enters Samadhi for ${SAMADHI_TICKS_22} Ticks (2.2 p.205).${set}</p>`;
+    } else if (!defenderWins && flurry >= FLURRY_CONTINUATIONS_22) samadhiHTML = `<p><strong>3-Hit Finisher.</strong> ${escapeHTML(winnerName)} won the 3rd KILL THE BUDDHA of the Flurry: Samadhi for this Tick, and a Yantra's Samadhi effect may be invoked on this blow (2.2 p.231).</p>`;
+  }
   const html = `<h3>${escapeHTML(label)} · ${escapeHTML(defender.name)}</h3>
-    <p>Pool ${pool}: ${CORES[core].abbr} ${int(system.cores?.[core])} + ${escapeHTML(rating.label)} ${rating.value}${weaponBonus ? ` ${signed(weaponBonus)} weapon` : ""}${halved ? ` — <strong>halved to ${rolled}</strong> (${data.ambush ? "Ambushed" : "attacked while Casting Magick"})` : ""}. ${formula}</p>${diceHTML(results)}${verdict}${coverHTML}${margin === 0 ? "" : targetsHTML([loser], {respond: false, spend: true})}${flurryHTML}`;
+    <p>Pool ${pool}: ${CORES[core].abbr} ${int(system.cores?.[core])} + ${escapeHTML(rating.label)} ${rating.value}${weaponBonus ? ` ${signed(weaponBonus)} weapon` : ""}${halved ? ` — <strong>halved to ${rolled}</strong> (${data.ambush ? "Ambushed" : casting ? "attacked while Casting Magick" : "Stunned"})` : ""}. ${formula}</p>${partsHTML(state.parts)}${diceHTML(results)}${verdict}${coverHTML}${margin === 0 || noCounter ? "" : targetsHTML([loser], {respond: false, spend: true})}${samadhiHTML}${flurryHTML}`;
   const winner = defenderWins
     ? {attacker: defender.uuid ?? "", attackerToken: defenderTarget.tokenUuid, attackerName: defender.name, defenderToken: data.attackerToken ?? "", weaponId: defWeapon?.id ?? "",
        weapon: defWeapon?.name ?? "Empty Hand", crushing: defProfile.crushing, piercing: defProfile.piercing, visceral: defProfile.visceral, part: "", randomParts: [], randomKeys: []}
     : {attacker: data.attacker, attackerToken: data.attackerToken, attackerName: data.attackerName ?? "", defenderToken: defenderTarget.tokenUuid, weaponId: data.weaponId ?? "",
        weapon: data.weapon, crushing: data.crushing, piercing: data.piercing, visceral: !!data.visceral, part: data.part, randomParts: data.randomParts, randomKeys: data.randomKeys};
-  const flags = {[SYSTEM]: {ktbStrikes: {strikes: net, damage, damageText, single, targets: [loser], ...winner, flurry, attackerSpeed: speed, attackerMot: mot}}};
+  const flags = {[SYSTEM]: {ktbStrikes: {strikes: noCounter ? 0 : net, damage, damageText, single, targets: [loser], ...winner, flurry, attackerSpeed: speed, attackerMot: mot}}};
   return post(defender, roll, html, flags);
 }
 
@@ -230,7 +252,6 @@ export async function findOpening21(actor, {maneuver: chosenManeuver = "", weapo
 
 /** The target Resists a Find-an-Opening maneuver: roll the opposed pool, resolve, and apply conditions. */
 export async function resolveManeuver21(data, defender, defenderToken) {
-  blockedByState(defender);
   const spec = MANEUVERS_21[data.maneuver];
   if (!spec) throw new Error("Unknown maneuver.");
   const system = defender.system;
@@ -250,6 +271,13 @@ export async function resolveManeuver21(data, defender, defenderToken) {
   const html = `<h3>Resist · ${escapeHTML(spec.label)} · ${escapeHTML(defender.name)}</h3>
     <p>Pool ${pool}: ${CORES[spec.defCore].abbr} ${int(system.cores?.[spec.defCore])} + ${escapeHTML(rating.label)} ${rating.value}. ${formula}</p>${diceHTML(results)}
     <p class="r21-result ${resultClass}"><strong>${atkStrikes} attacker vs ${defStrikes} defender</strong> — ${escapeHTML(outcome.summary)}</p>${note}`;
+  // Starter (2.2 p.231): winning any Combat Maneuver counts as the Opener of a Flurry, so the winner may KILL THE BUDDHA
+  // on the very next Tick (or Disarm / Throw after a Control) without going into Recovery.
+  if (outcome.margin > 0 && data.attacker) {
+    const defenderTarget = {name: defender.name, tokenUuid: defenderToken?.document?.uuid ?? defenderToken?.uuid ?? "", actorUuid: defender.uuid ?? ""};
+    const starter = `<p class="hint">Starter: this win counts as a Flurry Opener.${landed && outcome.applyToDefender === "control" ? " With Control established, a Disarm or Throw may follow instead." : ""}</p><p><button type="button" data-r21-action="flurry" data-target="0">Flurry — chain into a KILL THE BUDDHA next Tick</button></p>`;
+    return post(defender, roll, html + starter, {[SYSTEM]: {ktbStrikes: {strikes: 0, targets: [defenderTarget], attacker: data.attacker, attackerToken: data.attackerToken ?? "", defenderToken: defenderTarget.tokenUuid, weaponId: data.weaponId ?? "", flurry: 0}}});
+  }
   return post(defender, roll, html, {});
 }
 
@@ -290,7 +318,7 @@ export async function rollCheck21(actor, {core = "phy", skill = ""} = {}) {
     <p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${input.demand} — ${success ? "Success" : "Failure"}${success && extra ? ` (${extra} excess)` : ""}</p>
     ${diceHTML(results)}
     <p>Pool ${pool}: ${CORES[input.core].abbr} ${coreValue} + ${escapeHTML(rating.label)} ${rating.value}${input.fact ? " + Fact 4" : ""}${adjustment ? ` ${signed(adjustment)} adjustment` : ""}${adjustment !== input.adjustment ? " (penalty ignored in Samadhi)" : ""}. ${pool <= 0 ? `Fallback: ${formula}, only the kept die counts.` : formula}</p>${partsHTML(state.parts)}
-    ${flow ? `<p class="r21-result success"><strong>Flow:</strong> Strikes reached the Demand + 3. ${escapeHTML(actor.name ?? "The Wanderer")} enters Samadhi for 3 seconds (+2 to all Checks, penalties ignored). Clear Samadhi under Conditions when it ends (Alpha p.53).</p>` : ""}`;
+    ${flow ? `<p class="r21-result success"><strong>Flow:</strong> Strikes reached the Demand + 3. ${escapeHTML(actor.name ?? "The Wanderer")} enters Samadhi for ${SAMADHI_TICKS_22} Ticks (+2 dice; Bleeding, Winded, Fatigue and Off-Balanced ignored). Clear Samadhi under Conditions when it ends (2.2 p.205).</p>` : ""}`;
   return post(actor, roll, html, {[SYSTEM]: {check21: {core: input.core, skill: input.skill, strikes, demand: input.demand, success, flow}}});
 }
 
@@ -338,8 +366,8 @@ export async function castMagick21(actor, magick, {sheet = null} = {}) {
   const update = {"system.casting": {itemId: outcome.unleashed ? "" : magick.id, charges: outcome.charges}};
   let spent = null;
   if (outcome.unleashed && burn) {
-    spent = spendFlame21(source.ardor, source.scorch, {burn});
-    Object.assign(update, {"system.ardor.burnt": spent.burnt, "system.scorch": spent.scorch});
+    spent = spendFlame21(source.ardor, source.scorch, {burn, temp: source.tempFlame});
+    Object.assign(update, {"system.ardor.burnt": spent.burnt, "system.scorch": spent.scorch}, int(source.tempFlame) ? {"system.tempFlame": spent.temp} : {});
   }
   if (!await actor.update(update)) throw new Error("Casting progress could not be saved.");
   let targets = [];
@@ -476,7 +504,7 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
   if (input.height) mods.push({label: input.height > 0 ? "Above the target" : "Height", value: input.height});
   if (input.unstable) mods.push({label: "Unstable terrain", value: input.unstable});
   if (input.adjustment) mods.push({label: "Adjustment", value: input.adjustment});
-  const state = stateFor(actor, input.core);
+  const state = stateFor(actor, input.core, {ktb: true});
   if (state.ignorePenalties) mods.splice(0, mods.length, ...withoutPenalties(mods, true));
   const rating = skillRating(system, input.skill), coreValue = int(system.cores?.[input.core]);
   const pool = coreValue + rating.value + mods.reduce((sum, mod) => sum + mod.value, 0) + state.total + int(system.checkBonus) + int(system.attackBonus);
@@ -524,15 +552,16 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
       if (cover) firefightHTML += `<p class="hint">${COVER_21[cover].label}: ${escapeHTML(COVER_21[cover].text)} Rolled when the defender resolves.</p>`;
       if (input.ambush) firefightHTML += `<p class="hint">Ambush: the target's KILL THE BUDDHA pool is halved, rounded down.</p>`;
       const sHtml = `<h3>KILL THE BUDDHA — Strikes · ${escapeHTML(weapon?.name ?? "Empty Hand")}${int(flurry) > 0 ? ` · Flurry ${int(flurry)}` : ""}</h3>
-      <p class="r21-result"><strong>${landed} Strike${landed === 1 ? "" : "s"}</strong> to cancel and spend.${int(flurry) > 0 ? ` <span class="hint">Anticipated Action — flurry ${int(flurry)} of ${Math.max(0, int(system.cores?.mot))}.</span>` : ""}</p>
+      <p class="r21-result"><strong>${landed} Strike${landed === 1 ? "" : "s"}</strong> to cancel and spend.${int(flurry) > 0 ? ` <span class="hint">Flurry continuation ${int(flurry)} of ${FLURRY_CONTINUATIONS_22}: no free dice, full counter-damage risk.</span>` : ""}</p>
       ${input.static ? "" : openingDiceHTML(results)}${firefightHTML}
       <p>Pool ${pool}: ${CORES[input.core].abbr} ${coreValue} + ${escapeHTML(rating.label)} ${rating.value}. ${input.static ? "" : formula}</p>${partsHTML([...mods.filter(mod => mod.value || mod.label.startsWith("FEROCIOUS") || mod.label.startsWith("PRECISE")), ...state.parts])}
       <p><strong>${profile.label}</strong>: ${damage} damage (${profile.damageText}) per damaging Strike${profile.piercing ? " · PIERCING, ignores Soak" : ""}${profile.ranged ? ` · Range ${profile.range} m · Rate ${profile.rate} · ${fire.label}, ${fire.shots} shot(s)` : ` · Reach ${profile.range} m`}.</p>
       ${profile.notes.map(note => `<p class="hint">${escapeHTML(note)}</p>`).join("")}
-      <details open><summary>Resolving Strikes</summary><p>Each Defender Strike cancels one attacker Strike. Leftover Strikes buy: <strong>1</strong> = a Random or Controlled Part, or Knockback 2 m · <strong>2</strong> = the Torso · <strong>3</strong> = a Limb · <strong>4</strong> = the Head. You may spend per Strike (2 Strikes = the Torso once, or a Random Part twice). Choose the damage type when you apply damage.</p></details>
+      <details open><summary>Resolving Strikes</summary><p>Each Defender Strike cancels one attacker Strike; whoever has Net Strikes wins, even the Defender. The <strong>1st Net Strike</strong> lands weapon damage on a Random Part (or a Part already Controlled). Each further Strike buys a Follow-Up: <strong>PRESS</strong> +2 damage (once) · <strong>SPLIT</strong> half damage to a second Part or an adjacent foe (ranged needs AUTO) · <strong>BREAK</strong> steer the Hit to the Torso or a Limb, or 2 Strikes for the Head (2.2 p.231). Choose the damage type when you apply damage.</p></details>
       ${random.length ? `<p><strong>Random hit locations</strong>: ${random.map(escapeHTML).join(", ")}.</p>` : ""}${strikesTargetsHTML(targets)}`;
       return post(actor, roll, sHtml, {[SYSTEM]: {ktbStrikes: {strikes: landed, ranged: !!profile.ranged, cover, ambush: !!input.ambush, damage, damageText: profile.damageText, weapon: weapon?.name ?? "Empty Hand",
         crushing: profile.crushing, piercing: profile.piercing, visceral: profile.visceral, part: input.part, randomParts: random, randomKeys, targets,
+        distance: input.distance === "" || input.distance === undefined ? null : Number(input.distance),
         attacker: actor.uuid ?? "", attackerToken: source?.document?.uuid ?? "", attackerName: actor.name ?? "", flurry: int(flurry), weaponId: input.weaponId ?? "",
         attackerSpeed: int(system.r21?.ticks?.recovery) || ticksSpeed21(system.cores?.wit, system.cores?.mnd, profile.spd), attackerMot: Math.max(0, int(system.cores?.mot)),
         singleEffect: !!profile.ranged && !profile.auto, unblockable: !!profile.unblockable, undodgeable: !!profile.undodgeable}}});
@@ -574,18 +603,25 @@ async function suppressionFire(actor, weapon, profile, input) {
   return useWeapon(actor, weapon.id, () => perform(), input.ammoId ?? "", Math.max(1, profile.rate));
 }
 
-/** 2.1 book p.121: any damage to the Head forces a Stun Check (Heart + Stillness). Anvil Head adds dice. */
+/** Rules 2.2 p.235: any damage to the Head forces a Stun Check, DEMAND 3 Heart + Adamance (2.1: Heart + Stillness). Anvil Head adds dice. */
 export async function stunCheck(actor) {
   const system = actor.system, assets = system.r21?.assets ?? system.assets;
-  const input = await DialogV2().prompt({window: {title: "Stun Check"}, content: `<p>Heart + Stillness${assetStars(assets, "anvilHead") ? ` + Anvil Head ${assetStars(assets, "anvilHead")}` : ""}. Demand 3 (2.1 p.121). On a failure you are Stunned for 6 Ticks.</p><label>Demand<input name="demand" type="number" min="1" step="1" value="3"></label>`,
+  const input = await DialogV2().prompt({window: {title: "Stun Check"}, content: `<p>Heart + Adamance${assetStars(assets, "anvilHead") ? ` + Anvil Head ${assetStars(assets, "anvilHead")}` : ""}. Demand 3 (p.235). On a failure you are Stunned: your READY is pushed back 3 Ticks, Installed Flame drops, and your defense dice are halved for those Ticks (p.238).</p><label>Demand<input name="demand" type="number" min="1" step="1" value="3"></label>`,
     ok: {label: "Roll", callback: (event, button) => Number(button.form.elements.demand.value)}, rejectClose: false});
   if (!input) return null;
   if (!Number.isSafeInteger(input) || input < 1) throw new Error("Demand must be a positive whole number.");
-  const pool = int(system.cores?.spi) + int(system.skills?.stillness) + assetStars(assets, "anvilHead") + stateFor(actor, "spi").total;
+  const pool = int(system.cores?.spi) + int(system.skills?.adamance) + assetStars(assets, "anvilHead") + stateFor(actor, "spi").total;
   const {roll, results} = await evaluate(pool);
   const strikes = results.filter(value => value >= 4).length, success = strikes >= input;
-  if (!success) await actor.update({"system.conditions21.stunned": true});
-  return post(actor, roll, `<h3>Stun Check</h3><p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${input} — ${success ? "keeps their head" : "Stunned: cannot do anything for 6 seconds"}</p>${diceHTML(results)}`);
+  const already = !!system.conditions21?.stunned;
+  let pushed = "";
+  if (!success && !already) {
+    await actor.update({"system.conditions21.stunned": true});
+    try { const moved = await stunPush21(actor); if (moved) pushed = ` On the Ticks tracker their READY moved from Tick ${moved.from} to <strong>Tick ${moved.to}</strong>.`; }
+    catch (error) { pushed = ` Move their READY back ${STUN_TICKS_22} Ticks by hand (${escapeHTML(error.message)}).`; }
+  }
+  const outcome = success ? "keeps their head" : already ? "fails, but is already Stunned: it does not stack" : `Stunned: READY pushed back ${STUN_TICKS_22} Ticks`;
+  return post(actor, roll, `<h3>Stun Check</h3><p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${input} — ${outcome}</p>${diceHTML(results)}${!success && !already ? `<p>For those ${STUN_TICKS_22} Ticks: no Acts or voluntary movement, any Magick being cast breaks, all Installed Flame drops, defense dice in a KILL THE BUDDHA are halved (2.2 p.238).${pushed} Clear the Stunned condition when the Ticks are up.</p>` : ""}`);
 }
 
 /** p.14: spend 1 Morale; Heart + Adamance vs 2 + Disabled Parts to keep fighting. */
@@ -599,7 +635,7 @@ export async function incapacitationCheck(actor) {
   const pool = int(system.cores?.spi) + int(system.skills?.adamance) + stateFor(actor, "spi").total;
   const {roll, results} = await evaluate(pool);
   const strikes = results.filter(value => value >= 4).length, success = strikes >= demand;
-  return post(actor, roll, `<h3>Morale Check · Incapacitation</h3><p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${demand} — ${success ? "keeps fighting" : "succumbs to pain"}</p>${diceHTML(results)}<p>Spent 1 Morale. A Cultivator who spends Morale this way may enter Samadhi for 3 seconds (Alpha p.53).</p>`);
+  return post(actor, roll, `<h3>Morale Check · Incapacitation</h3><p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${demand} — ${success ? "keeps fighting" : "succumbs to pain"}</p>${diceHTML(results)}<p>Spent 1 Morale.${success && disabled.length ? ` Violence: spending Morale to stay in the fight with a Disabled Part puts them in <strong>Samadhi for ${SAMADHI_TICKS_22} Ticks</strong> (2.2 p.205).` : ""}</p>`);
 }
 
 /** p.31 hit location table. */
@@ -635,8 +671,8 @@ export async function applyDamage21(actor, part, amount, {dtype = "", crushing =
   // A chosen 2.1 damage type overrides the crushing/ignore-Soak boxes; otherwise keep the old behaviour.
   const type = DAMAGE_TYPES_21[dtype] ? damageOptions21(dtype) : null;
   const dealt = Math.max(1, int(amount)) + visceralBonus21(visceral, derived.soak);
-  const result = applyPartDamage({max: derived.max, damage: source.damage, soak: derived.soak}, dealt, type ?? {crushing, ignoreSoak});
-  const changes = {[`system.parts.${part}.damage`]: result.after.damage,
+  const result = applyPartDamage({max: derived.max, damage: source.damage, soak: derived.soak, barrier: source.barrier}, dealt, type ?? {crushing, ignoreSoak});
+  const changes = {[`system.parts.${part}.damage`]: result.after.damage, ...(result.barrierLoss ? {[`system.parts.${part}.barrier`]: Math.max(0, int(source.barrier) - result.barrierLoss)} : {}),
     [`system.parts.${part}.soakLost`]: int(source.soakLost) + result.soakLoss + (type ? int(type.reduceSoak) : 0)};
   if (type?.bleeds && result.hpLoss > 0) changes["system.conditions21.bleeding"] = true;
   await actor.update(changes);
@@ -647,71 +683,87 @@ export async function applyDamage21(actor, part, amount, {dtype = "", crushing =
 export const headChecksHTML21 = () => `<p class="r21-head-checks"><button type="button" data-r21-check="stun">Stun Check</button><button type="button" data-r21-check="morale">Morale Check (1 Morale)</button></p><p class="hint">A GM or the character's owner rolls these.</p>`;
 
 /**
- * Spend the Strikes won in a KILL THE BUDDHA (2.1 book p.117). The Winner picks effects up to the Strikes won; each
- * damaging effect deals the weapon's damage to the loser, random Parts are rolled, and one card reports the lot.
+ * Spend the Net Strikes won in a KILL THE BUDDHA (Rules 2.2 p.231). The 1st lands weapon damage on a random or Controlled
+ * Part; the rest buy Follow-Ups: PRESS (+2 damage, once), SPLIT (half damage to a second Part or an adjacent foe) and
+ * BREAK (steer the main Hit: 1 Strike for the Torso or a Limb, 2 for the Head). One card reports the lot.
  */
 export async function spendStrikes21(loser, data) {
-  const strikes = Math.max(0, int(data.strikes)), damage = Math.max(1, int(data.damage) || 1), single = !!data.single;
+  const strikes = Math.max(0, int(data.strikes)), damage = Math.max(1, int(data.damage) || 1), noSplit = !!data.single;
   if (strikes < 1) throw new Error("No Strikes were won on this card.");
-  const options = strikeOptions21(strikes), slots = single ? 1 : Math.min(strikes, 8), parts = loser.system.r21?.parts ?? {};
-  const optionHTML = first => `${first ? "" : `<option value="">— nothing more</option>`}${options.map(option => `<option value="${option.value}" data-cost="${option.cost}">${escapeHTML(option.label)}</option>`).join("")}`;
+  const mains = mainHitOptions22(strikes), splitChoices = splitOptions22(), slots = noSplit ? 0 : Math.min(Math.max(0, strikes - 1), 6), parts = loser.system.r21?.parts ?? {};
+  const half = splitDamage22(damage);
   const input = await DialogV2().prompt({window: {title: `Spend Strikes · ${data.attackerName || "Winner"} → ${loser.name ?? "Target"}`},
-    content: `<p><strong>${strikes} Strike${strikes === 1 ? "" : "s"}</strong> to spend; each damaging effect deals <strong>${damage}</strong> (${escapeHTML(data.damageText ?? "weapon damage")}).</p>
-      <p class="hint">HIT 1 · KNOCKBACK 1 · BODY HIT 2 · CALLED HIT 3 · HEAD HIT 4 (p.117).${single ? " Ranged without AUTO: one effect only; every Strike left over is +1 damage." : " Buy as many as the Strikes allow."} If the card rolled Cover, leave out the instances that hit the cover.</p>
-      ${Array.from({length: slots}, (_, index) => `<label>Effect ${slots > 1 ? index + 1 : ""}<select name="pick${index}" data-strike-pick>${optionHTML(index === 0)}</select></label>`).join("")}
+    content: `<p><strong>${strikes} Net Strike${strikes === 1 ? "" : "s"}</strong>. The 1st lands <strong>${damage}</strong> (${escapeHTML(data.damageText ?? "weapon damage")}) on a random Part, or on a Part you already Control. The other ${strikes - 1} buy Follow-Ups (2.2 p.231).</p>
+      <label>Main Hit lands on<select name="main" data-strike-cost>${mains.map(option => `<option value="${option.value}" data-cost="${option.cost}">${escapeHTML(option.label)}</option>`).join("")}</select></label>
+      ${strikes > 1 ? `<label><input type="checkbox" name="press" data-strike-cost data-cost="1"> PRESS [1]: +2 damage to the struck Part (once)</label>` : ""}
+      ${Array.from({length: slots}, (_, index) => `<label>SPLIT [1]: ${half} damage to<select name="split${index}" data-strike-cost><option value="" data-cost="0">— no Split</option>${splitChoices.map(option => `<option value="${option.value}" data-cost="1">${escapeHTML(option.label)}</option>`).join("")}</select></label>`).join("")}
+      ${noSplit && strikes > 1 ? `<p class="hint">A ranged weapon without AUTO cannot SPLIT.</p>` : ""}
       <p data-strikes-left class="hint"></p>
       <label>Damage type<select name="dtype"><option value="">— as the weapon (boxes below)</option>${DAMAGE_TYPE_KEYS.map(key => `<option value="${key}">${DAMAGE_TYPES_21[key].label} — ${escapeHTML(DAMAGE_TYPES_21[key].text)}</option>`).join("")}</select></label>
       <label><input type="checkbox" name="crushing" ${data.crushing ? "checked" : ""}> CRUSHING: 2 Soak per damage</label>
       <label><input type="checkbox" name="ignoreSoak" ${data.piercing ? "checked" : ""}> Ignores Soak</label>
       <label><input type="checkbox" name="visceral" ${data.visceral ? "checked" : ""}> VISCERAL: +1 damage if the Part has no Soak</label>
-      <p class="hint">${PART_KEYS.map(key => `${PARTS[key].label}: HP ${parts[key]?.hp ?? "?"}, Soak ${parts[key]?.soak ?? 0}`).join(" · ")}</p>`,
+      <p class="hint">${PART_KEYS.map(key => `${PARTS[key].label}: HP ${parts[key]?.hp ?? "?"}, Soak ${parts[key]?.soak ?? 0}${parts[key]?.barrier ? `, Barrier ${parts[key].barrier}` : ""}`).join(" · ")}</p>
+      <p class="hint">If the card rolled Cover, leave out the instances that hit the cover. Strikes may be left unspent.</p>`,
     render: (event, shown) => {
       try {
-        const root = shown?.element ?? shown, left = root?.querySelector?.("[data-strikes-left]"), picks = [...(root?.querySelectorAll?.("[data-strike-pick]") ?? [])];
+        const root = shown?.element ?? shown, left = root?.querySelector?.("[data-strikes-left]"), fields = [...(root?.querySelectorAll?.("[data-strike-cost]") ?? [])];
         if (!left) return;
-        const update = () => { const spent = picks.reduce((sum, pick) => sum + int(pick.selectedOptions?.[0]?.dataset?.cost), 0); left.textContent = spent > strikes ? `${spent} of ${strikes} Strikes: ${spent - strikes} too many.` : `${spent} of ${strikes} Strikes spent${single && spent ? `; +${strikes - spent} damage` : `; ${strikes - spent} left`}.`; };
-        for (const pick of picks) pick.addEventListener("change", update);
+        const cost = field => field.type === "checkbox" ? (field.checked ? int(field.dataset.cost) : 0) : int(field.selectedOptions?.[0]?.dataset?.cost);
+        const update = () => { const spent = 1 + fields.reduce((sum, field) => sum + cost(field), 0); left.textContent = spent > strikes ? `${spent} of ${strikes} Strikes: ${spent - strikes} too many.` : `${spent} of ${strikes} Strikes spent; ${strikes - spent} left.`; };
+        for (const field of fields) field.addEventListener("change", update);
         update();
       } catch { /* the counter is a convenience; the choice is checked again on Apply */ }
     },
-    ok: {label: "Apply", callback: (event, button) => { const fields = button.form.elements; return {picks: Array.from({length: slots}, (_, index) => fields[`pick${index}`]?.value ?? ""), dtype: fields.dtype?.value ?? "", crushing: !!fields.crushing?.checked, ignoreSoak: !!fields.ignoreSoak?.checked, visceral: !!fields.visceral?.checked}; }},
+    ok: {label: "Apply", callback: (event, button) => { const fields = button.form.elements; return {main: fields.main?.value ?? "random", press: !!fields.press?.checked, splits: Array.from({length: slots}, (_, index) => fields[`split${index}`]?.value ?? ""), dtype: fields.dtype?.value ?? "", crushing: !!fields.crushing?.checked, ignoreSoak: !!fields.ignoreSoak?.checked, visceral: !!fields.visceral?.checked}; }},
     rejectClose: false});
   if (!input) return null;
-  const plan = strikePlan21(strikes, input.picks, {single});
+  const plan = followUpPlan22(strikes, input, {noSplit});
   if (!plan.ok) throw new Error(plan.error);
-  const lines = [];
-  let headHit = false;
-  for (const effect of plan.effects) {
-    const title = effect.label.split(" — ")[0];
-    if (!effect.part) { lines.push(`<li><strong>${escapeHTML(title)}</strong>: knocked back 2 m.</li>`); continue; }
-    let part = effect.part, rolled = "";
+  const lines = [], used = new Set();
+  let headHit = false, killed = false;
+  const land = async (title, where, amount, extra = "") => {
+    let part = where, rolled = "";
     if (part === "random") {
-      const d6 = activeResults(await new foundry.dice.Roll("1d6").evaluate())[0];
+      // A Split goes to a second Part: re-roll a d6 that lands on a Part already struck (a few tries, then accept it).
+      let d6 = 0;
+      for (let tries = 0; tries < 6; tries += 1) { d6 = activeResults(await new foundry.dice.Roll("1d6").evaluate())[0]; if (!used.has(partFromD6(d6))) break; }
       part = partFromD6(d6); rolled = ` (d6 = ${d6})`;
     }
-    const applied = await applyDamage21(loser, part, damage + plan.extraDamage, input);
+    used.add(part);
+    const applied = await applyDamage21(loser, part, amount, input);
     const result = applied.result, notes = damageConsequences(part, result);
     if (applied.visceral) notes.unshift("VISCERAL: +1 damage, the Part had no Soak.");
     if (result.absorbed > 0) for (const key of loser.system.r21?.parts?.[part]?.armorMods ?? []) if (ARMOR_MODS_21[key]?.onSoak) notes.push(`${ARMOR_MODS_21[key].label}: the armor's Soak reduced this damage — ${ARMOR_MODS_21[key].onSoak}.`);
     if (part === "head" && result.hpLoss > 0) headHit = true;
-    lines.push(`<li><strong>${escapeHTML(title)} → ${PARTS[part].label}</strong>${rolled}${applied.typeLabel ? ` · ${escapeHTML(applied.typeLabel)}` : ""}: ${applied.dealt} damage${plan.extraDamage ? ` (${damage} + ${plan.extraDamage} from Strikes left over)` : ""}. Soaked ${result.absorbed} (Soak −${result.soakLoss}) · HP −${result.hpLoss} → ${result.after.hp} / ${result.after.max} · <strong>${result.after.status}</strong>${notes.map(note => `<br><span class="hint">${escapeHTML(note)}</span>`).join("")}</li>`);
+    if (isDeath21(part, result)) killed = true;
+    lines.push(`<li><strong>${escapeHTML(title)} → ${PARTS[part].label}</strong>${rolled}${applied.typeLabel ? ` · ${escapeHTML(applied.typeLabel)}` : ""}: ${applied.dealt} damage${extra}. Soaked ${result.absorbed} (Soak −${result.soakLoss})${result.barrierLoss ? ` · Barrier −${result.barrierLoss}` : ""} · HP −${result.hpLoss} → ${result.after.hp} / ${result.after.max} · <strong>${result.after.status}</strong>${notes.map(note => `<br><span class="hint">${escapeHTML(note)}</span>`).join("")}</li>`);
+  };
+  const mainTitle = plan.main.cost ? `HIT, BREAK [${plan.main.cost}]` : plan.main.value === "random" ? "HIT" : "HIT (Controlled Part)";
+  await land(plan.press ? `${mainTitle}, PRESS [1]` : mainTitle, plan.main.part, damage + plan.pressBonus, plan.press ? ` (${damage} + 2 PRESS)` : "");
+  for (const split of plan.splits) {
+    if (!split.part) { lines.push(`<li><strong>SPLIT [1] → an adjacent foe</strong>: ${half} damage (half of ${damage}). Apply it on that foe's sheet.</li>`); continue; }
+    await land("SPLIT [1]", split.part, half, ` (half of ${damage})`);
   }
   const content = `<section class="r21-chat"><h3>Strikes spent · ${escapeHTML(data.attackerName || "Winner")} → ${escapeHTML(loser.name ?? "Target")}</h3>
-    <p>${plan.spent} of ${strikes} Strike${strikes === 1 ? "" : "s"} spent${plan.left > 0 ? ` — <strong>${plan.left} left unspent</strong>` : ""}${data.weapon ? ` with ${escapeHTML(data.weapon)}` : ""}.</p><ul class="r21-mods">${lines.join("")}</ul>${headHit ? headChecksHTML21() : ""}</section>`;
+    <p>${plan.spent} of ${strikes} Net Strike${strikes === 1 ? "" : "s"} spent${plan.left > 0 ? ` — <strong>${plan.left} left unspent</strong>` : ""}${data.weapon ? ` with ${escapeHTML(data.weapon)}` : ""} (2.2 p.231).</p><ul class="r21-mods">${lines.join("")}</ul>${killed ? `<p><strong>Killing</strong> a living, sentient being costs ${escapeHTML(data.attackerName || "the killer")} 1 Morale (2.2 p.236).</p>` : ""}${headHit ? headChecksHTML21() : ""}</section>`;
   return foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor: loser}), content, flags: headHit ? {[SYSTEM]: {headHit21: {actor: loser.uuid ?? ""}}} : {}});
 }
 
+/** Rules 2.2 p.240: a Disabled or Cleaved Head, or a Cleaved Torso, is death. */
+export const isDeath21 = (part, result) => (part === "head" && (result.newlyDisabled || result.newlyCleaved)) || (part === "torso" && result.newlyCleaved);
+
 export function damageConsequences(part, result) {
   const notes = [];
-  if (part === "head" && result.hpLoss > 0) notes.push("Head damage: make a Stun Check (Heart + Stillness, p.121) and a Morale Check.");
+  if (part === "head" && result.hpLoss > 0) notes.push("Head damage: make a Stun Check (Demand 3 Heart + Adamance, p.235) and a Morale Check.");
   if (result.newlyDisabled) {
     notes.push("A Part is Disabled: most beings stop fighting; spend 1 Morale for an Incapacitation Check to continue (p.31).");
-    if (part === "torso") notes.push("Torso Disabled: winded, -4 to all Checks.");
-    if (part === "head") notes.push("Head Disabled: death.");
+    if (part === "torso") notes.push("Torso Disabled: Winded, -1 to all Checks (2.2 p.235).");
+    if (part === "head") notes.push("Head Disabled: death. Killing a living, sentient being costs the killer 1 Morale (2.2 p.236).");
     if (part === "rarm" || part === "larm") notes.push("Arm Disabled: drop the weapon in that hand.");
     if (part === "rleg" || part === "lleg") notes.push("Leg Disabled: Movement halved; both legs Disabled means crawling.");
   }
-  if (result.newlyCleaved) notes.push(part === "torso" || part === "head" ? "Cleaved: death." : "Cleaved off: staunch the blood flow (Mind + Succor and Triage) or bleed to death in an hour; reattaching needs thaumaturgical healing or a wrought limb (p.32; Alpha pp.10, 17).");
+  if (result.newlyCleaved) notes.push(part === "torso" || part === "head" ? "Cleaved: death. Killing a living, sentient being costs the killer 1 Morale (2.2 p.236)." : "Cleaved off: staunch the blood flow (Mind + Succor and Triage) or bleed to death in an hour; reattaching needs thaumaturgical healing or a wrought limb (p.32; Alpha pp.10, 17).");
   return notes;
 }
 
@@ -720,7 +772,7 @@ async function postDamage(actor, part, result, damageType = "", extraNote = "") 
   if (extraNote) notes.unshift(extraNote);
   // Armor Mods that answer when the piece's Soak reduces damage (2.1 p.202).
   if (result.absorbed > 0) for (const key of actor.system.r21?.parts?.[part]?.armorMods ?? []) if (ARMOR_MODS_21[key]?.onSoak) notes.push(`${ARMOR_MODS_21[key].label}: the armor's Soak reduced this damage — ${ARMOR_MODS_21[key].onSoak}.`);
-  const content = `<section class="r21-chat"><h3>${escapeHTML(actor.name)} · ${PARTS[part].label}${damageType ? ` · ${escapeHTML(damageType)}` : ""}</h3><p>Soaked ${result.absorbed} (Soak −${result.soakLoss}) · HP −${result.hpLoss} → ${result.after.hp} / ${result.after.max} · <strong>${result.after.status}</strong></p>${notes.map(note => `<p>${escapeHTML(note)}</p>`).join("")}${headHit ? headChecksHTML21() : ""}</section>`;
+  const content = `<section class="r21-chat"><h3>${escapeHTML(actor.name)} · ${PARTS[part].label}${damageType ? ` · ${escapeHTML(damageType)}` : ""}</h3><p>Soaked ${result.absorbed} (Soak −${result.soakLoss})${result.barrierLoss ? ` · Barrier −${result.barrierLoss}` : ""} · HP −${result.hpLoss} → ${result.after.hp} / ${result.after.max} · <strong>${result.after.status}</strong></p>${notes.map(note => `<p>${escapeHTML(note)}</p>`).join("")}${headHit ? headChecksHTML21() : ""}</section>`;
   return foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content, flags: headHit ? {[SYSTEM]: {headHit21: {actor: actor.uuid ?? ""}}} : {}});
 }
 

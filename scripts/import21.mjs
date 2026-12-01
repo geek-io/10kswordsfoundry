@@ -2,13 +2,13 @@
 // Reads the book's own layouts: Sect Technicks / Magicks / Gear (pp.224-303), market cards for weapons, armor,
 // accessories, talismans and goods (pp.186-207), Assets (pp.211-218), plus labelled "Name: ..." records.
 // Everything read is kept in the Description; values the book does not print are left at their defaults.
-import {CORES, CULTIVATIONS_21, PROFILES, WEAPON_MODS_21, AFFINITY_KEYS, GRADE_KEYS, ASSETS_21, PART_KEYS, sectCultivationNames21} from "./rules21.mjs?v=0.2.50";
+import {CORES, CULTIVATIONS_21, PROFILES, WEAPON_MODS_21, AFFINITY_KEYS, GRADE_KEYS, ASSETS_21, PART_KEYS, sectCultivationNames21} from "./rules21.mjs?v=0.3.8";
 
 export const IMPORT_TYPES_21 = Object.freeze({weapon: "Weapon", fashion: "Armor & Clothing", gear: "Gear / Consumable / Talisman", accessory: "Accessory", ammunition: "Ammo", salvage: "Salvage",
   technique: "Technick", magick: "Magick", trait: "Trait", asset: "Asset", barang: "Barang"});
 /** Sect Cultivation -> Sect (2.1 rulebook pp.224-303). */
 export const SECT_OF_CULTIVATION_21 = Object.freeze({"Demon Body": "Asuri", "Devil Beast": "Aswang", "Sky Dragon": "Dracontine", "Black Sorcery": "Eskatonian", "Internal Elixir": "Fangshi", "Solar Bow": "Houyi",
-  "White Sorcery": "Imma", "Astral": "Jyotisha", "Divine Communion": "Katalonan", "Vajra Fist": "Mendicant", "Red Gun": "Nezha", "Sword Dialectics": "Sword Dialectician", "Techgnosis": "Techgnostic",
+  "White Sorcery": "Immanent", "Astral": "Jyotisha", "Divine Communion": "Katalonan", "Vajra Fist": "Mendicant", "Red Gun": "Nezha", "Sword Dialectics": "Sword Dialectician", "Techgnosis": "Techgnostic",
   "Immortal Science": "Ultramystic", "Sage Body": "Wukong", "Spirit Binding": "Zhongkui", "Sound Law": "Bidadari", "Dual Cultivation": "Sapphire Star", "Consummate Lie": "Luciferian", "Black Mace": "Metomian"});
 const SYSTEM = "10kswordsfoundry";
 const RARITIES = ["common", "uncommon", "enhanced", "rare", "deluxe", "prestige"];
