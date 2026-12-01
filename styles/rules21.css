@@ -2,7 +2,9 @@
 .swords .rules-badge.rules-badge-21{border-color:#3fbf6f;color:#3fbf6f;}
 .swords .rules-badge.rules-badge-203{border-color:#4d9fff;color:#4d9fff;}
 .swords .rules-badge{display:inline-block;margin-top:4px;padding:2px 8px;border:1px solid var(--swords-accent,#ec6572);border-radius:999px;color:var(--swords-accent,#ec6572);font-size:11px;letter-spacing:.04em;text-transform:uppercase;}
-.swords .rules-21 .hint,.r21-chat .hint{color:var(--swords-muted,#b9b6b0);font-size:12px;margin:4px 0;}
+.swords .rules-21 .hint{color:var(--swords-muted,#b9b6b0);font-size:12px;margin:4px 0;}
+/* Chat cards sit on Foundry's own (often light) chat background: follow its text colour instead of the sheet's pale grey. */
+.r21-chat .hint{color:inherit;opacity:.82;font-size:12px;margin:4px 0;}
 .swords .r21-core-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .swords .r21-core{display:grid;grid-template-columns:1fr 56px;gap:4px;align-items:center;padding:6px;border:1px solid var(--swords-line,#444752);border-radius:6px;}
 .swords .r21-core .r21-advance,.swords .r21-core .r21-effective{grid-column:1 / -1;}
@@ -19,7 +21,7 @@
 .swords .r21-stars{color:#efc375;font-size:11px;letter-spacing:-1px;text-align:right;white-space:nowrap;}
 .swords .r21-core-hint{color:var(--swords-muted,#b9b6b0);font-size:10px;}
 .swords .r21-parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
-.swords .r21-part{display:grid;grid-template-columns:150px minmax(0,1fr) 70px 80px auto;gap:6px;align-items:center;padding:6px;border:1px solid var(--swords-line,#444752);border-left-width:4px;border-radius:6px;}
+.swords .r21-part{display:grid;grid-template-columns:150px minmax(0,1fr) 70px 80px 70px auto;gap:6px;align-items:center;padding:6px;border:1px solid var(--swords-line,#444752);border-left-width:4px;border-radius:6px;}
 .swords .r21-part-name{display:flex;flex-direction:column;}
 .swords .r21-part-name small{color:var(--swords-muted,#b9b6b0);font-size:11px;}
 .swords .r21-part-whole{border-left-color:#77be8b;}
@@ -142,6 +144,7 @@
 .discovery21-table{width:100%;border-collapse:collapse;margin:6px 0;}
 .discovery21-table th,.discovery21-table td{padding:3px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--swords-line,#444752);}
 .discovery21-table tr.chosen{background:rgba(201,164,92,.16);}
+.discovery21-table tr.locked{opacity:.55;}
 .discovery21-table tr.dear td{opacity:.6;}
 .discovery21-table button{width:auto;padding:0 8px;}
 .discovery21-table input[type=number]{width:56px;}
@@ -189,3 +192,43 @@
 .swords .r21-core .r21-core-symbol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto;padding:6px;text-align:center;}
 .swords .r21-core .r21-core-symbol img{width:56px;height:56px;object-fit:contain;border:0;}
 .swords .sheet-body.rules21-mode [data-rules20]{display:none !important;}
+
+.swords .r22-meridian-list{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.swords .r22-meridian{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 6px;border:1px solid var(--swords-line,#444752);border-left-width:4px;border-radius:6px;}
+.swords .r22-meridian.open{border-left-color:#4f9d69;}
+.swords .r22-meridian.closed{border-left-color:#6b6f7a;opacity:.85;}
+.swords .r22-meridian span{display:flex;flex-direction:column;min-width:0;}
+.swords .r22-meridian small{font-size:11px;}
+.swords .r22-meridian button{flex:0 0 auto;width:auto;}
+@media (max-width:640px){.swords .r22-meridian-list{grid-template-columns:1fr;}}
+
+.swords .r22-flame-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:6px;}
+.swords .r22-flame-stats span{display:flex;flex-direction:column;align-items:center;padding:6px 4px;border:1px solid var(--swords-line,#444752);border-radius:6px;}
+.swords .r22-flame-stats strong{font-size:20px;line-height:1.1;}
+.swords .r22-flame-stats small{font-size:11px;}
+@media (max-width:640px){.swords .r22-flame-stats{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* 0.3.4: Rules 2.2 Job License Boards */
+.swords .r22-board{margin:0 0 12px;}
+.swords .r22-board h3{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px;}
+.swords .r22-board h3 small{font-size:12px;font-weight:normal;opacity:.85;flex:1 1 auto;}
+.swords .r22-board h3 button{flex:0 0 auto;width:auto;}
+.swords .r22-board-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.swords .r22-tile{display:flex;flex-direction:column;gap:2px;min-width:0;padding:6px;border:1px solid var(--swords-line,#444752);border-top-width:4px;border-radius:6px;}
+.swords .r22-tile strong{overflow-wrap:anywhere;}
+.swords .r22-tile small{font-size:11px;}
+.swords .r22-tile.licensed{border-top-color:#4f9d69;}
+.swords .r22-tile.available{border-top-color:#c9a227;}
+.swords .r22-tile.locked{border-top-color:#6b6f7a;opacity:.72;}
+.swords .r22-tile.start strong{letter-spacing:.01em;}
+.swords .r22-tile-state{font-weight:bold;}
+.swords .r22-tile-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:4px;}
+.swords .r22-tile-actions button{flex:0 0 auto;width:auto;}
+.swords .r22-board-add{display:flex;gap:6px;align-items:center;}
+.swords .r22-board-add select{flex:1 1 auto;}
+.swords .r22-board-add button{flex:0 0 auto;width:auto;}
+@media (max-width:640px){.swords .r22-board-grid{grid-template-columns:1fr;}}
+/* 0.3.5: Rules 2.2 Job & Wage */
+.swords .r22-jobs .r22-job > span{min-width:0;}
+.swords .r22-jobs .r22-job small{display:block;overflow-wrap:anywhere;}
+/* 0.3.6: Esoteric Cultivation names are read-only */
+.swords .rules-21 .r21-eso-name{min-width:0;align-self:center;overflow-wrap:anywhere;}

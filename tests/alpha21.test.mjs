@@ -62,14 +62,18 @@ test("Alpha conditions: Burning, Scorch and Samadhi in Check modifiers; Flow at 
   const base = {cores: {}, skills: {}, assets: [], fatigue: 1, scorch: 2, conditions21: {burning: true}};
   assert.deepEqual(stateModifiers(base).parts.map(part => [part.label, part.value]), [["Aflame", -1], ["Fatigue", -1], ["Scorch", -2]]);
   const samadhi = stateModifiers({...base, conditions21: {burning: true, samadhi: true}});
-  assert.deepEqual([samadhi.total, samadhi.ignorePenalties], [2, true]);
+  // Rules 2.2 p.205: Samadhi is +2 and ignores Bleeding, Winded, Fatigue and Off-Balanced only. Aflame (-1) and Scorch (-2) stay.
+  assert.deepEqual([samadhi.total, samadhi.ignorePenalties], [2 - 1 - 2, false]);
+  assert.equal(stateModifiers({...base, scorch: 0, conditions21: {samadhi: true, bleeding: true, offBalanced: true}}, {core: "phy", ktb: true, disabledTorso: true}).total, 2);
+  assert.equal(stateModifiers({...base, fatigue: 0, scorch: 0, conditions21: {offBalanced: true}}, {ktb: true}).total, -2, "Off-Balanced: -2 in a KILL THE BUDDHA");
+  assert.equal(stateModifiers({...base, fatigue: 0, scorch: 0, conditions21: {offBalanced: true}}).total, 0, "and only there");
   assert.deepEqual(withoutPenalties([{value: -2}, {value: 3}], true), [{value: 3}]);
   assert.deepEqual([entersFlow(5, 2), entersFlow(4, 2)], [true, false]);
 });
 
 test("Alpha p.52 Scorch: free Flame first, the rest is Scorch; recovering clears Scorch first; Deviation table", () => {
-  assert.deepEqual(spendFlame21({max: 3, burnt: 1, installed: 0}, 0, {burn: 1, install: 2}), {burnt: 2, installed: 1, scorch: 1, added: 1, available: 2});
-  assert.deepEqual(spendFlame21({max: 3, burnt: 3, installed: 0}, 1, {burn: 2}), {burnt: 3, installed: 0, scorch: 3, added: 2, available: 0});
+  assert.deepEqual(spendFlame21({max: 3, burnt: 1, installed: 0}, 0, {burn: 1, install: 2}), {burnt: 2, installed: 1, scorch: 1, added: 1, available: 2, temp: 0, tempBurn: 0, tempInstall: 0, own: 3});
+  assert.deepEqual(spendFlame21({max: 3, burnt: 3, installed: 0}, 1, {burn: 2}), {burnt: 3, installed: 0, scorch: 3, added: 2, available: 0, temp: 0, tempBurn: 0, tempInstall: 0, own: 2});
   assert.deepEqual(recoverFlame21({max: 3, burnt: 3, installed: 0}, 2, {burnt: 3}), {burnt: 2, installed: 0, scorch: 0});
   assert.deepEqual(recoverFlame21({max: 3, burnt: 1, installed: 2}, 1, {installed: 2}), {burnt: 1, installed: 1, scorch: 0});
   assert.equal(deviationDemand21(2), 5);
@@ -78,7 +82,7 @@ test("Alpha p.52 Scorch: free Flame first, the rest is Scorch; recovering clears
   assert.deepEqual([1, 3, 5, 7, 8].map(selfFlame21).map(text => text.split(":")[0].split(" ")[0]), ["Silent", "Asterism", "An", "A", "Divine"]);
 });
 
-test("a Check that reaches Demand + 3 enters Samadhi (Flow); Samadhi ignores negative adjustments", async () => {
+test("a Check that reaches Demand + 3 enters Samadhi (Flow); situational penalties still apply in Samadhi (2.2 p.205)", async () => {
   messages.length = 0; queue.push([4, 4, 4, 4, 5, 6]);
   const actor = makeActor();
   formValues = {core: "phy", skill: "beastShrine", demand: 2, adjustment: 0, fact: false};
@@ -88,7 +92,7 @@ test("a Check that reaches Demand + 3 enters Samadhi (Flow); Samadhi ignores neg
   messages.length = 0;
   formValues = {core: "phy", skill: "beastShrine", demand: 1, adjustment: -3, fact: false};
   await rollCheck21(actor);
-  assert.match(messages[0].flavor, /Pool 7: PHY 3 \+ Beast Shrine 2 \(penalty ignored in Samadhi\)/);
+  assert.match(messages[0].flavor, /Pool 4: PHY 3 \+ Beast Shrine 2 -3 adjustment/);
 });
 
 test("Suppression Fire needs Rate 15+, rolls no Openings and spends a Rate of ammunition", async () => {

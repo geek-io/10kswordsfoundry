@@ -105,44 +105,74 @@ test("damage removes Soak before HP and reports a Disabled arm", async () => {
   assert.match(messages[0].content, /drop the weapon/);
 });
 
-test("Strikes buy effects at the printed costs (2.1 p.117)", async () => {
-  const {strikeOptions21, strikePlan21, STRIKE_BUYS_21} = await import("../scripts/rules21.mjs");
-  assert.deepEqual(Object.values(STRIKE_BUYS_21).map(buy => buy.cost), [1, 1, 2, 3, 4]);
-  assert.deepEqual(strikeOptions21(1).map(option => option.value), ["hit:random", "hit:rleg", "hit:lleg", "hit:rarm", "hit:larm", "hit:torso", "hit:head", "knockback"]);
-  assert.ok(strikeOptions21(2).some(option => option.value === "body")); assert.ok(!strikeOptions21(2).some(option => option.buy === "called"));
-  assert.deepEqual(strikeOptions21(3).filter(option => option.buy === "called").map(option => option.part), ["rleg", "lleg", "rarm", "larm"]);
-  assert.ok(strikeOptions21(4).some(option => option.value === "head")); assert.deepEqual(strikeOptions21(0), []);
-  const two = strikePlan21(2, ["hit:random", "hit:random"]);
-  assert.deepEqual([two.ok, two.spent, two.left], [true, 2, 0], "2 Strikes: HIT and HIT again");
-  assert.deepEqual([strikePlan21(4, ["body", "", "knockback"]).spent, strikePlan21(4, ["body", "", "knockback"]).left], [3, 1]);
-  assert.match(strikePlan21(3, ["body", "body"]).error, /cost 4 Strikes; only 3/);
-  assert.match(strikePlan21(2, ["head"]).error, /cannot buy/); assert.match(strikePlan21(2, ["", ""]).error, /at least one/);
-  const bow = strikePlan21(3, ["hit:random"], {single: true});
-  assert.deepEqual([bow.ok, bow.extraDamage, bow.left], [true, 2, 0], "a Bow with 3 Strikes: a random Part and +2 damage");
-  assert.equal(strikePlan21(3, ["body"], {single: true}).extraDamage, 1); assert.equal(strikePlan21(3, ["knockback"], {single: true}).extraDamage, 0);
-  assert.match(strikePlan21(3, ["hit:random", "hit:random"], {single: true}).error, /single effect/);
+test("Follow-Ups: the 1st Net Strike is the Hit; Press, Split and Break cost Strikes (2.2 p.231)", async () => {
+  const {mainHitOptions22, splitOptions22, followUpPlan22, splitDamage22, FOLLOW_UPS_22, flowFromNet22} = await import("../scripts/rules21.mjs");
+  assert.deepEqual(Object.values(FOLLOW_UPS_22).map(buy => buy.cost), [1, 1, 1, 2]);
+  assert.deepEqual(mainHitOptions22(0), []);
+  assert.deepEqual(mainHitOptions22(1).map(option => option.value), ["random", "controlled:rleg", "controlled:lleg", "controlled:rarm", "controlled:larm", "controlled:torso", "controlled:head"]);
+  assert.deepEqual(mainHitOptions22(2).filter(option => option.cost === 1).map(option => option.part), ["torso", "rleg", "lleg", "rarm", "larm"]);
+  assert.ok(!mainHitOptions22(2).some(option => option.value === "break:head")); assert.ok(mainHitOptions22(3).some(option => option.value === "break:head"));
+  assert.deepEqual([splitDamage22(5), splitDamage22(3), splitDamage22(1)], [2, 1, 1]);
+  assert.equal(splitOptions22().at(-1).value, "foe");
+  const one = followUpPlan22(1, {main: "random"});
+  assert.deepEqual([one.ok, one.spent, one.left, one.pressBonus], [true, 1, 0, 0]);
+  // The book's example (p.241): 4 Net Strikes = the Hit, Break to the Head (2) and one Split (1).
+  const yeyra = followUpPlan22(4, {main: "break:head", splits: ["rarm"]});
+  assert.deepEqual([yeyra.ok, yeyra.spent, yeyra.left, yeyra.main.part, yeyra.splits[0].part], [true, 4, 0, "head", "rarm"]);
+  const press = followUpPlan22(3, {main: "break:torso", press: true});
+  assert.deepEqual([press.spent, press.pressBonus, press.left], [3, 2, 0]);
+  assert.deepEqual([followUpPlan22(4, {main: "random", splits: ["", "random", ""]}).spent, followUpPlan22(4, {main: "random", splits: ["", "random", ""]}).left], [2, 2]);
+  assert.match(followUpPlan22(2, {main: "break:head"}).error, /costs 3 Strikes.*only 2/);
+  assert.match(followUpPlan22(2, {main: "random", press: true, splits: ["torso"]}).error, /costs 3 Strikes/);
+  assert.match(followUpPlan22(3, {main: "random", splits: ["torso"]}, {noSplit: true}).error, /cannot SPLIT/);
+  assert.equal(followUpPlan22(3, {main: "random", press: true}, {noSplit: true}).ok, true, "a Bow may still Press and Break");
+  assert.match(followUpPlan22(0, {}).error, /No Net Strikes/); assert.match(followUpPlan22(2, {main: "nowhere"}).error, /main Hit/);
+  assert.deepEqual([flowFromNet22(4), flowFromNet22(3)], [true, false]);
 });
 
-test("Spend Strikes applies each effect to the loser and reports them on one card", async () => {
+test("Spend Strikes lands the Hit and the Follow-Ups on the loser and reports them on one card", async () => {
   const {spendStrikes21} = await import("../scripts/roll21.mjs");
   const loser = makeActor(); loser.uuid = "Actor.loser";
   messages.length = 0; queue.push([4]);
-  formValues = {pick0: "hit:random", pick1: "body", pick2: "", pick3: "", dtype: "", crushing: false, ignoreSoak: false, visceral: false};
+  formValues = {main: "random", press: true, split0: "torso", split1: "", split2: "", dtype: "", crushing: false, ignoreSoak: false, visceral: false};
   await spendStrikes21(loser, {strikes: 4, damage: 3, damageText: "PHYS", attackerName: "Winner", weapon: "Saber"});
   const parts = loser.toObject().system.parts;
-  assert.deepEqual([parts.larm.damage, parts.torso.damage, parts.head.damage], [3, 3, 0], "d6 = 4 is the Left Arm; BODY HIT is the Torso");
+  assert.deepEqual([parts.larm.damage, parts.torso.damage, parts.head.damage], [5, 1, 0], "d6 = 4 is the Left Arm, 3 + 2 Press; the Split is half of 3, rounded down");
   assert.equal(messages.length, 1);
-  assert.match(messages[0].content, /Strikes spent · Winner → Test/); assert.match(messages[0].content, /3 of 4 Strikes spent — <strong>1 left unspent<\/strong> with Saber/);
-  assert.match(messages[0].content, /HIT \[1\] → Left Arm<\/strong> \(d6 = 4\): 3 damage/); assert.match(messages[0].content, /BODY HIT \[2\] → Torso/);
+  assert.match(messages[0].content, /Strikes spent · Winner → Test/); assert.match(messages[0].content, /3 of 4 Net Strikes spent — <strong>1 left unspent<\/strong> with Saber/);
+  assert.match(messages[0].content, /HIT, PRESS \[1\] → Left Arm<\/strong> \(d6 = 4\): 5 damage \(3 \+ 2 PRESS\)/); assert.match(messages[0].content, /SPLIT \[1\] → Torso<\/strong>: 1 damage \(half of 3\)/);
   assert.doesNotMatch(messages[0].content, /data-r21-check/);
-  formValues = {pick0: "hit:rleg", dtype: "", crushing: false, ignoreSoak: false, visceral: false};
+  formValues = {main: "break:rleg", press: true, dtype: "", crushing: false, ignoreSoak: false, visceral: false};
   await spendStrikes21(loser, {strikes: 3, damage: 3, single: true, attackerName: "Archer"});
-  assert.equal(loser.toObject().system.parts.rleg.damage, 5, "ranged without AUTO: one effect, +2 from the Strikes left over");
-  assert.match(messages.at(-1).content, /5 damage \(3 \+ 2 from Strikes left over\)/);
-  formValues = {pick0: "body", pick1: "body", pick2: "", dtype: "", crushing: false, ignoreSoak: false, visceral: false};
-  await assert.rejects(() => spendStrikes21(loser, {strikes: 3, damage: 3}), /cost 4 Strikes; only 3/);
+  assert.equal(loser.toObject().system.parts.rleg.damage, 5, "ranged without AUTO: Break and Press, no Split");
+  assert.match(messages.at(-1).content, /HIT, BREAK \[1\], PRESS \[1\] → Right Leg/);
+  formValues = {main: "random", press: false, split0: "foe", dtype: "", crushing: false, ignoreSoak: false, visceral: false}; queue.push([6]);
+  await spendStrikes21(loser, {strikes: 2, damage: 4, attackerName: "Winner"});
+  assert.match(messages.at(-1).content, /SPLIT \[1\] → an adjacent foe<\/strong>: 2 damage/);
+  formValues = {main: "break:head", press: true, dtype: "", crushing: false, ignoreSoak: false, visceral: false};
+  const before = JSON.stringify(loser.toObject().system.parts);
+  await assert.rejects(() => spendStrikes21(loser, {strikes: 3, damage: 3}), /costs 4 Strikes.*only 3/);
   await assert.rejects(() => spendStrikes21(loser, {strikes: 0, damage: 3}), /No Strikes/);
-  assert.equal(loser.toObject().system.parts.torso.damage, 3, "a refused plan changes nothing");
+  assert.equal(JSON.stringify(loser.toObject().system.parts), before, "a refused plan changes nothing");
+});
+
+test("Barrier takes damage after Soak and before HP (2.2 p.234); a killing blow notes the Morale cost (p.236)", async () => {
+  const {applyPartDamage} = await import("../scripts/rules21.mjs");
+  const {spendStrikes21} = await import("../scripts/roll21.mjs");
+  const hit = applyPartDamage({max: 8, damage: 0, soak: 1, barrier: 2}, 5);
+  assert.deepEqual([hit.absorbed, hit.barrierLoss, hit.hpLoss], [1, 2, 2]);
+  assert.deepEqual([applyPartDamage({max: 8, damage: 0, soak: 0, barrier: 5}, 3).barrierLoss, applyPartDamage({max: 8, damage: 0, soak: 0, barrier: 5}, 3).hpLoss], [3, 0]);
+  assert.equal(applyPartDamage({max: 8, damage: 0, soak: 0}, 3).barrierLoss, 0);
+  const loser = makeActor(); loser.uuid = "Actor.loser";
+  await loser.update({"system.parts.torso.barrier": 2});
+  messages.length = 0;
+  formValues = {main: "break:torso", press: false, dtype: "", crushing: false, ignoreSoak: false, visceral: false};
+  await spendStrikes21(loser, {strikes: 2, damage: 3, attackerName: "Winner"});
+  assert.deepEqual([loser.toObject().system.parts.torso.barrier, loser.toObject().system.parts.torso.damage], [0, 1]);
+  assert.match(messages[0].content, /Barrier −2/);
+  formValues = {main: "break:head", press: true, dtype: "", crushing: false, ignoreSoak: false, visceral: false};
+  await spendStrikes21(loser, {strikes: 4, damage: 30, attackerName: "Winner"});
+  assert.match(messages.at(-1).content, /<strong>Killing<\/strong> a living, sentient being costs Winner 1 Morale/);
 });
 
 test("lost Head HP offers Stun and Morale Check buttons, on the card and from the sheet", async () => {
@@ -150,7 +180,7 @@ test("lost Head HP offers Stun and Morale Check buttons, on the card and from th
   const {runHeadCheck21, runChatAction21} = await import("../scripts/chat21.mjs");
   const loser = makeActor(); loser.uuid = "Actor.loser";
   messages.length = 0;
-  formValues = {pick0: "head", pick1: "", pick2: "", pick3: "", dtype: "", crushing: false, ignoreSoak: false, visceral: false};
+  formValues = {main: "break:head", press: false, split0: "", dtype: "", crushing: false, ignoreSoak: false, visceral: false};
   await runChatAction21({strikes: 4, damage: 3, targets: [{name: "Test", actorUuid: "Actor.loser"}]}, "spend", 0, {resolve: async uuid => uuid === "Actor.loser" ? loser : null, isGM: true});
   assert.equal(loser.toObject().system.parts.head.damage, 3);
   const flag = messages[0].flags["10kswordsfoundry"].headHit21;
@@ -164,7 +194,7 @@ test("lost Head HP offers Stun and Morale Check buttons, on the card and from th
   const resolve = async uuid => uuid === "Actor.loser" ? loser : null;
   formValues = {demand: 2}; queue.push([1, 2, 3]);
   await runHeadCheck21(flag, "stun", {resolve, isGM: false});
-  assert.equal(loser.toObject().system.conditions21.stunned, true, "Heart 2 + Stillness 1 = 3 dice, no Strikes: Stunned");
+  assert.equal(loser.toObject().system.conditions21.stunned, true, "no Strikes on the Stun Check (Heart + Adamance since 2.2): Stunned");
   assert.match(messages.at(-1).flavor, /Stun Check/);
   queue.push([6, 6, 1, 1]);
   await runHeadCheck21(flag, "morale", {resolve, isGM: false});

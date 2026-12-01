@@ -176,8 +176,8 @@ test('2.1 World Beings: one actor per printed Sidhi version, with the printed nu
  assert.deepEqual(mid.system.cores,{phy:4,mot:4,mnd:4,wit:2,voc:3,spi:3});assert.equal(mid.system.sidhi,3);assert.deepEqual(mid.system.ardor,{max:6,burnt:0,installed:0});
  assert.equal(mid.system.skills.handEye,4);assert.equal(mid.system.skills.stillness,3);assert.deepEqual(mid.system.esoteric,[{name:'Red Gun',value:4,core:'spi'},{name:'Politics',value:2,core:'spi'}]);
  assert.ok(records[1].warnings.some(w=>/Politics: not a 2\.1 Cultivation/.test(w)));
- // Part HP 14 = 7 + PHYS 4 + Sidhi 3, so no bonus; Morale 8 against 1 + 3 + 3 = 7 is a +1 bonus.
- assert.ok(Object.values(mid.system.parts).every(p=>p.hpBonus===0));assert.equal(mid.system.moraleBonus,1);assert.equal(mid.system.morale.value,8);assert.equal(mid.system.moveBonus,0);
+ // Printed Part HP 14 against 5 + PHYS 4 + Sidhi 3 = 12 (2.2) is a +2 bonus, so the printed HP is kept; Morale 8 against 1 + 3 + 3 = 7 is a +1 bonus.
+ assert.ok(Object.values(mid.system.parts).every(p=>p.hpBonus===2));assert.equal(mid.system.moraleBonus,1);assert.equal(mid.system.morale.value,8);assert.equal(mid.system.moveBonus,0);
  // Armor gates: [1] is the first version only, [3/5] the Sidhi 3 and 5 versions.
  assert.deepEqual(Object.fromEntries(Object.entries(low.system.parts).map(([k,p])=>[k,p.soakBase])),{rleg:0,lleg:0,rarm:0,larm:0,torso:2,head:2});
  assert.deepEqual(Object.fromEntries(Object.entries(high.system.parts).map(([k,p])=>[k,p.soakBase])),{rleg:2,lleg:2,rarm:2,larm:2,torso:2,head:2});
@@ -188,7 +188,7 @@ test('2.1 World Beings: one actor per printed Sidhi version, with the printed nu
  assert.deepEqual(low.items.filter(i=>i.type==='technique').map(i=>i.name),['Red Ajna']);assert.deepEqual(high.items.filter(i=>i.type==='technique').map(i=>[i.name,i.system.burnArdor,i.system.installArdor]),[['Red Ajna',0,1],['Test Burst',2,0]]);
  const asset=low.items.find(i=>i.type==='asset');assert.equal(asset.system.key,'standing');assert.equal(asset.system.stars,2);
  // A beast with its own Parts is fitted onto the six the sheet has.
- assert.equal(wasp.system.parts.head.hpBonus,1);assert.equal(wasp.system.parts.torso.hpBonus,-1);assert.ok(Object.values(wasp.system.parts).every(p=>p.soakBase===3));
+ assert.equal(wasp.system.parts.head.hpBonus,3);assert.equal(wasp.system.parts.torso.hpBonus,1);assert.ok(Object.values(wasp.system.parts).every(p=>p.soakBase===3));
  assert.match(wasp.system.notes,/Printed Parts \[d6\]: 1 WINGS 9 HP/);assert.match(wasp.system.notes,/Drops:<\/strong> 30♄ a wing/);
  assert.deepEqual(wasp.items.filter(i=>i.type==='trait').map(i=>i.name),['Test Wings','The Swarm']);assert.equal(wasp.system.skills.beastShrine,3);
  assert.equal(parseWorldBeings21(WB,[],{versions:'2'}).length,2);assert.equal(parseWorldBeings21(WB,[],{versions:'2'})[0].actor.system.sidhi,3);
@@ -231,7 +231,7 @@ test('2.1 short World Being blocks (no genus line) are read like the long form',
  assert.equal(isWorldBeing21(text),true);assert.equal(isWorldBeing21('KETTLE IMP\nMove 2m\nHEALTH 6'),false);
  const [a,b]=parseWorldBeings21(text),s=a.actor.system;
  assert.equal(a.actor.name,'Kettle Imp');assert.equal(s.sidhi,1);assert.deepEqual(s.cores,{phy:3,mot:2,mnd:1,wit:2,voc:1,spi:2});assert.deepEqual(s.skills,{beastShrine:3,stillness:1});
- assert.deepEqual(s.esoteric.map(e=>[e.name,e.value]),[['Steam Dialectics',2]]);assert.equal(s.parts.head.hpBonus,0);assert.equal(s.ardor.max,3);assert.equal(s.morale.value,4);assert.equal(s.moveBonus,0);
+ assert.deepEqual(s.esoteric.map(e=>[e.name,e.value]),[['Steam Dialectics',2]]);assert.equal(s.parts.head.hpBonus,2);assert.equal(s.ardor.max,3);assert.equal(s.morale.value,4);assert.equal(s.moveBonus,0);
  const lance=a.actor.items.find(i=>i.type==='weapon');assert.equal(lance.name,'Spout Lance');assert.equal(lance.system.r21.profile,'polearm');assert.equal(lance.system.r21.damageBonus,1);assert.match(lance.system.description,/Printed pool 6d/);
  assert.deepEqual(a.actor.items.filter(i=>i.type==='technique').map(i=>[i.name,i.system.burnArdor,i.system.installArdor]),[['Whistle',1,0],['Lid Slam',0,2],['Boil',0,0]]);
  assert.match(s.notes,/CASTING 4d/);assert.match(s.notes,/Block 5d Dodge 4d/);
