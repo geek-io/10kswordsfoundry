@@ -1,7 +1,7 @@
-// Build data/bestiary-21.json: the Bestiary of the final 2.1 rulebook (423 pages), pp.346-373, as World Being actors.
-// The pages are read with the system's own column reader and 2.1 stat-block importer, so the compendium holds exactly
-// what importing those pages in Foundry gives. Licenses, weapons and armor named in a block are matched to the 2.1 catalogs.
-// Usage: node tools/worldbeings21/gen_bestiary.mjs <rulebook.pdf> [first-last]     (needs poppler's pdftotext)
+// Build data/bestiary-21.json: the Bestiary of the Rules 2.2 rulebook, pp.372-396, as World Being actors (0.3.11; before that the
+// final 2.1 rulebook, pp.346-373). The pages are read with the system's own column reader and stat-block importer, so the compendium
+// holds exactly what importing those pages in Foundry gives. Licenses, weapons and armor named in a block are matched to the catalogs.
+// Usage: node tools/worldbeings21/gen_bestiary.mjs <rulebook.pdf> [first-last] [--report]     (needs poppler's pdftotext)
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
@@ -9,7 +9,8 @@ import {pdfColumnText} from '../../scripts/pdf-reader.mjs';
 import {parseWorldBeings21, isWorldBeing21} from '../../scripts/worldbeing-import21.mjs';
 import {defaultItemIcon} from '../../scripts/item-icons.mjs';
 
-const [pdf, range = '346-373'] = process.argv.slice(2);
+const args = process.argv.slice(2).filter(arg => arg !== '--report'), full = process.argv.includes('--report');
+const [pdf, range = '372-396'] = args;
 if (!pdf) throw new Error('Usage: node tools/worldbeings21/gen_bestiary.mjs <rulebook.pdf> [first-last]');
 const [first, last] = range.split('-').map(Number);
 const uid = (...parts) => createHash('sha1').update(parts.join('|')).digest('hex').slice(0, 16);
@@ -57,8 +58,8 @@ for (let n = first; n <= last; n++) {
     });
     actors.push({_id: id, name: actor.name, type: 'npc', img: 'icons/svg/mystery-man.svg', folder: folder._id, sort: actors.length * 1000,
       system: actor.system, items, effects: [], prototypeToken: {name: actor.name, actorLink: false},
-      flags: {'10kswordsfoundry': {bestiary21: {page: n}, rules21: {pack: 'bestiary-21'}}}});
-    report.push(`p.${n} ${actor.name}: ${items.length} items; ${warnings.length} notes`);
+      flags: {'10kswordsfoundry': {bestiary21: {page: n, rules: '2.2'}, rules21: {pack: 'bestiary-21'}}}});
+    report.push(`p.${n} ${actor.name}: ${items.length} items; ${warnings.length} notes${full ? '\n' + warnings.map(line => `    - ${line}`).join('\n') : ''}`);
   }
 }
 writeFileSync('data/bestiary-21.json', JSON.stringify({folders: [folder], actors}, null, 1) + '\n');

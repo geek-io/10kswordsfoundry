@@ -13,6 +13,49 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.3.11
+
+**Rules 2.2, step 9 of 9: the Bestiary** (2.2 pp.370–396).
+
+- **The Bestiary compendium is the Rules 2.2 Bestiary**: 67 World Beings from pp.372–396 (the Folk in their Sidhi 0 / 3 / 5 versions, Mundane Beasts, Dragons, Souls, Goblins, Ghosts, Demons, Numina and Beyond Heaven). Part HP, Flame, Speed and Morale are the 2.2 figures. The pack is now labelled "2.2 World Beings · Bestiary".
+- **Their Licenses are the real Job Yantras.** 124 of the 127 Licenses printed in the stat blocks are taken from the 2.2 Job Yantras compendium, so they arrive with their full card, Meridian, timing and Samadhi; the stat block's short text is added underneath. A License marked [3+] is only on the Sidhi 3 and 5 versions.
+- **The World Being importer reads the 2.2 layout**: Licenses written as "NAME (Technick · Meridian · cost · [3+])", armor and weapons gated by Sidhi ([0+], [3+], [0], [3/5]), Job Gear marked "(Gear · 0 Meridians)", Parts written in mixed case, "Torso/Limbs", damage such as "2 + Sidhi pierce" and "5 cut (6 cut to a Limb)". 2.1 blocks still import.
+- **"2.2 World Beings" reference pack**: Random Encounter tables (pp.371, 372, 379, 386), the Instant Basic World Being template (p.110), Gambits and Running Larger Fights, and the Inhabitants and Material tables. The old 3d6 Traits, 2d6 Gambit table and nine Templates are gone: Rules 2.2 does not print them, and they used rules (Actions, ATK, Health levels) the game no longer has.
+
+**After updating:** World Beings already in a world are not changed. Drag a fresh one from the compendium for the 2.2 version.
+
+This completes the nine-step move to Rules 2.2. Things the book leaves open are in the [plan](docs/rules-2.2-delta-and-plan.md) under Readings (0.3.11). Tests and the checklist: [docs/testing-0.3.11.md](docs/testing-0.3.11.md).
+
+# v 0.3.10
+
+**Rules 2.2, step 8 of 9: Gear** (2.2 pp.312–343, Fuel p.201).
+
+- **The market compendiums are on Rules 2.2** and are now labelled "2.2 Weapons", "2.2 Armor" and so on. Every market item cites its 2.2 page. Almost every card is unchanged from 2.1; the ones that changed are: **Chakra Pill** (recover 1 burnt Flame, or gain 2 Temp Flame), **Asura Stim** (10 minutes), **Demon God Prayer Beads** (renamed), **TMNI Venom Balaraw** (120♄), **Ritual Keris** (Soul Herald wording), **AWW "Genji" Visor** (−1 Speed), and the new **Acupoint Needles**.
+- **New: 36 Common Market Items** (pp.315–317, in "2.2 Market Goods" with their d66 number) and **6 Fuels** (p.201, in "2.2 Consumables").
+- **Fuel and Temp Flame.** Using a Fuel from the sheet adds its Temp Flame. At most 3 are held; anything over becomes Scorch with a Deviation Check, as on the Flame panel. An item with both "Recover burnt Flame" and "Gain Temp Flame" (the Chakra Pill) asks which one you take. The item sheet has a **Gain Temp Flame** field for consumables.
+- **Armor Mods** (p.336): BREAKAWAY now has its full text; RETRIBUTIVE SCRIPT deals 1 Blast back, once per Tick, against melee damage; MAGNETIC calls for DEMAND 2 PHYS + Thews and Sinews or the weapon is Controlled. These remain reminders on the damage card.
+- **Job Gear has its 2.2 statistics.** The 31 Gear items on the License Boards now carry the weight, Mods, FEROCIOUS, Soak and Morale printed on their 2.2 cards, and their price is the Board's. The **Interlocking Dragonsteel** License also puts the Gauntlet, Helm and Plate printed on the same card on the sheet.
+- **Cultivator Discovery** sells what the 2.2 book prints, with 2.2 page numbers, including the Common Market Items and Fuel.
+- The Wukong Board's C3 tile reads "Ruyi Jingu Bang".
+
+**After updating:** items already on character sheets keep their old statistics. Drag a fresh copy from the compendium to get the 2.2 card.
+
+Not automated: Fuel durations and side effects, Crafting (pp.342–343) and Pill / Magicite refining (p.200). Things the book leaves open are in the [plan](docs/rules-2.2-delta-and-plan.md) under Readings (0.3.10). Tests and the checklist: [docs/testing-0.3.10.md](docs/testing-0.3.10.md).
+
+# v 0.3.9
+
+**Rules 2.2, step 7 of 9: Casting Magick and Countermagick** (2.2 pp.281–282).
+
+- **Casting is now two presses.** **Cast** declares the Magick: its Cast Time is added to the current Tick to give the **Cast Tick**, and on the Ticks tracker the caster's READY moves there (shown as "casting → Tick N"). On that Tick the button reads **Resolve**: Flame is spent and the Casting Check rolled. Outside an encounter, or for a Ritual, a tick box resolves it at once.
+- **The Casting Check.** An Opposed Magick spends its Flame and rolls against the target's printed Check (Dodge, Stillness and so on). An Unopposed Magick rolls against **DEMAND = its number of Mudras**; on a failure you choose to burn **+1 Flame** and cast anyway, or let it fizzle with no Flame spent. The card decides which it is from its printed Check ("vs."); a tick box in the dialog lets you switch, for Magicks that are only opposed by unwilling targets.
+- **Install Magicks stay Installed.** A Magick that Installs Flame is marked Installed on the sheet and has a **Release** button that returns the Flame.
+- **While casting** the sheet shows the Cast Tick and the halved Basic Move, and defense dice in Kill The Buddha are halved. **Stun and true damage drop the Magick automatically** with no Flame spent; **Break concentration** does it by hand for a Controlled Hand or silence.
+- **Countermagick.** The "Casting begins" chat card has a Countermagick button: select the countering token and it rolls MND + Cultivation. When the caster resolves, they enter those Strikes and roll MND + Cultivation against them. If the countermagicker wins the Magick unravels and its Flame burns anyway. The sheet also has a Countermagick button.
+- After a Magick resolves, Recovery is added to that Tick for the next READY.
+- Gone: the 2.1 Charges-until-Potency casting and the "moving while casting −2" box. The Potency field is no longer used; the item sheet shows Cast Time (Ticks) instead.
+
+Things the book leaves open are in the [plan](docs/rules-2.2-delta-and-plan.md) under Readings (0.3.9). Tests and the checklist: [docs/testing-0.3.9.md](docs/testing-0.3.9.md).
+
 # v 0.3.8
 
 **Fix to Cultivator Discovery, Sutra 7** (2.2 p.56), from the 0.3.7 table test.

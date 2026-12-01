@@ -1,14 +1,14 @@
 // Rules 2.1 Technick activation: License and weapon checks, burning (✹) or installing (❂) Flame, areas and targets.
 // The 2.1 manuscript has no separate Technick chapter; costs and Licenses follow the Sect entries (NEEDS, LICENSE) and pp.100–101.
-import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.8";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.8";
-import {escapeHTML} from "./resolution.mjs?v=0.3.8";
-import {saveChanges} from "./save-changes.mjs?v=0.3.8";
-import {occupiedSlots} from "./slots.mjs?v=0.3.8";
-import {installationChanges} from "./ability-state.mjs?v=0.3.8";
-import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.8";
-import {collectTargets} from "./targeting21.mjs?v=0.3.8";
-import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.8";
+import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.11";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.11";
+import {escapeHTML} from "./resolution.mjs?v=0.3.11";
+import {saveChanges} from "./save-changes.mjs?v=0.3.11";
+import {occupiedSlots} from "./slots.mjs?v=0.3.11";
+import {installationChanges} from "./ability-state.mjs?v=0.3.11";
+import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.11";
+import {collectTargets} from "./targeting21.mjs?v=0.3.11";
+import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.11";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -98,9 +98,9 @@ export async function setInstalled21(item, amount) {
   return item.update({"system.paidArdor": paid, "system.equipped": paid > 0});
 }
 
-/** Releases an installed Technick and returns its ❂ Flame. The Technick stays on the sheet. */
+/** Releases an installed Technick (or an Installed Magick) and returns its ❂ Flame. The Yantra stays on the sheet. */
 export async function releaseTechnick21(actor, item) {
-  if (item?.type !== "technique") throw new Error("Choose a Technick.");
+  if (!["technique", "magick"].includes(item?.type)) throw new Error("Choose a Technick or an Installed Magick.");
   const paid = int(item.system.paidArdor);
   if (!item.system.equipped || paid <= 0) throw new Error(`${item.name} is not installed.`);
   const source = actor.toObject().system;

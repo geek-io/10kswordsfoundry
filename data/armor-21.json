@@ -54,14 +54,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Yellow Earth Industrial creates helmets for use to strengthen the mind but also to supply clearsight to their workers. Mercs have found that these Crown-model helmets helped them shoot better as well.</p><p><strong>Uncommon Head Piece · 1 kg · 100 ♄</strong></p><p><strong>Soak:</strong> —</p><p>+1 Morale; your ranged attacks ignore Light Cover.</p><p><em>Catalog note: No Soak (printed \"—\"). Ignoring Light Cover with ranged attacks is applied in the roll dialog.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.203",
+    "source": "Rules 2.2, p.337",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 100,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Head Piece",
+    "tags": "2.2, Armor, Head Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -95,14 +95,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>A large cowl that creates, with the Robes, the iconic look of an Adept, the harnesser and sorcerer of the intramaterial sciences.</p><p><strong>Rare Head Piece · 1 kg · 160,000 ♄</strong></p><p><strong>Soak:</strong> —</p><p>+1 to all CAST MAGICK Checks. In a KILL THE BUDDHA, you can STEP to avoid damage.</p><p><em>Catalog note: No Soak (printed \"—\"). Add the +1 in the Cast dialog.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.203",
+    "source": "Rules 2.2, p.337",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 160000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Head Piece",
+    "tags": "2.2, Armor, Head Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -136,14 +136,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>A headwrap and wide-brimmed straw hat, some/ Just enough to finish the construction job.</p><p><strong>Common Head Piece · 0.3 kg · 30 ♄</strong></p><p><strong>Soak:</strong> —</p><p>+1 MANUAL LABOR</p><p><em>Catalog note: No Soak (printed \"—\").</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.203",
+    "source": "Rules 2.2, p.337",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 30,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Head Piece",
+    "tags": "2.2, Armor, Head Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -166,7 +166,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.203. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.337. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -197,14 +197,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>The newest and most widespread version of the MORTAR standard issue—the KONGO model—is known for its fearsome Wisdom King aesthetic, blending the \"dharma protector\" into the brutalist blackrock, ceramic, and heavensilk material. You cannot be made to look away..</p><p><strong>Uncommon Head Piece · 6 kg · 900 ♄</strong></p><p><strong>Soak:</strong> Head 2</p><p>+2 SPEED</p><p><em>Catalog note: \"+2 SPEED\" is applied as printed to the Speed modifier.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.203",
+    "source": "Rules 2.2, p.337",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 900,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Head Piece",
+    "tags": "2.2, Armor, Head Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -227,7 +227,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.203. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.337. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -257,15 +257,15 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p>From the GENJI-Series of fashion-armors, combining Gothic sensibilities with Oriental Zen aesthetics.</p><p><strong>Rare Head Piece · 0.5 kg · 300,000 ♄</strong></p><p><strong>Soak:</strong> Head 1</p><p>Darkness and low light impose no penalty on you. +2 Speed.</p><p><em>Catalog note: \"+2 Speed\" is applied as printed to the Speed modifier.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.203",
+    "description": "<p>From the GENJI-Series of fashion-armors, combining Gothic sensibilities with Oriental Zen aesthetics.</p><p><strong>Rare Head Piece · 0.5 kg · 300,000 ♄</strong></p><p><strong>Soak:</strong> Head 1</p><p>Darkness and low light impose no penalty on you. -1 Speed.</p><p><em>Catalog note: \"-1 Speed\" is applied as printed to the Speed modifier: lower is faster, never below Speed 3.</em></p>",
+    "source": "Rules 2.2, p.337",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 300000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Head Piece",
+    "tags": "2.2, Armor, Head Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -284,17 +284,17 @@
    "effects": [
     {
      "_id": "ab563377a275d84b",
-     "name": "Genji Visor: +2 Speed",
+     "name": "Genji Visor: -1 Speed",
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.203. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.337. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
         "key": "system.speedBonus",
         "type": "add",
-        "value": "2",
+        "value": "-1",
         "phase": "initial",
         "priority": 20
        }
@@ -319,14 +319,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>One of the most iconic armor-fashions from the HDF. Wearing it turns one into a Wisdom King. Dragonsteel that covers the whole head, with a mask depicting a Tathagata in Wrathful Visage.</p><p><strong>Rare Head Piece · 7 kg · 500,000 ♄</strong></p><p><strong>Soak:</strong> Head 3</p><p>+2 to all Threatening attempts. All attempts to KILL THE BUDDHA by those of a lower Sidhi than the wearer must suffer 1 Morale Loss or suffer -2 to their KILL THE BUDDHA Check.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.203",
+    "source": "Rules 2.2, p.337",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 500000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Head Piece",
+    "tags": "2.2, Armor, Head Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -360,14 +360,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>The most common form of armor in the modern Mahakalpa. A vest made of interwoven heavenly silk vest that has stopping power even against bullets and is largely light enough to be able to not weight down the wearer. Many different companies sell their own versions.</p><p><strong>Uncommon Torso Piece · 2 kg · 399 ♄</strong></p><p><strong>Soak:</strong> Torso 1</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.204",
+    "source": "Rules 2.2, p.338",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 399,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Torso Piece",
+    "tags": "2.2, Armor, Torso Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -401,14 +401,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>A coat and blazer common to diplomats of all kinds. Many companies make their own version, many of them include subtle marketing techniques.</p><p><strong>Uncommon Torso Piece · 2 kg · 299 ♄</strong></p><p><strong>Soak:</strong> Torso 1</p><p><em>Catalog note: The rules box repeats the coat's description; no effect is printed.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.204",
+    "source": "Rules 2.2, p.338",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 299,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Torso Piece",
+    "tags": "2.2, Armor, Torso Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -442,14 +442,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>A coat and cloak with that blends into natural environments. For hunting across the spheres.</p><p><strong>Common Torso Piece · 1.5 kg · 45 ♄</strong></p><p><strong>Soak:</strong> Torso 1</p><p>+1 PRIMEVAL MIND</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.204",
+    "source": "Rules 2.2, p.338",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 45,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Torso Piece",
+    "tags": "2.2, Armor, Torso Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -472,7 +472,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.204. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.338. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -503,14 +503,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Distributed through VAJRA TACTICAL in Hingsajagra, the MORTAR standard issue Adamant Ballistic Breastplate has become the iconic military gear across the Trichiliocosm, particularly with heavy infantry, special operations, riotcontrol, and counter-revolution units.</p><p><strong>Rare Torso Piece · 10 kg · 240,000 ♄</strong></p><p><strong>Soak:</strong> Torso 2</p><p>-1 Basic Move. All KNOCKBACK suffered by the wearer is reduced by 1m, to a minimum of 1m.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.204",
+    "source": "Rules 2.2, p.338",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 240000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Torso Piece",
+    "tags": "2.2, Armor, Torso Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -533,7 +533,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.204. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.338. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -564,14 +564,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>A suit from the GENJI-Series of fashion-armors. A skin tight suit woven with Numenweave. Provides protection without getting in the way</p><p><strong>Rare Torso Piece · 1.5 kg · 300,000 ♄</strong></p><p><strong>Soak:</strong> Torso 2</p><p>The wearer cannot be Stunned.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.204",
+    "source": "Rules 2.2, p.338",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 300000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Torso Piece",
+    "tags": "2.2, Armor, Torso Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -605,14 +605,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Heavy plated armor, mix of golds and porcelains and steels. Shaped into the likeness of the lower half of the Wrathful Bodhisattvas. Excessively intricate hagoromo made of interlocking bone lamellae—human femurs, beast ribs, saintscapulae—each acid-etched with the name of a Wrathful Buddha.</p><p><strong>Rare Torso Piece · 13 kg · 899,999 ♄</strong></p><p><strong>Soak:</strong> Torso 3</p><p>+1 ADAMANCE; -1 BLEEDING HEART. When getting damaged, the bone hagoromo rattles; allies within 3m have a 1-in-6 chance of healing 1 Morale.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.204",
+    "source": "Rules 2.2, p.338",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 899999,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Torso Piece",
+    "tags": "2.2, Armor, Torso Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -635,7 +635,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.204. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.338. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -673,14 +673,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Forearm covering heavy duty aramid gloves with steel meshes and impact padding.</p><p><strong>Common Arm Piece · 1.5 kg · 45 ♄</strong></p><p><strong>Soak:</strong> Right Arm 1</p><p>2-in-6 chance of negating being disarmed.</p><p><em>Catalog note: Each Arm piece covers a single arm; the Soak is recorded on the right arm. Change the Soak fields on the item for a left-arm piece.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.205",
+    "source": "Rules 2.2, p.339",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 45,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Arm Piece",
+    "tags": "2.2, Armor, Arm Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -714,14 +714,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Black wraps threaded through with talismans to the Sword Buddha.</p><p><strong>Uncommon Arm Piece · 1.5 kg · 820 ♄</strong></p><p><strong>Soak:</strong> —</p><p>While worn, DAGGERS, SABERS, and SWORDS gain +1d to BLOCK.</p><p><em>Catalog note: No Soak (printed \"—\").</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.205",
+    "source": "Rules 2.2, p.339",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 820,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Arm Piece",
+    "tags": "2.2, Armor, Arm Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -755,14 +755,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Carved from dead Sky Dancers. The bones intertwine with your fingers.</p><p><strong>Rare Arm Piece · 1 kg · 110,000 ♄</strong></p><p><strong>Soak:</strong> Right Arm 1</p><p>Any attempt to break free from Control from this gauntlet suffers -2.</p><p><em>Catalog note: Each Arm piece covers a single arm; the Soak is recorded on the right arm. Change the Soak fields on the item for a left-arm piece.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.205",
+    "source": "Rules 2.2, p.339",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 110000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Arm Piece",
+    "tags": "2.2, Armor, Arm Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -796,14 +796,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>The KONGO model is known for its fearsome Wisdom King aesthetic, blending the \"dharma protector\" into the brutalist blackrock, ceramic, and heavensilk material.</p><p><strong>Rare Arm Piece · 10 kg · 360,000 ♄</strong></p><p><strong>Soak:</strong> Right Arm 2</p><p>-1 MANUAL LABOR; -1 BLEEDING HEART; +1 EMPTY HAND damage and also grants Empty Hand [CRUSHING].</p><p><em>Catalog note: Each Arm piece covers a single arm; the Soak is recorded on the right arm. Change the Soak fields on the item for a left-arm piece. The +1 Empty Hand damage and CRUSHING are applied at the table.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.205",
+    "source": "Rules 2.2, p.339",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 360000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Arm Piece",
+    "tags": "2.2, Armor, Arm Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -826,7 +826,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.205. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.339. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -864,14 +864,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Loose flowing sleeves that explode into a hagoromo that responds to the Mind flows.</p><p><strong>Rare Arm Piece · 0.5 kg · 400,000 ♄</strong></p><p><strong>Soak:</strong> Right Arm 2</p><p>Your arms cannot be Controlled.</p><p><em>Catalog note: Each Arm piece covers a single arm; the Soak is recorded on the right arm. Change the Soak fields on the item for a left-arm piece.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.205",
+    "source": "Rules 2.2, p.339",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 400000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Arm Piece",
+    "tags": "2.2, Armor, Arm Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -905,14 +905,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Heavy, scallop-shaped gauntlets that wrap around into the likeness of a Wrathful Enlightened One's clenched fist.</p><p><strong>Rare Arm Piece · 8 kg · 899,999 ♄</strong></p><p><strong>Soak:</strong> Right Arm 3</p><p>All knockback the wearer inflicts gains +3m.</p><p><em>Catalog note: Each Arm piece covers a single arm; the Soak is recorded on the right arm. Change the Soak fields on the item for a left-arm piece.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.205",
+    "source": "Rules 2.2, p.339",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 899999,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Arm Piece",
+    "tags": "2.2, Armor, Arm Piece",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -946,14 +946,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Heavy duty working pants and boots for wading through dangerous Sidhi fallout.</p><p><strong>Common Leg Piece · 1.5 kg · 50 ♄</strong></p><p><strong>Soak:</strong> Right Leg 1, Left Leg 1</p><p>The wearer ignores the penalties for mud, knee-deep water, and unstable ground.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.206",
+    "source": "Rules 2.2, p.340",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 50,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Leg Piece",
+    "tags": "2.2, Armor, Leg Piece",
     "r21": {
      "coverage": {
       "rleg": 1,
@@ -987,14 +987,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Trousers worthy of a diplomatic representative of interstar unions.</p><p><strong>Uncommon Leg Piece · 2 kg · 220 ♄</strong></p><p><strong>Soak:</strong> Right Leg 1, Left Leg 1</p><p>+1 to SPIT IN THE FACE OF GOD Checks.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.206",
+    "source": "Rules 2.2, p.340",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 220,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Leg Piece",
+    "tags": "2.2, Armor, Leg Piece",
     "r21": {
      "coverage": {
       "rleg": 1,
@@ -1017,7 +1017,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.206. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.340. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -1048,14 +1048,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Scarf-like skirt-wrap blossoming into harem pants, high boots, open-toed sandals, or running shoes.</p><p><strong>Uncommon Leg Piece · 1 kg · 340 ♄</strong></p><p><strong>Soak:</strong> Right Leg 1, Left Leg 1</p><p>+1 Basic Move</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.206",
+    "source": "Rules 2.2, p.340",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 340,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Leg Piece",
+    "tags": "2.2, Armor, Leg Piece",
     "r21": {
      "coverage": {
       "rleg": 1,
@@ -1078,7 +1078,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.206. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.340. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -1109,14 +1109,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>The KONGO model is known for its fearsome Wisdom King aesthetic, blending the \"dharma protector\" into the brutalist blackrock, ceramic, and heavensilk material.</p><p><strong>Rare Leg Piece · 5 kg · 240,000 ♄</strong></p><p><strong>Soak:</strong> Right Leg 2, Left Leg 2</p><p>The wearer becomes immune to mundane means of KNOCKDOWN.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.206",
+    "source": "Rules 2.2, p.340",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 240000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Leg Piece",
+    "tags": "2.2, Armor, Leg Piece",
     "r21": {
      "coverage": {
       "rleg": 2,
@@ -1150,14 +1150,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Skin tight lower pants that move and blend in the light, providing protection without penalty.</p><p><strong>Rare Leg Piece · 1.5 kg · 500,000 ♄</strong></p><p><strong>Soak:</strong> Right Leg 1, Left Leg 1</p><p>+1 dice on Checks to balance, climb, or keep your feet. Gain 1 free Dodge in a KILL THE BUDDHA.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.206",
+    "source": "Rules 2.2, p.340",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 500000,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Leg Piece",
+    "tags": "2.2, Armor, Leg Piece",
     "r21": {
      "coverage": {
       "rleg": 1,
@@ -1191,14 +1191,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
     "description": "<p>Heavy plated greaves, mix of golds and porcelains and steels. Shaped into the likeness of the lower half of the Wrathful Bodhisattvas.</p><p><strong>Rare Leg Piece · 10 kg · 699,999 ♄</strong></p><p><strong>Soak:</strong> Right Leg 3, Left Leg 3</p><p>-2 BASIC MOVE. IMMUNE TO KNOCKBACK.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.206",
+    "source": "Rules 2.2, p.340",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 699999,
     "equipped": false,
     "gearSlot": "fashion",
-    "tags": "2.1, Armor, Leg Piece",
+    "tags": "2.2, Armor, Leg Piece",
     "r21": {
      "coverage": {
       "rleg": 3,
@@ -1221,7 +1221,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.206. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.340. Applies while equipped.</p>",
      "system": {
       "changes": [
        {

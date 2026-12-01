@@ -2,10 +2,10 @@
 // (File name swords21.mjs retained to avoid an esmodule rename across the deploy; the concept is "Ticks".)
 // Foundry's Combat tracker carries the scene: one engine round is one Tick (1 second); a combatant's initiative is the
 // Tick on which it is next READY, lowest first. Under 2.0.3 every class and hook here leaves the engine untouched.
-import {usesRules21} from "./rules-version.mjs?v=0.3.8";
-import {escapeHTML} from "./resolution.mjs?v=0.3.8";
-import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22} from "./rules21.mjs?v=0.3.8";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.8";
+import {usesRules21} from "./rules-version.mjs?v=0.3.11";
+import {escapeHTML} from "./resolution.mjs?v=0.3.11";
+import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22} from "./rules21.mjs?v=0.3.11";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.11";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -183,7 +183,7 @@ export async function flurryFromTracker21(combatant) {
   if (!combatant.isOwner) throw new Error("A GM or this combatant's owner must Flurry.");
   const next = int(flags(combatant).flurry?.count) + 1;
   await noteFlurry21(actor);
-  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.8");
+  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.11");
   return killTheBuddha(actor, {source: combatant.token?.object ?? undefined, flurry: next});
 }
 
@@ -197,6 +197,35 @@ export async function endFlurry21(combat, combatant) {
   try { if (combatant.actor?.isOwner) await combatant.actor.update({"system.conditions21.offBalanced": true}); else offBalance = " Set Off-Balanced on their sheet until then."; }
   catch { offBalance = " Set Off-Balanced on their sheet until then."; }
   return say(combatant, `<strong>${escapeHTML(combatant.name)}</strong> ends a Flurry of ${state.count} continuation${state.count === 1 ? "" : "s"}: Recovery ${recovery} + ${state.count}${state.early ? `, added to the READY they already had (Tick ${state.base})` : ` from Tick ${state.base}`} → next READY <strong>Tick ${ready}</strong>.${offBalance} Clear it when they are READY (2.2 p.231).`);
+}
+
+/** Casting Magick (2.2 p.281). The current Tick of a running encounter the actor is in with a READY rolled, or null when there is none. */
+export function castTickNow22(actor) {
+  const combatant = combatantOf(actor);
+  return combatant && numeric(combatant.initiative) ? tickOf(globalThis.game.combat) : null;
+}
+/** Declaring a Magick: the caster's next READY becomes the Cast Tick (current Tick + Cast Time). */
+export async function castStart22(actor, castTime) {
+  const combatant = combatantOf(actor);
+  if (!combatant || !numeric(combatant.initiative)) return null;
+  const tick = tickOf(globalThis.game.combat), castTick = tick + Math.max(0, int(castTime));
+  await patch(combatant, castTick, {held: null, flurry: null, casting: castTick, acted: tick});
+  return {tick, castTick};
+}
+/** The Magick resolved: "add her Recovery to her current Tick to find out her next READY tick". */
+export async function castEnd22(actor) {
+  const combatant = combatantOf(actor);
+  if (!combatant || !numeric(combatant.initiative)) return null;
+  const tick = tickOf(globalThis.game.combat), recovery = recoveryOf(combatant), ready = tick + recovery;
+  await patch(combatant, ready, {casting: null, acted: tick});
+  return {tick, recovery, ready};
+}
+/** Concentration broke: the cast is off the tracker. The READY stays where it was (the book gives no new one). */
+export async function castBreak22(actor) {
+  const combatant = combatantOf(actor);
+  if (!combatant || !flags(combatant).casting) return null;
+  await patch(combatant, combatant.initiative, {casting: null});
+  return {ready: combatant.initiative};
 }
 
 /** Rules 2.2 p.238: a failed Stun Check pushes the READY Tick back 3. Returns the old and new READY, or null outside a structured scene. */
@@ -273,7 +302,7 @@ function ticksPanel(combat) {
     const info = flags(combatant), row = document.createElement("div");
     row.className = "r21-tick-row";
     const label = document.createElement("span");
-    label.textContent = `${combatant.name}${info.held ? info.held.kind === "anticipate" ? " (anticipating)" : " (holding)" : ""}${info.flurry?.count ? ` (Flurry ${info.flurry.count})` : ""}`;
+    label.textContent = `${combatant.name}${info.held ? info.held.kind === "anticipate" ? " (anticipating)" : " (holding)" : ""}${info.flurry?.count ? ` (Flurry ${info.flurry.count})` : ""}${info.casting ? ` (casting → Tick ${info.casting})` : ""}`;
     row.append(label);
     // Flurry (2.2 p.231): also offered on the KILL THE BUDDHA and maneuver cards. Here it is always at hand for whoever won.
     const count = int(info.flurry?.count);

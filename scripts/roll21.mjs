@@ -1,18 +1,19 @@
-// Rules 2.1 roll workflows: Core + Cultivation Checks, KILL THE BUDDHA, Magick Charges, Stun and Incapacitation.
+// Roll workflows (Rules 2.2): Core + Cultivation Checks, KILL THE BUDDHA, Casting Magick and Countermagick, Stun and Incapacitation.
 import {CORES, CULTIVATIONS_21, PARTS, PART_KEYS, ATTACHMENT_STRENGTHS, checkFormula21, openings, fusionOptions, staticOpenings,
   rangePenalty, firingMode, weaponProfile21, stateModifiers, addCharges, assetStars, incapacitationDemand, partFromD6,
   applyPartDamage, partState, targetReach, openingRank, sectCultivationNames21, withoutPenalties, entersFlow, canSuppress, spendFlame21,
   DAMAGE_TYPES_21, DAMAGE_TYPE_KEYS, damageOptions21, ARMOR_MODS_21, MANEUVERS_21, MANEUVER_KEYS, maneuverOutcome21, ticksSpeed21, flurryReadyDelay21,
   COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, mainHitOptions22, splitOptions22, splitDamage22, followUpPlan22,
-  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22} from "./rules21.mjs?v=0.3.8";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.8";
-import {stunPush21} from "./swords21.mjs?v=0.3.8";
-import {escapeHTML} from "./resolution.mjs?v=0.3.8";
-import {occupiedSlots} from "./slots.mjs?v=0.3.8";
-import {useWeapon} from "./equipment.mjs?v=0.3.8";
-import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.8";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.8";
-import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.8";
+  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22} from "./rules21.mjs?v=0.3.11";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.11";
+import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.11";
+import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.11";
+import {escapeHTML} from "./resolution.mjs?v=0.3.11";
+import {occupiedSlots} from "./slots.mjs?v=0.3.11";
+import {useWeapon} from "./equipment.mjs?v=0.3.11";
+import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.11";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.11";
+import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.11";
 
 const SYSTEM = "10kswordsfoundry";
 /** Which KILL THE BUDDHA engine the world uses: "openings" (default, the Quick/Solid/Perfect exchange) or "strikes" (the 2.1 Block/Dodge rewrite). */
@@ -113,7 +114,7 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
   const weaponBonus = block ? int(defProfile.bonus) : 0;
   const pool = int(system.cores?.[core]) + rating.value + weaponBonus + state.total + int(system.checkBonus) + int(system.defenseBonus);
   // The target of an Ambush (p.124) and anyone attacked while Casting Magick (p.119) rolls a halved pool, rounded down.
-  const casting = int(system.casting?.charges) > 0, stunned = !!system.conditions21?.stunned, halved = !!data.ambush || casting || stunned;
+  const casting = castingState22(system).active, stunned = !!system.conditions21?.stunned, halved = !!data.ambush || casting || stunned;
   const rolled = halved ? halvedPool21(pool) : pool;
   const {roll, formula, results} = await evaluate(rolled);
   const defStrikes = results.filter(value => value >= 4).length, attackerStrikes = Math.max(0, int(data.strikes));
@@ -328,50 +329,153 @@ function freeHandsForMagick(actor) {
   const free = ["left", "right"].filter(slot => !occupied.has(slot)).length;
   const focus = held.some(item => item.type === "weapon" && (item.system.r21?.mods?.focus || item.system.properties?.focus));
   if (free >= 2 || (free === 1 && focus)) return;
-  throw new Error("Casting needs two free hands, or one free hand and a FOCUS (p.98).");
+  throw new Error("Casting needs two free hands, or one hand holding a Focus (2.2 p.281).");
 }
 
-/** pp.98–99: roll the Magick's Casting Check; each Strike is a Charge until Potency is reached. */
+const chat = (actor, html, flags = {}) => foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content: `<section class="r21-chat">${html}</section>`, flags});
+const flameWords = cost => [cost.burn ? `burn ${cost.burn} ✹` : "", cost.install ? `install ${cost.install} ❂` : ""].filter(Boolean).join(" · ") || "no Flame";
+const castCheckWords = profile => profile.opposed ? `Opposed: against the target's ${escapeHTML(profile.versus)}` : `Unopposed: DEMAND ${profile.demand} (${profile.demand} Mudra${profile.demand === 1 ? "" : "s"})${profile.conditional ? `; against ${escapeHTML(profile.versus)} when a target resists` : ""}`;
+
+/** Rules 2.2 p.281: drops a Magick being cast "immediately without spending Flame". Safe to call when nothing is being cast. */
+export async function breakCasting22(actor, reason = "choice") {
+  const state = castingState22(actor?.system);
+  if (!state.active) return null;
+  const magick = actor.items?.get?.(state.itemId);
+  await actor.update({"system.casting": {itemId: "", charges: 0, castTick: 0, startTick: 0}});
+  try { await castBreak22(actor); } catch { /* the tracker is optional */ }
+  return chat(actor, `<p><strong>${escapeHTML(actor.name)}</strong> loses ${escapeHTML(magick?.name ?? "the Magick")}: ${escapeHTML(CAST_BREAKS_22[reason] ?? CAST_BREAKS_22.choice)} breaks concentration. No Flame is spent (2.2 p.281).</p>`);
+}
+
+/**
+ * Rules 2.2 p.281 Casting Magick. The first press declares the Magick: Cast Time is added to the current Tick to give the Cast Tick.
+ * Pressing again on or after the Cast Tick resolves it: Flame is spent and the Casting Check rolled. Outside the Ticks tracker the
+ * dialog can resolve at once.
+ */
 export async function castMagick21(actor, magick, {sheet = null} = {}) {
   if (magick?.type !== "magick") throw new Error("Choose a Magick.");
+  const state = castingState22(actor.system);
+  if (state.active && state.itemId === magick.id) return resolveCast22(actor, magick, {sheet});
+  return declareCast22(actor, magick, {sheet});
+}
+
+async function declareCast22(actor, magick, {sheet = null} = {}) {
   blockedByState(actor);
   if (actor.system.conditions21?.deviation) throw new Error("Sidhi Deviation: learned Magicks cannot be cast (p.18).");
   freeHandsForMagick(actor);
-  const system = actor.system, r21 = magick.system.r21 ?? {};
-  const burn = int(magick.system.burnArdor), potency = Math.max(1, int(r21.potency) || 1);
-  if (burn > system.availableArdor && !await confirmScorch21(actor, {burn, name: magick.name})) return null;
-  const sameMagick = system.casting?.itemId === magick.id;
-  const held = sameMagick ? int(system.casting?.charges) : 0;
+  if (magick.system.equipped && int(magick.system.paidArdor) > 0) throw new Error(`${magick.name} is already Installed. Release it before casting it again.`);
+  const profile = castProfile22(magick), previous = castingState22(actor.system);
+  const other = previous.active ? actor.items?.get?.(previous.itemId)?.name ?? "another Magick" : "";
+  const tick = castTickNow22(actor), tracked = tick !== null;
+  const time = profile.ritual ? `Ritual: ${escapeHTML(profile.ritual)}` : `Cast Time ${profile.castTime} Tick${profile.castTime === 1 ? "" : "s"}${tracked ? ` → Cast Tick ${castTick22(tick, profile.castTime)}` : ""}`;
+  const input = await DialogV2().prompt({
+    window: {title: `${magick.name}: Begin casting`},
+    content: `<p><strong>${time}</strong> · ${flameWords(profile)} when it resolves · ${castCheckWords(profile)}.</p>
+      ${profile.mantra || profile.mudra ? `<p>${profile.mantra ? `Mantra: ${escapeHTML(profile.mantra)}` : ""}${profile.mantra && profile.mudra ? " · " : ""}${profile.mudra ? `Mudra: ${escapeHTML(profile.mudra)}` : ""}</p>` : ""}
+      ${other ? `<p>Beginning this drops ${escapeHTML(other)} without spending Flame.</p>` : ""}
+      <label><input type="checkbox" name="now" ${tracked && !profile.ritual ? "" : "checked"}> The Cast Time has already passed: resolve it now</label>
+      <p class="hint">Needs the License, two free hands (or one hand and a Focus) for Mudras, an unobstructed voice for Mantras, and time. While casting: Basic Move halved, defense dice halved in KILL THE BUDDHA. True damage, being Stunned, a Controlled Hand or being silenced drops the Magick without spending Flame (2.2 p.281).</p>`,
+    ok: {label: "Begin casting", callback: (event, button) => ({now: !!button.form.elements.now?.checked})},
+    rejectClose: false
+  });
+  if (!input) return null;
+  let started = null;
+  if (!input.now) { try { started = await castStart22(actor, profile.castTime); } catch (error) { globalThis.ui?.notifications?.warn(error.message); } }
+  if (!await actor.update({"system.casting": {itemId: magick.id, charges: 0, castTick: started?.castTick ?? 0, startTick: started?.tick ?? 0}})) throw new Error("Casting could not be saved.");
+  if (input.now) { actor.refresh?.(); return resolveCast22(actor, magick, {sheet}); }
+  const when = profile.ritual ? `It resolves when the Ritual is done (${escapeHTML(profile.ritual)}).`
+    : started ? `Tick ${started.tick} + Cast Time ${profile.castTime} → it resolves on <strong>Tick ${started.castTick}</strong>.`
+    : `Cast Time ${profile.castTime} Tick${profile.castTime === 1 ? "" : "s"}; no Ticks tracker is running, so count them at the table.`;
+  const skill = String(magick.system.r21?.skill ?? "");
+  return chat(actor, `<h3>${escapeHTML(magick.name)} · Casting begins</h3>
+    <p><strong>${escapeHTML(actor.name)}</strong> begins casting. ${when} ${castCheckWords(profile)}.</p>
+    ${profile.mantra || profile.mudra ? `<p>${profile.mantra ? `Mantra: ${escapeHTML(profile.mantra)}` : ""}${profile.mantra && profile.mudra ? " · " : ""}${profile.mudra ? `Mudra: ${escapeHTML(profile.mudra)}` : ""}</p>` : ""}
+    <p class="hint">While casting: Basic Move halved, defense dice halved in KILL THE BUDDHA. True damage, a Stun, a Controlled Hand or silence drops it with no Flame spent (2.2 p.281).</p>
+    <p><button type="button" data-r21-counter="1">Countermagick</button> <span class="hint">Before the Cast Tick, from a READY Tick, a Held Action or a Flash, by someone who knows the Magick (2.2 p.282).</span></p>`,
+    {[SYSTEM]: {cast22: {actor: actor.uuid ?? "", caster: actor.name, itemId: magick.id, name: magick.name, skill, castTick: started?.castTick ?? 0}}});
+}
+
+async function resolveCast22(actor, magick, {sheet = null} = {}) {
+  blockedByState(actor);
+  const system = actor.system, r21 = magick.system.r21 ?? {}, profile = castProfile22(magick), state = castingState22(system);
+  const tick = castTickNow22(actor);
+  if (!castReady22(state, tick)) throw new Error(`${magick.name} resolves on Tick ${state.castTick}; it is Tick ${tick}. Break concentration to drop it.`);
   const defaultSkill = resolveSkill(system, r21.skill);
   const input = await DialogV2().prompt({
-    window: {title: `${magick.name}: Cast`},
-    content: `<p>Potency <strong>${potency}</strong> · Charges held <strong>${held}</strong>${!sameMagick && int(system.casting?.charges) ? " · switching Magick abandons the other Magick's Charges" : ""}${r21.castTime ? ` · Cast Time ${escapeHTML(r21.castTime)}` : ""} · Burn ${burn} Flame when unleashed.</p>
+    window: {title: `${magick.name}: Resolve`},
+    content: `<p><strong>${castCheckWords(profile)}</strong> · ${flameWords(profile)}${profile.line ? ` · printed Check: ${escapeHTML(profile.line)}` : ""}.</p>
+      <label><input type="checkbox" name="opposed" ${profile.opposed ? "checked" : ""}> Opposed: a target resists${profile.versus ? ` with ${escapeHTML(profile.versus)}` : ""} <span class="hint">unticked: Unopposed, DEMAND ${profile.demand}</span></label>
       <label>Core<select name="core">${coreOptions(CORES[r21.core] ? r21.core : "spi")}</select></label>
       <label>Cultivation<select name="skill">${skillOptions(system, defaultSkill)}</select></label>
       <label>Bonus / penalty dice (gear, Magicks)<input name="adjustment" type="number" step="1" value="${int(r21.bonus)}"></label>
-      <label><input type="checkbox" name="moving"> Moving while Casting (-2, Alpha p.4)</label>
-      <p class="hint">Requires Knowledge and License, mudras (hands), mantra (voice) and time. Being forced into KILL THE BUDDHA or stopping to act loses Charges (pp.98–99).</p>`,
-    ok: {label: "Cast", callback: (event, button) => ({core: button.form.elements.core.value, skill: button.form.elements.skill.value, adjustment: Number(button.form.elements.adjustment.value), moving: !!button.form.elements.moving?.checked})},
+      <label>Countermagick against this: the countermagicker's Strikes <span class="hint">leave empty if none</span><input name="counter" type="number" min="0" step="1" value=""></label>
+      <p class="hint">Opposed: Flame is spent, then the Check is rolled against the target's. Unopposed: on a failure the Magick still casts for +${PUSH_FLAME_22} Flame, or fizzles without spending Flame. Afterwards Recovery is added to this Tick (2.2 p.281).</p>`,
+    ok: {label: "Resolve", callback: (event, button) => { const f = button.form.elements, counter = String(f.counter?.value ?? "").trim();
+      return {core: f.core.value, skill: f.skill.value, adjustment: Number(f.adjustment.value), opposed: !!f.opposed?.checked, counter: counter === "" ? null : Number(counter)}; }},
     rejectClose: false
   });
   if (!input) return null;
   if (!CORES[input.core] || !Number.isSafeInteger(input.adjustment)) throw new Error("Choose a Core and a whole-number adjustment.");
-  const rating = skillRating(system, input.skill), state = stateFor(actor, input.core);
-  const situational = withoutPenalties([{label: "Adjustment", value: input.adjustment}, ...(input.moving ? [{label: "Moving while Casting", value: -2}] : [])], state.ignorePenalties);
-  const pool = int(system.cores?.[input.core]) + rating.value + situational.reduce((sum, mod) => sum + mod.value, 0) + state.total + int(system.checkBonus);
-  const {roll, formula, results} = await evaluate(pool);
-  const strikes = results.filter(value => value >= 4).length;
-  const outcome = addCharges(held, strikes, potency);
-  const source = actor.toObject().system;
-  const update = {"system.casting": {itemId: outcome.unleashed ? "" : magick.id, charges: outcome.charges}};
-  let spent = null;
-  if (outcome.unleashed && burn) {
-    spent = spendFlame21(source.ardor, source.scorch, {burn, temp: source.tempFlame});
-    Object.assign(update, {"system.ardor.burnt": spent.burnt, "system.scorch": spent.scorch}, int(source.tempFlame) ? {"system.tempFlame": spent.temp} : {});
+  if (input.counter !== null && (!Number.isSafeInteger(input.counter) || input.counter < 0)) throw new Error("The countermagicker's Strikes must be a whole number of 0 or more.");
+  const opposed = input.opposed, versus = profile.versus || "opposing Check";
+  const rating = skillRating(system, input.skill), cleared = {itemId: "", charges: 0, castTick: 0, startTick: 0};
+  const recover = async () => { try { const done = await castEnd22(actor); return done ? ` Recovery ${done.recovery} from Tick ${done.tick} → next READY <strong>Tick ${done.ready}</strong>.` : ""; } catch { return ""; } };
+  const spend = async cost => {
+    const source = actor.toObject().system, temp = Math.max(0, int(source.tempFlame));
+    const spent = spendFlame21(source.ardor, source.scorch, {burn: cost.burn, install: cost.install, temp});
+    const update = {"system.casting": cleared, "system.ardor.burnt": spent.burnt, "system.ardor.installed": spent.installed, "system.scorch": spent.scorch};
+    if (temp) Object.assign(update, {"system.tempFlame": spent.temp, "system.tempInstalled": Math.max(0, int(source.tempInstalled)) + spent.tempInstall});
+    if (!await actor.update(update)) throw new Error("Flame could not be saved.");
+    if (cost.install) await magick.update?.({"system.paidArdor": cost.install, "system.equipped": true});
+    return spent;
+  };
+  const afford = async cost => cost.burn + cost.install <= int(system.availableArdor) + Math.max(0, int(system.tempFlame)) || await confirmScorch21(actor, {burn: cost.burn, install: cost.install, name: magick.name});
+  const spentWords = (cost, spent) => cost.burn || cost.install ? ` ${[cost.burn ? `Burnt ${cost.burn} Flame` : "", cost.install ? `Installed ${cost.install} Flame` : ""].filter(Boolean).join(", ")}${spent?.added ? ` (${spent.added} into Scorch)` : ""}.` : "";
+
+  // Countermagick (p.282): both roll MND + Cultivation on the Cast Tick. If the countermagicker wins the Magick unravels and the Flame burns anyway.
+  let counterHTML = "";
+  if (input.counter !== null) {
+    const mindState = stateFor(actor, "mnd"), mindPool = int(system.cores?.mnd) + rating.value + mindState.total + int(system.checkBonus);
+    const duel = await evaluate(mindPool), mine = duel.results.filter(value => value >= 4).length, verdict = counterResult22(mine, input.counter, profile);
+    if (verdict.unravels) {
+      const cost = {burn: verdict.burn, install: 0};
+      if (!await afford(cost)) return null;
+      const spent = await spend(cost), after = await recover();
+      const message = await post(actor, duel.roll, `<h3>${escapeHTML(magick.name)} · Countermagick</h3>
+        <p class="r21-result failure"><strong>${mine} Strikes</strong> against the countermagicker's ${input.counter} — the Magick unravels</p>${diceHTML(duel.results)}
+        <p>Pool ${mindPool}: MND + ${escapeHTML(rating.label)}. ${duel.formula}${spentWords(cost, spent)} The required Flame burns anyway (2.2 p.282).${after}</p>`,
+        {[SYSTEM]: {cast21: {itemId: magick.id, strikes: mine, unleashed: false, unravelled: true, targets: []}}});
+      if (spent.added) await deviationCheck21(actor, spent.scorch);
+      return message;
+    }
+    await animate3d(duel.roll);
+    counterHTML = `<p>Countermagick: MND + ${escapeHTML(rating.label)}, <strong>${mine} Strikes</strong> against ${input.counter} — the Magick holds (a tie goes to the caster).</p>${diceHTML(duel.results)}`;
   }
-  if (!await actor.update(update)) throw new Error("Casting progress could not be saved.");
+
+  const coreState = stateFor(actor, input.core);
+  const situational = withoutPenalties([{label: "Adjustment", value: input.adjustment}], coreState.ignorePenalties);
+  const pool = int(system.cores?.[input.core]) + rating.value + situational.reduce((sum, mod) => sum + mod.value, 0) + coreState.total + int(system.checkBonus);
+  // An Opposed Magick spends its Flame before the Check; an Unopposed one may still fizzle for nothing.
+  let cost = castCost22(profile), spent = null;
+  if (opposed) { if (!await afford(cost)) return null; spent = await spend(cost); }
+  const {roll, formula, results} = await evaluate(pool);
+  const strikes = results.filter(value => value >= 4).length, check = castCheck22(strikes, profile.demand);
+  let outcome = "cast", headline;
+  if (opposed) headline = `<strong>${strikes} Strikes</strong> against the target's ${escapeHTML(versus)}`;
+  else if (check.success) headline = `<strong>${strikes} Strikes</strong> vs DEMAND ${check.demand} — the Magick casts`;
+  else {
+    const push = await DialogV2().confirm({window: {title: `${magick.name}: ${strikes} Strikes vs DEMAND ${check.demand}`},
+      content: `<p>The Casting Check failed by ${check.short}. Burn <strong>+${PUSH_FLAME_22} Flame</strong> on top of the normal cost (${flameWords(castCost22(profile, {push: true}))}) and cast anyway?</p><p class="hint">No: it fizzles safely and no Flame is spent (2.2 p.281).</p>`,
+      yes: {label: `Burn +${PUSH_FLAME_22} and cast`}, no: {label: "Fizzle"}, rejectClose: false});
+    if (push && await afford(castCost22(profile, {push: true}))) { outcome = "pushed"; cost = castCost22(profile, {push: true}); headline = `<strong>${strikes} Strikes</strong> vs DEMAND ${check.demand} — failed, cast anyway for +${PUSH_FLAME_22} Flame`; }
+    else { outcome = "fizzle"; cost = castCost22(profile, {fizzle: true}); headline = `<strong>${strikes} Strikes</strong> vs DEMAND ${check.demand} — it fizzles; no Flame spent`; }
+  }
+  if (!opposed) {
+    if (outcome === "cast" && !await afford(cost)) return null;
+    spent = await spend(cost);
+  }
+  const unleashed = outcome !== "fizzle";
   let targets = [];
-  if (outcome.unleashed) {
+  if (unleashed) {
     const area = abilityArea(magick.system);
     if (area.shape !== "none" && area.size > 0) {
       try { await placeAbilityArea({sheet: sheet ?? {}, actor, name: magick.name, shape: area.shape, size: area.size, range: area.range}); }
@@ -379,13 +483,40 @@ export async function castMagick21(actor, magick, {sheet = null} = {}) {
     }
     targets = collectTargets(actor);
   }
+  const after = await recover();
   const html = `<h3>${escapeHTML(magick.name)} · Casting</h3>
-    <p class="r21-result ${outcome.unleashed ? "success" : ""}"><strong>${strikes} Charges</strong> gathered · ${outcome.total} / ${potency} ${outcome.unleashed ? "— <strong>Unleashed!</strong>" : "— keep casting or abandon"}</p>
-    ${diceHTML(results)}
-    <p>Pool ${pool}: ${CORES[input.core].abbr} + ${escapeHTML(rating.label)}${situational.map(mod => mod.value ? ` ${signed(mod.value)} ${escapeHTML(mod.label.toLowerCase())}` : "").join("")}. ${formula}${outcome.unleashed && burn ? ` Burnt ${burn} Flame${spent?.added ? ` (${spent.added} into Scorch)` : ""}.` : ""}</p>${partsHTML(state.parts)}${targetsHTML(targets, {respond: false})}`;
-  const message = await post(actor, roll, html, {[SYSTEM]: {cast21: {itemId: magick.id, strikes, total: outcome.total, potency, unleashed: outcome.unleashed, targets}}});
+    <p class="r21-result ${outcome === "fizzle" ? "failure" : "success"}">${headline}</p>
+    ${diceHTML(results)}${counterHTML}
+    <p>Pool ${pool}: ${CORES[input.core].abbr} + ${escapeHTML(rating.label)}${situational.map(mod => mod.value ? ` ${signed(mod.value)} ${escapeHTML(mod.label.toLowerCase())}` : "").join("")}. ${formula}${spentWords(cost, spent)}${cost.install && unleashed ? " Release it from the sheet to get the Installed Flame back." : ""}${after}</p>
+    ${opposed ? `<p class="hint">The target rolls ${escapeHTML(versus)} from their sheet; the Magick takes hold if the caster has more Strikes.</p>` : ""}${partsHTML(coreState.parts)}${targetsHTML(targets, {respond: false})}`;
+  const message = await post(actor, roll, html, {[SYSTEM]: {cast21: {itemId: magick.id, strikes, demand: opposed ? null : check.demand, opposed, outcome, unleashed, targets: unleashed ? targets : []}}});
   if (spent?.added) await deviationCheck21(actor, spent.scorch);
   return message;
+}
+
+/** Rules 2.2 p.282 Countermagick: the countermagicker's half of the opposed MND + Cultivation Check. The caster enters these Strikes when the Magick resolves. */
+export async function countermagick22(actor, {name = "", caster = "", skill = ""} = {}) {
+  blockedByState(actor);
+  const system = actor.system, defaultSkill = resolveSkill(system, skill);
+  const input = await DialogV2().prompt({
+    window: {title: `Countermagick${name ? `: ${name}` : ""}`},
+    content: `<p>Opposed <strong>MND + Cultivation</strong> on the Cast Tick. Win and the Magick unravels; the caster burns the required Flame anyway (2.2 p.282).</p>
+      <label>Cultivation<select name="skill">${skillOptions(system, defaultSkill)}</select></label>
+      <label>Bonus / penalty dice<input name="adjustment" type="number" step="1" value="0"></label>
+      <p class="hint">Declare it from a READY Tick, a Held Action or a Flash, before the Cast Tick. You must know the Magick; if not at a glance, a MND + Cultivation Check first. Countermagick cannot unravel martial arts or Technicks.</p>`,
+    ok: {label: "Roll", callback: (event, button) => ({skill: button.form.elements.skill.value, adjustment: Number(button.form.elements.adjustment.value)})},
+    rejectClose: false
+  });
+  if (!input) return null;
+  if (!Number.isSafeInteger(input.adjustment)) throw new Error("The adjustment must be a whole number.");
+  const rating = skillRating(system, input.skill), state = stateFor(actor, "mnd");
+  const pool = int(system.cores?.mnd) + rating.value + input.adjustment + state.total + int(system.checkBonus);
+  const {roll, formula, results} = await evaluate(pool);
+  const strikes = results.filter(value => value >= 4).length;
+  return post(actor, roll, `<h3>Countermagick${name ? ` · ${escapeHTML(name)}` : ""}</h3>
+    <p class="r21-result"><strong>${strikes} Strikes</strong>${caster ? ` against ${escapeHTML(caster)}` : ""}</p>${diceHTML(results)}
+    <p>Pool ${pool}: MND + ${escapeHTML(rating.label)}${input.adjustment ? ` ${signed(input.adjustment)} adjustment` : ""}. ${formula} The caster enters these Strikes when the Magick resolves and rolls MND + Cultivation against them; the countermagicker must win (2.2 p.282).</p>${partsHTML(state.parts)}`,
+    {[SYSTEM]: {counter22: {strikes, name, caster}}});
 }
 
 /** Dice So Nice: animate a roll that is shown through custom HTML rather than its own chat card (bonus dice: Ferocious, Precise).
@@ -617,6 +748,7 @@ export async function stunCheck(actor) {
   let pushed = "";
   if (!success && !already) {
     await actor.update({"system.conditions21.stunned": true});
+    try { await breakCasting22(actor, "stunned"); } catch { /* the Stun stands either way */ }
     try { const moved = await stunPush21(actor); if (moved) pushed = ` On the Ticks tracker their READY moved from Tick ${moved.from} to <strong>Tick ${moved.to}</strong>.`; }
     catch (error) { pushed = ` Move their READY back ${STUN_TICKS_22} Ticks by hand (${escapeHTML(error.message)}).`; }
   }
@@ -676,6 +808,8 @@ export async function applyDamage21(actor, part, amount, {dtype = "", crushing =
     [`system.parts.${part}.soakLost`]: int(source.soakLost) + result.soakLoss + (type ? int(type.reduceSoak) : 0)};
   if (type?.bleeds && result.hpLoss > 0) changes["system.conditions21.bleeding"] = true;
   await actor.update(changes);
+  // 2.2 p.281: suffering true damage breaks a caster's concentration.
+  if (dtype === "true") { try { await breakCasting22(actor, "trueDamage"); } catch { /* the damage stands either way */ } }
   return {result, dealt, typeLabel: type ? DAMAGE_TYPES_21[dtype].label : "", visceral: dealt > Math.max(1, int(amount))};
 }
 

@@ -106,14 +106,14 @@ test("Suppression Fire needs Rate 15+, rolls no Openings and spends a Rate of am
   await assert.rejects(() => killTheBuddha(actor), /needs a ranged weapon with the AUTO mod \(Pistol does not have it\)/);
 });
 
-test("casting while moving costs 2 dice; unleashing past 0 Flame goes into Scorch with a Deviation Check", async () => {
+test("resolving a Magick past 0 Flame goes into Scorch with a Deviation Check", async () => {
   messages.length = 0;
   const magick = {id: "m1", type: "magick", name: "Bolide", system: {burnArdor: 3, r21: {potency: 1, core: "spi", skill: ""}}};
   const actor = makeActor([magick]);
-  formValues = {core: "spi", skill: "", adjustment: 0, moving: true};
+  formValues = {core: "spi", skill: "", adjustment: 0, now: true, counter: ""};
   queue.push([4, 1], [1, 1, 1, 1], [5]);
   await castMagick21(actor, magick);
-  assert.match(messages[0].flavor, /-2 moving while casting/);
+  assert.match(messages[0].flavor, /1 Strikes<\/strong> vs DEMAND 1 — the Magick casts/);
   assert.match(messages[0].flavor, /Burnt 3 Flame \(1 into Scorch\)/);
   assert.deepEqual([actor.toObject().system.ardor.burnt, actor.toObject().system.scorch], [2, 1]);
   assert.match(messages[1].flavor, /Deviation \(d6 = 5\): Overflame/);

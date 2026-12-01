@@ -26,7 +26,7 @@ globalThis.game = {settings: {get: () => "public"}};
 globalThis.ui = {notifications: {warn: () => {}, info: () => {}}};
 
 const {derive21} = await import("../scripts/rules21.mjs");
-const {rollCheck21, killTheBuddha, castMagick21, damagePart} = await import("../scripts/roll21.mjs");
+const {rollCheck21, killTheBuddha, castMagick21, countermagick22, breakCasting22, applyDamage21, damagePart} = await import("../scripts/roll21.mjs");
 
 function makeActor(items = []) {
   const source = {cores: {phy: 3, mot: 2, mnd: 1, wit: 2, voc: 1, spi: 2}, skills: {beastShrine: 2, handEye: 2, stillness: 1},
@@ -78,19 +78,84 @@ test("Juggled and Stunned characters cannot KILL THE BUDDHA", async () => {
   await assert.rejects(() => killTheBuddha(actor), /Stunned/);
 });
 
-test("Magick Charges accumulate, unleash at Potency and burn Ardor", async () => {
+// Rules 2.2 p.281: Astromancy ✦✦ + HRT 2 = 4 dice; two Mudras make DEMAND 2.
+const nailOf = (system = {}) => { const item = {id: "m1", type: "magick", name: "Luminant Nail", system: {burnArdor: 1, installArdor: 0, mudra: "Heaven → Wisdom", description: "", r21: {core: "spi", skill: "Astromancy", bonus: 0}, ...system},
+  async update(changes) { for (const [key, value] of Object.entries(changes)) this.system[key.replace(/^system\./, "")] = value; return this; }}; return item; };
+const idle = {itemId: "", charges: 0, castTick: 0, startTick: 0};
+
+test("an Unopposed Magick rolls against DEMAND = its Mudras; a failure casts for +1 Flame or fizzles for nothing", async () => {
   messages.length = 0;
-  const nail = {id: "m1", type: "magick", name: "Luminant Nail", system: {burnArdor: 1, r21: {potency: 3, core: "spi", skill: "Astromancy", bonus: 0}}};
-  const actor = makeActor([nail]);
-  formValues = {core: "spi", skill: "eso:0", adjustment: 0};
+  let nail = nailOf(), actor = makeActor([nail]);
+  formValues = {core: "spi", skill: "eso:0", adjustment: 0, now: true, counter: ""};
   queue.push([4, 5, 1, 2]);
   await castMagick21(actor, nail);
-  assert.deepEqual(actor.toObject().system.casting, {itemId: "m1", charges: 2});
-  queue.push([6, 1, 1, 1]);
+  assert.match(messages.at(-1).flavor, /2 Strikes<\/strong> vs DEMAND 2 — the Magick casts/);
+  assert.deepEqual([actor.toObject().system.casting, actor.toObject().system.ardor.burnt], [idle, 1]);
+  assert.deepEqual(messages.at(-1).flags["10kswordsfoundry"].cast21.outcome, "cast");
+  // One Strike short: the stand-in says yes to "burn +1 and cast anyway".
+  nail = nailOf(); actor = makeActor([nail]); queue.push([6, 1, 1, 1]);
   await castMagick21(actor, nail);
-  assert.deepEqual(actor.toObject().system.casting, {itemId: "", charges: 0});
-  assert.equal(actor.toObject().system.ardor.burnt, 1);
-  assert.match(messages[1].flavor, /Unleashed/);
+  assert.match(messages.at(-1).flavor, /1 Strikes<\/strong> vs DEMAND 2 — failed, cast anyway for \+1 Flame/);
+  assert.equal(actor.toObject().system.ardor.burnt, 2, "1 ✹ and the extra Flame");
+  // Saying no: it fizzles and no Flame is spent.
+  const confirm = foundry.applications.api.DialogV2.confirm;
+  foundry.applications.api.DialogV2.confirm = async () => false;
+  nail = nailOf(); actor = makeActor([nail]); queue.push([6, 1, 1, 1]);
+  await castMagick21(actor, nail);
+  foundry.applications.api.DialogV2.confirm = confirm;
+  assert.match(messages.at(-1).flavor, /it fizzles; no Flame spent/);
+  assert.deepEqual([actor.toObject().system.ardor.burnt, actor.toObject().system.casting, messages.at(-1).flags["10kswordsfoundry"].cast21.unleashed], [0, idle, false]);
+});
+
+test("Cast declares the Magick and Resolve finishes it; an Opposed Magick spends Flame first; an Install stays until released", async () => {
+  messages.length = 0;
+  const nail = nailOf({burnArdor: 0, installArdor: 1, description: "<p>Cast: HRT + ASTRAL vs. HRT + STILLNESS (or HRT + ASTRAL for objects) Mantra: SAN</p>"}), actor = makeActor([nail]);
+  formValues = {core: "spi", skill: "eso:0", adjustment: 0, now: false, counter: ""};
+  await castMagick21(actor, nail);
+  assert.deepEqual(actor.toObject().system.casting, {...idle, itemId: "m1"}, "declared, nothing spent");
+  assert.match(messages.at(-1).content, /Casting begins/); assert.match(messages.at(-1).content, /data-r21-counter/);
+  assert.deepEqual(messages.at(-1).flags["10kswordsfoundry"].cast22, {actor: "", caster: "Test", itemId: "m1", name: "Luminant Nail", skill: "Astromancy", castTick: 0});
+  actor.refresh(); queue.push([1, 1, 1, 1]); formValues.opposed = true;
+  await castMagick21(actor, nail);
+  assert.match(messages.at(-1).flavor, /0 Strikes<\/strong> against the target's HRT \+ STILLNESS \(or HRT \+ ASTRAL for objects\)/);
+  assert.match(messages.at(-1).flavor, /Installed 1 Flame/);
+  assert.deepEqual([actor.toObject().system.ardor.installed, nail.system.paidArdor, nail.system.equipped, actor.toObject().system.casting], [1, 1, true, idle]);
+  actor.refresh();
+  await assert.rejects(() => castMagick21(actor, nail), /already Installed/);
+});
+
+test("Countermagick: the caster rolls MND + Cultivation against the countermagicker; a loss unravels the Magick and burns its Flame", async () => {
+  messages.length = 0;
+  let nail = nailOf({burnArdor: 1, installArdor: 1}), actor = makeActor([nail]);
+  formValues = {core: "spi", skill: "eso:0", adjustment: 0, now: true, counter: 2};
+  queue.push([6, 1, 1]); // MND 1 + Astromancy 2
+  await castMagick21(actor, nail);
+  assert.match(messages.at(-1).flavor, /1 Strikes<\/strong> against the countermagicker's 2 — the Magick unravels/);
+  assert.deepEqual([actor.toObject().system.ardor.burnt, actor.toObject().system.ardor.installed, nail.system.equipped ?? false], [2, 0, false], "Burn and Install costs both burn; nothing is Installed");
+  // A tie goes to the caster, who then rolls the Casting Check as usual.
+  nail = nailOf(); actor = makeActor([nail]); queue.push([6, 5, 1], [4, 4, 1, 1]);
+  await castMagick21(actor, nail);
+  assert.match(messages.at(-1).flavor, /2 Strikes<\/strong> against 2 — the Magick holds/); assert.match(messages.at(-1).flavor, /vs DEMAND 2 — the Magick casts/);
+  // The countermagicker's own roll.
+  formValues = {skill: "eso:0", adjustment: 0}; queue.push([6, 6, 1]);
+  await countermagick22(makeActor(), {name: "Luminant Nail", caster: "Rival"});
+  assert.match(messages.at(-1).flavor, /Countermagick · Luminant Nail/); assert.equal(messages.at(-1).flags["10kswordsfoundry"].counter22.strikes, 2);
+});
+
+test("a Stun or true damage breaks concentration: the Magick drops and no Flame is spent", async () => {
+  messages.length = 0;
+  const nail = nailOf(), actor = makeActor([nail]);
+  await actor.update({"system.casting": {...idle, itemId: "m1", castTick: 7}});
+  await breakCasting22(actor, "trueDamage");
+  assert.deepEqual([actor.toObject().system.casting, actor.toObject().system.ardor.burnt], [idle, 0]);
+  assert.match(messages.at(-1).content, /loses Luminant Nail: suffering true damage breaks concentration\. No Flame is spent/);
+  assert.equal(await breakCasting22(actor, "stunned"), null, "nothing is being cast");
+  await actor.update({"system.casting": {...idle, itemId: "m1"}});
+  await applyDamage21(actor, "torso", 1, {dtype: "true"});
+  assert.equal(actor.toObject().system.casting.itemId, "");
+  await actor.update({"system.casting": {...idle, itemId: "m1"}});
+  await applyDamage21(actor, "torso", 1, {dtype: "cut"});
+  assert.equal(actor.toObject().system.casting.itemId, "m1", "other damage does not");
 });
 
 test("damage removes Soak before HP and reports a Disabled arm", async () => {

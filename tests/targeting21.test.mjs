@@ -29,7 +29,7 @@ globalThis.ui = {notifications: {warn: () => {}, info: () => {}}};
 const {derive21, targetReach, weaponProfile21} = await import("../scripts/rules21.mjs");
 const {actingToken, measureTokens, collectTargets} = await import("../scripts/targeting21.mjs");
 const {killTheBuddha, castMagick21: castMagick} = await import("../scripts/roll21.mjs");
-const {chatTargets21, damageDefaults21, runChatAction21} = await import("../scripts/chat21.mjs");
+const {chatTargets21, damageDefaults21, runChatAction21, runCountermagick22} = await import("../scripts/chat21.mjs");
 
 function makeActor(name, items = []) {
   const source = {cores: {phy: 3, mot: 2, mnd: 1, wit: 2, voc: 1, spi: 2}, skills: {beastShrine: 2, handEye: 2}, esoteric: [],
@@ -130,7 +130,7 @@ test("An unleashed area Magick tries to place its area, then lists targets for d
   const caster = makeActor("Caster", [magick]);
   caster.system.availableArdor = 2;
   game.user.targets = new Set([makeToken(foe, 0, 0)]);
-  formValues = {core: "spi", skill: "", adjustment: 1};
+  formValues = {core: "spi", skill: "", adjustment: 1, now: true, counter: ""};
   await castMagick(caster, magick);
   game.user.targets = new Set();
   assert.match(warnings[0], /Open a scene/);
@@ -139,4 +139,15 @@ test("An unleashed area Magick tries to place its area, then lists targets for d
   assert.equal(cast.targets[0].name, "Foe");
   assert.doesNotMatch(messages[0].flavor, /data-r21-action="respond"/);
   assert.match(messages[0].flavor, /data-r21-action="damage"/);
+});
+
+test("the Countermagick button rolls for the selected token, never for the caster", async () => {
+  const flag = {actor: "Actor.Caster", caster: "Caster", name: "Scathe", skill: ""};
+  await assert.rejects(() => runCountermagick22(flag, {actor: null}), /Select the token/);
+  await assert.rejects(() => runCountermagick22(flag, {actor: makeActor("Caster")}), /cannot counter their own Magick/);
+  const rival = makeActor("Rival"); rival.isOwner = false;
+  await assert.rejects(() => runCountermagick22(flag, {actor: rival, isGM: false}), /owner of Rival/);
+  messages.length = 0; formValues = {skill: "", adjustment: 0}; rival.isOwner = true;
+  await runCountermagick22(flag, {actor: rival});
+  assert.match(messages[0].flavor, /Countermagick · Scathe/); assert.match(messages[0].flavor, /against Caster/);
 });

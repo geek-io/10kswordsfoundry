@@ -485,23 +485,23 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Named after the blessed Black Mother, the Kalikhadga was once Dattreya’s weapon, which she infused with Dialectical Sidhi to affect not just the Matter but the interior negations of Matter. Only those that have subsumed their Passions into greater Enlightenment can wield this. Those that have not quickly devolve into Fascists who impose their Will upon reality, Nihilists who seek to destroy the World, or Capitalists who accumulate wealth through physical violence.</em></p><p><strong>License:</strong> Demon Body ✦✦✦✦ · Asuri License Board C3 · 5,000♄</p><p>Licenses the Kalikhadga.</p><p><strong>Printed card:</strong> 10 KG ASURI PRESTIGE REFINED SWORD 5,000 ♄ / ASURI KALIKHADGA / grip_ HILT profile_ SWORD / material_ NETHICITE / mods_ GREAT ✦ FEROCIOUS 2 ✦ CRUSH DAMAGE / Black-glass blade whose wounds (1/Tick on / dealing true damage) sever 1 Temp Flame or / drop 1 Installed Yantra from the struck / foe—or strip 1 Flame on 2+ Net Strikes.</p><p><strong>Samadhi:</strong> Slices straight through Barrier; draining a foe to 0 Flame forces an immediate Deviation Check.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Named after the blessed Black Mother, the Kalikhadga was once Dattreya’s weapon, which she infused with Dialectical Sidhi to affect not just the Matter but the interior negations of Matter. Only those that have subsumed their Passions into greater Enlightenment can wield this. Those that have not quickly devolve into Fascists who impose their Will upon reality, Nihilists who seek to destroy the World, or Capitalists who accumulate wealth through physical violence.</em></p><p><strong>License:</strong> Demon Body ✦✦✦✦ · Asuri License Board C3 · 5,000♄</p><p>Licenses the Kalikhadga.</p><p><strong>Printed card:</strong> 10 KG ASURI PRESTIGE REFINED SWORD 5,000 ♄ / ASURI KALIKHADGA / grip_ HILT profile_ SWORD / material_ NETHICITE / mods_ GREAT ✦ FEROCIOUS 2 ✦ CRUSH DAMAGE / Black-glass blade whose wounds (1/Tick on / dealing true damage) sever 1 Temp Flame or / drop 1 Installed Yantra from the struck / foe—or strip 1 Flame on 2+ Net Strikes.</p><p><strong>Samadhi:</strong> Slices straight through Barrier; draining a foe to 0 Flame forces an immediate Deviation Check.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. \"CRUSH DAMAGE\" is read as the damage type, not the CRUSHING mod.</em></p>",
     "source": "Rules 2.2, p.119",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Asuri, Demon Body, Prestige, Weapon, GREAT, FEROCIOUS 3, CRUSHING",
     "gearSlot": "carry",
     "weaponType": "melee",
     "range": 1,
-    "damageType": "cut",
+    "damageType": "impact",
     "r21": {
      "profile": "sword",
      "grip": "hilt",
      "damage": 2,
-     "damageBonus": 1,
+     "damageBonus": 0,
      "range": 0,
      "rate": 1,
      "capacity": 0,
@@ -509,12 +509,12 @@
      "affinity": "",
      "grade": "refined",
      "morph": "",
-     "ferocious": 3,
+     "ferocious": 2,
      "shield": 0,
      "mods": {
       "auto": false,
-      "crushing": true,
-      "great": false,
+      "crushing": false,
+      "great": true,
       "colossal": false,
       "doublehand": true,
       "focus": false,
@@ -574,12 +574,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>The Liver-Eater’s Raiment is shaped in shadowy,</em></p><p><em>almost vampiric hues. Inspired by the ghoulish Aswang, this raiment is tailor-made to the wearer’s specific tastes, especially if those tastes are edgy, bloodpunk, and gloomcore.</em></p><p><strong>License:</strong> Devil Beast ✦✦✦ · Aswang License Board A2 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Liver-Eater's Raiment</p><p><strong>Printed card:</strong> 2 KG PRESTIGE HEAD + TORSO + LIMBS 2,000 ♄ / LIVER-EATER’S RAIMENT / Shadow Sutra / +2m Move and +2d Shadow Praxis / Umbra Body / 1-in-6 incoming Hits into empty / shadow. / Shadow Silk Weave / Clings to vertical walls and ceilings / at Basic Move</p><p><strong>Samadhi:</strong> Evasion rises to 2-in-6, and melee attackers cleaving empty shadow become Off-Balanced.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>The Liver-Eater’s Raiment is shaped in shadowy,</em></p><p><em>almost vampiric hues. Inspired by the ghoulish Aswang, this raiment is tailor-made to the wearer’s specific tastes, especially if those tastes are edgy, bloodpunk, and gloomcore.</em></p><p><strong>License:</strong> Devil Beast ✦✦✦ · Aswang License Board A2 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Liver-Eater's Raiment</p><p><strong>Printed card:</strong> 2 KG PRESTIGE HEAD + TORSO + LIMBS 2,000 ♄ / LIVER-EATER’S RAIMENT / Shadow Sutra / +2m Move and +2d Shadow Praxis / Umbra Body / 1-in-6 incoming Hits into empty / shadow. / Shadow Silk Weave / Clings to vertical walls and ceilings / at Basic Move</p><p><strong>Samadhi:</strong> Evasion rises to 2-in-6, and melee attackers cleaving empty shadow become Off-Balanced.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. The card covers Head + Torso + Limbs and prints no Soak.</em></p>",
     "source": "Rules 2.2, p.122",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Aswang, Devil Beast, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -646,12 +646,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>…and her strike would cut through all the lights… We are the hidden truth hidden by human fear. What are we? We are Death. And Death is the only Real thing.</em></p><p><em>A knife showcasing a Black Demon Warrior Goddess on the hilt, and her tongue being the crimson blade, known as Mahadirga, one of the manifestations of the Buddha of Killing, Kroma Nagmi. The blade sings out and compels the wielder to satiate her bloodlust. In so doing, the Aswang sacrifices their own karma for the sake of a thousand thousand suffering sentient beings, who would have suffered worse if the Aswang did not take up the blade and performed the martyr motive to save others while damning themselves.</em></p><p><strong>License:</strong> Devil Beast ✦✦✦ · Aswang License Board C2 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Mahadirga Knife</p><p><strong>Printed card:</strong> 1.5 KG ASWANG PRESTIGE REFINED DAGGER 2,000 ♄ / ASWANG MAHADIRGA KNIFE / grip_ HANDLE profile_ DAGGER / material_ DEATH GODDESS BONESTEEL / mods_ FEROCIOUS 2 / Deals +1 damage to already-wounded / Parts and snaps back through shadow / into her palm when thrown (enabling / seamless melee-to-thrown Flurry / chains).</p><p><strong>Samadhi:</strong> Thrown blades dive through one shadow and erupt from another within 15m, bypassing Light and Heavy cover.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>…and her strike would cut through all the lights… We are the hidden truth hidden by human fear. What are we? We are Death. And Death is the only Real thing.</em></p><p><em>A knife showcasing a Black Demon Warrior Goddess on the hilt, and her tongue being the crimson blade, known as Mahadirga, one of the manifestations of the Buddha of Killing, Kroma Nagmi. The blade sings out and compels the wielder to satiate her bloodlust. In so doing, the Aswang sacrifices their own karma for the sake of a thousand thousand suffering sentient beings, who would have suffered worse if the Aswang did not take up the blade and performed the martyr motive to save others while damning themselves.</em></p><p><strong>License:</strong> Devil Beast ✦✦✦ · Aswang License Board C2 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Mahadirga Knife</p><p><strong>Printed card:</strong> 1.5 KG ASWANG PRESTIGE REFINED DAGGER 2,000 ♄ / ASWANG MAHADIRGA KNIFE / grip_ HANDLE profile_ DAGGER / material_ DEATH GODDESS BONESTEEL / mods_ FEROCIOUS 2 / Deals +1 damage to already-wounded / Parts and snaps back through shadow / into her palm when thrown (enabling / seamless melee-to-thrown Flurry / chains).</p><p><strong>Samadhi:</strong> Thrown blades dive through one shadow and erupt from another within 15m, bypassing Light and Heavy cover.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.122",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Aswang, Devil Beast, Prestige, Weapon, FEROCIOUS 2",
     "gearSlot": "carry",
@@ -733,12 +733,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Named after an ancient hero of archeprimeval times, said to have been granted by a God of Lightning and the God-King of Gods. The Dracontines adopted the spear or the javelin as their weapon of choice due to the need to be able to puncture through the tough hides of Dragons, and their interlocking scales, large as plates.</em></p><p><em>The truth is, the Dragon Buddhas taught the use of wielding spears to the Dracontines to immaculately emulate how Dragons would bite with their terrifying fangs and sharper-than-swords claws. The whole of dragonflight and drasgonspear combat was predicated on the fact that the Dragon Buddhas taught the Dracontines how to move and fight like them.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board C3 · 2,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Dracontine Areindama</p><p><strong>Printed card:</strong> 5 KG PRESTIGE REFINED POLEARM 2,000 ♄ / DRACONTINE AREINDAMA / grip_ HAFT profile_ POLEARM / material_ DRAGONSTEEL / mods_ FEROCIOUS 2 / Deals +1 damage against flying, / hovering, or elevated (3m+) targets, / and an additional +1 damage against / targets larger than the wielder. / Kyai Pleret / [ ❂ ] May be thrown up to 5 × [1 + / Sidhi]m; uninstalling (Reflex) / teleports the polearm straight back / into her hands (enabling thrown-to- / melee Flurry chains).</p><p><strong>Samadhi:</strong> Teleporting the spear back pulls a Skewered target 3m toward her—or pulls her straight to the embedded spear.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Named after an ancient hero of archeprimeval times, said to have been granted by a God of Lightning and the God-King of Gods. The Dracontines adopted the spear or the javelin as their weapon of choice due to the need to be able to puncture through the tough hides of Dragons, and their interlocking scales, large as plates.</em></p><p><em>The truth is, the Dragon Buddhas taught the use of wielding spears to the Dracontines to immaculately emulate how Dragons would bite with their terrifying fangs and sharper-than-swords claws. The whole of dragonflight and drasgonspear combat was predicated on the fact that the Dragon Buddhas taught the Dracontines how to move and fight like them.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board C3 · 2,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Dracontine Areindama</p><p><strong>Printed card:</strong> 5 KG PRESTIGE REFINED POLEARM 2,000 ♄ / DRACONTINE AREINDAMA / grip_ HAFT profile_ POLEARM / material_ DRAGONSTEEL / mods_ FEROCIOUS 2 / Deals +1 damage against flying, / hovering, or elevated (3m+) targets, / and an additional +1 damage against / targets larger than the wielder. / Kyai Pleret / [ ❂ ] May be thrown up to 5 × [1 + / Sidhi]m; uninstalling (Reflex) / teleports the polearm straight back / into her hands (enabling thrown-to- / melee Flurry chains).</p><p><strong>Samadhi:</strong> Teleporting the spear back pulls a Skewered target 3m toward her—or pulls her straight to the embedded spear.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.131",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Dracontine, Sky Dragon, Prestige, Weapon, FEROCIOUS 2",
     "gearSlot": "carry",
@@ -820,8 +820,8 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦✦ — The Cultivator is now licensed to wear the INTERLOCKING DRAGONSTEEL Armor.</p><p><strong>Dracontine Prestige Fashion · 1.5 kg · Price N/A</strong></p><p><strong>Soak:</strong> Head 2</p><p>Dragoncharge Performing a KILL THE BUDDHA after moving at least 5m grants +2 dice to that KILL THE BUDDHA. Made of overlapping parts, light like the skin of a serpent, but with a very spiky silhouette for maximum aerodynamic performance.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.239",
+    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦✦ — The Cultivator is now licensed to wear the INTERLOCKING DRAGONSTEEL Armor.</p><p><strong>Dracontine Prestige Fashion · 1.5 kg · Price N/A</strong></p><p><strong>Soak:</strong> Head 2</p><p>Dragoncharge Performing a KILL THE BUDDHA after moving at least 5m grants +2 dice to that KILL THE BUDDHA. Made of overlapping parts, light like the skin of a serpent, but with a very spiky silhouette for maximum aerodynamic performance.</p><p><em>Catalog note: Rules 2.2 statistics. Printed on the Interlocking Dragonsteel Greaves card (2.2 p.131) with no price: it comes with that License.</em></p>",
+    "source": "Rules 2.2, p.131",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
@@ -850,11 +850,13 @@
    "flags": {
     "10kswordsfoundry": {
      "sect21": {
-      "sourcePage": 239,
+      "sourcePage": 131,
       "cultivation": "Sky Dragon",
       "license": "Sky Dragon ✦✦✦✦",
       "printedMods": [],
-      "legacy21": true
+      "rules": "2.2",
+      "job": "Dracontine",
+      "companionOf": "157b9847b834a0f1"
      }
     }
    }
@@ -865,8 +867,8 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦✦ — The Cultivator is now licensed to wear the INTERLOCKING DRAGONSTEEL Armor.</p><p><strong>Dracontine Prestige Fashion · 2 kg · Price N/A</strong></p><p><strong>Soak:</strong> Torso 2</p><p>Dragonsteel is surprisingly light while being great at spreading impacts across its frame. Like an improved ceramic, it is resistant to fire, bludgeoning, and is lighter than ceramic, allowing for flight.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.239",
+    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦✦ — The Cultivator is now licensed to wear the INTERLOCKING DRAGONSTEEL Armor.</p><p><strong>Dracontine Prestige Fashion · 2 kg · Price N/A</strong></p><p><strong>Soak:</strong> Torso 2</p><p>Dragonsteel is surprisingly light while being great at spreading impacts across its frame. Like an improved ceramic, it is resistant to fire, bludgeoning, and is lighter than ceramic, allowing for flight.</p><p><em>Catalog note: Rules 2.2 statistics. Printed on the Interlocking Dragonsteel Greaves card (2.2 p.131) with no price: it comes with that License.</em></p>",
+    "source": "Rules 2.2, p.131",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
@@ -895,11 +897,13 @@
    "flags": {
     "10kswordsfoundry": {
      "sect21": {
-      "sourcePage": 239,
+      "sourcePage": 131,
       "cultivation": "Sky Dragon",
       "license": "Sky Dragon ✦✦✦✦",
       "printedMods": [],
-      "legacy21": true
+      "rules": "2.2",
+      "job": "Dracontine",
+      "companionOf": "157b9847b834a0f1"
      }
     }
    }
@@ -910,8 +914,8 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦✦ — The Cultivator is now licensed to wear the INTERLOCKING DRAGONSTEEL Armor.</p><p><strong>Dracontine Prestige Arm Piece · 1 kg · Price N/A</strong></p><p><strong>Soak:</strong> Right Arm 2, Left Arm 2</p><p>Dragon Talon When the wielder KILLS THE BUDDHA with a Polearm or [REACH] weapon, they gain +1 die. Dragonsteel is made out the calcified Sidhi mined from the decaying bones of ancient dragons.</p><p><em>Catalog note: Printed as an ARM PIECE with two Soak glyphs; recorded as 2 Soak on each arm.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.239",
+    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦✦ — The Cultivator is now licensed to wear the INTERLOCKING DRAGONSTEEL Armor.</p><p><strong>Dracontine Prestige Arm Piece · 1 kg · Price N/A</strong></p><p><strong>Soak:</strong> Right Arm 2, Left Arm 2</p><p>Dragon Talon When the wielder KILLS THE BUDDHA with a Polearm or [REACH] weapon, they gain +1 die. Dragonsteel is made out the calcified Sidhi mined from the decaying bones of ancient dragons.</p><p><em>Catalog note: Printed as an ARM PIECE with two Soak glyphs; recorded as 2 Soak on each arm.</em></p><p><em>Catalog note: Rules 2.2 statistics. Printed on the Interlocking Dragonsteel Greaves card (2.2 p.131) with no price: it comes with that License.</em></p>",
+    "source": "Rules 2.2, p.131",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
@@ -940,11 +944,13 @@
    "flags": {
     "10kswordsfoundry": {
      "sect21": {
-      "sourcePage": 239,
+      "sourcePage": 131,
       "cultivation": "Sky Dragon",
       "license": "Sky Dragon ✦✦✦✦",
       "printedMods": [],
-      "legacy21": true
+      "rules": "2.2",
+      "job": "Dracontine",
+      "companionOf": "157b9847b834a0f1"
      }
     }
    }
@@ -955,12 +961,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><em>Made of overlapping parts, light like the skin of a serpent, but with a very spiky silhouette for maximum aerodynamic performance.</em></p><p><em>Dragonsteel is made out the calcified Sidhi mined from the decaying bones of ancient dragons. Dragonsteel is surprisingly light while being great at spreading impacts across its frame. Like an improved ceramic, it is resistant to fire, bludgeoning, and is lighter than ceramic, allowing for flight.</em></p><p><em>Nowadays dragonsteel is harder to come by, as the populations of rongxeng become scarcer. The largest concentration of dragonsteel can be found in the Sky Pillars of Hingsajagra.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Interlocking Dragonsteel Gauntlets &amp; Greaves</p><p><strong>Printed card:</strong> 3 KG DRACONTINE PRESTIGE LEGS 2,000 ♄ / INTERLOCKING DRAGONSTEEL GREAVES / soak ⛨⛨ / Sky High / The wearer gains +3 dice to all leaping and / jumping checks and they do not suffer any / damage from falling. / 1 KG DRACONTINE PRESTIGE ARM PIECE N/A / INTERLOCKING DRAGONSTEEL GAUNTLET / soak ⛨⛨ / Dragon Talon / When the wielder KILLS THE BUDDHA with a / Polearm or [REACH] weapon, they gain +1 / die. / 1.5 KG DRACONTINE PRESTIGE FASHION N/A / INTERLOCKING DRAGONSTEEL HELM / soak ⛨⛨ / 2 KG DRACONTINE PRESTIGE FASHION N/A / INTERLOCKING DRAGONSTEEL PLATE / soak ⛨⛨</p><p><strong>Samadhi:</strong> Gauntlets and kicks gain [SMASHING] against armor and hulls, and magnetic talon-locks anchor her to metal bulkheads in zero-g.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>The Dracontines found it difficult at first to wear armor with their high-flying capabilities. It took the immense effort of the Dracontine Disciple Rugan to travel to the depths of a hellworld and find the bones of an ancient dragon. From this they alchemically synthesized a new kind of steel, and found they could easily recreate it with dragonsblood asked from willing grantors.</em></p><p><em>Made of overlapping parts, light like the skin of a serpent, but with a very spiky silhouette for maximum aerodynamic performance.</em></p><p><em>Dragonsteel is made out the calcified Sidhi mined from the decaying bones of ancient dragons. Dragonsteel is surprisingly light while being great at spreading impacts across its frame. Like an improved ceramic, it is resistant to fire, bludgeoning, and is lighter than ceramic, allowing for flight.</em></p><p><em>Nowadays dragonsteel is harder to come by, as the populations of rongxeng become scarcer. The largest concentration of dragonsteel can be found in the Sky Pillars of Hingsajagra.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Interlocking Dragonsteel Gauntlets &amp; Greaves</p><p><strong>Printed card:</strong> 3 KG DRACONTINE PRESTIGE LEGS 2,000 ♄ / INTERLOCKING DRAGONSTEEL GREAVES / soak ⛨⛨ / Sky High / The wearer gains +3 dice to all leaping and / jumping checks and they do not suffer any / damage from falling. / 1 KG DRACONTINE PRESTIGE ARM PIECE N/A / INTERLOCKING DRAGONSTEEL GAUNTLET / soak ⛨⛨ / Dragon Talon / When the wielder KILLS THE BUDDHA with a / Polearm or [REACH] weapon, they gain +1 / die. / 1.5 KG DRACONTINE PRESTIGE FASHION N/A / INTERLOCKING DRAGONSTEEL HELM / soak ⛨⛨ / 2 KG DRACONTINE PRESTIGE FASHION N/A / INTERLOCKING DRAGONSTEEL PLATE / soak ⛨⛨</p><p><strong>Samadhi:</strong> Gauntlets and kicks gain [SMASHING] against armor and hulls, and magnetic talon-locks anchor her to metal bulkheads in zero-g.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. The card also prints the Gauntlet, Helm and Plate (price N/A): they come with this License.</em></p>",
     "source": "Rules 2.2, p.131",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Dracontine, Sky Dragon, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -996,7 +1002,24 @@
       "start": false,
       "price": 2000,
       "timing": "Passive",
-      "samadhi": "Gauntlets and kicks gain [SMASHING] against armor and hulls, and magnetic talon-locks anchor her to metal bulkheads in zero-g."
+      "samadhi": "Gauntlets and kicks gain [SMASHING] against armor and hulls, and magnetic talon-locks anchor her to metal bulkheads in zero-g.",
+      "companions": [
+       {
+        "pack": "sect-gear-21",
+        "id": "0de516fb0e2794dc",
+        "name": "Interlocking Dragonsteel Gauntlet"
+       },
+       {
+        "pack": "sect-gear-21",
+        "id": "bbe7478b8ea4151e",
+        "name": "Interlocking Dragonsteel Helm"
+       },
+       {
+        "pack": "sect-gear-21",
+        "id": "ff16095da3a19f67",
+        "name": "Interlocking Dragonsteel Plate"
+       }
+      ]
      }
     }
    }
@@ -1007,12 +1030,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Hermes Trismegistus’ wrathful form, Dirga Aramagesti, is said to have destroyed an entire Celestial Civilization that tried to invade Hingsajagra while it wasn’t developed enough yet. A triple serpent-headed staff that burgeons with Entropic and Cacotopic Sidhi. It exemplifies the sheerest and purest form of Magick. The largest Sect that makes up the Eschatonians used to be the Hermetic Order of Drg, who channeled the Compassionate Sidhi of the Deity of Ends and Cacotopia. The Hermetics are an ancient order, who believe that the whole of Creation is a single Divine Mind or God, and it is moving in only one direction: equilibrium. Heat Death. The supreme secret of the Trichiliocosm.</em></p><p><strong>License:</strong> Black Sorcery ✦✦✦✦ · Eskatonian License Board C3 · 5,000♄</p><p>Licenses the Eskatonian Trismegistus</p><p><strong>Printed card:</strong> 2 KG ESKATONIAN PRESTIGE BLUDGEON 5,000 ♄ / ESKATONIAN TRISMEGISTUS / grip_ HAFT profile_ BLUDGEON / material_ CACOCARBON / mods_ DOUBLEHAND ✦ FOCUS ✦ RITUAL / Banks up to 4 external Flame charges / for Black Sorcery (refills 1 per 8 hours / from any Sidhi source or her own Flame) / and lets her weave Mudras one-handed.</p><p><strong>Samadhi:</strong> [✦✦✦ — Mahakali] Discharging 2 stored charges skips all Mantras, Mudras, and Cast Time—firing any Black Sorcery Magick as an instant 1-Tick Act.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Hermes Trismegistus’ wrathful form, Dirga Aramagesti, is said to have destroyed an entire Celestial Civilization that tried to invade Hingsajagra while it wasn’t developed enough yet. A triple serpent-headed staff that burgeons with Entropic and Cacotopic Sidhi. It exemplifies the sheerest and purest form of Magick. The largest Sect that makes up the Eschatonians used to be the Hermetic Order of Drg, who channeled the Compassionate Sidhi of the Deity of Ends and Cacotopia. The Hermetics are an ancient order, who believe that the whole of Creation is a single Divine Mind or God, and it is moving in only one direction: equilibrium. Heat Death. The supreme secret of the Trichiliocosm.</em></p><p><strong>License:</strong> Black Sorcery ✦✦✦✦ · Eskatonian License Board C3 · 5,000♄</p><p>Licenses the Eskatonian Trismegistus</p><p><strong>Printed card:</strong> 2 KG ESKATONIAN PRESTIGE BLUDGEON 5,000 ♄ / ESKATONIAN TRISMEGISTUS / grip_ HAFT profile_ BLUDGEON / material_ CACOCARBON / mods_ DOUBLEHAND ✦ FOCUS ✦ RITUAL / Banks up to 4 external Flame charges / for Black Sorcery (refills 1 per 8 hours / from any Sidhi source or her own Flame) / and lets her weave Mudras one-handed.</p><p><strong>Samadhi:</strong> [✦✦✦ — Mahakali] Discharging 2 stored charges skips all Mantras, Mudras, and Cast Time—firing any Black Sorcery Magick as an instant 1-Tick Act.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.135",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Eskatonian, Black Sorcery, Prestige, Weapon, DOUBLEHAND, FOCUS, RITUAL",
     "gearSlot": "carry",
@@ -1096,12 +1119,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>The Hermes Trismegistus of Hingsajagra was one of the most accomplished Bodhisattva Mahasiddhas in the arts of destructive magick. The Thrice-Great is known as the Revealer of Cosmic Laws and the Teacher of Deities in the arts of all Magick.</em></p><p><strong>License:</strong> Black Sorcery ✦✦✦ · Eskatonian License Board A3 · 2,000♄</p><p>Licenses Eskatonian Hermetic Robes</p><p><strong>Printed card:</strong> 1.5kg ESCHATONIAN PRESTIGE FASHION 2,000 ♄ / HERMETIC ROBES / Beneficent Revelation / Hostile Magicks never harm allies / unless she wishes / Violent Sorcery / Wearer suffers no halved Basic Move or / Kill The Buddha defense penalty while / Casting, and may Step while Casting / The Hermes Trismegistus of Hingsajagra was one / of the most accomplished Bodhisattva / Mahasiddhas in the arts of destructive magick. / The Thrice-Great is known as the Revealer of / Cosmic Laws and the Teacher of Deities in the arts / of all Magick.</p><p><strong>Samadhi:</strong> [✦✦✦] Catches 1 incoming Magick Hit in the robes' script (Reflex), negating its damage and granting +1 Temp Flame (lasts 1 Incense; respects +3 Temp cap).</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>The Hermes Trismegistus of Hingsajagra was one of the most accomplished Bodhisattva Mahasiddhas in the arts of destructive magick. The Thrice-Great is known as the Revealer of Cosmic Laws and the Teacher of Deities in the arts of all Magick.</em></p><p><strong>License:</strong> Black Sorcery ✦✦✦ · Eskatonian License Board A3 · 2,000♄</p><p>Licenses Eskatonian Hermetic Robes</p><p><strong>Printed card:</strong> 1.5kg ESCHATONIAN PRESTIGE FASHION 2,000 ♄ / HERMETIC ROBES / Beneficent Revelation / Hostile Magicks never harm allies / unless she wishes / Violent Sorcery / Wearer suffers no halved Basic Move or / Kill The Buddha defense penalty while / Casting, and may Step while Casting / The Hermes Trismegistus of Hingsajagra was one / of the most accomplished Bodhisattva / Mahasiddhas in the arts of destructive magick. / The Thrice-Great is known as the Revealer of / Cosmic Laws and the Teacher of Deities in the arts / of all Magick.</p><p><strong>Samadhi:</strong> [✦✦✦] Catches 1 incoming Magick Hit in the robes' script (Reflex), negating its damage and granting +1 Temp Flame (lasts 1 Incense; respects +3 Temp cap).</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.135",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Eskatonian, Black Sorcery, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -1115,7 +1138,7 @@
       "head": 0
      },
      "morale": 0,
-     "weight": 0
+     "weight": 1.5
     },
     "armor": 0,
     "ardor": 0
@@ -1148,12 +1171,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>Over millennia, the Elixir path was systematized into a complete science of immortality: the refinement of Essence, Breath, and Self-God into a single, indestructible Golden Core. Flowing, wide-sleeved robes inscribed with the Three-Pronged Yaji patterns. Often emerald, jade, gold, silver, or black. Contains ribbons floating upon the wearer's Sidhi. All three things cast aloft. Heaven begets Earth begets Man begets Heaven. The reality of the world is in the Supreme Principle of the Three-As-One. Ya, Earth. Ji, Heaven. And Yaji, Man.</em></p><p><strong>License:</strong> Internal Elixir ✦✦✦ · Fangshi License Board C3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Fangshi Yajist Robes</p><p><strong>Printed card:</strong> 1KG PRESTIGE FASHION 2,000 ♄ / FANGSHI YAJIST ROBES / Sutra Hem / The Yajist robes function as a FOCUS / and shaves 1 Tick off Magick Cast / Times (min 1) / Wide Sleeves / Hides 4 weightless sleeve-slots / strictly for Pills, Elixirs, / Talismans, and Cores. / Flowing, wide-sleeved robes inscribed with the / Three-Pronged Yaji patterns. Often emerald, jade, / gold, silver, or black. Contains ribbons floating / upon the wearer's Sidhi. All three things cast / aloft. Heaven begets Earth begets Man begets / Heaven. The reality of the world is in the / Supreme Principle of the Three-As-One. Ya, / Earth. Ji, Heaven. And Yaji, Man.</p><p><strong>Samadhi:</strong> Once per Samadhi, consume or hurl a sleeved Pill as a Reflex (0 Recovery) immediately after any Act.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Over millennia, the Elixir path was systematized into a complete science of immortality: the refinement of Essence, Breath, and Self-God into a single, indestructible Golden Core. Flowing, wide-sleeved robes inscribed with the Three-Pronged Yaji patterns. Often emerald, jade, gold, silver, or black. Contains ribbons floating upon the wearer's Sidhi. All three things cast aloft. Heaven begets Earth begets Man begets Heaven. The reality of the world is in the Supreme Principle of the Three-As-One. Ya, Earth. Ji, Heaven. And Yaji, Man.</em></p><p><strong>License:</strong> Internal Elixir ✦✦✦ · Fangshi License Board C3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Fangshi Yajist Robes</p><p><strong>Printed card:</strong> 1KG PRESTIGE FASHION 2,000 ♄ / FANGSHI YAJIST ROBES / Sutra Hem / The Yajist robes function as a FOCUS / and shaves 1 Tick off Magick Cast / Times (min 1) / Wide Sleeves / Hides 4 weightless sleeve-slots / strictly for Pills, Elixirs, / Talismans, and Cores. / Flowing, wide-sleeved robes inscribed with the / Three-Pronged Yaji patterns. Often emerald, jade, / gold, silver, or black. Contains ribbons floating / upon the wearer's Sidhi. All three things cast / aloft. Heaven begets Earth begets Man begets / Heaven. The reality of the world is in the / Supreme Principle of the Three-As-One. Ya, / Earth. Ji, Heaven. And Yaji, Man.</p><p><strong>Samadhi:</strong> Once per Samadhi, consume or hurl a sleeved Pill as a Reflex (0 Recovery) immediately after any Act.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.139",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Fangshi, Internal Elixir, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -1200,12 +1223,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>A cauldron that houses the Fangshi’s Golden Core. Prized and powerful, but reliant on a good Fangshi to wield, and crumbles apart when not attached to a Cultivation Womb.</em></p><p><strong>License:</strong> Internal Elixir ✦✦✦✦ · Fangshi License Board A3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Project [1 Day]</p><p>Licenses the Portable Elixir Furnace</p><p><strong>Printed card:</strong> 10 KG PRESTIGE BLUDGEON 5,000 ♄ / FANGSHI PORTABLE ELIXIR FURNACE / grip_ HAFT profile_ BLUDGEON / material_ BLACK IRON / mods_ COLOSSAL ✦ FOCUS / Burn ✹✹ + 1 Day to duplicate any Pill or / Elixir into 1d3 + 1 doses. / Transmutes Macca into equivalent raw / reagents. / Banks up to 4 external Flame (2,000 ♄ / reagents per Flame).</p><p><strong>Samadhi:</strong> Swinging the Furnace unleashes a 3m-radius furnace-blast dealing +2 BLAST and 3m Knockback on Hit</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>A cauldron that houses the Fangshi’s Golden Core. Prized and powerful, but reliant on a good Fangshi to wield, and crumbles apart when not attached to a Cultivation Womb.</em></p><p><strong>License:</strong> Internal Elixir ✦✦✦✦ · Fangshi License Board A3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Project [1 Day]</p><p>Licenses the Portable Elixir Furnace</p><p><strong>Printed card:</strong> 10 KG PRESTIGE BLUDGEON 5,000 ♄ / FANGSHI PORTABLE ELIXIR FURNACE / grip_ HAFT profile_ BLUDGEON / material_ BLACK IRON / mods_ COLOSSAL ✦ FOCUS / Burn ✹✹ + 1 Day to duplicate any Pill or / Elixir into 1d3 + 1 doses. / Transmutes Macca into equivalent raw / reagents. / Banks up to 4 external Flame (2,000 ♄ / reagents per Flame).</p><p><strong>Samadhi:</strong> Swinging the Furnace unleashes a 3m-radius furnace-blast dealing +2 BLAST and 3m Knockback on Hit</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.139",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Fangshi, Internal Elixir, Prestige, Weapon, COLOSSAL, FOCUS",
     "gearSlot": "carry",
@@ -1288,12 +1311,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Developed by the first of the Houyi and inspired by the mythological bow of the legendary Houyi figure. Its range can increase to strike at the sun from the earth. The TONGGONG was crafted by a smithing collective who was set to be dismantled by a Capitalist Landowner who bought the land their workshop was on. After crafting it, they raised the TONGGONG together and shot and killed the Capitalist. Half of them were killed right after by other Capitalists in the area. The other half went on to wreak havoc with the Proletariat.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦✦ · Houyi License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Tonggong.</p><p><strong>Printed card:</strong> 3 KG HOUYI PRESTIGE BASE BOW 5,000 ♄ / HOUYI TONGGONG / grip_ RISER profile_ BOW / material_ BLOOD ORICHALCUM / mods_ DOUBLEHAND ✦ FEROCIOUS 2 ✦ MORPH X / Creates its own flaming ammunition (no / ammo needed, sets Aflame, +1 damage) and / multiplies Profile range by ×10. / X can be any non-[AUTO] ranged weapon.</p><p><strong>Samadhi:</strong> Range multiplies by ×100, and every shot is unblockable and punches straight through Heavy cover.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Developed by the first of the Houyi and inspired by the mythological bow of the legendary Houyi figure. Its range can increase to strike at the sun from the earth. The TONGGONG was crafted by a smithing collective who was set to be dismantled by a Capitalist Landowner who bought the land their workshop was on. After crafting it, they raised the TONGGONG together and shot and killed the Capitalist. Half of them were killed right after by other Capitalists in the area. The other half went on to wreak havoc with the Proletariat.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦✦ · Houyi License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Tonggong.</p><p><strong>Printed card:</strong> 3 KG HOUYI PRESTIGE BASE BOW 5,000 ♄ / HOUYI TONGGONG / grip_ RISER profile_ BOW / material_ BLOOD ORICHALCUM / mods_ DOUBLEHAND ✦ FEROCIOUS 2 ✦ MORPH X / Creates its own flaming ammunition (no / ammo needed, sets Aflame, +1 damage) and / multiplies Profile range by ×10. / X can be any non-[AUTO] ranged weapon.</p><p><strong>Samadhi:</strong> Range multiplies by ×100, and every shot is unblockable and punches straight through Heavy cover.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. MORPH X is any ranged weapon without AUTO; the +1 damage is its flaming ammunition.</em></p>",
     "source": "Rules 2.2, p.143",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Houyi, Solar Bow, Prestige, Weapon, DOUBLEHAND, FEROCIOUS 2, MORPH (BOW/CROSSBOW/LAUNCHER/HANDGUN/LONGGUN)",
     "gearSlot": "carry",
@@ -1304,7 +1327,7 @@
      "profile": "bow",
      "grip": "riser",
      "damage": 2,
-     "damageBonus": 2,
+     "damageBonus": 1,
      "range": 0,
      "rate": 1,
      "capacity": 0,
@@ -1377,12 +1400,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>Crafted from the once the signature bow style of the Heaven Pillar Sect, before the Siddha Sect destroyed their reactionary monastery. It was saved by the arrival of worker-crafters who wanted to keep the art of meditation-sniping alive. The Samadhi Archers are always focused on absolute perfect meditation. Always focusing on a single point, otherwise known as the Vipassana. This garb tends to be on the minimalist side, sleek side, almost luxury or premium.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦ · Houyi License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Vipassanadhanu</p><p><strong>Printed card:</strong> 1.5 KG HOUYI PRESTIGE TORSO PIECE 2,000 ♄ / VIPASSANADHANU GARB / soak ⛨ / Empty Soul / These clothes don't make noise and the / wearer footsteps are muffled while / wearing them. / Unfettered Javelin / +1 to all KILL THE BUDDHAS with BOW, / CROSSBOW, and LAUNCHERS and ignores / Light Cover. / Deadzone / deals +1 damage with ranged weapons / against targets 3m–10m away</p><p><strong>Samadhi:</strong> Unfettered Javelin also ignores Heavy Cover, and Deadzone lets her chain a 2-Kill The Buddha Ranged Flurry (1 Opener + 1 Continuation) against targets within 3m–10m</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Crafted from the once the signature bow style of the Heaven Pillar Sect, before the Siddha Sect destroyed their reactionary monastery. It was saved by the arrival of worker-crafters who wanted to keep the art of meditation-sniping alive. The Samadhi Archers are always focused on absolute perfect meditation. Always focusing on a single point, otherwise known as the Vipassana. This garb tends to be on the minimalist side, sleek side, almost luxury or premium.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦ · Houyi License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Vipassanadhanu</p><p><strong>Printed card:</strong> 1.5 KG HOUYI PRESTIGE TORSO PIECE 2,000 ♄ / VIPASSANADHANU GARB / soak ⛨ / Empty Soul / These clothes don't make noise and the / wearer footsteps are muffled while / wearing them. / Unfettered Javelin / +1 to all KILL THE BUDDHAS with BOW, / CROSSBOW, and LAUNCHERS and ignores / Light Cover. / Deadzone / deals +1 damage with ranged weapons / against targets 3m–10m away</p><p><strong>Samadhi:</strong> Unfettered Javelin also ignores Heavy Cover, and Deadzone lets her chain a 2-Kill The Buddha Ranged Flurry (1 Opener + 1 Continuation) against targets within 3m–10m</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.143",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Houyi, Solar Bow, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -1396,7 +1419,7 @@
       "head": 0
      },
      "morale": 0,
-     "weight": 0
+     "weight": 1.5
     },
     "armor": 0,
     "ardor": 0
@@ -1592,12 +1615,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>these White Robes.</em></p><p><em>Immanents are the opposite of Eskatonians—while Eschatonians move with dignity and grim determination to Equilibrium through Entropy and thus the Heat Death of the Universe, Immanents focus on the movement of the Cosmic Spirit to its internal sublation and ultimation, which includes the triumph of the Universe’s Heat Death.</em></p><p><strong>License:</strong> White Sorcery ✦✦✦✦✦ · Immanent License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Immanent White Robes</p><p><strong>Printed card:</strong> 1 KG PRESTIGE FASHION 10,000 ♄ / IMMANENT WHITE ROBES / soak ⛨ / Medicine Sutra / +2d medicine/triage Checks, immune to / Aflame and Winded (+2d Head-hit Stun / Checks) / Saint / The wearer cannot suffer Aflame, or / Winded. Impossible to dirty (always / satisfies Clothing Hygiene). / True Rationality / Banks up to 3 external Flame (refilled by / pouring 2 HP/Flame over a 1-Day / ritual).</p><p><strong>Samadhi:</strong> While worn, immune to Stunned, and may spend 1 banked Flame to cut any White Sorcery Cast Time by 1 Tick (min 1).</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>these White Robes.</em></p><p><em>Immanents are the opposite of Eskatonians—while Eschatonians move with dignity and grim determination to Equilibrium through Entropy and thus the Heat Death of the Universe, Immanents focus on the movement of the Cosmic Spirit to its internal sublation and ultimation, which includes the triumph of the Universe’s Heat Death.</em></p><p><strong>License:</strong> White Sorcery ✦✦✦✦✦ · Immanent License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Immanent White Robes</p><p><strong>Printed card:</strong> 1 KG PRESTIGE FASHION 10,000 ♄ / IMMANENT WHITE ROBES / soak ⛨ / Medicine Sutra / +2d medicine/triage Checks, immune to / Aflame and Winded (+2d Head-hit Stun / Checks) / Saint / The wearer cannot suffer Aflame, or / Winded. Impossible to dirty (always / satisfies Clothing Hygiene). / True Rationality / Banks up to 3 external Flame (refilled by / pouring 2 HP/Flame over a 1-Day / ritual).</p><p><strong>Samadhi:</strong> While worn, immune to Stunned, and may spend 1 banked Flame to cut any White Sorcery Cast Time by 1 Tick (min 1).</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. The card prints one ⛨ and no Parts; Torso and Arms are kept from the 2.1 entry.</em></p>",
     "source": "Rules 2.2, p.147",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 10000,
     "equipped": false,
     "tags": "Immanent, White Sorcery, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -1644,12 +1667,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>It is said that the knowledge of calling upon the stars and wielding its sidereal Sidhi known as Starstuff, was given to us by Lusbel's great mistress Daknaka, whose tail eddies ripple across the night sky as the Silver River. Jyotisha are Astrologians that consult the Heavenly Roots to divine the movement of the future. They believe that the Heavens and the Earths are mirrors, a truth of the groundbreaking concept of Entanglement.</em></p><p><strong>License:</strong> Astral ✦✦✦✦✦ · Jyotisha License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Reflex</p><p>Licenses Jyotisha Star-Stitched Robes</p><p><strong>Printed card:</strong> 1 KG PRESTIGE TORSO ARMOR 10,000 ♄ / JYOTISHA STAR-STITCHED ROBES / Star Oracle / Burn ✹ as a Reflex to reroll any single / Check / North Star Tethered Soul / Any damage from weapons can never Cleave / the wearer's Parts. / Lunar Link / Banks up to 2 external Flame, regains 1/ / Moon.</p><p><strong>Samadhi:</strong> May trigger Star Oracle once for 0 Flame.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>It is said that the knowledge of calling upon the stars and wielding its sidereal Sidhi known as Starstuff, was given to us by Lusbel's great mistress Daknaka, whose tail eddies ripple across the night sky as the Silver River. Jyotisha are Astrologians that consult the Heavenly Roots to divine the movement of the future. They believe that the Heavens and the Earths are mirrors, a truth of the groundbreaking concept of Entanglement.</em></p><p><strong>License:</strong> Astral ✦✦✦✦✦ · Jyotisha License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Reflex</p><p>Licenses Jyotisha Star-Stitched Robes</p><p><strong>Printed card:</strong> 1 KG PRESTIGE TORSO ARMOR 10,000 ♄ / JYOTISHA STAR-STITCHED ROBES / Star Oracle / Burn ✹ as a Reflex to reroll any single / Check / North Star Tethered Soul / Any damage from weapons can never Cleave / the wearer's Parts. / Lunar Link / Banks up to 2 external Flame, regains 1/ / Moon.</p><p><strong>Samadhi:</strong> May trigger Star Oracle once for 0 Flame.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. \"Torso armor\" with no Soak printed.</em></p>",
     "source": "Rules 2.2, p.151",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 10000,
     "equipped": false,
     "tags": "Jyotisha, Astral, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -1696,12 +1719,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>INTRA-INTs, in their primeval era, called gods, spirits, devils, angels. These entities are not supernatural. They are Intramaterial—informational sequences and patterns arising from highly complex material systems. Katalonan deal with consciousnesses imprinted into the winds and the point particles that have existed for millions of years. Sometimes condensing into physical form, sometimes merging with human hosts.</em></p><p><strong>License:</strong> Divine Communion ✦✦✦ · Katalonan License Board B3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Katalonan Shrine Raiments</p><p><strong>Printed card:</strong> 2 KG KATALONAN PRESTIGE TORSO 2,000 ♄ / KATALONAN SHRINE RAIMENTS / Spirit Medium / Grants +1 Max Flame, +2 Max Morale, and / instant Neutral rapport with nearby / Numina (+1 Disposition if equal or / lower Sidhi).</p><p><strong>Samadhi:</strong> Manifested INTRA-INTs gain +2 Max HP and +1 Soak while within 15m of her, and friendly Numina add +2d to her Casting Checks.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>INTRA-INTs, in their primeval era, called gods, spirits, devils, angels. These entities are not supernatural. They are Intramaterial—informational sequences and patterns arising from highly complex material systems. Katalonan deal with consciousnesses imprinted into the winds and the point particles that have existed for millions of years. Sometimes condensing into physical form, sometimes merging with human hosts.</em></p><p><strong>License:</strong> Divine Communion ✦✦✦ · Katalonan License Board B3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Katalonan Shrine Raiments</p><p><strong>Printed card:</strong> 2 KG KATALONAN PRESTIGE TORSO 2,000 ♄ / KATALONAN SHRINE RAIMENTS / Spirit Medium / Grants +1 Max Flame, +2 Max Morale, and / instant Neutral rapport with nearby / Numina (+1 Disposition if equal or / lower Sidhi).</p><p><strong>Samadhi:</strong> Manifested INTRA-INTs gain +2 Max HP and +1 Soak while within 15m of her, and friendly Numina add +2d to her Casting Checks.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. +1 Max Flame is not applied by the item: raise Maximum Flame on the sheet while it is worn.</em></p>",
     "source": "Rules 2.2, p.155",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Katalonan, Divine Communion, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -1718,7 +1741,7 @@
      "weight": 2
     },
     "armor": 0,
-    "ardor": 2
+    "ardor": 1
    },
    "folder": "47ec15c20d228b24",
    "sort": 0,
@@ -1875,12 +1898,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>Each attainer of the San Tou Liu Bi have diverse aesthetics on this Fashion piece, but all of them always have one throughline: they contain something that reveals 3 Heads and Six Arms.</em></p><p><strong>License:</strong> Red Gun ✦✦✦ · Nezha License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Three Heads &amp; Six Arms Armor</p><p><strong>Printed card:</strong> 5 KG PRESTIGE TORSO + ARMS + LEGS 2,000 ♄ / NEZHA SAN TOU LIU BI / soak ⛨ / +1d on Kill The Buddhas with Handguns, / Longguns, and Polearms, plus 2 / articulated prosthetic arms (8 DR each) / that hold and reload extra weapons. / t r i p l e / headed god</p><p><strong>Samadhi:</strong> The extra arms raise her Flurry cap to 4 Kill The Buddhas (1 Opener + 3 Continuations) when alternating weapons.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Each attainer of the San Tou Liu Bi have diverse aesthetics on this Fashion piece, but all of them always have one throughline: they contain something that reveals 3 Heads and Six Arms.</em></p><p><strong>License:</strong> Red Gun ✦✦✦ · Nezha License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Three Heads &amp; Six Arms Armor</p><p><strong>Printed card:</strong> 5 KG PRESTIGE TORSO + ARMS + LEGS 2,000 ♄ / NEZHA SAN TOU LIU BI / soak ⛨ / +1d on Kill The Buddhas with Handguns, / Longguns, and Polearms, plus 2 / articulated prosthetic arms (8 DR each) / that hold and reload extra weapons. / t r i p l e / headed god</p><p><strong>Samadhi:</strong> The extra arms raise her Flurry cap to 4 Kill The Buddhas (1 Opener + 3 Continuations) when alternating weapons.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.170",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Nezha, Red Gun, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -1927,12 +1950,12 @@
    "type": "accessory",
    "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
    "system": {
-    "description": "<p><em>The FENGHUOLUN was constructed by Nezha who readied themselves for the Second World Revolution. The Nezha knew they had unparalleled range with their guns, and that all they needed to be able to stay out of range is to take to the skies. The FENGHUOLUN is difficult to construct in Post-Calamity.</em></p><p><strong>License:</strong> Red Gun ✦✦✦✦ · Nezha License Board B3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses Wind-Fire Wheels</p><p><strong>Printed card:</strong> 2 KG NEZHA PRESTIGE FEET 5,000 ♄ / NEZHA WIND-FIRE WHEELS / When unactivated, looks like boots with / wheels attached to the heels. Accessory / that can be worn at the feet. Wheeled / boots granting +2m Basic Move / Flight Mode / Chant 'IGNITE': install ❂ to hover 1m off any / surface (ignoring mud/terrain), or ❂❂ for / true Flight at Basic Move.</p><p><strong>Samadhi:</strong> Chant 'FOCUS' and burn ✹ to launch fire-wind reticle-wheels granting +2d on her next ranged Kill The Buddha, and leave a 2m-wide trail of fire (2 BLAST to cross for 3 Ticks) while flying.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>The FENGHUOLUN was constructed by Nezha who readied themselves for the Second World Revolution. The Nezha knew they had unparalleled range with their guns, and that all they needed to be able to stay out of range is to take to the skies. The FENGHUOLUN is difficult to construct in Post-Calamity.</em></p><p><strong>License:</strong> Red Gun ✦✦✦✦ · Nezha License Board B3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses Wind-Fire Wheels</p><p><strong>Printed card:</strong> 2 KG NEZHA PRESTIGE FEET 5,000 ♄ / NEZHA WIND-FIRE WHEELS / When unactivated, looks like boots with / wheels attached to the heels. Accessory / that can be worn at the feet. Wheeled / boots granting +2m Basic Move / Flight Mode / Chant 'IGNITE': install ❂ to hover 1m off any / surface (ignoring mud/terrain), or ❂❂ for / true Flight at Basic Move.</p><p><strong>Samadhi:</strong> Chant 'FOCUS' and burn ✹ to launch fire-wind reticle-wheels granting +2d on her next ranged Kill The Buddha, and leave a 2m-wide trail of fire (2 BLAST to cross for 3 Ticks) while flying.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. Worn at the feet as an Accessory.</em></p>",
     "source": "Rules 2.2, p.171",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Nezha, Red Gun, Prestige, Accessory",
     "gearSlot": "carry",
@@ -1977,12 +2000,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>The HUOJIANQIANG was forged by the Red Military Lord Hong Qi Gong, who was a traitor to the Heavenly Bourgeoisie and the Heavens themselves. As the God of Guns, he was sympathetic to the cause of the proletariat. All the Nezha that stormed Grand August Yellow-Onset Orbital Heaven were outfitted by him, and all of them wielded Huojianqiang. The Second World Revolution had a battalion of 1,000 Nezha hosts. They were a formidable force, and blasted the Grand August Yellow-Onset Orbital Heaven open. To destroy them required the destruction of one of Hingsajagra’s Moons. And even then, evidently, some Nezha’s stayed alive.</em></p><p><strong>License:</strong> Red Gun ✦✦✦✦✦ · Nezha License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Fire-Tipped Spear-Gun</p><p><strong>Printed card:</strong> 5 KG NEZHA PRESTIGE LONGGUN 10,000 ♄ / NEZHA FIRE-TIPPED SPEAR-GUN / grip_ STOCK profile_ LONGGUN / material_ RED GOD METAL / DOUBLEHANDED ✦ HOLY ✦ SMASHING ✦ MORPH / mods_ (POLEARM) / Red Gun Mode / Installing ❂❂ generates infinite BLAST fire- / rounds, fires in a 20m straight-line laser, / and lets her shoot incoming bullets out of / the air (Block vs. Ranged)</p><p><strong>Samadhi:</strong> Laser line ignores Light and Heavy cover and inflicts 3m Knockback on every target hit.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>The HUOJIANQIANG was forged by the Red Military Lord Hong Qi Gong, who was a traitor to the Heavenly Bourgeoisie and the Heavens themselves. As the God of Guns, he was sympathetic to the cause of the proletariat. All the Nezha that stormed Grand August Yellow-Onset Orbital Heaven were outfitted by him, and all of them wielded Huojianqiang. The Second World Revolution had a battalion of 1,000 Nezha hosts. They were a formidable force, and blasted the Grand August Yellow-Onset Orbital Heaven open. To destroy them required the destruction of one of Hingsajagra’s Moons. And even then, evidently, some Nezha’s stayed alive.</em></p><p><strong>License:</strong> Red Gun ✦✦✦✦✦ · Nezha License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Fire-Tipped Spear-Gun</p><p><strong>Printed card:</strong> 5 KG NEZHA PRESTIGE LONGGUN 10,000 ♄ / NEZHA FIRE-TIPPED SPEAR-GUN / grip_ STOCK profile_ LONGGUN / material_ RED GOD METAL / DOUBLEHANDED ✦ HOLY ✦ SMASHING ✦ MORPH / mods_ (POLEARM) / Red Gun Mode / Installing ❂❂ generates infinite BLAST fire- / rounds, fires in a 20m straight-line laser, / and lets her shoot incoming bullets out of / the air (Block vs. Ranged)</p><p><strong>Samadhi:</strong> Laser line ignores Light and Heavy cover and inflicts 3m Knockback on every target hit.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.171",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 10000,
     "equipped": false,
     "tags": "Nezha, Red Gun, Prestige, Weapon, DOUBLEHANDED, HOLY, SMASHING, MORPH (POLEARM)",
     "gearSlot": "carry",
@@ -2149,12 +2172,12 @@
    "type": "accessory",
    "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
    "system": {
-    "description": "<p><em>Thinking Machines are thaumaturgical devices—meaning they are the interpoint of Classic Engineering and Esoteric Engineering. Its a network of data bound together by a quantum information field known as the Akasha, which records every movement of matter in the universe. COMPS are high thaumaturgical Information Talisman grid with a miniature Mag Engine within, powered by Soundstones and Light Stone interfaces, and equipped with its own portable Mantra Rotor.</em></p><p><strong>License:</strong> Techgnosis ✦✦ · Techgnostic License Board A3 · 500♄</p><p><strong>Timing:</strong> Passive / Act</p><p>Licenses the Techgnostic COMP</p><p><strong>Printed card:</strong> 1 KG TECHGNOSTIC PRESTIGE ACCESSORY 500 ♄ / TECHGNOSTIC COMP / +2d on Intrajala Checks, acts as a / Virtual Projection Terminal, waives / Mantras/Mudras for Techgnostic Magicks, / holds 2 external Battery Charges usable / as Flame for Techgnostic Yantras / (recharges 1/Day at any grid), and burns / ✹ (Act) to ANALYZE any visible target / (revealing Speed, Morale, Part HP, Soak, / and 1 weak point).</p><p><strong>Samadhi:</strong> Spending 1 Battery Charge cuts any Techgnostic Magick's Cast Time by 1 Tick (min 1).</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Thinking Machines are thaumaturgical devices—meaning they are the interpoint of Classic Engineering and Esoteric Engineering. Its a network of data bound together by a quantum information field known as the Akasha, which records every movement of matter in the universe. COMPS are high thaumaturgical Information Talisman grid with a miniature Mag Engine within, powered by Soundstones and Light Stone interfaces, and equipped with its own portable Mantra Rotor.</em></p><p><strong>License:</strong> Techgnosis ✦✦ · Techgnostic License Board A3 · 500♄</p><p><strong>Timing:</strong> Passive / Act</p><p>Licenses the Techgnostic COMP</p><p><strong>Printed card:</strong> 1 KG TECHGNOSTIC PRESTIGE ACCESSORY 500 ♄ / TECHGNOSTIC COMP / +2d on Intrajala Checks, acts as a / Virtual Projection Terminal, waives / Mantras/Mudras for Techgnostic Magicks, / holds 2 external Battery Charges usable / as Flame for Techgnostic Yantras / (recharges 1/Day at any grid), and burns / ✹ (Act) to ANALYZE any visible target / (revealing Speed, Morale, Part HP, Soak, / and 1 weak point).</p><p><strong>Samadhi:</strong> Spending 1 Battery Charge cuts any Techgnostic Magick's Cast Time by 1 Tick (min 1).</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.183",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 500,
     "equipped": false,
     "tags": "Techgnostic, Techgnosis, Prestige, Accessory",
     "gearSlot": "carry",
@@ -2281,25 +2304,25 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>\"To the present day, all weapons are still an extension of the spear and the shield.\" — Comrade Yeuhn-ji</em></p><p><em>All things are made up of smaller things. All kings are made strong by their warriors. All warriors are fed by the farmers. In truth, it is the Small that creates the Large. In truth, there can be no Large without the Small. There is no one Great without the Meager. There are no Atoms without Protons. There is no Society without the Human. There is no Bourgeoisie without the Proletariat.</em></p><p><em>A mandarin-collared Shennin Tunic Suit with multiple pockets and holders. Archeprimeval texts from earth name this as a Mao Suit. Woven with Numenweave and Scarletite Silk-threads, spun by Thaumaturgical Synthworms stolen from bourgeois Fabricators.</em></p><p><strong>License:</strong> Immortal Science ✦✦✦✦ · Ultramystic License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Reflex · <strong>Needs:</strong> 20,000 ♄</p><p>Licenses the Ultramystic Revolt Suit</p><p><strong>Printed card:</strong> 1 KG ULTRAMYSTIC PRESTIGE TORSO + ARMS 5,000 ♄ / ULTRAMYSTIC REVOLT SUIT / soak_ ⛨ morale_ +1 max / Organizer / Allies within 5m gain +1d to Organizing / and resisting mental influence or / Knockback. / Agitator / When an ally in 5m takes damage, she may / take that damage to her matching Part / instead (Reflex).</p><p><strong>Samadhi:</strong> Intercepted damage is reduced by 2 (min 1) and Heals 1 Morale to the protected ally.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>\"To the present day, all weapons are still an extension of the spear and the shield.\" — Comrade Yeuhn-ji</em></p><p><em>All things are made up of smaller things. All kings are made strong by their warriors. All warriors are fed by the farmers. In truth, it is the Small that creates the Large. In truth, there can be no Large without the Small. There is no one Great without the Meager. There are no Atoms without Protons. There is no Society without the Human. There is no Bourgeoisie without the Proletariat.</em></p><p><em>A mandarin-collared Shennin Tunic Suit with multiple pockets and holders. Archeprimeval texts from earth name this as a Mao Suit. Woven with Numenweave and Scarletite Silk-threads, spun by Thaumaturgical Synthworms stolen from bourgeois Fabricators.</em></p><p><strong>License:</strong> Immortal Science ✦✦✦✦ · Ultramystic License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Reflex · <strong>Needs:</strong> 20,000 ♄</p><p>Licenses the Ultramystic Revolt Suit</p><p><strong>Printed card:</strong> 1 KG ULTRAMYSTIC PRESTIGE TORSO + ARMS 5,000 ♄ / ULTRAMYSTIC REVOLT SUIT / soak_ ⛨ morale_ +1 max / Organizer / Allies within 5m gain +1d to Organizing / and resisting mental influence or / Knockback. / Agitator / When an ally in 5m takes damage, she may / take that damage to her matching Part / instead (Reflex).</p><p><strong>Samadhi:</strong> Intercepted damage is reduced by 2 (min 1) and Heals 1 Morale to the protected ally.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.187",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Ultramystic, Immortal Science, Prestige, Fashion",
     "gearSlot": "fashion",
     "r21": {
      "coverage": {
-      "rleg": 1,
-      "lleg": 1,
+      "rleg": 0,
+      "lleg": 0,
       "rarm": 1,
       "larm": 1,
       "torso": 1,
-      "head": 1
+      "head": 0
      },
-     "morale": 2,
+     "morale": 1,
      "weight": 1
     },
     "armor": 0,
@@ -2423,12 +2446,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>\"We have always walked upon the heavens! Do not let the fairies and the celestials make you think otherwise!\"</em></p><p><em>Made from heavensilk. Kung Fu boots highly sought after, but never claimed...</em></p><p><strong>License:</strong> Sage Body ✦✦✦✦ · Wukong License Board A3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Act · <strong>Needs:</strong> 22,000 ♄</p><p>Licenses Cloud Walking Boots</p><p><strong>Printed card:</strong> 0.25 KG WUKONG PRESTIGE LEGS 5,000 ♄ / CLOUD WALKING BOOTS / soak_ LEGS ⛨ ⛨ / Grants +2m Basic Move, suffers 0 fall / damage, and burns ✹ (Act) to leap up to / 15 + [5 × Sidhi] m in any direction / straight into a weapon attack (counts / as a Flurry Opener)</p><p><strong>Samadhi:</strong> Leaves a thunderclap shockwave on takeoff and landing, inflicting Off-Balanced to foes within 3m.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>\"We have always walked upon the heavens! Do not let the fairies and the celestials make you think otherwise!\"</em></p><p><em>Made from heavensilk. Kung Fu boots highly sought after, but never claimed...</em></p><p><strong>License:</strong> Sage Body ✦✦✦✦ · Wukong License Board A3 · 5,000♄</p><p><strong>Timing:</strong> Passive / Act · <strong>Needs:</strong> 22,000 ♄</p><p>Licenses Cloud Walking Boots</p><p><strong>Printed card:</strong> 0.25 KG WUKONG PRESTIGE LEGS 5,000 ♄ / CLOUD WALKING BOOTS / soak_ LEGS ⛨ ⛨ / Grants +2m Basic Move, suffers 0 fall / damage, and burns ✹ (Act) to leap up to / 15 + [5 × Sidhi] m in any direction / straight into a weapon attack (counts / as a Flurry Opener)</p><p><strong>Samadhi:</strong> Leaves a thunderclap shockwave on takeoff and landing, inflicting Off-Balanced to foes within 3m.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.191",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Wukong, Sage Body, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -2495,12 +2518,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Golden-Hooped Rod.” It was crafted by ancient wizard-smiths that stole the blueprints from the data vaults of the nearer Jade Sunrise Orbital Heaven. They spoke of tales of an ancient monkey king that always upended the natural order of the Heavens, and that it took a Buddha to stop him. The Ruyi Jingu Bang can be lengthened or shortened, according to the wielder’s Sidhi.</em></p><p><strong>License:</strong> Sage Body ✦✦✦✦✦ · Wukong License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Ruyi Jingu Bang</p><p><strong>Printed card:</strong> 5 KG PRESTIGE BLUDGEON 10,000 ♄ / WUKONG RUYI JINGU BANG / grip_ HAFT profile_ BLUDGEON / HEAVENLY NINEFOLD DIVINE BLACK / material_ IRON / mods_ REACH 1 ✦ CRUSHING ✦ CONCEALABLE / Cannot be disarmed, inflicts 4m / Knockback on Hit, flies back when / thrown, and extends +2m Reach per / Installed ❂ (max 6m). / Weight of the World Pillar / Install ❂❂ : Pins a struck living foe / beneath star-dense weight (Control on / Torso; immovable until uninstalled).</p><p><strong>Samadhi:</strong> Knockback doubles to 8m, and Weight of the World Pillar costs only ❂ and deals 2 CRUSH per Tick while pinning.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Golden-Hooped Rod.” It was crafted by ancient wizard-smiths that stole the blueprints from the data vaults of the nearer Jade Sunrise Orbital Heaven. They spoke of tales of an ancient monkey king that always upended the natural order of the Heavens, and that it took a Buddha to stop him. The Ruyi Jingu Bang can be lengthened or shortened, according to the wielder’s Sidhi.</em></p><p><strong>License:</strong> Sage Body ✦✦✦✦✦ · Wukong License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Ruyi Jingu Bang</p><p><strong>Printed card:</strong> 5 KG PRESTIGE BLUDGEON 10,000 ♄ / WUKONG RUYI JINGU BANG / grip_ HAFT profile_ BLUDGEON / HEAVENLY NINEFOLD DIVINE BLACK / material_ IRON / mods_ REACH 1 ✦ CRUSHING ✦ CONCEALABLE / Cannot be disarmed, inflicts 4m / Knockback on Hit, flies back when / thrown, and extends +2m Reach per / Installed ❂ (max 6m). / Weight of the World Pillar / Install ❂❂ : Pins a struck living foe / beneath star-dense weight (Control on / Torso; immovable until uninstalled).</p><p><strong>Samadhi:</strong> Knockback doubles to 8m, and Weight of the World Pillar costs only ❂ and deals 2 CRUSH per Tick while pinning.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.191",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 10000,
     "equipped": false,
     "tags": "Wukong, Sage Body, Prestige, Weapon, REACH, CRUSHING, CONCEALABLE",
     "gearSlot": "carry",
@@ -2515,7 +2538,7 @@
      "range": 0,
      "rate": 1,
      "capacity": 0,
-     "reach": 0,
+     "reach": 1,
      "affinity": "",
      "grade": "",
      "morph": "",
@@ -2627,12 +2650,12 @@
    "type": "accessory",
    "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
    "system": {
-    "description": "<p><em>Unbeknownst to you, your soul has a hundred hands, and some of them aren’t yours. Some say Sorcery is connected to the avernal energies of the deeper and greater Consciousness, the Ego that arises from Self-Grasping. A Fulu with the pictograph for TRANSPORT.</em></p><p><strong>License:</strong> Spirit Binding ✦✦ · Zhongkui License Board A2 · 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Needs:</strong> 3 sheets on licensure</p><p>Licenses Ghost Hand Talismans</p><p><strong>Printed card:</strong> 0.15 KG ZHONGKUI PRESTIGE TALISMAN 100 ♄ / SHEET / GHOST HAND TALISMAN / Slap onto any object (up to 100kg × [1 + / Sidhi]) or throw onto a target (10m; 30m / with Five Thunder Japamala) and Install ❂ / (20m leash) to telekinetically haul, lift, / or reposition it at 3 + Sidhim/Tick (moving / cover, disarming crates/gear, or dragging an / unwilling creature via HRT + SPIRIT BINDING / vs. PHYS + THEWS on READY).</p><p><strong>Samadhi:</strong> May burn the Installed ❂ (Reflex) to violently fling the tagged object or foe 6 + Sidhim in any direction—dealing 2 + Sidhi CRUSH on collision, opening an ally's Tag-Team Relay, and consuming the talisman</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Unbeknownst to you, your soul has a hundred hands, and some of them aren’t yours. Some say Sorcery is connected to the avernal energies of the deeper and greater Consciousness, the Ego that arises from Self-Grasping. A Fulu with the pictograph for TRANSPORT.</em></p><p><strong>License:</strong> Spirit Binding ✦✦ · Zhongkui License Board A2 · 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Needs:</strong> 3 sheets on licensure</p><p>Licenses Ghost Hand Talismans</p><p><strong>Printed card:</strong> 0.15 KG ZHONGKUI PRESTIGE TALISMAN 100 ♄ / SHEET / GHOST HAND TALISMAN / Slap onto any object (up to 100kg × [1 + / Sidhi]) or throw onto a target (10m; 30m / with Five Thunder Japamala) and Install ❂ / (20m leash) to telekinetically haul, lift, / or reposition it at 3 + Sidhim/Tick (moving / cover, disarming crates/gear, or dragging an / unwilling creature via HRT + SPIRIT BINDING / vs. PHYS + THEWS on READY).</p><p><strong>Samadhi:</strong> May burn the Installed ❂ (Reflex) to violently fling the tagged object or foe 6 + Sidhim in any direction—dealing 2 + Sidhi CRUSH on collision, opening an ally's Tag-Team Relay, and consuming the talisman</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. The card prints 100 ♄ a sheet; three sheets come with the License.</em></p>",
     "source": "Rules 2.2, p.194",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 500,
     "equipped": false,
     "tags": "Zhongkui, Spirit Binding, Prestige, Accessory",
     "gearSlot": "carry",
@@ -2720,12 +2743,12 @@
    "type": "accessory",
    "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
    "system": {
-    "description": "<p><em>The Five Heavenly Thunders is the thunders wieldded by the heavens to cow and subjugate the demons that yet danced upon the mortal lands.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦ · Zhongkui License Board A1 · 2,000♄</p><p><strong>Timing:</strong> Act / Reflex</p><p>Licenses Five Thunder Talismans</p><p><strong>Printed card:</strong> 0.15 KG ZHONGKUI PRESTIGE TALISMAN 100 ♄ / SHEET / FIVE THUNDER TALISMAN / Stick to a target or throw (10m), then burn / ✹ remotely (Reflex) to erupt Cosmic Thunder / (2 + Sidhi BLAST). Targets at ≤2 Morale (or / any Ghost/Demon) are Stunned (+3 Ticks); / Sidhi 0 Demons disperse outright.</p><p><strong>Samadhi:</strong> Detonating 1 Talisman triggers all planted Talismans within 20m for the single ✹, ignoring Soak.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>The Five Heavenly Thunders is the thunders wieldded by the heavens to cow and subjugate the demons that yet danced upon the mortal lands.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦ · Zhongkui License Board A1 · 2,000♄</p><p><strong>Timing:</strong> Act / Reflex</p><p>Licenses Five Thunder Talismans</p><p><strong>Printed card:</strong> 0.15 KG ZHONGKUI PRESTIGE TALISMAN 100 ♄ / SHEET / FIVE THUNDER TALISMAN / Stick to a target or throw (10m), then burn / ✹ remotely (Reflex) to erupt Cosmic Thunder / (2 + Sidhi BLAST). Targets at ≤2 Morale (or / any Ghost/Demon) are Stunned (+3 Ticks); / Sidhi 0 Demons disperse outright.</p><p><strong>Samadhi:</strong> Detonating 1 Talisman triggers all planted Talismans within 20m for the single ✹, ignoring Soak.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. The card prints 100 ♄ a sheet.</em></p>",
     "source": "Rules 2.2, p.194",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Zhongkui, Spirit Binding, Prestige, Accessory",
     "gearSlot": "carry",
@@ -2739,7 +2762,7 @@
       "head": 0
      },
      "morale": 0,
-     "weight": 0.25
+     "weight": 0.15
     }
    },
    "folder": "fac7b87a903350f3",
@@ -2770,12 +2793,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Ghosts and Demons. The Demon Subjugating Sword</em></p><p><em>is based off of one of the first swords ever made, said to have been used to subjugate the Demon of Entropy at the Beginning of Time, slowing it down and allowing Reality as we know it to exist.</em></p><p><em>\"Thus have I heard: all that must reckon under the rule of the law of violence must see to it that their violence is pure and sacred and liberatory. All else spins the wheel, when what must be done is to destroy it. With this Sword, let justice carry it and let compassion whet its blade, and let wisdom guide its path. With this Sword, the may the world itself be rent in two, and make way for the future without subjugation.\" —11:22 ^ 3 of the Red Shintai Manual.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦✦ · Zhongkui License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Demon Subjugating Sword</p><p><strong>Printed card:</strong> 3 KG ZHONGKUI PRESTIGE SWORD 10,000 ♄ / ZHONGKUI DEMON SUBJUGATING SWORD / grip_ HILT profile_ SWORD / material_ SALTSTEEL / mods_ HOLY / If dealing damage to a Part that has / half HP or less, deal +1 damage. Deals / an extra +1 damage to Ghosts and Demons, / removes all Barrier, and winning a Kill / The Buddha against an INTRA-INT lets her / SEAL it as with Binding if below half / HP.</p><p><strong>Samadhi:</strong> 1/Tick on hitting an INTRA-INT or Magick caster, severs 1 Temp Flame or drops 1 Installed Yantra (or strips 1 Personal Flame on 2+ Net Strikes), and inflicts Stunned (+3 Ticks) on 2+ Net Strikes.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Ghosts and Demons. The Demon Subjugating Sword</em></p><p><em>is based off of one of the first swords ever made, said to have been used to subjugate the Demon of Entropy at the Beginning of Time, slowing it down and allowing Reality as we know it to exist.</em></p><p><em>\"Thus have I heard: all that must reckon under the rule of the law of violence must see to it that their violence is pure and sacred and liberatory. All else spins the wheel, when what must be done is to destroy it. With this Sword, let justice carry it and let compassion whet its blade, and let wisdom guide its path. With this Sword, the may the world itself be rent in two, and make way for the future without subjugation.\" —11:22 ^ 3 of the Red Shintai Manual.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦✦ · Zhongkui License Board C3 · 10,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Demon Subjugating Sword</p><p><strong>Printed card:</strong> 3 KG ZHONGKUI PRESTIGE SWORD 10,000 ♄ / ZHONGKUI DEMON SUBJUGATING SWORD / grip_ HILT profile_ SWORD / material_ SALTSTEEL / mods_ HOLY / If dealing damage to a Part that has / half HP or less, deal +1 damage. Deals / an extra +1 damage to Ghosts and Demons, / removes all Barrier, and winning a Kill / The Buddha against an INTRA-INT lets her / SEAL it as with Binding if below half / HP.</p><p><strong>Samadhi:</strong> 1/Tick on hitting an INTRA-INT or Magick caster, severs 1 Temp Flame or drops 1 Installed Yantra (or strips 1 Personal Flame on 2+ Net Strikes), and inflicts Stunned (+3 Ticks) on 2+ Net Strikes.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.195",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 10000,
     "equipped": false,
     "tags": "Zhongkui, Spirit Binding, Prestige, Weapon, HOLY",
     "gearSlot": "carry",
@@ -2857,12 +2880,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>The Sacred Exorcist of Siyucheng, while in service to the Lucent Immortal Ri Sogaha, took a portion of the Lucent Immortals' semen and set it alight with Divine Fire. Through this ritual she gleaned the Enlightenment needed to subjugate even Deities. A heavily layered dharma robe with multiple sutra scriptures woven into the saffron fabric. It is heavy and it sounds heavy. It is said the first Spirit Binder Dharma Robe was worn by the first Zhongkui himself, who was said to be the Buddha of Hingsajagra’s current Kalpa, Sanja Kitama.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦ · Zhongkui License Board B3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Zhongkui Dharma Robe</p><p><strong>Printed card:</strong> 2 KG ZHONGKUI PRESTIGE TORSO PIECE 5,000 ♄ / ZHONGKUI DHARMA ROBE / soak_ ⛨ / Always sees INTRA-INTs and their residue, / suffers −1 damage from INTRA-INT attacks, and / cannot be Possessed.</p><p><strong>Samadhi:</strong> Radiates a 5m purificant ward—allies inside cannot be Possessed and gain +2d against fear and Spirit Magicks.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>The Sacred Exorcist of Siyucheng, while in service to the Lucent Immortal Ri Sogaha, took a portion of the Lucent Immortals' semen and set it alight with Divine Fire. Through this ritual she gleaned the Enlightenment needed to subjugate even Deities. A heavily layered dharma robe with multiple sutra scriptures woven into the saffron fabric. It is heavy and it sounds heavy. It is said the first Spirit Binder Dharma Robe was worn by the first Zhongkui himself, who was said to be the Buddha of Hingsajagra’s current Kalpa, Sanja Kitama.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦ · Zhongkui License Board B3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Zhongkui Dharma Robe</p><p><strong>Printed card:</strong> 2 KG ZHONGKUI PRESTIGE TORSO PIECE 5,000 ♄ / ZHONGKUI DHARMA ROBE / soak_ ⛨ / Always sees INTRA-INTs and their residue, / suffers −1 damage from INTRA-INT attacks, and / cannot be Possessed.</p><p><strong>Samadhi:</strong> Radiates a 5m purificant ward—allies inside cannot be Possessed and gain +2d against fear and Spirit Magicks.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.194",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Zhongkui, Spirit Binding, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -2909,12 +2932,12 @@
    "type": "accessory",
    "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
    "system": {
-    "description": "<p><em>Seek the old fires. Rekindle the broken pyres. Encircle the shadowed vessel. To bind one to another's desires. A litany sung by the Old Exorcists. It is the destiny of exorcists to either become Immortal… or turn into the very Ghost and Demons they banish and ward. The greatest of Zhongkui—the Shaman Kings—threaten the very Heavens themselves. 108 Ebony Beads on both arms, large and snaking up to the biceps. Made out of a mixture of an Arhat’s Bones and Heavenly Tribulation Lightning. Impossibly holy and filled with enlightenment. An armament created by the Devil Immortal Exorcist Yazatram of the Rutilant Coven, at first, to strengthen himself. Later, when he was transformed by a Buddha, she chose to pass down the Spiritual Treasure and the Akashic Pattern for it to be reproduced among the Revolutionaries. It was impossible to recreate at first, but eventually the Angel Spirit King Tattanzon of Woe’s Fissure, forced a Spirit God-King to be bound into a Gossamer Loom.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦✦ · Zhongkui License Board A3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Reflex</p><p>Licenses the Five Thunder Japamala</p><p><strong>Printed card:</strong> 5 KG ZHONGKUI PRESTIGE ACCESSORY 10,000 ♄ / ZHONGKUI FIVE THUNDER JAPAMALA / Works as a FOCUS · Yhrows Talismans / like blades up to 30m (MOT + SPIRIT / BINDING), and when targeted by hostile / Magick, may burn ✹ (Reflex) to reflect it / back onto the caster (HRT + SPIRIT / BINDING contest).</p><p><strong>Samadhi:</strong> Reflecting hostile Magick costs 0 Flame once per Samadhi and deals 2 BLAST to the caster on success.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Seek the old fires. Rekindle the broken pyres. Encircle the shadowed vessel. To bind one to another's desires. A litany sung by the Old Exorcists. It is the destiny of exorcists to either become Immortal… or turn into the very Ghost and Demons they banish and ward. The greatest of Zhongkui—the Shaman Kings—threaten the very Heavens themselves. 108 Ebony Beads on both arms, large and snaking up to the biceps. Made out of a mixture of an Arhat’s Bones and Heavenly Tribulation Lightning. Impossibly holy and filled with enlightenment. An armament created by the Devil Immortal Exorcist Yazatram of the Rutilant Coven, at first, to strengthen himself. Later, when he was transformed by a Buddha, she chose to pass down the Spiritual Treasure and the Akashic Pattern for it to be reproduced among the Revolutionaries. It was impossible to recreate at first, but eventually the Angel Spirit King Tattanzon of Woe’s Fissure, forced a Spirit God-King to be bound into a Gossamer Loom.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦✦ · Zhongkui License Board A3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Reflex</p><p>Licenses the Five Thunder Japamala</p><p><strong>Printed card:</strong> 5 KG ZHONGKUI PRESTIGE ACCESSORY 10,000 ♄ / ZHONGKUI FIVE THUNDER JAPAMALA / Works as a FOCUS · Yhrows Talismans / like blades up to 30m (MOT + SPIRIT / BINDING), and when targeted by hostile / Magick, may burn ✹ (Reflex) to reflect it / back onto the caster (HRT + SPIRIT / BINDING contest).</p><p><strong>Samadhi:</strong> Reflecting hostile Magick costs 0 Flame once per Samadhi and deals 2 BLAST to the caster on success.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.195",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 10000,
     "equipped": false,
     "tags": "Zhongkui, Spirit Binding, Prestige, Accessory",
     "gearSlot": "carry",
@@ -2959,12 +2982,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>Fighting ribbons wielded by apsara, celestial cultivators that sing and dance across rivers and lakes. Apsara was in truth the previous epithet for the Sect, until the Bidadari Merodee seized the Sect Master title and named it after her title, right before the Sect was ultimately liquidated by CAISHEN &amp; CO and was turned into a way to create Martial Art-Singer Pop Idols.</em></p><p><strong>License:</strong> Sound Law ✦✦✦ · Bidadari License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Apsara's Flowing Hagoromo</p><p><strong>Printed card:</strong> 1.5 KG BIDADARI PRESTIGE FASHION 2,000 ♄ / APSARA'S FLOWING HAGOROMO / Jade Meditation / installing ❂ (Install [Act]) makes her / impossible to ignore within 30m. / Iron Silk Sleeves / Sidhi-animated iron-silk sleeves (DR 20) / acting as [WORN][REACH][LYRICAL] whips, / shields, or grapples</p><p><strong>Samadhi:</strong> Ribbons unfurl to 6m, automatically Controlling any Limb they damage and snapping foes up to 4m.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Fighting ribbons wielded by apsara, celestial cultivators that sing and dance across rivers and lakes. Apsara was in truth the previous epithet for the Sect, until the Bidadari Merodee seized the Sect Master title and named it after her title, right before the Sect was ultimately liquidated by CAISHEN &amp; CO and was turned into a way to create Martial Art-Singer Pop Idols.</em></p><p><strong>License:</strong> Sound Law ✦✦✦ · Bidadari License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Apsara's Flowing Hagoromo</p><p><strong>Printed card:</strong> 1.5 KG BIDADARI PRESTIGE FASHION 2,000 ♄ / APSARA'S FLOWING HAGOROMO / Jade Meditation / installing ❂ (Install [Act]) makes her / impossible to ignore within 30m. / Iron Silk Sleeves / Sidhi-animated iron-silk sleeves (DR 20) / acting as [WORN][REACH][LYRICAL] whips, / shields, or grapples</p><p><strong>Samadhi:</strong> Ribbons unfurl to 6m, automatically Controlling any Limb they damage and snapping foes up to 4m.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.127",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Bidadari, Sound Law, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -3011,12 +3034,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Named after a god of music, love, and water. Sometimes known too as Saraswati's Drum. For all intents and purposes a tambourine. It is the iconic weapon of the Bidadari. Though its most common form is a drum, Bidadari Master Relka Rensangan officially mandated on 11647r that the Benzaiten Drum must be woven into any shape chosen by the licensee.</em></p><p><strong>License:</strong> Sound Law ✦✦✦✦ · Bidadari License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Benzaiten's Drum</p><p><strong>Printed card:</strong> 1.5 KG PRESTIGE BLUDGEON / INSTRUMENT 5,000 ♄ / BENZAITEN'S DRUM / grip_ HAFT profile_ BLUDGEON / material_ GODSKIN / mods_ THUNDERING ✦ LYRICAL / Fanged Resonance / Fires 12m shock-rings (1m radius, 2m / Knockback) that steady allies in 5m (+1d on / next Kill The Buddha). / Crescendo / As an Act, while a situation is at 60+ / Ticks, quicken all Allies' Speed by 2, min. / 3.</p><p><strong>Samadhi:</strong> Shock-rings punch through Light and Heavy cover and upgrade to BLAST against shields, armor, and barricades.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Named after a god of music, love, and water. Sometimes known too as Saraswati's Drum. For all intents and purposes a tambourine. It is the iconic weapon of the Bidadari. Though its most common form is a drum, Bidadari Master Relka Rensangan officially mandated on 11647r that the Benzaiten Drum must be woven into any shape chosen by the licensee.</em></p><p><strong>License:</strong> Sound Law ✦✦✦✦ · Bidadari License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses Benzaiten's Drum</p><p><strong>Printed card:</strong> 1.5 KG PRESTIGE BLUDGEON / INSTRUMENT 5,000 ♄ / BENZAITEN'S DRUM / grip_ HAFT profile_ BLUDGEON / material_ GODSKIN / mods_ THUNDERING ✦ LYRICAL / Fanged Resonance / Fires 12m shock-rings (1m radius, 2m / Knockback) that steady allies in 5m (+1d on / next Kill The Buddha). / Crescendo / As an Act, while a situation is at 60+ / Ticks, quicken all Allies' Speed by 2, min. / 3.</p><p><strong>Samadhi:</strong> Shock-rings punch through Light and Heavy cover and upgrade to BLAST against shields, armor, and barricades.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. Range 12 m is its shock-rings.</em></p>",
     "source": "Rules 2.2, p.127",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 5000,
     "equipped": false,
     "tags": "Bidadari, Sound Law, Prestige, Weapon, THUNDERING, LYRICAL",
     "gearSlot": "carry",
@@ -3099,12 +3122,12 @@
    "type": "fashion",
    "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
    "system": {
-    "description": "<p><em>Iridescent neotraditional clothings that emit a low haze or mist of calming Sidhi. Invisible but to the keenest of Sidhic senses, it shapes the longing and yearning of those around it.</em></p><p><em>The Shennin Prince Xinzhi outlawed its use within the empire after falling in love with an alchemist-courtesan that loved to use it. That ban has since been revoked, allowing the Sapphire Stars to flourish across the heavens.</em></p><p><em>The emotional haze the armor emits is special and only works once on any sentient being due to the emotional haze leaving behind its own antibodies within that entity's unconscious.</em></p><p><strong>License:</strong> Dual Cultivation ✦✦✦ · Sapphire Star License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses Plenipotentiary's Sapphire Vestments</p><p><strong>Printed card:</strong> 2 KG PRESTIGE TORSO / ARMS 2,000 ♄ / PLENIPOTENTIARY'S SAPPHIRE VESTMENTS / soak_ torso ⛨ ; arms ⛨ / Diplomatic Immunity / The first time each scene a stranger / commits violence against her, they must / pass DEMAND 2 HRT + STILLNESS or lose / that Act as calming Sidhi mist flash- / edits their mood (Diplomatic Immunity). / Celestial Courtesan Perfume / Installing ❂ releases a 3m perfume / granting +1d to Change God's Mind to / Inflame warmth, longing, or affection / (Celestial Courtesan Perfume; always / satisfies Freshness Hygiene).</p><p><strong>Samadhi:</strong> Perfume cloud expands to 10m (inflicting −2d on hostile WIT/HRT + STILLNESS Checks inside), and Diplomatic Immunity rises to DEMAND 3.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Iridescent neotraditional clothings that emit a low haze or mist of calming Sidhi. Invisible but to the keenest of Sidhic senses, it shapes the longing and yearning of those around it.</em></p><p><em>The Shennin Prince Xinzhi outlawed its use within the empire after falling in love with an alchemist-courtesan that loved to use it. That ban has since been revoked, allowing the Sapphire Stars to flourish across the heavens.</em></p><p><em>The emotional haze the armor emits is special and only works once on any sentient being due to the emotional haze leaving behind its own antibodies within that entity's unconscious.</em></p><p><strong>License:</strong> Dual Cultivation ✦✦✦ · Sapphire Star License Board A3 · 2,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses Plenipotentiary's Sapphire Vestments</p><p><strong>Printed card:</strong> 2 KG PRESTIGE TORSO / ARMS 2,000 ♄ / PLENIPOTENTIARY'S SAPPHIRE VESTMENTS / soak_ torso ⛨ ; arms ⛨ / Diplomatic Immunity / The first time each scene a stranger / commits violence against her, they must / pass DEMAND 2 HRT + STILLNESS or lose / that Act as calming Sidhi mist flash- / edits their mood (Diplomatic Immunity). / Celestial Courtesan Perfume / Installing ❂ releases a 3m perfume / granting +1d to Change God's Mind to / Inflame warmth, longing, or affection / (Celestial Courtesan Perfume; always / satisfies Freshness Hygiene).</p><p><strong>Samadhi:</strong> Perfume cloud expands to 10m (inflicting −2d on hostile WIT/HRT + STILLNESS Checks inside), and Diplomatic Immunity rises to DEMAND 3.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.175",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Sapphire Star, Dual Cultivation, Prestige, Fashion",
     "gearSlot": "fashion",
@@ -3151,12 +3174,12 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Meditate and visualize yourself as the Heaven-Hell Architect Metom.</em></p><p><strong>License:</strong> Black Mace ✦✦✦ · Metomian License Board C3 · 2,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Personal Vajra</p><p><strong>Printed card:</strong> 5 KG PRESTIGE BLUDGEON 2,000 ♄ / PERSONAL VAJRA / grip_ HAFT profile_ BLUDGEON / material_ METOMIAN SIDHI / mods_ ALMIGHTY ✦ FOCUS ✦ REACH 3 / The Vajra deals Blast Damage. / Installing ❂ sends it flying 5m/Tick / under silent mental control to perform / melee Kill The Buddhas at range (20m / leash), snapping back to her hand on / uninstall. / Mass Shifting Core / At any point (outside of a Check), the / wearer may install ❂❂❂ to immediately / grant the weapon the GREAT mod or ❂❂❂❂ / to grant it the COLOSSAL mod. / Nuclear Devastation / As an Act, prime the Vajra for 10 / Ticks. Upon the tenth, install ❂❂❂❂❂ to / imbue it with coruscating Annihilation / Sidhi. Upon dealing damage with it, the / owner may release the Flame to / immediately explode the Vajra, dealing / 999 Blast Damage to all within a 30m / radius.</p><p><strong>Samadhi:</strong> Damage cannot be reduced by non-magickal Soak or Barrier, and its flying strikes may chain a full 3-Kill The Buddha Flurry from afar.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Meditate and visualize yourself as the Heaven-Hell Architect Metom.</em></p><p><strong>License:</strong> Black Mace ✦✦✦ · Metomian License Board C3 · 2,000♄</p><p><strong>Timing:</strong> Passive / Install [Act]</p><p>Licenses the Personal Vajra</p><p><strong>Printed card:</strong> 5 KG PRESTIGE BLUDGEON 2,000 ♄ / PERSONAL VAJRA / grip_ HAFT profile_ BLUDGEON / material_ METOMIAN SIDHI / mods_ ALMIGHTY ✦ FOCUS ✦ REACH 3 / The Vajra deals Blast Damage. / Installing ❂ sends it flying 5m/Tick / under silent mental control to perform / melee Kill The Buddhas at range (20m / leash), snapping back to her hand on / uninstall. / Mass Shifting Core / At any point (outside of a Check), the / wearer may install ❂❂❂ to immediately / grant the weapon the GREAT mod or ❂❂❂❂ / to grant it the COLOSSAL mod. / Nuclear Devastation / As an Act, prime the Vajra for 10 / Ticks. Upon the tenth, install ❂❂❂❂❂ to / imbue it with coruscating Annihilation / Sidhi. Upon dealing damage with it, the / owner may release the Flame to / immediately explode the Vajra, dealing / 999 Blast Damage to all within a 30m / radius.</p><p><strong>Samadhi:</strong> Damage cannot be reduced by non-magickal Soak or Barrier, and its flying strikes may chain a full 3-Kill The Buddha Flurry from afar.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. The Vajra deals Blast damage: choose Blast when applying its damage.</em></p>",
     "source": "Rules 2.2, p.167",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 2000,
     "equipped": false,
     "tags": "Metomian, Black Mace, Prestige, Weapon, ALMIGHTY, FOCUS, REACH 3",
     "gearSlot": "carry",
@@ -3240,12 +3263,12 @@
    "type": "accessory",
    "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
    "system": {
-    "description": "<p><em>Here is the truth: Metom was one of the only deities that favored the earthbound humans over the heavenly tribes. For this, he was ostracized. But he helped guide the humans through a fierce and dangerous world of monsters, immortals, and power-hungry deities. He knew that one day, history will culminate in the liberation from emancipation. Metom the Ebon, who wielded the Black Vajra, was not a Deity of Machinery—nay, he was a Deity of Humanity.</em></p><p><strong>License:</strong> Black Mace ✦✦✦✦✦ · Metomian License Board A3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Act</p><p>Licenses an Adamantite Shell</p><p><strong>Printed card:</strong> 500 KG PRESTIGE SHELL 10,000 ♄ / ADAMANTITE SHELL / The Shell blossoms from an interspatial / fold-lotus that the cultivator buries / deep into her hypothalamus, her Adamant / Wheel. The Cultivator can enfold the / Shell into her mind as an Act, where it / weighs nothing. / 10 + [2 × Sidhi] Durability · Soak 2 · / Move 3m · Speed 5 · 3m tall· can have / Yantras installed into its Crown, / Heart, Liver, and Spine Meridians, but / those cost money out of your pocket. / While piloted, absorbs hits first and / grants +1 PHYS (for Checks/Carry; no / bonus personal HP) and +1d Crafting/ / Engineering; or walks and guards / independently (sharing her READY Tick; / repairs via Black Mace). / When the cultivator dies, she can / immediately transfer her consciousness / into the Adamantite Shell, transferring / her Microcosmic Orbit along with her, / but shedding the rest of the armor and / height.</p><p><strong>Samadhi:</strong> While piloted, ignores its Speed penalty (min 3 Ticks) and its heavy fists deal +2 CRUSH and 3m Knockback.</p><p><em>Catalog note: the statistics on this item (profile, Soak, weight, Mods) are still the 2.1 entry's; the text above is the 2.2 card. The Gear step re-reads the cards.</em></p>",
+    "description": "<p><em>Here is the truth: Metom was one of the only deities that favored the earthbound humans over the heavenly tribes. For this, he was ostracized. But he helped guide the humans through a fierce and dangerous world of monsters, immortals, and power-hungry deities. He knew that one day, history will culminate in the liberation from emancipation. Metom the Ebon, who wielded the Black Vajra, was not a Deity of Machinery—nay, he was a Deity of Humanity.</em></p><p><strong>License:</strong> Black Mace ✦✦✦✦✦ · Metomian License Board A3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Act</p><p>Licenses an Adamantite Shell</p><p><strong>Printed card:</strong> 500 KG PRESTIGE SHELL 10,000 ♄ / ADAMANTITE SHELL / The Shell blossoms from an interspatial / fold-lotus that the cultivator buries / deep into her hypothalamus, her Adamant / Wheel. The Cultivator can enfold the / Shell into her mind as an Act, where it / weighs nothing. / 10 + [2 × Sidhi] Durability · Soak 2 · / Move 3m · Speed 5 · 3m tall· can have / Yantras installed into its Crown, / Heart, Liver, and Spine Meridians, but / those cost money out of your pocket. / While piloted, absorbs hits first and / grants +1 PHYS (for Checks/Carry; no / bonus personal HP) and +1d Crafting/ / Engineering; or walks and guards / independently (sharing her READY Tick; / repairs via Black Mace). / When the cultivator dies, she can / immediately transfer her consciousness / into the Adamantite Shell, transferring / her Microcosmic Orbit along with her, / but shedding the rest of the armor and / height.</p><p><strong>Samadhi:</strong> While piloted, ignores its Speed penalty (min 3 Ticks) and its heavy fists deal +2 CRUSH and 3m Knockback.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. The Shell weighs 500 kg, and nothing while enfolded into her mind; it is not counted against Carry.</em></p>",
     "source": "Rules 2.2, p.167",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
-    "magCost": 0,
+    "magCost": 10000,
     "equipped": false,
     "tags": "Metomian, Black Mace, Prestige, Accessory",
     "gearSlot": "carry",

@@ -35,6 +35,15 @@
    "sorting": "m",
    "sort": 300000,
    "color": null
+  },
+  {
+   "_id": "6e834a4d3154bffd",
+   "name": "Common Market Items",
+   "folder": null,
+   "type": "Item",
+   "sorting": "m",
+   "sort": 400000,
+   "color": null
   }
  ],
  "items": [
@@ -45,14 +54,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>In Post-Calamity, the refuse of a hundred factories litter the planet and the cosmos.</p><p><strong>Common Salvage · 1 kg · 1 ♄</strong> · d6: 1</p><p><strong>Metal scraps that can be used as material for crafting or repairs.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.188",
+    "source": "Rules 2.2, p.322",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 1,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Salvage",
+    "tags": "2.2, Salvage",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -84,14 +93,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Processors are new thaumaturgicals that require extremely skilled machine labor to even create. Non-corpo machinists and Techgnostics need all the resources they can get.</p><p><strong>Common Salvage · 0.25 kg · 50 ♄</strong> · d6: 2</p><p><strong>Broken Information Talisman matrices. Cannot function as a processor; can be recycled as repair materials.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.188",
+    "source": "Rules 2.2, p.322",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 50,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Salvage",
+    "tags": "2.2, Salvage",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -123,14 +132,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Dattreya Wairini was one of the final revolutionaries during the Decades of Carnage, leading the proletariat, the monastery, and the hermitages into a final assault against the Heavendome of Selorong's comprador bourgeoisie. During the final assault her speech ended in three sentences: \"Ye proletariat are the hand, the gun, the bullet; I am nothing but the consenter to your Revolution. No one will be free until all are free, until the ultimate emancipation of world and nature! Arise, ye new chakravartins, to fight in the final battle!\"</p><p><strong>Common Salvage · 0.1 kg · 1 ♄</strong> · d6: 3</p><p><strong>A soundstone with a recording of the last three sentences of Dattreya Wairini the Thrice-Awoken's founding speech for the Selorong Commune. Passed down by Commune members; can serve as proof of loyalty to revolutionary ideals.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.188",
+    "source": "Rules 2.2, p.322",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 1,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Salvage",
+    "tags": "2.2, Salvage",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -162,14 +171,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>The abridged version of the Communist Sutra written by Kafeng Masangwa and Fuzi Ekajaya in a 6 fold pamphlet, complete with mantras and holy symbols to turn it into a protective amulet. Easily burned, but easily produced. Sold in Revolution Dharma Temples or subversive Yenjanese Cathedrals.</p><p><strong>Common Salvage · 0.2 kg · 1 ♄</strong> · d6: 4</p><p><strong>Read at the day's beginning: +1 HRT for the day. Does not stack. After 20 consecutive days of reading, become the target of a Change God's Mind to instill Communism as an Attachment. This begins a Social Project to strengthen the Attachment to a Heart Attachment. By that time, the Cultivator can choose whether to align with Communism or not.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.188",
+    "source": "Rules 2.2, p.322",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 1,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Salvage",
+    "tags": "2.2, Salvage",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -201,14 +210,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Tsushing was a rice cooker company during the Decades of Carnage that dipped their toes into caravan manufacturing and ship manufacturing during the Second World Revolution. After the Amatsunese Empire was beaten back by the RessenNalenjese, they shifted into electrotechnology: a new industry after revolutions in electrotech. One of their most popular products is the Pressplay PCP, which has revolutionized how music was listened to and therefore how it was made. Pressplays have become ubiquitous especially in the cities, and even revolutionary armies have begun using them for relaying communist studies.</p><p><strong>Uncommon Salvage · 0.5 kg · 300 ♄</strong> · d6: 5</p><p><strong>A soundstone with reader talismans wrapped into a form familiar to a cassette player. Plays cassette tapes. Includes a headset.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.188",
+    "source": "Rules 2.2, p.322",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 300,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Salvage",
+    "tags": "2.2, Salvage",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -240,14 +249,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Too Drunk To Ride, an avant-garde, slipstream communist lo-fi shoegaze sonic project, is a failure. The Lovers Rockers was a group of proletarian avant-garde service workers in North Selorong who was too into shoegaze and retropunk and tried to make music off of that. Lovers Rockers ended not long after Too Drunk To Ride, their 4th album, released. Mostly because their recording label, World Mantric Sonarguild, decided that they were getting a bit too… communist with their themes. After disbanding, one of the Lovers Rockers tried to start a board game company.</p><p><strong>Common Salvage · 0.1 kg · 50 ♄</strong> · d6: 6</p><p><strong>Contains all 21 songs on Lovers Rockers' \"Too Drunk To Ride\" album. Requires a cassette player.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.188",
+    "source": "Rules 2.2, p.322",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 50,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Salvage",
+    "tags": "2.2, Salvage",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -279,14 +288,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Handheld flashlights made in the mold of blossoming lotuses with a powerful Light Stone within. Emits strong amounts of light, though must be recharged through chanting.</p><p><strong>Common Tool · 0.5 kg · 20 ♄</strong> · d6: 1</p><p><strong>Tap and speak a mantra: projects a 10m cone of light, 10m wide at its end. Recharge through chanting.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.189",
+    "source": "Rules 2.2, p.323",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 20,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Tool",
+    "tags": "2.2, Tool",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -327,14 +336,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Kedrat Company is a guild of electrotech mystics and electromachinist monks who sell their wares to any convenience store, grocery, or shop that can afford to buy them and take the vow of peace, vowing to sell it to no state military force. The vow holds power: it is a curse, after all. Should it be sold to a state military, untold misfortune will befall their business and life.</p><p><strong>Common Tool · 0.3 kg · 10 ♄</strong> · d6: 2</p><p><strong>3-pack. Stores Devil Fuel to power compatible devices made from the 11600s onward.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.189",
+    "source": "Rules 2.2, p.323",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 10,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Tool",
+    "tags": "2.2, Tool",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -375,14 +384,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Common now, especially with the rise of smokes. Various brands have begun producing lighters but the difference is so negligible you could just buy it from any one of them and not really care about the difference.</p><p><strong>Common Tool · 0.1 kg · 20 ♄</strong> · d6: 3</p><p><strong>40 uses. Flick open to start a small fire. Strikes a Fire Stone.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.189",
+    "source": "Rules 2.2, p.323",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 20,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Tool",
+    "tags": "2.2, Tool",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -423,14 +432,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Handheld radios used as communication receivers. Crafted by Tsunglai Sunggan Engineers during the Second World Revolution, powered by Devil Batteries. Now sold more or less commercially by the Tsunglai Conglomerate—subsumed into HaeCo.</p><p><strong>Uncommon Tool · 0.6 kg · 120 ♄</strong> · d6: 4</p><p><strong>Communicate with radios tuned to the same frequency. A contraption of soundstone + transmission Talismans, powered by Devil Batteries.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.189",
+    "source": "Rules 2.2, p.323",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 120,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Tool",
+    "tags": "2.2, Tool",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -471,14 +480,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>A pocket compass magnetically attuned to the True North. Analog. Haestann Car Industries, under HaeCo, is one of the greatest skyskiff and weapons manufacturer of modern day, and one of the reasons why the United Coalition won in the Second World Revolution. Ultangma Haestann was the one who revolutionized the assembly line, giving birth to \"Haestannist Industrialism.\"</p><p><strong>Common Tool · 0.1 kg · 40 ♄</strong> · d6: 5</p><p><strong>A magnetic pocket compass. Points to true north: Thule.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.189",
+    "source": "Rules 2.2, p.323",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
     "magCost": 40,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Tool",
+    "tags": "2.2, Tool",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -519,14 +528,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Commercial high-focus binoculars by HaeCo. Lets you see really far. Indispensable for assassins, spies, scouts, birdwatchers, firefighters, and so on.</p><p><strong>Uncommon Tool · 1 kg · 300 ♄</strong> · d6: 6</p><p><strong>See up to 400m. +1 to scouting Checks made using the binoculars. Adjustable focus.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.189",
+    "source": "Rules 2.2, p.323",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 300,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Tool",
+    "tags": "2.2, Tool",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -567,14 +576,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Ylourgne is a popular East Kamguk cosmetics brand supported by the machinations of the Ressen-Nalenjese Confederation. They source their items \"ethically\" from Dangnu Island.</p><p><strong>Uncommon Esotery · 0.5 kg · 200 ♄</strong> · d6: 1</p><p><strong>Thaumaturgically enhanced makeup. Eyeliner, lip paint, face powder, mascara (different colors). +1 when interacting with people, +2 if they're attracted to you. -1 to avoiding attention. Lasts for a day or until it's taken off.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.190",
+    "source": "Rules 2.2, p.324",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 200,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Esotery",
+    "tags": "2.2, Esotery",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -615,14 +624,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Devildrug is made up of six parts brimstone, one part rubydust, one part honey, and one part cinnabar snow. Cinnabar snow can only be created by wizards and alchemists by expelling from their Cultivation Womb and crystallization through Samadhi Fires. It is through Devildrug that firearms were made.</p><p><strong>Uncommon Esotery · 0.5 kg · 900 ♄</strong> · d6: 2</p><p><strong>While a Cultivator has time and appropriate materials, she can attempt a MND + MACHINE PHYSICS Check to convert this into 10 Bullets.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.190",
+    "source": "Rules 2.2, p.324",
     "rarity": "uncommon",
     "quantity": 1,
     "slots": 1,
     "magCost": 900,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Esotery",
+    "tags": "2.2, Esotery",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -663,14 +672,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Otherwise known as an \"agimat\" in the Isles. Often have yantra diagrams on them. Usually necklaces with transgressive substances within bottles, gold medallions or triangles with potent esoteric-mystic script, or as Alignment-charged esoterica inscribed onto shirts, armors, boots, gloves, and the like. Important people almost always have an agimat on them or two.</p><p><strong>Rare Esotery · 0.15 kg · 100,000 ♄</strong> · d6: 3</p><p><strong>When the wearer would suffer damage, 1-in-6 chance that the Amulet shatters instead, soaking up to 5 damage.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.190",
+    "source": "Rules 2.2, p.324",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 100000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Esotery",
+    "tags": "2.2, Esotery",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -711,14 +720,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Awan Rakan was the last of the Solar Kings of Hingsajagra and the Hiyan System. He ruled for 700 years with the sheer power of his Will and the cowing of lesser beings. But time is the medium of dialectics. A legion of lesser gods and mortal heroes overthrew him, and in his end he gasped, seeing the feebleness of his Power.</p><p><strong>Rare Esotery · 0.3 kg · 400,000 ♄</strong> · d6: 4</p><p><strong>A vial with the dying breath of a God-King, swirling in black and gold. When opened and inhaled, inflicts 3 true damage on the inhaler and then gives them +1 PHYS and WIT for an hour.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.190",
+    "source": "Rules 2.2, p.324",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 400000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Esotery",
+    "tags": "2.2, Esotery",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -759,14 +768,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Sometime in the 7000s, ancient Razrunan Jagaratthan Mystics fought and killed a Deity named Jarityassera, a Red God who had eaten a thousand spirits from Metom's Furnace. The Mystics ripped open Jarityassera's stomach to reveal that the spirits had been calcified and distilled into ruby hearts within the Red God's stomach. They knew each Heart would grant vitality to whosoever consumed them. And so the Mystics scattered them to the winds. Impossible to commercialize.</p><p><strong>Deluxe Esotery · 0.25 kg · 7,777,777 ♄ and impossibly rare</strong> · d6: 5</p><p><strong>Consume this with a Meal to gain +1 Max HP to a random part.</strong></p><p><em>Catalog note: Add the +1 to the HP bonus of the rolled Part on the sheet.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.190",
+    "source": "Rules 2.2, p.324",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
     "magCost": 7777777,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Esotery",
+    "tags": "2.2, Esotery",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -807,14 +816,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Jarityassera had a wife, a Blue God named Rawitricheri, a medicinal and magick master. Seri Rawitrisseri gathered her armies of her heaven and sent them crashing into Jagarattha (an ancient Razrunan Kingdom headed by Seri Kangdraputtha) to destroy it in anger. The Mystics rode upon their vimanas and brandished their astras to defeat Rawitrisseri and opened her womb to reveal ten thousand containers for life. They threw this into the wind as well. Impossible to commercialize.</p><p><strong>Prestige Esotery · 3 kg · 7,777,777 ♄ and impossibly rare</strong> · d6: 6</p><p><strong>Consume this with a Meal to gain +1 Max Morale.</strong></p><p><em>Catalog note: Add the +1 to the Morale bonus on the sheet.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.190",
+    "source": "Rules 2.2, p.324",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
     "magCost": 7777777,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Esotery",
+    "tags": "2.2, Esotery",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -855,14 +864,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>Used often by animators and painters that wish to move their paintings. This talisman has smoothed the labor of animators a hundredfold, but it has become a means of the ruling class to eschew hiring skilled animators. The Contradiction intensifies.</p><p><strong>Rare Talisman · 0.15 kg · 100,000 ♄</strong> · d6: 1</p><p><strong>Nearby 2D objects—paintings, murals, textiles, drawings, shadows, and so on— become sentient for a day and obeys commands to their ability. Cannot leave 2D surfaces but can move through them.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.191",
+    "source": "Rules 2.2, p.325",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 100000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Talisman",
+    "tags": "2.2, Talisman",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -903,14 +912,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>The Intrajala is essentially the internet of Hingsajagra and the nearby Hiyan System Celestial Spheres. It sends data through quantum entanglement vis-a-vis Sidhic Akasha Workings.</p><p><strong>Rare Talisman · 0.15 kg · 100,000 ♄</strong> · d6: 2</p><p><strong>Project your Consciousness into a nearby Terminal for up to 6 hours. Can travel through the Intrajala purely as a Consciousness, moving through its akashic nexus-space.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.191",
+    "source": "Rules 2.2, p.325",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 100000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Talisman",
+    "tags": "2.2, Talisman",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -951,14 +960,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>A master burglar used this to try and steal a Devil Engine for his community after they've suffered incredible price hikes for electricity. Though the Sidhic Signature was too powerful and led to his torture and arrest by state forces, he managed to teleport all the same.</p><p><strong>Rare Talisman · 0.15 kg · 100,000 ♄</strong> · d6: 3</p><p><strong>Fold the paper three times and up to three feet can step on it. All that step upon it are teleported to a single location within an urban center that the three of them can clearly visualize. If even one cannot, they have to make a MND + SUSURRATION Check. On a failure, suffer the World's intent: the Intercessor decides what happens.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.191",
+    "source": "Rules 2.2, p.325",
     "rarity": "rare",
     "quantity": 1,
     "slots": 1,
     "magCost": 100000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Talisman",
+    "tags": "2.2, Talisman",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -999,14 +1008,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>An incredibly useful talisman in land-locked areas far from rivers, settlements of which have grown ever since the adoption of Capitalism by the World. The knowledge to create these Talismans have been killed. Only talisman-looms can make them now.</p><p><strong>Deluxe Talisman · 0.15 kg · 1,000,000 ♄</strong> · d6: 4</p><p><strong>Summons potable water enough to fill up a medium sized room from thin air.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.191",
+    "source": "Rules 2.2, p.325",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
     "magCost": 1000000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Talisman",
+    "tags": "2.2, Talisman",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -1047,14 +1056,14 @@
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
     "description": "<p>A common Talisman during the Esoteric Era, used as a means at destroying others. Rend Talisman creation was controlled by the Wizards. When firearms and Devildrug knowledge arrived, the ability to bypass the high-skill labor of Rend Creation caused Rend to fall out of favor and turned into a niche attack option by scholars and mystics that know of its existence.</p><p><strong>Deluxe Talisman · 0.15 kg · 1,999,000 ♄</strong> · d6: 5</p><p><strong>Point at a target within sight. Immediately deal [MND] damage to them.</strong></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.191",
+    "source": "Rules 2.2, p.325",
     "rarity": "deluxe",
     "quantity": 1,
     "slots": 1,
     "magCost": 1999000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Talisman",
+    "tags": "2.2, Talisman",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -1094,15 +1103,15 @@
    "type": "gear",
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
-    "description": "<p>This Talisman was created by the Mystic Arasanjentun who wished to ascend to the heavens with his Dakini Lover. He could not learn the Art of Sky Dancing due to his ill-temper and chose to wield his skill expediently. It is said that when he used this he did fly, but as he reached thin atmospheres he eventually succumbed to the lack of oxygen… and his body never fell to the ground. Some say his Consciousness was captured by his Dakini lover, who placed it in a body fit for someone like him.</p><p><strong>Prestige Talisman · 0.15 kg · 1,000,000 ♄</strong> · d6: 6</p><p><strong>Gain the ability to fly for one hour. Can go anywhere, but still suffer from thin air pressure and so on.</strong></p><p><em>Catalog note: Printed as a \"Prestige Esotery\" in the Talismans list. These talismans require destruction to activate (p.191).</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.191",
+    "description": "<p>This Talisman was created by the Mystic Arasanjentun who wished to ascend to the heavens with his Dakini Lover. He could not learn the Art of Sky Dancing due to his ill-temper and chose to wield his skill expediently. It is said that when he used this he did fly, but as he reached thin atmospheres he eventually succumbed to the lack of oxygen… and his body never fell to the ground. Some say his Consciousness was captured by his Dakini lover, who placed it in a body fit for someone like him.</p><p><strong>Prestige Talisman · 0.15 kg · 1,000,000 ♄</strong> · d6: 6</p><p><strong>Gain the ability to fly for one hour. Can go anywhere, but still suffer from thin air pressure and so on.</strong></p><p><em>Catalog note: Printed as a \"Prestige Esotery\" in the Talismans list. These talismans require destruction to activate (p.325).</em></p>",
+    "source": "Rules 2.2, p.325",
     "rarity": "prestige",
     "quantity": 1,
     "slots": 1,
     "magCost": 1000000,
     "equipped": false,
     "gearSlot": "carry",
-    "tags": "2.1, Talisman",
+    "tags": "2.2, Talisman",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -1132,6 +1141,1914 @@
     "10kswordsfoundry": {
      "rules21": {
       "pack": "goods-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "bf4b4e137f5df4fa",
+   "name": "Fresh-Shift Wet Wipes (10-pack)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Gussio · 0.2 kg · 3 ♄</strong> · d66: [1][1]</p><p>Spend 1 min to scrub off blood/grime; clears Freshness (downgrades Dirty to Musty until you change clothes).</p>",
+    "source": "Rules 2.2, p.315",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Gussio",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.2
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "11",
+      "brand": "Gussio"
+     }
+    }
+   }
+  },
+  {
+   "_id": "1b23c9bcb8b3842a",
+   "name": "Lye-Soap Brick",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Unbranded · 0.2 kg · 2 ♄</strong> · d66: [1][2]</p><p>Satisfies Freshness and grants +1d to Scrub Down Checks against Devil Engine grease or Rupture Residue.</p>",
+    "source": "Rules 2.2, p.315",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 2,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Unbranded",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.2
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "12",
+      "brand": "Unbranded"
+     }
+    }
+   }
+  },
+  {
+   "_id": "fd92dbc2d4c57c58",
+   "name": "Mint-Ash Chewsticks (Bundle)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Night Market · 0.05 kg · 1 ♄</strong> · d66: [1][3]</p><p>Satisfies Grooming (teeth) on the move without a sink; masks cheap booze or street-chef garlic.</p>",
+    "source": "Rules 2.2, p.315",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 1,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Night Market",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "13",
+      "brand": "Night Market"
+     }
+    }
+   }
+  },
+  {
+   "_id": "37ee625928170012",
+   "name": "Knockoff AWW Zip-Hoodie",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Bootleg · 0.8 kg · 15 ♄</strong> · d66: [1][4]</p><p>Throw over bloodstained workwear to hide the mess; downgrades Dirty (−3d) to Musty (−1d) for 1 Scene.</p>",
+    "source": "Rules 2.2, p.315",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 15,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Bootleg",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.8
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "14",
+      "brand": "Bootleg"
+     }
+    }
+   }
+  },
+  {
+   "_id": "4b2497e6e001bdcc",
+   "name": "Sample-Size Concealer Kit",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Ylourgne · 0.1 kg · 12 ♄</strong> · d66: [1][5]</p><p>Covers bruises and fresh stitches for 1 Phase; +1d to hide injuries from bosses, landlords, or Law Knights.</p>",
+    "source": "Rules 2.2, p.315",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 12,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Ylourgne",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "15",
+      "brand": "Ylourgne"
+     }
+    }
+   }
+  },
+  {
+   "_id": "2000b9186a6ea0d2",
+   "name": "Coin-Op Laundromat Tokens (3-pack)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Local · 0.05 kg · 4 ♄</strong> · d66: [1][6]</p><p>Restores Clothing hygiene in 30 min and washes blood out of gear without leaving stains in your tenement sink.</p>",
+    "source": "Rules 2.2, p.315",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Local",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "16",
+      "brand": "Local"
+     }
+    }
+   }
+  },
+  {
+   "_id": "a9fce907de62d49b",
+   "name": "Steaming Pork Bun",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Night Market · 0.3 kg · 4 ♄</strong> · d66: [2][1]</p><p>Can be eaten in 10 ticks; grants +1 Barrier to Torso for 30 minutes and +1d to your next Social Check.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Night Market",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.3
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "21",
+      "brand": "Night Market"
+     }
+    }
+   }
+  },
+  {
+   "_id": "22cc55cb4fe1fd58",
+   "name": "Dragon-Kick Energy Can",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Gussio · 0.3 kg · 6 ♄</strong> · d66: [2][2]</p><p>Ignore Fatigue penalties for 2 hours, then suffer −1d Stillness for 1 hour when the jitters hit.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 6,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Gussio",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.3
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "22",
+      "brand": "Gussio"
+     }
+    }
+   }
+  },
+  {
+   "_id": "f82ae51054e9f489",
+   "name": "Spiced Bone-Broth Cup",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Street Stall · 0.4 kg · 5 ♄</strong> · d66: [2][3]</p><p>Clears Winded/cold penalties; counts as the Protein and Side of a 4-Part Meal when paired with cheap rice or noodles.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Street Stall",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.4
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "23",
+      "brand": "Street Stall"
+     }
+    }
+   }
+  },
+  {
+   "_id": "8f877a9f6eb9a70c",
+   "name": "Spritz-Zero Soda",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Gussio · 0.3 kg · 2 ♄</strong> · d66: [2][4]</p><p>Pure syrup and fizz; no Buffer HP, but grants +1d to resist Sleep during graveyard shifts or stakeouts.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 2,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Gussio",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.3
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "24",
+      "brand": "Gussio"
+     }
+    }
+   }
+  },
+  {
+   "_id": "166cc4ed65590539",
+   "name": "Canned Gyrass-Root & Sardines",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · TTC · 0.4 kg · 3 ♄</strong> · d66: [2][5]</p><p>Never spoils; counts as a full day's Basket food in an emergency, though eating it two days straight inflicts Musty (−1d Social).</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, TTC",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.4
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "25",
+      "brand": "TTC"
+     }
+    }
+   }
+  },
+  {
+   "_id": "320d0d39f3292261",
+   "name": "Red-Lotus Menthols (Pack of 20)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Gussio · 0.1 kg · 8 ♄</strong> · d66: [2][6]</p><p>Smoking one (5 min) grants +1d Stillness for 1 Scene; offering a stick grants +1d Social with working-class NPCs.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 8,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Gussio",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "26",
+      "brand": "Gussio"
+     }
+    }
+   }
+  },
+  {
+   "_id": "88b0bf349c5c83f9",
+   "name": "Saffron Eye-Drops",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Elixir · 0.05 kg · 5 ♄</strong> · d66: [3][1]</p><p>As an Act, use to clear Blinded, tear-gas, or industrial smog irritation from your eyes.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Elixir",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "31",
+      "brand": "Elixir"
+     }
+    }
+   }
+  },
+  {
+   "_id": "6e4c6418d23c438a",
+   "name": "Echo-Mint Throat Lozenges",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Elixir · 0.05 kg · 6 ♄</strong> · d66: [3][2]</p><p>Clears hoarseness or smoke-induced silence; grants +1d to Rhetoric or Sound Law Checks for 10 minutes.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 6,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Elixir",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "32",
+      "brand": "Elixir"
+     }
+    }
+   }
+  },
+  {
+   "_id": "7daf113d0e4bcd68",
+   "name": "Ammonia Smelling Salts",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · HaeCo Surplus · 0.05 kg · 10 ♄</strong> · d66: [3][3]</p><p>Act to snap a Stunned or unconscious comrade awake immediately.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 10,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, HaeCo Surplus",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "33",
+      "brand": "HaeCo Surplus"
+     }
+    }
+   }
+  },
+  {
+   "_id": "dfca068a1672558b",
+   "name": "Calm-Shift Serotonin Blister (3 pills)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Gussio · 0.05 kg · 25 ♄</strong> · d66: [3][4]</p><p>Restores +1 Morale (once per Week), but numbs your affect (−1d to Inflame Checks for 1 Phase).</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 25,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Gussio",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "34",
+      "brand": "Gussio"
+     }
+    }
+   }
+  },
+  {
+   "_id": "bdb6ba8242336163",
+   "name": "Tiger-Balm & Gauze Roll",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Shanty Apothecary · 0.2 kg · 8 ♄</strong> · d66: [3][5]</p><p>Stops Bleeding in 1 min (Triage) and grants +1d to Working Wounded Checks for 1 Shift.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 8,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Shanty Apothecary",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.2
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "35",
+      "brand": "Shanty Apothecary"
+     }
+    }
+   }
+  },
+  {
+   "_id": "36f7f2037726ef6b",
+   "name": "Charcoal-Lime Antidote Tabs",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · TTC · 0.1 kg · 12 ♄</strong> · d66: [3][6]</p><p>Grants +2d to Virulence Checks against spoiled food, Devil Engine fumes, or street poisons.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 12,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, TTC",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "36",
+      "brand": "TTC"
+     }
+    }
+   }
+  },
+  {
+   "_id": "2edf78471ba2c4c6",
+   "name": "Woven Plastic Laundry Bag",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Market · 0.3 kg · 4 ♄</strong> · d66: [4][1]</p><p>Holds up to 15kg of bulky loot, weapons, or bloodstained gear without drawing stares in the Shanties (counts toward Carry Limit).</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Market",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.3
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "41",
+      "brand": "Market"
+     }
+    }
+   }
+  },
+  {
+   "_id": "be60aa7226893d1d",
+   "name": "Industrial Silver-Tape",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · HaeCo · 0.4 kg · 5 ♄</strong> · d66: [4][2]</p><p>Temporarily patches 1d6 Durability on a Small/Medium item, or binds a captive's wrists (Demand 2 PHYS + THEWS AND SINEWS to break).</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, HaeCo",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.4
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "42",
+      "brand": "HaeCo"
+     }
+    }
+   }
+  },
+  {
+   "_id": "64b02e73c6267dd1",
+   "name": "Foldable Plastic Umbrella",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Kiosk · 0.4 kg · 6 ♄</strong> · d66: [4][3]</p><p>Blocks acid rain/monsoons (prevents weather-induced Dirty), hides your face from overhead cameras, or works as a bludgeon.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 6,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Kiosk",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.4
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "43",
+      "brand": "Kiosk"
+     }
+    }
+   }
+  },
+  {
+   "_id": "ded48d5be41ea8e5",
+   "name": "Brass Padlock & Heavy Chain",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Hardware · 1.5 kg · 10 ♄</strong> · d66: [4][4]</p><p>Secures a door or stash box (Medium Object, 5d6 Durability); doubles as an improvised street-brawl flail.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 10,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Hardware",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 1.5
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "44",
+      "brand": "Hardware"
+     }
+    }
+   }
+  },
+  {
+   "_id": "cd9a204080d3bad8",
+   "name": "Pocket Multi-Tool & Mini-Prybar",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · KA · 0.5 kg · 18 ♄</strong> · d66: [4][5]</p><p>Grants +1d to Machine Physics or Manual Labor Checks to pop vents, strip Junk Scrap, or force cheap locks.</p>",
+    "source": "Rules 2.2, p.316",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 18,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, KA",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.5
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "45",
+      "brand": "KA"
+     }
+    }
+   }
+  },
+  {
+   "_id": "390006683abd346a",
+   "name": "Wax-Paper Tarp & Twine",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Hardware · 1 kg · 7 ♄</strong> · d66: [4][6]</p><p>Wrap a body, waterproof untaxed Macca stashed in an alley, or rig a dry lean-to if evicted.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 7,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Hardware",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 1.0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "46",
+      "brand": "Hardware"
+     }
+    }
+   }
+  },
+  {
+   "_id": "b55a68002fa22ce3",
+   "name": "Prepaid Burner Comm-Brick",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Shanty Tech · 0.2 kg · 20 ♄</strong> · d66: [5][1]</p><p>Untraceable for 1 Week before carrier triangulation flags it; call fences or Party cells without burning your Registered ID.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 20,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Shanty Tech",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.2
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "51",
+      "brand": "Shanty Tech"
+     }
+    }
+   }
+  },
+  {
+   "_id": "47999eed87d42c28",
+   "name": "Knockoff \"Exalted\" Wristwatch",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Night Market · 0.1 kg · 15 ♄</strong> · d66: [5][2]</p><p>Passes for a 500♄ luxury piece from 3m away (+1d bluffing past Blessed Ring doormen); breaks if inspected closely.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 15,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Night Market",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "52",
+      "brand": "Night Market"
+     }
+    }
+   }
+  },
+  {
+   "_id": "9b04c0f9e7b7687a",
+   "name": "Hi-Vis Vest & Metal Clipboard",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Workwear · 0.5 kg · 12 ♄</strong> · d66: [5][3]</p><p>Urban invisibility; +2d to walking through factories, loading docks, or Saint King maintenance corridors unquestioned.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 12,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Workwear",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.5
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "53",
+      "brand": "Workwear"
+     }
+    }
+   }
+  },
+  {
+   "_id": "602eceee0b4b5bce",
+   "name": "Spray-Paint Can (Red or Black)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Hardware · 0.4 kg · 5 ♄</strong> · d66: [5][4]</p><p>Blind a security lens in 1 Action, tag revolutionary slogans (for Agitate shifts), or obscure a stolen vehicle's plates.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Hardware",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.4
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "54",
+      "brand": "Hardware"
+     }
+    }
+   }
+  },
+  {
+   "_id": "32dc8cc3ed523ca5",
+   "name": "Weekly Transit Pass",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Blessed Ring Rail · 0.01 kg · 10 ♄</strong> · d66: [5][5]</p><p>7 days of fast, legal rail travel between the Shanties and Blessed Ring without paying per-ride tolls or crossing hostile turf.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 10,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Blessed Ring Rail",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.01
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "55",
+      "brand": "Blessed Ring Rail"
+     }
+    }
+   }
+  },
+  {
+   "_id": "86acf88b5f03a1cc",
+   "name": "Forged Clinic Sick-Note",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Shanty Apothecary · 0.01 kg · 15 ♄</strong> · d66: [5][6]</p><p>A smudged Renge-Koenig triage slip with a stolen stamp; hand it to your supervisor to excuse 1 missed Shift Day without taking a Notice (unravels if audited or used twice in the same Moon).</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 15,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Shanty Apothecary",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.01
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "56",
+      "brand": "Shanty Apothecary"
+     }
+    }
+   }
+  },
+  {
+   "_id": "8b72cb5a213b599c",
+   "name": "Kedrat Devil-Fuel Batteries (3-pack)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Kedrat · 0.2 kg · 10 ♄</strong> · d66: [6][1]</p><p>Powers compatible post-11600s devices; cursed so any shopkeeper who sells them to a state military suffers ruinous misfortune.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 10,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Kedrat",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.2
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "61",
+      "brand": "Kedrat"
+     }
+    }
+   }
+  },
+  {
+   "_id": "ea16d9bc1b7f5408",
+   "name": "Cheap Tinted Shades",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Night Market · 0.05 kg · 4 ♄</strong> · d66: [6][2]</p><p>Hides bloodshot eyes, Red-Eye dilation, and flinching (+1d to hide Fatigue, hangovers, or tells during a Glean Check); shatters on any Head Hit.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Night Market",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "62",
+      "brand": "Night Market"
+     }
+    }
+   }
+  },
+  {
+   "_id": "3fb4f4b9bac2782e",
+   "name": "Wax-Sealed Industrial Earplugs",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · HaeCo · 0.05 kg · 3 ♄</strong> · d66: [6][3]</p><p>Drowns out factory turbines and lets Cultivators with Ghost Ear (or anyone in a haunted tenement) actually get 8 hours of sleep.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, HaeCo",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.05
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "63",
+      "brand": "HaeCo"
+     }
+    }
+   }
+  },
+  {
+   "_id": "390f40c17894f020",
+   "name": "Cheap Incense Bundle (10 sticks)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Temple Stall · 0.1 kg · 4 ♄</strong> · d66: [6][4]</p><p>Each stick burns for 10 min (1 Incense/Turn); masks the stench of blood or ozone and briefly placates minor hungry ghosts.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Temple Stall",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "64",
+      "brand": "Temple Stall"
+     }
+    }
+   }
+  },
+  {
+   "_id": "4301ed1d45c2fb3f",
+   "name": "Lead-Lined Foil Pouch",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Bootleg PuJaEso · 0.3 kg · 25 ♄</strong> · d66: [6][5]</p><p>Holds up to 1kg of small contraband (a Loose Barang, untaxed Macca, or tonic) and blocks casual Sidhi/Bureau scanners.</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 25,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Bootleg PuJaEso",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.3
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "65",
+      "brand": "Bootleg PuJaEso"
+     }
+    }
+   }
+  },
+  {
+   "_id": "5de842bafb39daa6",
+   "name": "Vending-Machine Luck Talisman",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Market Item · Elixir · 0.01 kg · 8 ♄</strong> · d66: [6][6]</p><p>Mass-printed paper charm; burn it to reroll a single failed die on a mundane Shift or Forage Check (one-time use).</p>",
+    "source": "Rules 2.2, p.317",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 8,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Common Market Item, Elixir",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.01
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "66",
+      "brand": "Elixir"
      }
     }
    }
