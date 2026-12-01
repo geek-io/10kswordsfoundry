@@ -1,12 +1,12 @@
-import {recentAttacks,escapeHTML,clashDice,resolveDefense} from './resolution.mjs?v=0.3.11';
-import {assertAction} from './conditions.mjs?v=0.3.11';
-import {wieldedWeapons,inSamadhi,enterSamadhi,sixesHTML,tagBonus} from './roll-support.mjs?v=0.3.11';
-import {attackCultivation} from './combat.mjs?v=0.3.11';
-import {modifierProfile} from './modifiers.mjs?v=0.3.11';
-import {weaponDetails} from './weapons.mjs?v=0.3.11';
-import {useWeapon} from './equipment.mjs?v=0.3.11';
-import {healthSutra} from './health.mjs?v=0.3.11';
-import {CULTIVATIONS,checkFormula,summarizeCheck} from './rules.mjs?v=0.3.11';
+import {recentAttacks,escapeHTML,clashDice,resolveDefense} from './resolution.mjs?v=0.3.13';
+import {assertAction} from './conditions.mjs?v=0.3.13';
+import {wieldedWeapons,inSamadhi,enterSamadhi,sixesHTML,tagBonus} from './roll-support.mjs?v=0.3.13';
+import {attackCultivation} from './combat.mjs?v=0.3.13';
+import {modifierProfile} from './modifiers.mjs?v=0.3.13';
+import {weaponDetails} from './weapons.mjs?v=0.3.13';
+import {useWeapon} from './equipment.mjs?v=0.3.13';
+import {healthSutra} from './health.mjs?v=0.3.13';
+import {CULTIVATIONS,checkFormula,summarizeCheck} from './rules.mjs?v=0.3.13';
 export async function interruptAttack() {
  if(!this.isEditable||this._interrupting) return;
  this._interrupting=true;

@@ -194,10 +194,10 @@ export const MANEUVERS_21 = Object.freeze({
     text: "Win: the target moves up to half Basic Move, or is Off-Balanced (winner's choice). [AUTO]: spend up to 3 more Ammo for 3 more dice."},
   analyze: {label: "Analyze", range: "any", atkCore: "mnd", atkSkill: "concreteAnalysis", defCore: "voc", defSkill: "beastShrine",
     text: "Win: the target reveals a weakness — +2 on the analyzer's next KILL THE BUDDHA against them."},
-  feint: {label: "Feint", range: "melee", atkCore: "wit", atkSkill: "beastShrine", defCore: "wit", defSkill: "beastShrine",
-    text: "Win: +2 on the feinter's next KILL THE BUDDHA against the target."},
-  control: {label: "Control", range: "melee", emptyHand: true, atkCore: "phy", atkSkill: "beastShrine", defCore: "mot", defSkill: "beastShrine",
-    text: "Win: Control a Limb; win by 2 Strikes to seize the Torso, by 3 the Head. A Controlled Part cannot move; breaking free costs an Action, or the Fiction."},
+  feint: {label: "Feint", range: "melee", atkCore: "wit", atkSkill: "beastShrine", altCore: "voc", defCore: "wit", defSkill: "beastShrine",
+    text: "WIT or FAC + Beast Shrine (the book also prints \"Line in the Face of God\"). Win: +2d on the feinter's next KILL THE BUDDHA against the target."},
+  control: {label: "Control", range: "melee", emptyHand: true, aimed: true, atkCore: "phy", atkSkill: "beastShrine", defCore: "mot", defSkill: "thewsSinews",
+    text: "Empty Hand Check, -1d against a Limb and -3d against the Head, vs MOT + Thews And Sinews. Win: Control a Limb; win by 2 Strikes to seize the Torso, by 3 the Head. A Controlled Part cannot move; breaking free costs an Act, or the Fiction."},
   throw: {label: "Throw", range: "melee", emptyHand: true, needsControl: true, atkCore: "phy", atkSkill: "beastShrine", defCore: "phy", defSkill: "thewsSinews",
     text: "After seizing a Part. Win: throw up to [Physique + leftover Strikes] m. Upward 3 m or more: airborne and Juggled. Downward: Knockdown."},
   disarm: {label: "Disarm", range: "melee", emptyHand: true, needsControl: true, atkCore: "phy", atkSkill: "beastShrine", defCore: "phy", defSkill: "thewsSinews",
@@ -205,12 +205,19 @@ export const MANEUVERS_21 = Object.freeze({
 });
 export const MANEUVER_KEYS = Object.freeze(Object.keys(MANEUVERS_21));
 
-/** Ticks (Rules 2.2 pp.24, 55): every Cultivator and mundane humanoid has a Base Speed of 4. SPEED = Base Speed + Speed
- *  Modifiers, never below 3; after an Act it is the RECOVERY added to the current Tick. (2.1: 7 - the higher of Wits / Mind.)
+/** Ticks (Rules 2.2 pp.24, 55): everyone has a Speed of 4 + Modifiers, never below 3. As revised 2026-12-01: an Act that
+ *  triggers a Roll adds the full SPEED to the current Tick for the next READY; an Act that does not adds only 3 (see recovery22).
+ *  (2.1: 7 - the higher of Wits / Mind.)
  *  The first two arguments are the Wits and Mind of the 2.1 rule; they are kept so callers need not change and are ignored.
  *  Note: distinct from the 2.0.x movement `speed` helper below. */
 export const BASE_SPEED_22 = 4, MIN_SPEED_22 = 3;
 export function ticksSpeed21(wit, mnd = 0, modifier = 0) { return Math.max(MIN_SPEED_22, BASE_SPEED_22 + int(modifier)); }
+/** p.24: "If your ACT does not trigger a Roll, only add 3 to your current Tick ... Otherwise, add your full SPEED." A Dash is such an Act (p.25). */
+export const QUICK_RECOVERY_22 = 3;
+export const recovery22 = (speed, rolled = true) => rolled ? Math.max(MIN_SPEED_22, int(speed)) : QUICK_RECOVERY_22;
+/** p.24 FLASH: "Your first Flash is free. However, for every Flash after the first, burn an accumulating +1 Flame", until 8 hours of sleep.
+ *  `used` is how many Flashes were made since then: 0 -> free, 1 -> 1 Flame, 2 -> 2 Flame. */
+export const flashCost22 = used => Math.max(0, int(used));
 /** Flurry Overextension (Rules 2.2 p.231): when the Flurry ends, +1 Recovery per continuation on top of the normal Recovery.
  *  (2.1 p.117: +2 per continuation.) */
 export function flurryReadyDelay21(speed, flurries) { return Math.max(0, int(speed)) + Math.max(0, int(flurries)); }
@@ -491,10 +498,10 @@ export const PROFILES = Object.freeze({
   polearm: {spd: 2, label: "Polearm", grip: "haft", core: "phy", skill: "beastShrine", range: 3, ranged: false, dmgCore: "phy", dmgAdd: 1, note: "3 m reach."},
   shield: {spd: 0, label: "Shield", grip: "haft", core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 0, cover: "light", note: "Innate COVER: Light Cover while you are behind it (2.1 p.192)."},
   launcher: {spd: 1, label: "Launcher", grip: "haft", core: "mot", skill: "handEye", range: 20, ranged: true, dmgCore: "mot", dmgAdd: 0, note: "Slings, slingshots, slingstaffs."},
-  bow: {spd: 2, label: "Bow", grip: "riser", core: "mot", skill: "handEye", range: 250, ranged: true, dmgCore: "mot", dmgAdd: 1, note: "Needs Physique 2+; requires Arrows."},
-  crossbow: {spd: 2, label: "Crossbow", grip: "stock", core: "mot", skill: "handEye", range: 125, ranged: true, dmgCore: "mot", dmgAdd: 1, note: "Requires Bolts; silent."},
+  bow: {spd: 2, label: "Bow", grip: "riser", core: "mot", skill: "handEye", range: 50, ranged: true, dmgCore: "mot", dmgAdd: 1, note: "Needs Physique 2+; requires Arrows."},
+  crossbow: {spd: 2, label: "Crossbow", grip: "stock", core: "mot", skill: "handEye", range: 30, ranged: true, dmgCore: "mot", dmgAdd: 1, note: "Requires Bolts; silent."},
   handgun: {spd: 1, label: "Handgun", grip: "stock", core: "mot", skill: "handEye", range: 30, ranged: true, dmgCore: "mot", dmgAdd: 1, note: "Short bullets; revolvers by the bullet, 12-round magazines."},
-  longgun: {spd: 2, label: "Longgun", grip: "stock", core: "mot", skill: "handEye", range: 400, ranged: true, dmgCore: "mot", dmgAdd: 2, note: "Always DOUBLEHAND; long gun bullets and magazines."}
+  longgun: {spd: 2, label: "Longgun", grip: "stock", core: "mot", skill: "handEye", range: 100, ranged: true, dmgCore: "mot", dmgAdd: 2, note: "Always DOUBLEHAND; long gun bullets and magazines."}
 });
 export const WEAPON_MODS_21 = Object.freeze({
   auto: "AUTO — Suppression Fire; each Shoot uses 3 bullets",
@@ -643,50 +650,25 @@ export function advancementCost(kind, currentRating) {
 /** Book p.93: Suppression Fire needs a ranged weapon with AUTO (the Alpha's Rate 15+ still qualifies). */
 export const canSuppress = profile => !!profile?.ranged && (!!profile.auto || int(profile.rate) >= 15);
 
-// Rules 2.2 p.231: the 1st Net Strike of a KILL THE BUDDHA lands weapon damage on a Random Part (or a Part already Controlled).
-// Further Net Strikes buy Follow-Ups. (2.1 p.117 priced whole hits instead: Hit 1, Body 2, Called 3, Head 4, Knockback 1.)
-export const FOLLOW_UPS_22 = Object.freeze({
-  press: {cost: 1, label: "PRESS", text: "+2 damage to the struck Part; once per KILL THE BUDDHA"},
-  split: {cost: 1, label: "SPLIT", text: "half weapon damage (rounded down, at least 1) to a second Part or an adjacent foe; repeatable; ranged weapons need AUTO"},
-  break: {cost: 1, label: "BREAK", text: "steer the main Hit onto the Torso or a Limb"},
-  breakHead: {cost: 2, label: "BREAK", text: "steer the main Hit onto the Head"}
-});
-const LIMB_KEYS = Object.freeze(Object.keys(PARTS).filter(key => PARTS[key].limb));
-/** SPLIT damage: half the weapon's damage, rounded down, at least 1 (p.231). */
-export const splitDamage22 = damage => Math.max(1, Math.floor(Math.max(0, int(damage)) / 2));
-
-/** Where the main Hit can land with `strikes` Net Strikes: free on a random or Controlled Part, or steered with BREAK (1 Strike; 2 for the Head). */
-export function mainHitOptions22(strikes) {
-  const spare = Math.max(0, int(strikes)) - 1, out = [];
-  if (spare < 0) return out;
-  out.push({value: "random", part: "random", cost: 0, label: "A random Part (rolls d6)"});
-  for (const key of Object.keys(PARTS)) out.push({value: `controlled:${key}`, part: key, cost: 0, label: `A Part you Control: ${PARTS[key].label}`});
-  if (spare >= 1) for (const key of ["torso", ...LIMB_KEYS]) out.push({value: `break:${key}`, part: key, cost: 1, label: `BREAK [1] — ${PARTS[key].label}`});
-  if (spare >= 2) out.push({value: "break:head", part: "head", cost: 2, label: "BREAK [2] — Head"});
-  return out;
+// Rules 2.2 as revised 2026-12-01, p.231. When you KILL THE BUDDHA you choose a Part: a Controlled Part is +2d whatever the Part, the
+// Torso +0d, a Limb -1d, the Head -3d. The winner deals weapon damage to the Part aimed at, +1 for each Net Strike after the first;
+// a winning Defender damages a Random Part. (The first 2.2 printing bought Follow-Ups, PRESS / SPLIT / BREAK, with the extra Strikes.)
+export const AIM_DICE_22 = Object.freeze({controlled: 2, torso: 0, limb: -1, head: -3});
+/** Dice for the Part aimed at. An unknown or empty Part is the Torso's +0d. */
+export function aimDice22(part, controlled = false) {
+  if (controlled) return AIM_DICE_22.controlled;
+  if (part === "head") return AIM_DICE_22.head;
+  return PARTS[part]?.limb ? AIM_DICE_22.limb : AIM_DICE_22.torso;
 }
-
-/** What one SPLIT can land on: a second Part of the same target, or an adjacent foe (applied by hand on that foe's sheet). */
-export function splitOptions22() {
-  return [{value: "random", part: "random", label: "A random second Part (rolls d6)"}, ...Object.keys(PARTS).map(key => ({value: key, part: key, label: PARTS[key].label})),
-    {value: "foe", part: "", label: "An adjacent foe (apply on their sheet)"}];
-}
-
-/**
- * Checks a spend of Net Strikes (p.231). The first Strike is the main Hit. `noSplit` is a ranged weapon without AUTO.
- * Returns the main Hit, the PRESS bonus, the SPLITs and how many Strikes are left unspent.
- */
-export function followUpPlan22(strikes, {main = "random", press = false, splits = []} = {}, {noSplit = false} = {}) {
-  const n = Math.max(0, int(strikes)), fail = error => ({ok: false, error, main: null, press: false, pressBonus: 0, splits: [], spent: 0, left: n});
-  if (n < 1) return fail("No Net Strikes were won.");
-  const hit = mainHitOptions22(99).find(option => option.value === main);
-  if (!hit) return fail("Choose where the main Hit lands.");
-  const chosen = splits.filter(Boolean), targets = splitOptions22();
-  if (chosen.some(value => !targets.some(option => option.value === value))) return fail("Unknown SPLIT target.");
-  if (noSplit && chosen.length) return fail("A ranged weapon without AUTO cannot SPLIT (p.231).");
-  const spent = 1 + hit.cost + (press ? 1 : 0) + chosen.length;
-  if (spent > n) return fail(`That costs ${spent} Strikes (1 for the Hit + ${spent - 1} in Follow-Ups); only ${n} were won.`);
-  return {ok: true, error: "", main: hit, press: !!press, pressBonus: press ? 2 : 0, splits: chosen.map(value => targets.find(option => option.value === value)), spent, left: n - spent};
+/** "[WEAPON DAMAGE], and then +1 damage for each Net Strike after the first." 0 with no Net Strike. */
+export const ktbDamage22 = (weaponDamage, net) => int(net) < 1 ? 0 : Math.max(0, int(weaponDamage)) + int(net) - 1;
+/** Where the winner's damage lands: the Part the Attacker aimed at, or a Random Part when the Defender won. */
+export const ktbLanding22 = (aimed, defenderWon = false) => defenderWon || !PARTS[aimed] ? "random" : aimed;
+/** p.231: outside melee reach a ranged attack is defended with DODGE; BLOCK only in melee, Point-Blank (2 m) or by something special. */
+export const POINT_BLANK_22 = 2;
+export function blockNeedsSpecial22({ranged = false, distance = null, reach = 1} = {}) {
+  if (!ranged || distance === null || distance === undefined || distance === "" || !Number.isFinite(Number(distance))) return false;
+  return Number(distance) > Math.max(POINT_BLANK_22, Math.max(0, Number(reach) || 0));
 }
 
 /** Rules 2.2 p.205 Flow: 4 or more Net Strikes on a Conflict Check enters Samadhi for 10 Ticks. */

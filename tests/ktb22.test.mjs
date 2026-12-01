@@ -50,14 +50,25 @@ const flag = message => message.flags[SYSTEM].ktbStrikes;
 
 const attack = (strikes, extra = {}) => ({strikes, damage: 3, damageText: "PHYS + 1", weapon: "Saber", attacker: "Actor.atk", attackerToken: "", attackerName: "Attacker", flurry: 0, attackerSpeed: 5, attackerMot: 4, targets: [], ...extra});
 
-test("The verdict names the 1st Net Strike and the Follow-Ups; the Flurry is 2 continuations at +1 Recovery", async () => {
+test("0.3.12: the winner deals weapon damage +1 per Net Strike after the first to the Part aimed at; the Flurry is 2 continuations at +1 Recovery", async () => {
   messages.length = 0;
   const defender = makeActor([]);
   queue.push([1, 1, 1, 1, 1]);
-  await resolveDefenseStrikes21(attack(3), "block", defender, null);
+  await resolveDefenseStrikes21(attack(3, {part: "head"}), "block", defender, null);
   const card = messages.at(-1);
-  assert.match(card.flavor, /1st Net Strike lands <strong>3 damage<\/strong>/);
-  assert.match(card.flavor, /PRESS \[1\] \+2 damage \(once\) · SPLIT \[1\] 1 to a second Part/);
+  assert.match(card.flavor, /<strong>5 damage<\/strong> \(PHYS \+ 1: 3 \+ 2 for the Net Strikes after the first\) to the Head, the Part aimed at/);
+  assert.doesNotMatch(card.flavor, /PRESS|SPLIT|BREAK|Follow-Up/);
+  assert.deepEqual([flag(card).part, flag(card).damage, flag(card).defenderWon], ["head", 3, undefined]);
+  // A Defender who wins damages a Random Part with her own weapon (Empty Hand: PHYS 3), +1 per Net Strike after the first.
+  queue.push([6, 6, 6, 1, 1]);
+  await resolveDefenseStrikes21(attack(1, {part: "head"}), "block", defender, null);
+  assert.match(messages.at(-1).flavor, /<strong>4 damage<\/strong> \(PHYS: 3 \+ 1 for the Net Strikes after the first\) to a Random Part/);
+  assert.deepEqual([flag(messages.at(-1)).defenderWon, flag(messages.at(-1)).part, flag(messages.at(-1)).strikes], [true, "", 2]);
+  queue.push([1, 1, 1, 1, 1]);
+  await resolveDefenseStrikes21(attack(1), "block", defender, null);
+  assert.match(messages.at(-1).flavor, /<strong>3 damage<\/strong> \(PHYS \+ 1: 3\) to a Random Part \(none was named\)/);
+  queue.push([1, 1, 1, 1, 1]);
+  await resolveDefenseStrikes21(attack(3), "block", defender, null);
   assert.match(card.flavor, /0 of 2 continuations used/); assert.match(card.flavor, /data-r21-action="flurry"/);
   assert.equal(flag(card).strikes, 3);
   queue.push([1, 1, 1, 1, 1]);
@@ -84,13 +95,34 @@ test("Winning a defense against a shot from outside your reach only evades (2.2 
   const defender = makeActor([]);
   queue.push([6, 6, 6, 6, 6]);
   await resolveDefenseStrikes21(attack(1, {ranged: true, distance: 12}), "dodge", defender, null);
-  assert.match(messages.at(-1).flavor, /from 12 m, outside Test&#39;s reach \(1 m\).*no counter-damage/s);
+  assert.match(messages.at(-1).flavor, /from 12 m, outside Test&#39;s reach \(1 m\).*deals no damage/s);
   queue.push([6, 6, 6, 6, 6]);
   await resolveDefenseStrikes21(attack(1, {ranged: true, distance: 1}), "dodge", defender, null);
   assert.match(messages.at(-1).flavor, /data-r21-action="spend"/);
   queue.push([6, 6, 6, 6, 6]);
   await resolveDefenseStrikes21(attack(1, {ranged: true, distance: null}), "dodge", defender, null);
   assert.match(messages.at(-1).flavor, /no distance on the card/);
+});
+
+test("0.3.12: a shot from outside melee reach is Dodged; Block asks first, and is free at Point-Blank (2.2 p.231)", async () => {
+  messages.length = 0;
+  const defender = makeActor([]), dialogs = foundry.applications.api.DialogV2;
+  let asked = 0, answer = false;
+  const confirm = dialogs.confirm; dialogs.confirm = async ({content}) => { asked += 1; assert.match(content, /defended with <strong>Dodge<\/strong>/); return answer; };
+  try {
+    assert.equal(await resolveDefenseStrikes21(attack(1, {ranged: true, distance: 12}), "block", defender, null), null, "declined: nothing is rolled");
+    assert.deepEqual([asked, messages.length], [1, 0]);
+    answer = true; queue.push([1, 1, 1, 1, 1]);
+    await resolveDefenseStrikes21(attack(1, {ranged: true, distance: 12}), "block", defender, null);
+    assert.deepEqual([asked, messages.length], [2, 1], "a Yantra that says so: the Block is rolled");
+    queue.push([1, 1, 1, 1, 1]);
+    await resolveDefenseStrikes21(attack(1, {ranged: true, distance: 2}), "block", defender, null);
+    queue.push([1, 1, 1, 1, 1]);
+    await resolveDefenseStrikes21(attack(1, {ranged: true, distance: 12}), "dodge", defender, null);
+    queue.push([1, 1, 1, 1, 1]);
+    await resolveDefenseStrikes21(attack(1, {distance: 12}), "block", defender, null);
+    assert.equal(asked, 2, "Point-Blank, a Dodge and a melee attack are not questioned");
+  } finally { dialogs.confirm = confirm; }
 });
 
 test("A Stunned defender still defends, with halved dice; 4 Net Strikes is Flow (2.2 pp.205, 238)", async () => {
@@ -133,4 +165,27 @@ test("A failed Stun Check sets Stunned once; fighting on with a Disabled Part is
   queue.push([6, 6, 6]);
   await incapacitationCheck(hurt);
   assert.match(messages.at(-1).flavor, /Samadhi for 10 Ticks/);
+});
+
+test("0.3.12: the attack names a Part; the dice follow it (Torso +0d, Limb -1d, Head -3d, Controlled +2d)", async () => {
+  const run = async extra => {
+    messages.length = 0; formValues = {...base, weaponId: "", core: "phy", skill: "beastShrine", ...extra};
+    const actor = makeActor([]);
+    await killTheBuddha(actor, {targets: []});
+    return messages.at(-1);
+  };
+  // PHYS 3 + Beast Shrine 2 = 5 dice.
+  const torso = await run({part: "torso"});
+  assert.match(torso.flavor, /Pool 5:/); assert.match(torso.flavor, /aimed at the <strong>Torso<\/strong>/); assert.doesNotMatch(torso.flavor, /Aiming at/);
+  assert.equal(flag(torso).part, "torso");
+  const head = await run({part: "head"});
+  assert.match(head.flavor, /Pool 2:/); assert.match(head.flavor, /Aiming at the Head: -3/); assert.equal(flag(head).part, "head");
+  const limb = await run({part: "larm"});
+  assert.match(limb.flavor, /Pool 4:/); assert.match(limb.flavor, /Aiming at the Left Arm: -1/);
+  const held = await run({part: "head", controlled: true});
+  assert.match(held.flavor, /Pool 7:/); assert.match(held.flavor, /Aiming at a Controlled Part \(Head\): \+2/); assert.match(held.flavor, /\(Controlled\)/);
+  const none = await run({part: ""});
+  assert.equal(flag(none).part, "torso", "no Part named: the Torso");
+  assert.match(none.flavor, /\+1 for each Net Strike after the first/); assert.match(none.flavor, /Many Against One/);
+  assert.doesNotMatch(none.flavor, /PRESS|SPLIT|BREAK/);
 });

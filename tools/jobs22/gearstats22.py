@@ -8,6 +8,7 @@ import json, os, re, sys
 ROOT = sys.argv[1]
 PATH = os.path.join(ROOT, 'data', 'sect-gear-21.json')
 PARTS = ['rleg', 'lleg', 'rarm', 'larm', 'torso', 'head']
+RANGE22 = {'bow': 50, 'crossbow': 30, 'longgun': 100}
 LEGS, ARMS = ['rleg', 'lleg'], ['rarm', 'larm']
 def W(kg, mods=(), fer=0, bonus=0, reach=0, grade='', affinity='', morph='', dtype=None, rng=None, note=''):
     return dict(kind='weapon', kg=kg, mods=set(mods), fer=fer, bonus=bonus, reach=reach, grade=grade, affinity=affinity, morph=morph, dtype=dtype, rng=rng, note=note)
@@ -68,6 +69,7 @@ def apply(it, spec, price):
         assert spec['mods'] <= set(r['mods']), (it['name'], spec['mods'] - set(r['mods']))
         r.update(ferocious=spec['fer'], damageBonus=spec['bonus'], reach=spec['reach'], grade=spec['grade'], affinity=spec['affinity'], morph=spec['morph'])
         if spec['rng'] is not None: r['range'] = spec['rng']
+        elif not r.get('range') and r.get('profile') in RANGE22: s['range'] = RANGE22[r['profile']]   # revised p.327 Profile ranges
         if spec['dtype']: s['damageType'] = spec['dtype']
     else:
         r['coverage'] = {p: int(spec['soak'].get(p, 0)) for p in PARTS}; r['morale'] = spec['morale']

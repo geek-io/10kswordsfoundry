@@ -1,8 +1,8 @@
-import {conditionStats,injuryChanges} from "./conditions.mjs?v=0.3.11";
-import { equipmentEffectSuppressed } from "./effects.mjs?v=0.3.11";
-import { modifierProfile } from "./modifiers.mjs?v=0.3.11";
-import {derive21} from './rules21.mjs?v=0.3.11';
-import {resolveEffectValue} from './effect-values.mjs?v=0.3.11';
+import {conditionStats,injuryChanges} from "./conditions.mjs?v=0.3.13";
+import { equipmentEffectSuppressed } from "./effects.mjs?v=0.3.13";
+import { modifierProfile } from "./modifiers.mjs?v=0.3.13";
+import {derive21} from './rules21.mjs?v=0.3.13';
+import {resolveEffectValue} from './effect-values.mjs?v=0.3.13';
 export class SwordsActiveEffect extends foundry.documents.ActiveEffect {
   static applyChange(target,change,options={}){
     try{return super.applyChange(target,{...change,value:resolveEffectValue(change.value,change.effect,target)},options);}

@@ -13,6 +13,35 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.3.13
+
+**Shrine of the Black Bodhisattva 2.2**: the adventure's World Beings and treasures are in the compendiums.
+
+- **Nine World Beings** in "2.2 World Beings · Bestiary", folder *Shrine of the Black Bodhisattva*: Wandering Dead, Senzen the Forsaken Daughter, Pseudognostic, Armor Ghost, Sage of Corpses, Twinlord Giant Demon, Capital Knight, Fray Xozanji, and Xozanji, Actuarian of the Moon Immortal. Part HP, Flame, Morale, Move and Soak are the adventure's figures. Scathe, Scour, Fulm, Vajra Strike, Manananggal Technique and Aswang Fang are the real Job Yantra cards with the stat block's own numbers added underneath; Disposition, Attachments and Gambits are in each one's notes.
+- **24 treasures** in "2.2 Market Goods", folder *Shrine of the Black Bodhisattva*: the Panacea, the Black Bodhisattva, the Lunar Eye, the Lunar Elixir, the Metorangya Monkstaff, the Abbot of the Moon Stole, the Ledger of the 1,001st Harvest, the Capital Armor Set, the HAECO Foldblade, Prime-Mend Bandage, Adarna Potion, Talisman Paper: Fire, the two Magicite Shards, the four Yantra Manuals, and the keys and evidence. The Panacea, the Lunar Elixir, the Bandage and the Adarna Potion heal from the sheet's Use button.
+- Cultivator Discovery does not sell any of them.
+- ELIXIR Potion and the HAECO Dragonhead .380 LCP are already in the 2.2 compendiums and were not duplicated.
+
+What the adventure leaves open is in the [plan](docs/rules-2.2-delta-and-plan.md) under Readings (0.3.13). Tests and the checklist: [docs/testing-0.3.13.md](docs/testing-0.3.13.md).
+
+# v 0.3.12
+
+**The revised Rules 2.2 rulebook** (the December 2026 printing), checked page by page against the first printing, together with the Quick Rules Reference, the Wanderer Ledger and Shrine of the Black Bodhisattva.
+
+- **Ticks (pp.24–25).** The first READY is 1d6, without Speed. An Act with a Roll adds full Speed to your READY; an Act without a Roll, and a Dash, add 3. Dash no longer adds +1 Recovery. The tracker has "Act (Roll)", "Act (no Roll)" and "Dash".
+- **Flash.** The first Flash after sleeping is free; each one after burns 1 more Flame than the last (1, then 2, then 3). The sheet shows the count and the next cost, with a "Slept 8 hours" button to reset it.
+- **Kill The Buddha (p.231).** The attacker picks the Part aimed at: Torso +0d, a Limb −1d, the Head −3d, a Part you Control +2d. The winner deals weapon damage, +1 for each Net Strike after the first, to that Part; a winning Defender hits a Random Part. Follow-Ups (Press, Split, Break) are gone. The chat button is now "Land the hit".
+- **Ranged defense.** A shot from outside melee reach is Dodged. Choosing Block asks first, since Block needs melee, Point-Blank or a special ability.
+- **Maneuvers (p.230).** Control is rolled against MOT + Thews And Sinews, at −1d for a Limb and −3d for the Head. Feint can be rolled with WIT or FAC.
+- **Gambits (p.243).** A World Being on a Gambit cannot Flash or Flurry. The reference entry carries the new text (quick World Beings every 7, slower ones every 9).
+- **Yantra cards.** 51 Job Yantras and 36 Basic Job Barang carry the revised wording. Every Basic Job Yantra now prints a Meridian (Spine 13, Crown 11, Liver 8, Heart 4) and slots there.
+- **Gear.** Bow range 50 m, Crossbow 30 m, Longgun 100 m (p.327). **Demon God Brew** (66♄, d66 [6][6]) replaces the Vending-Machine Luck Talisman; drinking it resets the Flash count.
+- **Bestiary** rebuilt from the revised pp.372–396 (67 World Beings, same entries).
+
+**After updating:** items already on a sheet keep their old text; drag fresh ones from the compendiums. Rules 2.0.3 worlds are unchanged.
+
+Where the revised book disagrees with itself, and where the Ledger still prints the old Flash and Dash rules, is in the [plan](docs/rules-2.2-delta-and-plan.md) under Readings (0.3.12). Tests and the checklist: [docs/testing-0.3.12.md](docs/testing-0.3.12.md).
+
 # v 0.3.11
 
 **Rules 2.2, step 9 of 9: the Bestiary** (2.2 pp.370–396).

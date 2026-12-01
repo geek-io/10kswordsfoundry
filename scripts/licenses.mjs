@@ -1,4 +1,4 @@
-import { CULTIVATIONS } from "./rules.mjs?v=0.3.11";
+import { CULTIVATIONS } from "./rules.mjs?v=0.3.13";
 
 // Rules 2.0.3, PDF pp.127-185: ordered by first license page.
 export const SECTS = Object.freeze({

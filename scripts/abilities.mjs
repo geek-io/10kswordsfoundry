@@ -1,19 +1,19 @@
-import {magickAreaSize} from './fashion-effects.mjs?v=0.3.11';
-import {abilityArea,placeAbilityArea,AREA_SHAPES} from './areas.mjs?v=0.3.11';
-export {AREA_SHAPES} from './areas.mjs?v=0.3.11';
-import {eligibleWeapon,specialAttackProfile,WEAPON_REQUIREMENTS} from './special-abilities.mjs?v=0.3.11';
-import {useWeapon} from './equipment.mjs?v=0.3.11';
-import {saveChanges} from './save-changes.mjs?v=0.3.11';
-import {animationContext,playItemAnimation} from './animations.mjs?v=0.3.11';
-import {effectControls,abilityEffectData} from './ability-effects.mjs?v=0.3.11';
-import {isInternalized,installationChanges} from './ability-state.mjs?v=0.3.11';
-import {CULTIVATIONS,checkFormula,summarizeCheck} from './rules.mjs?v=0.3.11';
-import {assertAction} from './conditions.mjs?v=0.3.11';
-import {requireFreeHand,inSamadhi,enterSamadhi,sixesHTML} from './roll-support.mjs?v=0.3.11';
-import {occupiedSlots} from './slots.mjs?v=0.3.11';
-import {queueEquipment} from './equipment.mjs?v=0.3.11';
-import {healthSutra} from './health.mjs?v=0.3.11';
-import {escapeHTML as esc} from './resolution.mjs?v=0.3.11';
+import {magickAreaSize} from './fashion-effects.mjs?v=0.3.13';
+import {abilityArea,placeAbilityArea,AREA_SHAPES} from './areas.mjs?v=0.3.13';
+export {AREA_SHAPES} from './areas.mjs?v=0.3.13';
+import {eligibleWeapon,specialAttackProfile,WEAPON_REQUIREMENTS} from './special-abilities.mjs?v=0.3.13';
+import {useWeapon} from './equipment.mjs?v=0.3.13';
+import {saveChanges} from './save-changes.mjs?v=0.3.13';
+import {animationContext,playItemAnimation} from './animations.mjs?v=0.3.13';
+import {effectControls,abilityEffectData} from './ability-effects.mjs?v=0.3.13';
+import {isInternalized,installationChanges} from './ability-state.mjs?v=0.3.13';
+import {CULTIVATIONS,checkFormula,summarizeCheck} from './rules.mjs?v=0.3.13';
+import {assertAction} from './conditions.mjs?v=0.3.13';
+import {requireFreeHand,inSamadhi,enterSamadhi,sixesHTML} from './roll-support.mjs?v=0.3.13';
+import {occupiedSlots} from './slots.mjs?v=0.3.13';
+import {queueEquipment} from './equipment.mjs?v=0.3.13';
+import {healthSutra} from './health.mjs?v=0.3.13';
+import {escapeHTML as esc} from './resolution.mjs?v=0.3.13';
 
 const select=(name,choices,value)=>`<select name="${name}">${Object.entries(choices).map(([key,label])=>`<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
 export function abilityCosts(source,item) {

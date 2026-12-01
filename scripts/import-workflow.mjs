@@ -1,11 +1,11 @@
-import {parseImport} from './import-data.mjs?v=0.3.11';
-import {validateImport} from './importer.mjs?v=0.3.11';
-import {checkedFolder} from './import-folders.mjs?v=0.3.11';
-import {parseWorldBeings} from './worldbeing-import.mjs?v=0.3.11';
-import {previewWorldBeings} from './worldbeing-sources.mjs?v=0.3.11';
-import {clearLibraryCache} from './library-service.mjs?v=0.3.11';
-import {reconcileCosts} from './equipment.mjs?v=0.3.11';
-import {usesRules21} from './rules-version.mjs?v=0.3.11';
+import {parseImport} from './import-data.mjs?v=0.3.13';
+import {validateImport} from './importer.mjs?v=0.3.13';
+import {checkedFolder} from './import-folders.mjs?v=0.3.13';
+import {parseWorldBeings} from './worldbeing-import.mjs?v=0.3.13';
+import {previewWorldBeings} from './worldbeing-sources.mjs?v=0.3.13';
+import {clearLibraryCache} from './library-service.mjs?v=0.3.13';
+import {reconcileCosts} from './equipment.mjs?v=0.3.13';
+import {usesRules21} from './rules-version.mjs?v=0.3.13';
 export function rememberImport(app){
  const fields=app.element?.elements;if(!fields)return;
  const state=app.importDrafts[app.tab]??={format:'text',type:usesRules21()?'technique':'trait',content:'',review:'',notes:[],names:[],versions:'all'};

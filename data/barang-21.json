@@ -554,7 +554,7 @@
    "sort": 0,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Law Knight (d66 1–1) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Beast Shrine +✦ · <strong>Yantra:</strong> Shadow Shackle (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Law Knight (d66 1–1) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Beast Shrine +✦ · <strong>Yantra:</strong> Shadow Shackle (✹, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.110",
     "tags": "2.2, Barang, Basic Job, Law Knight",
     "sect": "Law Knight",
@@ -583,7 +583,7 @@
    "sort": 100000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Arithmetician (d66 1–2) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Mandate of Heaven +✦ · <strong>Yantra:</strong> Register Vision (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Arithmetician (d66 1–2) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Mandate of Heaven +✦ · <strong>Yantra:</strong> Register Vision (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.110",
     "tags": "2.2, Barang, Basic Job, Arithmetician",
     "sect": "Arithmetician",
@@ -612,7 +612,7 @@
    "sort": 200000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Chemist (d66 1–3) · State · State Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Adamance +✦ · <strong>Yantra:</strong> Chalk Lung (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Chemist (d66 1–3) · State · State Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Adamance +✦ · <strong>Yantra:</strong> Chalk Lung (❂, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Chemist",
     "sect": "Chemist",
@@ -641,7 +641,7 @@
    "sort": 300000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Machinist (d66 1–4) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Machine Physics +✦ · <strong>Yantra:</strong> Anchor Step (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Machinist (d66 1–4) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Machine Physics +✦ · <strong>Yantra:</strong> Anchor Step (❂, Heart Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Machinist",
     "sect": "Machinist",
@@ -670,7 +670,7 @@
    "sort": 400000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Musketeer (d66 1–5) · State · State Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Hand-Eye Coordination +✦ · <strong>Yantra:</strong> Subtle Bore (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Musketeer (d66 1–5) · State · State Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Hand-Eye Coordination +✦ · <strong>Yantra:</strong> Subtle Bore (✹, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Musketeer",
     "sect": "Musketeer",
@@ -699,7 +699,7 @@
    "sort": 500000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Judge (d66 1–6) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Pulitika +✦ · <strong>Yantra:</strong> Writ of Trespass (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Judge (d66 1–6) · State · State Jobs</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Pulitika +✦ · <strong>Yantra:</strong> Writ of Trespass (✹, Heart Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Judge",
     "sect": "Judge",
@@ -728,7 +728,7 @@
    "sort": 600000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Clerk (d66 2–1) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Chronicle +✦ · <strong>Yantra:</strong> Carbon Mind (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Clerk (d66 2–1) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Chronicle +✦ · <strong>Yantra:</strong> Carbon Mind (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Clerk",
     "sect": "Clerk",
@@ -757,7 +757,7 @@
    "sort": 700000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Manager (d66 2–2) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 9♄ per day · <strong>On-the-Job Training:</strong> Organizing +✦ · <strong>Yantra:</strong> Clock Eye (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Manager (d66 2–2) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 9♄ per day · <strong>On-the-Job Training:</strong> Organizing +✦ · <strong>Yantra:</strong> Clock Eye (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Manager",
     "sect": "Manager",
@@ -786,7 +786,7 @@
    "sort": 800000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Frycook (d66 2–3) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Manual Labor +✦ · <strong>Yantra:</strong> Fryer Skin (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Frycook (d66 2–3) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Manual Labor +✦ · <strong>Yantra:</strong> Fryer Skin (❂, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Frycook",
     "sect": "Frycook",
@@ -815,7 +815,7 @@
    "sort": 900000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Barista (d66 2–4) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Succor and Triage +✦ · <strong>Yantra:</strong> Thunder Brew (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Barista (d66 2–4) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Succor and Triage +✦ · <strong>Yantra:</strong> Thunder Brew (✹, Heart Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Barista",
     "sect": "Barista",
@@ -844,7 +844,7 @@
    "sort": 1000000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Cashier (d66 2–5) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Plutomancy +✦ · <strong>Yantra:</strong> Price Glare (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Cashier (d66 2–5) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Plutomancy +✦ · <strong>Yantra:</strong> Price Glare (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.111",
     "tags": "2.2, Barang, Basic Job, Cashier",
     "sect": "Cashier",
@@ -873,7 +873,7 @@
    "sort": 1100000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Orator (d66 2–6) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Spit In The Face Of God +✦ · <strong>Yantra:</strong> Earworm Sutra (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Orator (d66 2–6) · Registered · Registered: Office, Service & Retail</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Spit In The Face Of God +✦ · <strong>Yantra:</strong> Earworm Sutra (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Orator",
     "sect": "Orator",
@@ -902,7 +902,7 @@
    "sort": 1200000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Construction Worker (d66 3–1) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Manual Labor +✦ · <strong>Yantra:</strong> Plaster Palm (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Construction Worker (d66 3–1) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Manual Labor +✦ · <strong>Yantra:</strong> Plaster Palm (✹, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Construction Worker",
     "sect": "Construction Worker",
@@ -931,7 +931,7 @@
    "sort": 1300000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Line Assembler (d66 3–2) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Machine Physics +✦ · <strong>Yantra:</strong> Rhythm Weld (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Line Assembler (d66 3–2) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Machine Physics +✦ · <strong>Yantra:</strong> Rhythm Weld (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Line Assembler",
     "sect": "Line Assembler",
@@ -960,7 +960,7 @@
    "sort": 1400000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Vein Miner (d66 3–3) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Adamance +✦ · <strong>Yantra:</strong> Tass Sense (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Vein Miner (d66 3–3) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Adamance +✦ · <strong>Yantra:</strong> Tass Sense (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Vein Miner",
     "sect": "Vein Miner",
@@ -989,7 +989,7 @@
    "sort": 1500000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Boiler Stoker (d66 3–4) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Susurration +✦ · <strong>Yantra:</strong> Ember Swallow (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Boiler Stoker (d66 3–4) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Susurration +✦ · <strong>Yantra:</strong> Ember Swallow (✹, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Boiler Stoker",
     "sect": "Boiler Stoker",
@@ -1018,7 +1018,7 @@
    "sort": 1600000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Bio-Vat Technician (d66 3–5) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Material Gnosis +✦ · <strong>Yantra:</strong> Flesh Culture (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Bio-Vat Technician (d66 3–5) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Material Gnosis +✦ · <strong>Yantra:</strong> Flesh Culture (✹, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Bio-Vat Technician",
     "sect": "Bio-Vat Technician",
@@ -1047,7 +1047,7 @@
    "sort": 1700000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Janitor (d66 3–6) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Shadow Praxis +✦ · <strong>Yantra:</strong> Unseen Uniform (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Janitor (d66 3–6) · Registered · Registered: Construction, Factory & Extraction</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Shadow Praxis +✦ · <strong>Yantra:</strong> Unseen Uniform (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Janitor",
     "sect": "Janitor",
@@ -1076,7 +1076,7 @@
    "sort": 1800000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Dockworker (d66 4–1) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Thews And Sinews +✦ · <strong>Yantra:</strong> Deadweight Lift (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Dockworker (d66 4–1) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Thews And Sinews +✦ · <strong>Yantra:</strong> Deadweight Lift (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "2.2, Barang, Basic Job, Dockworker",
     "sect": "Dockworker",
@@ -1105,7 +1105,7 @@
    "sort": 1900000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Courier (d66 4–2) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Pavement Sutra +✦ · <strong>Yantra:</strong> Slipstream Stride (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Courier (d66 4–2) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Pavement Sutra +✦ · <strong>Yantra:</strong> Slipstream Stride (✹, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Courier",
     "sect": "Courier",
@@ -1134,7 +1134,7 @@
    "sort": 2000000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Skybarge Deckhand (d66 4–3) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Hand-Eye Coordination +✦ · <strong>Yantra:</strong> Tether Pull (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Skybarge Deckhand (d66 4–3) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Hand-Eye Coordination +✦ · <strong>Yantra:</strong> Tether Pull (✹, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Skybarge Deckhand",
     "sect": "Skybarge Deckhand",
@@ -1163,7 +1163,7 @@
    "sort": 2100000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Autocarriage Driver (d66 4–4) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Peripheral Oracle +✦ · <strong>Yantra:</strong> Phantom Lane (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Autocarriage Driver (d66 4–4) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Peripheral Oracle +✦ · <strong>Yantra:</strong> Phantom Lane (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Autocarriage Driver",
     "sect": "Autocarriage Driver",
@@ -1192,7 +1192,7 @@
    "sort": 2200000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Cable Lineman (d66 4–5) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Cybernetic Haruspex +✦ · <strong>Yantra:</strong> Arc Ground (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Cable Lineman (d66 4–5) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 6♄ per day · <strong>On-the-Job Training:</strong> Cybernetic Haruspex +✦ · <strong>Yantra:</strong> Arc Ground (✹, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Cable Lineman",
     "sect": "Cable Lineman",
@@ -1221,7 +1221,7 @@
    "sort": 2300000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Night Watchman (d66 4–6) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Stillness +✦ · <strong>Yantra:</strong> Lantern Eye (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Night Watchman (d66 4–6) · Registered · Registered: Transport, Docks & Utilities</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Stillness +✦ · <strong>Yantra:</strong> Lantern Eye (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Night Watchman",
     "sect": "Night Watchman",
@@ -1250,7 +1250,7 @@
    "sort": 2400000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Scavenger (d66 5–1) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Thews And Sinews +✦ · <strong>Yantra:</strong> Ghost Machine (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Scavenger (d66 5–1) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Thews And Sinews +✦ · <strong>Yantra:</strong> Ghost Machine (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Scavenger",
     "sect": "Scavenger",
@@ -1279,7 +1279,7 @@
    "sort": 2500000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Culinarian (d66 5–2) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Pavement Sutra +✦ · <strong>Yantra:</strong> Hearth Sutra (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Culinarian (d66 5–2) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Pavement Sutra +✦ · <strong>Yantra:</strong> Hearth Sutra (❂, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Culinarian",
     "sect": "Culinarian",
@@ -1308,7 +1308,7 @@
    "sort": 2600000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Botanist (d66 5–3) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Succor and Triage +✦ · <strong>Yantra:</strong> Sap Mirror (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Botanist (d66 5–3) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Succor and Triage +✦ · <strong>Yantra:</strong> Sap Mirror (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Botanist",
     "sect": "Botanist",
@@ -1337,7 +1337,7 @@
    "sort": 2700000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Boatman (d66 5–4) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Wheel Communion +✦ · <strong>Yantra:</strong> Silk Tide (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Boatman (d66 5–4) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Wheel Communion +✦ · <strong>Yantra:</strong> Silk Tide (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "2.2, Barang, Basic Job, Boatman",
     "sect": "Boatman",
@@ -1366,7 +1366,7 @@
    "sort": 2800000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Ghost-Sweeper (d66 5–5) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 1♄ per day · <strong>On-the-Job Training:</strong> Susurration +✦ · <strong>Yantra:</strong> Ash Pupil (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Ghost-Sweeper (d66 5–5) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 1♄ per day · <strong>On-the-Job Training:</strong> Susurration +✦ · <strong>Yantra:</strong> Ash Pupil (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Ghost-Sweeper",
     "sect": "Ghost-Sweeper",
@@ -1395,7 +1395,7 @@
    "sort": 2900000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Dancer (d66 5–6) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Aesthetic Glossolalia +✦ · <strong>Yantra:</strong> Halo Glamour (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Dancer (d66 5–6) · Unregistered · Unregistered Jobs</p><p><strong>Wage:</strong> 3♄ per day · <strong>On-the-Job Training:</strong> Aesthetic Glossolalia +✦ · <strong>Yantra:</strong> Halo Glamour (❂, Crown Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Dancer",
     "sect": "Dancer",
@@ -1424,7 +1424,7 @@
    "sort": 3000000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Revolutionary (d66 6–1) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + Pouches · <strong>On-the-Job Training:</strong> Organizing +✦ · <strong>Yantra:</strong> Clandestine Flame (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Revolutionary (d66 6–1) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + Pouches · <strong>On-the-Job Training:</strong> Organizing +✦ · <strong>Yantra:</strong> Clandestine Flame (❂, Heart Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Revolutionary",
     "sect": "Revolutionary",
@@ -1453,7 +1453,7 @@
    "sort": 3100000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Pugilist (d66 6–2) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Beast Shrine +✦ · <strong>Yantra:</strong> Debt Scent (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Pugilist (d66 6–2) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Beast Shrine +✦ · <strong>Yantra:</strong> Debt Scent (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Pugilist",
     "sect": "Pugilist",
@@ -1482,7 +1482,7 @@
    "sort": 3200000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Ninja (d66 6–3) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Shadow Praxis +✦ · <strong>Yantra:</strong> Sidhi Crop (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Ninja (d66 6–3) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Shadow Praxis +✦ · <strong>Yantra:</strong> Sidhi Crop (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Ninja",
     "sect": "Ninja",
@@ -1511,7 +1511,7 @@
    "sort": 3300000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Mime (d66 6–4) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Cybernetic Haruspex +✦ · <strong>Yantra:</strong> Short Out (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Mime (d66 6–4) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Cybernetic Haruspex +✦ · <strong>Yantra:</strong> Short Out (✹, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Mime",
     "sect": "Mime",
@@ -1540,7 +1540,7 @@
    "sort": 3400000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Thief (d66 6–5) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Pavement Sutra +✦ · <strong>Yantra:</strong> Phase Pick (✹)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Thief (d66 6–5) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + cuts · <strong>On-the-Job Training:</strong> Pavement Sutra +✦ · <strong>Yantra:</strong> Phase Pick (✹, Liver Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Thief",
     "sect": "Thief",
@@ -1569,7 +1569,7 @@
    "sort": 3500000,
    "effects": [],
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Reaper (d66 6–6) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + bounties · <strong>On-the-Job Training:</strong> Shadow Praxis +✦ · <strong>Yantra:</strong> Quiet Cut (❂)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
+    "description": "<p><strong>Basic Job:</strong> Reaper (d66 6–6) · Illegal · Illegal Jobs</p><p><strong>Wage:</strong> 1♄ per day + bounties · <strong>On-the-Job Training:</strong> Shadow Praxis +✦ · <strong>Yantra:</strong> Quiet Cut (❂, Spine Meridian)</p><p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "2.2, Barang, Basic Job, Reaper",
     "sect": "Reaper",

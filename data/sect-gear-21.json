@@ -485,7 +485,7 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Named after the blessed Black Mother, the Kalikhadga was once Dattreya’s weapon, which she infused with Dialectical Sidhi to affect not just the Matter but the interior negations of Matter. Only those that have subsumed their Passions into greater Enlightenment can wield this. Those that have not quickly devolve into Fascists who impose their Will upon reality, Nihilists who seek to destroy the World, or Capitalists who accumulate wealth through physical violence.</em></p><p><strong>License:</strong> Demon Body ✦✦✦✦ · Asuri License Board C3 · 5,000♄</p><p>Licenses the Kalikhadga.</p><p><strong>Printed card:</strong> 10 KG ASURI PRESTIGE REFINED SWORD 5,000 ♄ / ASURI KALIKHADGA / grip_ HILT profile_ SWORD / material_ NETHICITE / mods_ GREAT ✦ FEROCIOUS 2 ✦ CRUSH DAMAGE / Black-glass blade whose wounds (1/Tick on / dealing true damage) sever 1 Temp Flame or / drop 1 Installed Yantra from the struck / foe—or strip 1 Flame on 2+ Net Strikes.</p><p><strong>Samadhi:</strong> Slices straight through Barrier; draining a foe to 0 Flame forces an immediate Deviation Check.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. \"CRUSH DAMAGE\" is read as the damage type, not the CRUSHING mod.</em></p>",
+    "description": "<p><em>Named after the blessed Black Mother, the Kalikhadga was once Dattreya’s weapon, which she infused with Dialectical Sidhi to affect not just the Matter but the interior negations of Matter. Only those that have subsumed their Passions into greater Enlightenment can wield this. Those that have not quickly devolve into Fascists who impose their Will upon reality, Nihilists who seek to destroy the World, or Capitalists who accumulate wealth through physical violence.</em></p><p><strong>License:</strong> Demon Body ✦✦✦✦ · Asuri License Board C3 · 5,000♄</p><p>Licenses the Kalikhadga.</p><p><strong>Printed card:</strong> 10 KG ASURI PRESTIGE REFINED SWORD 5,000 ♄ / ASURI KALIKHADGA / grip_ HILT profile_ SWORD / material_ NETHICITE / mods_ GREAT ✦ FEROCIOUS 2 ✦ CRUSH DAMAGE / Black-glass blade whose wounds sever 1 Temp / Flame or drop 1 Installed Yantra from the / struck foe—or strip 1 Flame on 2+ Net / Strikes, 1/tick.</p><p><strong>Samadhi:</strong> Slices straight through Barrier; draining a foe to 0 Flame forces an immediate Deviation Check.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. \"CRUSH DAMAGE\" is read as the damage type, not the CRUSHING mod.</em></p>",
     "source": "Rules 2.2, p.119",
     "rarity": "prestige",
     "quantity": 1,
@@ -1311,7 +1311,7 @@
    "type": "weapon",
    "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
    "system": {
-    "description": "<p><em>Developed by the first of the Houyi and inspired by the mythological bow of the legendary Houyi figure. Its range can increase to strike at the sun from the earth. The TONGGONG was crafted by a smithing collective who was set to be dismantled by a Capitalist Landowner who bought the land their workshop was on. After crafting it, they raised the TONGGONG together and shot and killed the Capitalist. Half of them were killed right after by other Capitalists in the area. The other half went on to wreak havoc with the Proletariat.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦✦ · Houyi License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Tonggong.</p><p><strong>Printed card:</strong> 3 KG HOUYI PRESTIGE BASE BOW 5,000 ♄ / HOUYI TONGGONG / grip_ RISER profile_ BOW / material_ BLOOD ORICHALCUM / mods_ DOUBLEHAND ✦ FEROCIOUS 2 ✦ MORPH X / Creates its own flaming ammunition (no / ammo needed, sets Aflame, +1 damage) and / multiplies Profile range by ×10. / X can be any non-[AUTO] ranged weapon.</p><p><strong>Samadhi:</strong> Range multiplies by ×100, and every shot is unblockable and punches straight through Heavy cover.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. MORPH X is any ranged weapon without AUTO; the +1 damage is its flaming ammunition.</em></p>",
+    "description": "<p><em>Developed by the first of the Houyi and inspired by the mythological bow of the legendary Houyi figure. Its range can increase to strike at the sun from the earth. The TONGGONG was crafted by a smithing collective who was set to be dismantled by a Capitalist Landowner who bought the land their workshop was on. After crafting it, they raised the TONGGONG together and shot and killed the Capitalist. Half of them were killed right after by other Capitalists in the area. The other half went on to wreak havoc with the Proletariat.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦✦ · Houyi License Board C3 · 5,000♄</p><p><strong>Timing:</strong> Passive</p><p>Licenses the Tonggong.</p><p><strong>Printed card:</strong> 3 KG HOUYI PRESTIGE BASE BOW 5,000 ♄ / HOUYI TONGGONG / grip_ RISER profile_ BOW / material_ BLOOD ORICHALCUM / mods_ DOUBLEHAND ✦ FEROCIOUS 2 ✦ MORPH X / Creates its own flaming ammunition (no / ammo needed, sets Aflame, +1 damage) and / multiplies Profile range by ×10. / X can be any non-[AUTO] ranged weapon.</p><p><strong>Samadhi:</strong> Range multiplies by ×100, and every shot is undodgeable and punches straight through Heavy cover.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card. MORPH X is any ranged weapon without AUTO; the +1 damage is its flaming ammunition.</em></p>",
     "source": "Rules 2.2, p.143",
     "rarity": "prestige",
     "quantity": 1,
@@ -1321,7 +1321,7 @@
     "tags": "Houyi, Solar Bow, Prestige, Weapon, DOUBLEHAND, FEROCIOUS 2, MORPH (BOW/CROSSBOW/LAUNCHER/HANDGUN/LONGGUN)",
     "gearSlot": "carry",
     "weaponType": "ranged",
-    "range": 250,
+    "range": 50,
     "damageType": "cut",
     "r21": {
      "profile": "bow",
@@ -1389,7 +1389,7 @@
       "start": false,
       "price": 5000,
       "timing": "Passive",
-      "samadhi": "Range multiplies by ×100, and every shot is unblockable and punches straight through Heavy cover."
+      "samadhi": "Range multiplies by ×100, and every shot is undodgeable and punches straight through Heavy cover."
      }
     }
    }
@@ -2010,7 +2010,7 @@
     "tags": "Nezha, Red Gun, Prestige, Weapon, DOUBLEHANDED, HOLY, SMASHING, MORPH (POLEARM)",
     "gearSlot": "carry",
     "weaponType": "ranged",
-    "range": 400,
+    "range": 100,
     "damageType": "cut",
     "r21": {
      "profile": "longgun",
@@ -2932,7 +2932,7 @@
    "type": "accessory",
    "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
    "system": {
-    "description": "<p><em>Seek the old fires. Rekindle the broken pyres. Encircle the shadowed vessel. To bind one to another's desires. A litany sung by the Old Exorcists. It is the destiny of exorcists to either become Immortal… or turn into the very Ghost and Demons they banish and ward. The greatest of Zhongkui—the Shaman Kings—threaten the very Heavens themselves. 108 Ebony Beads on both arms, large and snaking up to the biceps. Made out of a mixture of an Arhat’s Bones and Heavenly Tribulation Lightning. Impossibly holy and filled with enlightenment. An armament created by the Devil Immortal Exorcist Yazatram of the Rutilant Coven, at first, to strengthen himself. Later, when he was transformed by a Buddha, she chose to pass down the Spiritual Treasure and the Akashic Pattern for it to be reproduced among the Revolutionaries. It was impossible to recreate at first, but eventually the Angel Spirit King Tattanzon of Woe’s Fissure, forced a Spirit God-King to be bound into a Gossamer Loom.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦✦ · Zhongkui License Board A3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Reflex</p><p>Licenses the Five Thunder Japamala</p><p><strong>Printed card:</strong> 5 KG ZHONGKUI PRESTIGE ACCESSORY 10,000 ♄ / ZHONGKUI FIVE THUNDER JAPAMALA / Works as a FOCUS · Yhrows Talismans / like blades up to 30m (MOT + SPIRIT / BINDING), and when targeted by hostile / Magick, may burn ✹ (Reflex) to reflect it / back onto the caster (HRT + SPIRIT / BINDING contest).</p><p><strong>Samadhi:</strong> Reflecting hostile Magick costs 0 Flame once per Samadhi and deals 2 BLAST to the caster on success.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
+    "description": "<p><em>Seek the old fires. Rekindle the broken pyres. Encircle the shadowed vessel. To bind one to another's desires. A litany sung by the Old Exorcists. It is the destiny of exorcists to either become Immortal… or turn into the very Ghost and Demons they banish and ward. The greatest of Zhongkui—the Shaman Kings—threaten the very Heavens themselves. 108 Ebony Beads on both arms, large and snaking up to the biceps. Made out of a mixture of an Arhat’s Bones and Heavenly Tribulation Lightning. Impossibly holy and filled with enlightenment. An armament created by the Devil Immortal Exorcist Yazatram of the Rutilant Coven, at first, to strengthen himself. Later, when he was transformed by a Buddha, she chose to pass down the Spiritual Treasure and the Akashic Pattern for it to be reproduced among the Revolutionaries. It was impossible to recreate at first, but eventually the Angel Spirit King Tattanzon of Woe’s Fissure, forced a Spirit God-King to be bound into a Gossamer Loom.</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦✦✦ · Zhongkui License Board A3 · 10,000♄</p><p><strong>Timing:</strong> Passive / Reflex</p><p>Licenses the Five Thunder Japamala</p><p><strong>Printed card:</strong> 5 KG ZHONGKUI PRESTIGE ACCESSORY 10,000 ♄ / ZHONGKUI FIVE THUNDER JAPAMALA / Works as a FOCUS · / Throws Talismans like blades up to 30m / (MOT + SPIRIT BINDING), and when / targeted by hostile Magick, may burn ✹ / (Reflex) to reflect it back onto the / caster (HRT + SPIRIT BINDING).</p><p><strong>Samadhi:</strong> Reflecting hostile Magick costs 0 Flame once per Samadhi and deals 2 BLAST to the caster on success.</p><p><em>Catalog note: Rules 2.2 statistics, read from the card.</em></p>",
     "source": "Rules 2.2, p.195",
     "rarity": "prestige",
     "quantity": 1,

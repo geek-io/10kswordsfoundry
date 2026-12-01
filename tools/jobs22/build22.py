@@ -183,7 +183,7 @@ def desc(rec,cult,gear_note=""):
     return out+gear_note
 kept=new=0; used=set()
 for ji,(name,b) in enumerate(boards.items()):
-    cult=b["cultivation"]; oldname="Imma" if name=="Immanent" else name; olds=old_by_sect.get(oldname,[])
+    cult=b["cultivation"]; oldname="Imma" if name=="Immanent" else name; olds=old_by_sect.get(oldname,[])+(old_by_sect.get(name,[]) if oldname!=name else [])  # a re-run finds the Job under its 2.2 name
     sect_folder=[f for f in folders if f["name"]==name and f["folder"] is None][0]["_id"]
     for rec in sorted(b["tiles"],key=lambda r:(r["stars"],r["pos"] or "")):
         if rec["kind"]=="Gear": continue

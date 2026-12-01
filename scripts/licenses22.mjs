@@ -1,6 +1,6 @@
 // Rules 2.2 Job License Boards (pp.106, 115, 198). Pure rules; the sheet actions live in sheet21.mjs.
-import {JOB_BOARDS_22} from "./job-boards22.mjs?v=0.3.11";
-import {BASIC_JOBS_22} from "./basic-jobs22.mjs?v=0.3.11";
+import {JOB_BOARDS_22} from "./job-boards22.mjs?v=0.3.13";
+import {BASIC_JOBS_22} from "./basic-jobs22.mjs?v=0.3.13";
 
 export {JOB_BOARDS_22, BASIC_JOBS_22};
 /** A new License costs 10 XP on an Advanced Job's Board (p.198); a Yantra Manual halves it (p.106). */

@@ -7,9 +7,9 @@
 // and cultivate it (p.108). The book prints no price for that Barang, so the tool charges what p.198 does print: the Job Cultivation's
 // Stars past the ✦ that ingesting gives (3 × the new rating) and 10 XP for each License.
 // Nothing here touches Foundry, so the creation tool, the chat card and the tests all read the same rules.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.3.11";
-import {escapeHTML} from "./resolution.mjs?v=0.3.11";
-import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.3.11";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.3.13";
+import {escapeHTML} from "./resolution.mjs?v=0.3.13";
+import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.3.13";
 
 const int = value => Math.trunc(Number(value) || 0);
 const text = value => String(value ?? "").trim();

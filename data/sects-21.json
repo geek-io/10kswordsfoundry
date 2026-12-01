@@ -2187,7 +2187,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>The Dracontines used to be an ancient elite vanguard that fought for the Shennin Heavenly Empress: the Invincible Sword Princess. After the Revolutions, they were subjected to rigorous criticism and rehabilitation. Even in the End of All Things, a large number of Dracontines are sympathetic to the Revolutionist Alignments.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board B3 · Yantra 2,000♄</p><p><strong>Timing:</strong> Act / Reflex · <strong>Meridian:</strong> Leg · <strong>Needs:</strong> ✹✹</p><p>With a Polearm or Dagger, choose 1:</p><p>✦ Wheel-Back Thrust (Act): Flash-steps 2m past an adjacent foe and thrusts backward into their blind spot—an undodgeable Kill The Buddha (may still be Blocked; counts as a Flurry Opener).</p><p>✦ Sky-Vault Parry (Reflex): When targeted by a melee Kill The Buddha, rolls MOT + SKY DRAGON to Dodge—if she wins, she vaults behind the attacker and launches them 3m upward (Juggled) into her next Tick or an ally's Tag-Team Relay.</p><p><strong>Samadhi:</strong> Sky-Vault Parry launches the foe 5m upward and lets her immediately follow them into the air as a 0-Recovery Continuation.</p>",
+    "description": "<p><em>The Dracontines used to be an ancient elite vanguard that fought for the Shennin Heavenly Empress: the Invincible Sword Princess. After the Revolutions, they were subjected to rigorous criticism and rehabilitation. Even in the End of All Things, a large number of Dracontines are sympathetic to the Revolutionist Alignments.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board B3 · Yantra 2,000♄</p><p><strong>Timing:</strong> Act / Reflex · <strong>Meridian:</strong> Leg · <strong>Needs:</strong> ✹✹</p><p>With a Polearm or Dagger, choose 1:</p><p>✦ Wheel-Back Thrust (Act): Flash-steps 2m past an adjacent foe and thrusts backward into their blind spot—an undodgeable Kill The Buddha (may still be Blocked; counts as a Flurry Opener).</p><p>✦ Sky-Vault Parry (Reflex): When targeted by a melee Kill The Buddha, rolls [MOT + SKY DRAGON] to Dodge all incoming—if she wins, she vaults behind the attacker and launches them 3m upward (Juggled) into her next Tick or an ally's Tag-Team Relay.</p><p><strong>Samadhi:</strong> Sky-Vault Parry launches the foe 5m upward and lets her immediately follow them into the air as a 0-Recovery Continuation.</p>",
     "source": "Rules 2.2, p.130",
     "tags": "Dracontine, Sky Dragon, ✦✦✦, Technick",
     "sect": "Dracontine",
@@ -3002,7 +3002,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part (0 Strikes for Break on Limbs/Torso; 1 Strike for Break Head).</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p>",
+    "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part.</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p>",
     "source": "Rules 2.2, p.141",
     "tags": "Houyi, Solar Bow, ✦, Technick",
     "sect": "Houyi",
@@ -3174,7 +3174,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>It is difficult to explain the concept of Yaji within the Cosmic Signifier. It can be translated as “Virtue” or as “Way” or as “Path” or as “Rightness.”</em></p><p><strong>License:</strong> Solar Bow ✦✦✦ · Houyi License Board C2 · Yantra 2,000♄</p><p><strong>Timing:</strong> Act [Or Held Act] · <strong>Meridian:</strong> Navel · <strong>Needs:</strong> ✹✹</p><p>Firing in perfect Non-Thought, the Cultivator fires a shot, using Ammo, and dealing [Sidhi, min. 1] true damage on a Random Part (or her Single Point locked Part) of one target within weapon range—no Kill The Buddha roll required.</p><p><strong>Samadhi:</strong> The shot also buys 1 free Follow-Up (Press, Break, or Control).</p>",
+    "description": "<p><em>It is difficult to explain the concept of Yaji within the Cosmic Signifier. It can be translated as “Virtue” or as “Way” or as “Path” or as “Rightness.”</em></p><p><strong>License:</strong> Solar Bow ✦✦✦ · Houyi License Board C2 · Yantra 2,000♄</p><p><strong>Timing:</strong> Act [Or Held Act] · <strong>Meridian:</strong> Navel · <strong>Needs:</strong> ✹✹</p><p>Firing in perfect Non-Thought, the Cultivator fires a shot, using Ammo, and dealing [Sidhi, min. 1] true damage on a Random Part (or her Single Point locked Part) of one target within weapon range—no Kill The Buddha roll required.</p><p><strong>Samadhi:</strong> Make two of these attacks instead.</p>",
     "source": "Rules 2.2, p.142",
     "tags": "Houyi, Solar Bow, ✦✦✦, Technick",
     "sect": "Houyi",
@@ -3206,7 +3206,7 @@
       "meridian": "navel",
       "open": false,
       "timing": "Act [Or Held Act]",
-      "samadhi": "The shot also buys 1 free Follow-Up (Press, Break, or Control)."
+      "samadhi": "Make two of these attacks instead."
      }
     }
    }
@@ -3260,7 +3260,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>Kaburas of the Gleaming Dark invented this technique to better serve his job as a Magister for Soreh. For his penance after the Second World Revolution, he teaches it to all that wish, provided they will kill an Imperial or Capitalist. The Contemplatives of Dagger Forest Mountain learned to be possessed by the rapidity of Non-Thought, moving faster to defeat the Dragonfly God of Quickness.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦✦✦ · Houyi License Board C1 · Yantra 10,000♄</p><p><strong>Timing:</strong> Act · <strong>Meridian:</strong> Solar Plexus · <strong>Needs:</strong> ✹✹✹</p><p>The Cultivator's weapon explodes with coruscating Sun-Shattering Sidhi, and she commits violence. She can strike any target she can see or whose exact coordinates she knows at infinite sightline range, upgrading damage to BLAST and adding +1 damage per 2 Net Strikes (max +3).</p><p><strong>Samadhi:</strong> Unblockable and Undodgeable; ignores all Soak and Barrier, and inflicts Stunned (+3 Ticks) on Hit.</p>",
+    "description": "<p><em>Kaburas of the Gleaming Dark invented this technique to better serve his job as a Magister for Soreh. For his penance after the Second World Revolution, he teaches it to all that wish, provided they will kill an Imperial or Capitalist. The Contemplatives of Dagger Forest Mountain learned to be possessed by the rapidity of Non-Thought, moving faster to defeat the Dragonfly God of Quickness.</em></p><p><strong>License:</strong> Solar Bow ✦✦✦✦✦ · Houyi License Board C1 · Yantra 10,000♄</p><p><strong>Timing:</strong> Act · <strong>Meridian:</strong> Solar Plexus · <strong>Needs:</strong> ✹✹✹</p><p>The Cultivator's weapon explodes with coruscating Sun-Shattering Sidhi, and she commits violence. She can strike any target she can see or whose exact coordinates she knows at infinite sightline range, upgrading damage to BLAST and adding +2 damage.</p><p><strong>Samadhi:</strong> Undodgeable; ignores all Soak and Barrier, and inflicts Stunned (+3 Ticks) on Hit.</p>",
     "source": "Rules 2.2, p.142",
     "tags": "Houyi, Solar Bow, ✦✦✦✦✦, Technick",
     "sect": "Houyi",
@@ -3292,7 +3292,7 @@
       "meridian": "solar",
       "open": false,
       "timing": "Act",
-      "samadhi": "Unblockable and Undodgeable; ignores all Soak and Barrier, and inflicts Stunned (+3 Ticks) on Hit."
+      "samadhi": "Undodgeable; ignores all Soak and Barrier, and inflicts Stunned (+3 Ticks) on Hit."
      }
     }
    }
@@ -4630,7 +4630,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>The court gunwitch testified for a lie she believed in. It was true, at the time. But really now it just wasn't. You've heard of it before: the fact that the present can change the past.</em></p><p><strong>License:</strong> Consummate Lie ✦✦ · Luciferian License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [After Act] · <strong>Meridian:</strong> Feet · <strong>Needs:</strong> ✹</p><p>Immediately after an Act, Steps 1m and leaves a mist-afterimage pantomiming that Act while performing her real Act (vanishes if struck; cannot harm or cast). Any foe who attacks or blocks the afterimage becomes Off-Balanced until their next READY.</p><p><strong>Samadhi:</strong> Leaves the afterimage at 0 Flame once per Samadhi, and her real follow-up Kill The Buddha counts as an Ambush (halving the fooled target's defense dice).</p>",
+    "description": "<p><em>The court gunwitch testified for a lie she believed in. It was true, at the time. But really now it just wasn't. You've heard of it before: the fact that the present can change the past.</em></p><p><strong>License:</strong> Consummate Lie ✦✦ · Luciferian License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [After Act] · <strong>Meridian:</strong> Feet · <strong>Needs:</strong> ✹</p><p>Immediately after an Act, Steps 1m and leaves a mist-afterimage pantomiming that Act while performing her real Act (vanishes if struck; cannot harm or cast). Any foe who attacks or blocks the afterimage becomes Off-Balanced until their next READY.</p><p><strong>Samadhi:</strong> Leaves the afterimage at 0 Flame once per Samadhi, and her real Kill The Buddha counts as an Ambush (halving the fooled target's defense dice).</p>",
     "source": "Rules 2.2, p.158",
     "tags": "Luciferian, Consummate Lie, ✦✦, Technick",
     "sect": "Luciferian",
@@ -4662,7 +4662,7 @@
       "meridian": "feet",
       "open": false,
       "timing": "Reflex [After Act]",
-      "samadhi": "Leaves the afterimage at 0 Flame once per Samadhi, and her real follow-up Kill The Buddha counts as an Ambush (halving the fooled target's defense dice)."
+      "samadhi": "Leaves the afterimage at 0 Flame once per Samadhi, and her real Kill The Buddha counts as an Ambush (halving the fooled target's defense dice)."
      }
     }
    }
@@ -4716,7 +4716,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>Trickster Devils, permeating across all cultures, have passed down their knowledge to create a Sect of Con Men, known as the Wicked Devil Grins. They cultivate confident and suave gentlemen that will exploit the social structures established by liberal society.</em></p><p><strong>License:</strong> Consummate Lie ✦✦ · Luciferian License Board B3 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Wickedly misleading footwork and feints let her roll FAC + CONSUMMATE LIE on melee Kill The Buddhas and Feint Maneuvers while Installed.</p><p><strong>Samadhi:</strong> Winning a Feint (or a Control Follow-Up) steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes.</p>",
+    "description": "<p><em>Trickster Devils, permeating across all cultures, have passed down their knowledge to create a Sect of Con Men, known as the Wicked Devil Grins. They cultivate confident and suave gentlemen that will exploit the social structures established by liberal society.</em></p><p><strong>License:</strong> Consummate Lie ✦✦ · Luciferian License Board B3 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Wickedly misleading footwork and feints let her roll FAC + CONSUMMATE LIE on melee Kill The Buddhas and Feint Maneuvers while Installed.</p><p><strong>Samadhi:</strong> Winning a Feint steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes.</p>",
     "source": "Rules 2.2, p.157",
     "tags": "Luciferian, Consummate Lie, ✦✦, Technick",
     "sect": "Luciferian",
@@ -4748,7 +4748,7 @@
       "meridian": "spine",
       "open": true,
       "timing": "Install [Act]",
-      "samadhi": "Winning a Feint (or a Control Follow-Up) steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes."
+      "samadhi": "Winning a Feint steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes."
      }
     }
    }
@@ -5029,7 +5029,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>VAJRA FIST is not just a premier striking style, but also a premier grappling style. It features lion-maw like hand movements to manipulate a target's weaponry and limbs. Endlessly applicable to all combat theaters.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Hit] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>When struck in melee, before damage resolves, burns ✹ to execute 1 counter-grasp (may burn + ✹ for a second):</p><p>✦ establish Control over the striking Limb/weapon</p><p>✦ Disarm a Controlled Limb</p><p>✦ deal Empty Hand damage to an already Controlled Limb.</p><p><strong>Samadhi:</strong> Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker.</p>",
+    "description": "<p><em>VAJRA FIST is not just a premier striking style, but also a premier grappling style. It features lion-maw like hand movements to manipulate a target's weaponry and limbs. Endlessly applicable to all combat theaters.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Damage] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>When struck in melee, before damage resolves, burns ✹ to execute 1 counter-grasp (may burn + ✹ for a second):</p><p>✦ establish Control over the striking Limb/weapon</p><p>✦ Disarm a Controlled Limb</p><p>✦ deal Empty Hand damage to an already Controlled Limb.</p><p>You can only use this as much as you have usable Limbs.</p><p><strong>Samadhi:</strong> Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker.</p>",
     "source": "Rules 2.2, p.162",
     "tags": "Mendicant, Vajra Fist, ✦✦, Technick",
     "sect": "Mendicant",
@@ -5060,7 +5060,7 @@
       "price": 500,
       "meridian": "arm",
       "open": false,
-      "timing": "Reflex [On Suffering Hit]",
+      "timing": "Reflex [On Suffering Damage]",
       "samadhi": "Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker."
      }
     }
@@ -5115,7 +5115,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range).</p>",
+    "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>to attempt to Block any incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand. Not an automatic block success.</p><p>Winning the defensive Kill The Buddha allows them to move their Basic Move.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage.</p>",
     "source": "Rules 2.2, p.161",
     "tags": "Mendicant, Vajra Fist, ✦✦, Technick",
     "sect": "Mendicant",
@@ -5147,7 +5147,7 @@
       "meridian": "spine",
       "open": true,
       "timing": "Reflex",
-      "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range)."
+      "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage."
      }
     }
    }
@@ -5201,7 +5201,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>Ragasa, the Enlightened of Violence, taught this to Budhidamla after he attained Sudden Enlightenment, so that he could forcibly transform the Emperor of Shen. Ragasa used this once, and then Extinguished into Enlightenment.</em></p><p><strong>License:</strong> Vajra Fist ✦✦✦✦ · Mendicant License Board A1 · Yantra 5,000♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Hand · <strong>Needs:</strong> ❂❂</p><p>Awakens one Empty Hand into an autonomous living will attached to her wrist—on her READY Tick, it may independently Control, Disarm, reload, or pick up an item at 0 Recovery, and raises her Flurry cap to 4 Kill The Buddhas (1 Opener + 3 Continuations).</p><p><strong>Samadhi:</strong> The Live Hand independently Blocks 1 incoming melee Kill The Buddha per Tick as a Reflex without disturbing the Cultivator's own Acts.</p>",
+    "description": "<p><em>Ragasa, the Enlightened of Violence, taught this to Budhidamla after he attained Sudden Enlightenment, so that he could forcibly transform the Emperor of Shen. Ragasa used this once, and then Extinguished into Enlightenment.</em></p><p><strong>License:</strong> Vajra Fist ✦✦✦✦ · Mendicant License Board A1 · Yantra 5,000♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Hand · <strong>Needs:</strong> ❂❂</p><p>Awakens one Empty Hand into an autonomous living will attached to her wrist—on her READY Tick, it may independently Control, Disarm, reload, or pick up an item reflexively, and raises her Flurry cap to 4 Kill The Buddhas (1 Opener + 3 Continuations).</p><p><strong>Samadhi:</strong> The Live Hand independently attempts to Blocks 1 incoming melee Kill The Buddha per Tick as a Reflex without disturbing the Cultivator's own Acts.</p>",
     "source": "Rules 2.2, p.162",
     "tags": "Mendicant, Vajra Fist, ✦✦✦✦, Technick",
     "sect": "Mendicant",
@@ -5233,7 +5233,7 @@
       "meridian": "hand",
       "open": false,
       "timing": "Install [Act]",
-      "samadhi": "The Live Hand independently Blocks 1 incoming melee Kill The Buddha per Tick as a Reflex without disturbing the Cultivator's own Acts."
+      "samadhi": "The Live Hand independently attempts to Blocks 1 incoming melee Kill The Buddha per Tick as a Reflex without disturbing the Cultivator's own Acts."
      }
     }
    }
@@ -5244,7 +5244,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>We cultivate the only place where God exists. Nothingness. Every God of the Heavens fears this technique thanks to both Ashisok and Zaran. Together, they cut through the ancient Arch-Gods, who ruled even the Gods, to grant the Arch-Gods a better rebirth. All the Arch-Gods are dead.</em></p><p><strong>License:</strong> Vajra Fist ✦✦✦✦ · Mendicant License Board B3 · Yantra 5,000♄</p><p><strong>Timing:</strong> Install [Act] / Reflex · <strong>Meridian:</strong> Heart · <strong>Needs:</strong> ❂❂</p><p>The Cultivator empties her ego into the void: while Installed, she ignores internal pain penalties and gains +1d to STILLNESS and Dodge attempts. At any instant (Reflex), she may burn this Installed ❂❂ to dissolve into pure emptiness and completely evade 1 incoming Hit or Magick (0 damage, Stepping 2m).</p><p><strong>Samadhi:</strong> [✦✦✦ — Buddha Laughs at God] This upgrades into BUDDHA LAUGHS AT GOD. After burning the Flame to avoid any incoming damage, she can rematerialize within 50m. She can use this to suffer a falling lance from a great God and suddenly appear on top of his head. She must explain what principle of Mendicancy she wields to perform the impossiblity.</p>",
+    "description": "<p><em>We cultivate the only place where God exists. Nothingness. Every God of the Heavens fears this technique thanks to both Ashisok and Zaran. Together, they cut through the ancient Arch-Gods, who ruled even the Gods, to grant the Arch-Gods a better rebirth. All the Arch-Gods are dead.</em></p><p><strong>License:</strong> Vajra Fist ✦✦✦✦ · Mendicant License Board B3 · Yantra 5,000♄</p><p><strong>Timing:</strong> Install [Act] / Reflex · <strong>Meridian:</strong> Heart · <strong>Needs:</strong> ❂❂</p><p>The Cultivator empties her ego into the void: while Installed, she ignores internal pain penalties and gains +1d to STILLNESS and Dodge attempts. At any instant (Reflex), she may burn this Installed ❂❂ to dissolve into pure emptiness and completely evade incoming KILL THE BUDDHA or MAGICK (0 damage, Stepping 2m).</p><p><strong>Samadhi:</strong> [✦✦✦ — Buddha Laughs at God] This upgrades into BUDDHA LAUGHS AT GOD. After burning the Flame to avoid any incoming damage, she can rematerialize within 50m. She can use this to suffer a falling lance from a great God and suddenly appear on top of his head. She must explain what principle of Mendicancy she wields to perform the impossiblity.</p>",
     "source": "Rules 2.2, p.163",
     "tags": "Mendicant, Vajra Fist, ✦✦✦✦, Technick",
     "sect": "Mendicant",
@@ -6288,7 +6288,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>The Dialectical Sword is the Resolution of Contradiction. Every swing of the sword has multiple, contradicting outcomes. Dialectical Sword's more advanced techniques try to resolve these outcomes before every swing.</em></p><p><strong>License:</strong> Sword Dialectics ✦ · Sword Dialectician License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] / Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Leaves an invisible, suspended potential slash upon a struck Part or object. At any instant (Reflex), she may uninstall ❂ to detonate the cut for 2 BLAST on that Part—or burn the ❂ to teleport adjacent to the marked target (up to 5 × [1 + Sidhi] m; counts as a Flurry Continuation).</p><p><strong>Samadhi:</strong> Detonating the cut deals 2 + Sidhi TRUE damage and inflicts Off-Balanced; teleporting grants +2d on the immediate follow-up Kill The Buddha.</p>",
+    "description": "<p><em>The Dialectical Sword is the Resolution of Contradiction. Every swing of the sword has multiple, contradicting outcomes. Dialectical Sword's more advanced techniques try to resolve these outcomes before every swing.</em></p><p><strong>License:</strong> Sword Dialectics ✦ · Sword Dialectician License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] / Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Leaves an invisible, suspended potential slash upon a struck Part or object. At any instant (Reflex), she may uninstall ❂ to detonate the cut for 2 BLAST on that Part—or burn the ❂ to teleport adjacent to the marked target (up to 5 × [1 + Sidhi] m; counts as a Flurry Continuation).</p><p><strong>Samadhi:</strong> Detonating the cut deals 2 + Sidhi TRUE damage and inflicts Off-Balanced; teleporting grants +2d on the following Kill The Buddha.</p>",
     "source": "Rules 2.2, p.177",
     "tags": "Sword Dialectician, Sword Dialectics, ✦, Technick",
     "sect": "Sword Dialectician",
@@ -6320,7 +6320,7 @@
       "meridian": "spine",
       "open": true,
       "timing": "Install [On Hit] / Reflex",
-      "samadhi": "Detonating the cut deals 2 + Sidhi TRUE damage and inflicts Off-Balanced; teleporting grants +2d on the immediate follow-up Kill The Buddha."
+      "samadhi": "Detonating the cut deals 2 + Sidhi TRUE damage and inflicts Off-Balanced; teleporting grants +2d on the following Kill The Buddha."
      }
     }
    }
@@ -6374,7 +6374,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>The Sword Dialectician values the importance of defense just as much as offense.</em></p><p><strong>License:</strong> Sword Dialectics ✦✦ · Sword Dialectician License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Hit] · <strong>Meridian:</strong> Liver (open from the start) · <strong>Needs:</strong> ✹</p><p>Resolves incoming violence into its negation—completely blocks one incoming KILL THE BUDDHAwith her Sword or Saber (0 damage to her; weapon suffers half Durability damage).</p><p><strong>Samadhi:</strong> Rebounds the negated momentum straight back into a free Flurry Opener Kill The Buddha on the next Tick.</p>",
+    "description": "<p><em>The Sword Dialectician values the importance of defense just as much as offense.</em></p><p><strong>License:</strong> Sword Dialectics ✦✦ · Sword Dialectician License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Hit] · <strong>Meridian:</strong> Liver (open from the start) · <strong>Needs:</strong> ✹</p><p>Resolves incoming violence into its negation—completely blocks one incoming KILL THE BUDDHA with her Sword or Saber (0 damage to her; weapon suffers half Durability damage). This moves all the damage from an incoming KILL THE BUDDHA to her weapon.</p><p><strong>Samadhi:</strong> Rebounds the negated momentum straight back into a free Flurry Opener Kill The Buddha on the next Tick.</p>",
     "source": "Rules 2.2, p.177",
     "tags": "Sword Dialectician, Sword Dialectics, ✦✦, Technick",
     "sect": "Sword Dialectician",
@@ -6460,7 +6460,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>All of reality is a nondual immanent matter As the contradiction arises from that very thing, so does Sidhi arise from matter. This observable reality made up of an endlessly interpenetrating and shifting oneness… this is the Supreme Dialectic.</em></p><p><strong>License:</strong> Sword Dialectics ✦✦ · Sword Dialectician License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [After Block] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>Immediately after winning or tying a Block with a Sword or Saber, snaps a hairline counter-cut into the attacker's guard for 2 TRUE damage to a Random Part.</p><p><strong>Samadhi:</strong> Deals 2 + Sidhi TRUE damage, steers it onto any Limb or Torso, and establishes Control over the attacker's weapon.</p>",
+    "description": "<p><em>All of reality is a nondual immanent matter As the contradiction arises from that very thing, so does Sidhi arise from matter. This observable reality made up of an endlessly interpenetrating and shifting oneness… this is the Supreme Dialectic.</em></p><p><strong>License:</strong> Sword Dialectics ✦✦ · Sword Dialectician License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [After Block] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>While internalized, the cultivator can attempt to Block ranged attacks with a SWORD or SABER.</p><p>Immediately after winning or tying a Block with a Sword or Saber, snaps a hairline counter-cut into the attacker's guard for 2 TRUE damage to a Random Part on top of dealing reversal damage, if any. Once per attacker.</p><p><strong>Samadhi:</strong> Deals 2 + Sidhi TRUE damage, steers it onto any Limb or Torso, and establishes Control over the attacker's weapon.</p>",
     "source": "Rules 2.2, p.177",
     "tags": "Sword Dialectician, Sword Dialectics, ✦✦, Technick",
     "sect": "Sword Dialectician",
@@ -7177,7 +7177,7 @@
    "type": "technique",
    "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
    "system": {
-    "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND m—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals normal weapon-scale damage directly to Body Parts.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p>",
+    "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND meters—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals [MND] true damage directly to a random part instead.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p>",
     "source": "Rules 2.2, p.185",
     "tags": "Ultramystic, Immortal Science, ✦✦, Technick",
     "sect": "Ultramystic",
@@ -7478,7 +7478,7 @@
    "type": "magick",
    "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
    "system": {
-    "description": "<p><em>\"Nothing in the world is difficult. only the mind makes it so.\" — Wukong Shi Hou.</em></p><p><strong>License:</strong> Sage Body ✦✦ · Wukong License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Cast 1 [Install] / Reflex · <strong>Meridian:</strong> Throat · <strong>Needs:</strong> ❂</p><p>Cast: PHYS + SAGE BODY</p><p>Mantra: TAMRA SIRSA LOHA PADA ·</p><p>Mudra: Sword</p><p>Effect: Turns her entire body into solid stone—impervious to all damage and immovable (counts as terrain), though she cannot act or move until she uninstalls ❂ (Reflex). Any melee attacker who strikes her stone form must pass DEMAND 2 PHYS + ADAMANCE or be Stunned (+3 Ticks)</p><p><strong>Samadhi:</strong> May invoke Copper Head Iron Limbs as a Reflex on suffering a Hit (0 Cast Time) once per Samadhi, rebounding 2 CRUSH onto the attacker.</p>",
+    "description": "<p><em>\"Nothing in the world is difficult. only the mind makes it so.\" — Wukong Shi Hou.</em></p><p><strong>License:</strong> Sage Body ✦✦ · Wukong License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Cast 1 [Install] / Reflex · <strong>Meridian:</strong> Throat · <strong>Needs:</strong> ❂</p><p>Cast: PHYS + SAGE BODY</p><p>Mantra: TAMRA SIRSA LOHA PADA</p><p>Mudra: Sword</p><p>Effect: Turns her entire body into solid stone—impervious to all damage and immovable (counts as terrain), though she cannot act or move until she uninstalls ❂ (Reflex). Any melee attacker who strikes her stone form must pass DEMAND 2 PHYS + ADAMANCE or be Stunned (+3 Ticks)</p><p><strong>Samadhi:</strong> May invoke Copper Head Iron Limbs as a Reflex on suffering a Hit (0 Cast Time) once per Samadhi, rebounding 2 CRUSH onto the attacker.</p>",
     "source": "Rules 2.2, p.190",
     "tags": "Wukong, Sage Body, ✦✦, Magick",
     "sect": "Wukong",
@@ -7996,6 +7996,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 110,
       "cultivation": "",
@@ -8016,7 +8017,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Law Knight (d66 1–1) · State · Barang: Iron-Badge Beetle</p><p><strong>License:</strong> 5 XP while the Law Knight Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator stamps or points at a target's shadow within 10m; translucent Sidhi-iron snaps around the target's ankles, pinning them (Control on Legs; DEMAND 2 PHYS + THEWS AND SINEWS to break).</p>",
+    "description": "<p><strong>Basic Job:</strong> Law Knight (d66 1–1) · State · Barang: Iron-Badge Beetle</p><p><strong>License:</strong> 5 XP while the Law Knight Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator stamps or points at a target's shadow within 10m; translucent Sidhi-iron snaps around the target's ankles, pinning them (Control on Legs; DEMAND 2 PHYS + THEWS AND SINEWS to break).</p>",
     "source": "Rules 2.2, p.110",
     "tags": "Basic Job, Law Knight, State, Technick",
     "sect": "Law Knight",
@@ -8038,6 +8039,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 110,
       "cultivation": "",
@@ -8058,7 +8060,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Arithmetician (d66 1–2) · State · Barang: Ledger Silverfish</p><p><strong>License:</strong> 5 XP while the Arithmetician Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>Scarlet numerals float over every person in the Cultivator's sight, revealing their Job (if Registered or State), Sidhi Stage, any Debt stars, and whether their Barang is Loose.</p>",
+    "description": "<p><strong>Basic Job:</strong> Arithmetician (d66 1–2) · State · Barang: Ledger Silverfish</p><p><strong>License:</strong> 5 XP while the Arithmetician Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>Scarlet numerals float over every person in the Cultivator's sight, revealing their Job (if Registered or State), Sidhi Stage, any Debt stars, and whether their Barang is Loose.</p>",
     "source": "Rules 2.2, p.110",
     "tags": "Basic Job, Arithmetician, State, Technick",
     "sect": "Arithmetician",
@@ -8080,6 +8082,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8100,7 +8103,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Chemist (d66 1–3) · State · Barang: Lime-Shell Tick</p><p><strong>License:</strong> 5 XP while the Chemist Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's trachea alchemizes poison gas, smog, and plague spores into dry white chalk she spits out, letting her breathe freely in toxic fumes, smoke, or plague wards.</p>",
+    "description": "<p><strong>Basic Job:</strong> Chemist (d66 1–3) · State · Barang: Lime-Shell Tick</p><p><strong>License:</strong> 5 XP while the Chemist Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's trachea alchemizes poison gas, smog, and plague spores into dry white chalk she spits out, letting her breathe freely in toxic fumes, smoke, or plague wards.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Chemist, State, Technick",
     "sect": "Chemist",
@@ -8122,6 +8125,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "heart",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8142,7 +8146,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Machinist (d66 1–4) · State · Barang: Plumb-Line Wasp</p><p><strong>License:</strong> 5 XP while the Machinist Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's heels borrow the pull of an Anchor Stone, allowing her to walk calmly up vertical iron bulkheads, upside-down catwalks, and zero-g rubble at Basic Move. She can stop and stay attached to the surface, unlike with the normal Lightness.</p>",
+    "description": "<p><strong>Basic Job:</strong> Machinist (d66 1–4) · State · Barang: Plumb-Line Wasp</p><p><strong>License:</strong> 5 XP while the Machinist Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Heart Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's heels borrow the pull of an Anchor Stone, allowing her to walk calmly up vertical iron bulkheads, upside-down catwalks, and zero-g rubble at Basic Move. She can stop and stay attached to the surface, unlike with the normal Lightness.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Machinist, State, Technick",
     "sect": "Machinist",
@@ -8164,6 +8168,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8184,7 +8189,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Musketeer (d66 1–5) · State · Barang: Brass-Casing Ant</p><p><strong>License:</strong> 5 XP while the Musketeer Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator phases one fired round halfway into Subtle Matter so it passes straight through Light/Heavy Cover (or 30cm of solid wall) before re-solidifying inside the target. The damage becomes pierce.</p>",
+    "description": "<p><strong>Basic Job:</strong> Musketeer (d66 1–5) · State · Barang: Brass-Casing Ant</p><p><strong>License:</strong> 5 XP while the Musketeer Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator phases one fired round halfway into Subtle Matter so it passes straight through Light/Heavy Cover (or 30cm of solid wall) before re-solidifying inside the target. The damage becomes pierce.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Musketeer, State, Technick",
     "sect": "Musketeer",
@@ -8206,6 +8211,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "heart",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8226,7 +8232,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Judge (d66 1–6) · State · Barang: Seal-Hornet</p><p><strong>License:</strong> 5 XP while the Judge Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator slaps a glowing eviction seal onto a doorway or threshold; for 1 incense, unauthorized persons suffer -2d to cross it and lose 1 Morale upon entry.</p>",
+    "description": "<p><strong>Basic Job:</strong> Judge (d66 1–6) · State · Barang: Seal-Hornet</p><p><strong>License:</strong> 5 XP while the Judge Barang is ingested. The Yantra itself is listed at 50♄: 0♄ for a State Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Heart Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator slaps a glowing eviction seal onto a doorway or threshold; for 1 incense, unauthorized persons suffer -2d to cross it and lose 1 Morale upon entry.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Judge, State, Technick",
     "sect": "Judge",
@@ -8248,6 +8254,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8268,7 +8275,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Clerk (d66 2–1) · Registered · Barang: Paper-Mite</p><p><strong>License:</strong> 5 XP while the Clerk Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator touches a ledger, file stack, or terminal screen to burn its text verbatim onto the inside of her eyelids for 1 Day.</p>",
+    "description": "<p><strong>Basic Job:</strong> Clerk (d66 2–1) · Registered · Barang: Paper-Mite</p><p><strong>License:</strong> 5 XP while the Clerk Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator touches a ledger, file stack, or terminal screen to burn its text verbatim onto the inside of her eyelids for 1 Day.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Clerk, Registered, Technick",
     "sect": "Clerk",
@@ -8290,6 +8297,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8310,7 +8318,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Manager (d66 2–2) · Registered · Barang: Whip-Cricket</p><p><strong>License:</strong> 5 XP while the Manager Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator perceives the exact Fatigue, Freshness, Morale, and remaining Flame of every subordinate or coworker within 20m as glowing ticks above their brows.</p>",
+    "description": "<p><strong>Basic Job:</strong> Manager (d66 2–2) · Registered · Barang: Whip-Cricket</p><p><strong>License:</strong> 5 XP while the Manager Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator perceives the exact Fatigue, Freshness, Morale, and remaining Flame of every subordinate or coworker within 20m as glowing ticks above their brows.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Manager, Registered, Technick",
     "sect": "Manager",
@@ -8332,6 +8340,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8352,7 +8361,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Frycook (d66 2–3) · Registered · Barang: Grease-Roach</p><p><strong>License:</strong> 5 XP while the Frycook Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>A slick Sidhi sheen makes the Cultivator's arms impervious to boiling oil, reduces damage from fire by 1, and lets her flash-cook fried food (protein, carbohydrate) in 30 Ticks.</p>",
+    "description": "<p><strong>Basic Job:</strong> Frycook (d66 2–3) · Registered · Barang: Grease-Roach</p><p><strong>License:</strong> 5 XP while the Frycook Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ❂</p><p>A slick Sidhi sheen makes the Cultivator's arms impervious to boiling oil, reduces damage from fire by 1, and lets her flash-cook fried food (protein, carbohydrate) in 30 Ticks.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Frycook, Registered, Technick",
     "sect": "Frycook",
@@ -8374,6 +8383,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "heart",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8394,7 +8404,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Barista (d66 2–4) · Registered · Barang: Bean-Worm</p><p><strong>License:</strong> 5 XP while the Barista Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator breathes Sidhi into a hot cup; the drinker clears 1 Fatigue level and gains +1 CHRONICLE for 3 hours.</p>",
+    "description": "<p><strong>Basic Job:</strong> Barista (d66 2–4) · Registered · Barang: Bean-Worm</p><p><strong>License:</strong> 5 XP while the Barista Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Heart Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator breathes Sidhi into a hot cup; the drinker clears 1 Fatigue level and gains +1 CHRONICLE for 3 hours.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Barista, Registered, Technick",
     "sect": "Barista",
@@ -8416,6 +8426,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 111,
       "cultivation": "",
@@ -8436,7 +8447,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Cashier (d66 2–5) · Registered · Barang: Till-Flea</p><p><strong>License:</strong> 5 XP while the Cashier Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>Faint tag-glyphs shimmer over objects in the Cultivator's sight, revealing market Macca value, brand origin, and whether an item is stolen or haunted.</p>",
+    "description": "<p><strong>Basic Job:</strong> Cashier (d66 2–5) · Registered · Barang: Till-Flea</p><p><strong>License:</strong> 5 XP while the Cashier Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>Faint tag-glyphs shimmer over objects in the Cultivator's sight, revealing market Macca value, brand origin, and whether an item is stolen or haunted.</p>",
     "source": "Rules 2.2, p.111",
     "tags": "Basic Job, Cashier, Registered, Technick",
     "sect": "Cashier",
@@ -8458,6 +8469,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8478,7 +8490,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Orator (d66 2–6) · Registered · Barang: Gilded Cicada</p><p><strong>License:</strong> 5 XP while the Orator Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator speaks a short phrase aloud or over a Node; Sidhi loops it softly in the listener's inner ear for 1 Hour, granting +2d to CHANGE GOD'S MIND Checks leveraging that phrase.</p>",
+    "description": "<p><strong>Basic Job:</strong> Orator (d66 2–6) · Registered · Barang: Gilded Cicada</p><p><strong>License:</strong> 5 XP while the Orator Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator speaks a short phrase aloud or over a Node; Sidhi loops it softly in the listener's inner ear for 1 Hour, granting +2d to CHANGE GOD'S MIND Checks leveraging that phrase.</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Orator, Registered, Technick",
     "sect": "Orator",
@@ -8500,6 +8512,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8520,7 +8533,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Construction Worker (d66 3–1) · Registered · Barang: Mortar-Termite</p><p><strong>License:</strong> 5 XP while the Construction Worker Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator sweats liquid Sidhi-concrete from her palms, sealing a door shut, patching a 2m hull breach, or gluing a target's boot to the floor in melee (DEMAND 2 PHYS + THEWS AND SINEWS to rip free).</p>",
+    "description": "<p><strong>Basic Job:</strong> Construction Worker (d66 3–1) · Registered · Barang: Mortar-Termite</p><p><strong>License:</strong> 5 XP while the Construction Worker Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator sweats liquid Sidhi-concrete from her palms, sealing a door shut, patching a 2m hull breach, or gluing a target's boot to the floor in melee (DEMAND 2 PHYS + THEWS AND SINEWS to rip free).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Construction Worker, Registered, Technick",
     "sect": "Construction Worker",
@@ -8542,6 +8555,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8562,7 +8576,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Line Assembler (d66 3–2) · Registered · Barang: Cog-Beetle</p><p><strong>License:</strong> 5 XP while the Line Assembler Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator hums a factory cadence to cold-weld two metal or plastic parts together with bare thumbs (up to a 5cm seam) or restore 3 Durability to broken gear in 1 Turn.</p>",
+    "description": "<p><strong>Basic Job:</strong> Line Assembler (d66 3–2) · Registered · Barang: Cog-Beetle</p><p><strong>License:</strong> 5 XP while the Line Assembler Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator hums a factory cadence to cold-weld two metal or plastic parts together with bare thumbs (up to a 5cm seam) or restore 3 Durability to broken gear in 1 Turn.</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Line Assembler, Registered, Technick",
     "sect": "Line Assembler",
@@ -8584,6 +8598,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8604,7 +8619,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Vein Miner (d66 3–3) · Registered · Barang: Canary-Moth</p><p><strong>License:</strong> 5 XP while the Vein Miner Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator feels Magicite veins, hollow shafts, gas pockets, and unstable cave-ins as a pressure-hum behind her teeth up to 30m through solid rock.</p>",
+    "description": "<p><strong>Basic Job:</strong> Vein Miner (d66 3–3) · Registered · Barang: Canary-Moth</p><p><strong>License:</strong> 5 XP while the Vein Miner Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator feels Magicite veins, hollow shafts, gas pockets, and unstable cave-ins as a pressure-hum behind her teeth up to 30m through solid rock.</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Vein Miner, Registered, Technick",
     "sect": "Vein Miner",
@@ -8626,6 +8641,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8646,7 +8662,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Boiler Stoker (d66 3–4) · Registered · Barang: Ash-Cicada</p><p><strong>License:</strong> 5 XP while the Boiler Stoker Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator inhales an open flame or spark within 2m to negate 2 BLAST damage or damage from fire, exhaling it on her next Ready Tick as a 4m cone of choking cinder-ash (-2d sight for 1 Turn).</p>",
+    "description": "<p><strong>Basic Job:</strong> Boiler Stoker (d66 3–4) · Registered · Barang: Ash-Cicada</p><p><strong>License:</strong> 5 XP while the Boiler Stoker Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator inhales an open flame or spark within 2m to negate 2 BLAST damage or damage from fire, exhaling it on her next Ready Tick as a 4m cone of choking cinder-ash (-2d sight for 1 Turn).</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Boiler Stoker, Registered, Technick",
     "sect": "Boiler Stoker",
@@ -8668,6 +8684,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8688,7 +8705,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Bio-Vat Technician (d66 3–5) · Registered · Barang: Yeast-Mite</p><p><strong>License:</strong> 5 XP while the Bio-Vat Technician Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator touches raw meat, bandages, or a bleeding wound to accelerate cellular knitting, staunching Bleeding immediately and Heal 1 any non-Disabled Part.</p>",
+    "description": "<p><strong>Basic Job:</strong> Bio-Vat Technician (d66 3–5) · Registered · Barang: Yeast-Mite</p><p><strong>License:</strong> 5 XP while the Bio-Vat Technician Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator touches raw meat, bandages, or a bleeding wound to accelerate cellular knitting, staunching Bleeding immediately and Heal 1 any non-Disabled Part.</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Bio-Vat Technician, Registered, Technick",
     "sect": "Bio-Vat Technician",
@@ -8710,6 +8727,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8730,7 +8748,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Janitor (d66 3–6) · Registered · Barang: Dust-Louse</p><p><strong>License:</strong> 5 XP while the Janitor Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>Sidhi bends the gaze of higher-class onlookers away from the Cultivator; any person of higher Wage Tier or Class ignores her completely unless she speaks, attacks, or touches restricted items.</p>",
+    "description": "<p><strong>Basic Job:</strong> Janitor (d66 3–6) · Registered · Barang: Dust-Louse</p><p><strong>License:</strong> 5 XP while the Janitor Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>Sidhi bends the gaze of higher-class onlookers away from the Cultivator; any person of higher Wage Tier or Class ignores her completely unless she speaks, attacks, or touches restricted items.</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Janitor, Registered, Technick",
     "sect": "Janitor",
@@ -8752,6 +8770,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 112,
       "cultivation": "",
@@ -8772,7 +8791,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Dockworker (d66 4–1) · Registered · Barang: Ox-Beetle</p><p><strong>License:</strong> 5 XP while the Dockworker Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator halves the gravitational weight of any single object she grips, lifting up to 300kg unaided or wielding DOUBLEHAND tools in one hand.</p>",
+    "description": "<p><strong>Basic Job:</strong> Dockworker (d66 4–1) · Registered · Barang: Ox-Beetle</p><p><strong>License:</strong> 5 XP while the Dockworker Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator halves the gravitational weight of any single object she grips, lifting up to 300kg unaided or wielding DOUBLEHAND tools in one hand.</p>",
     "source": "Rules 2.2, p.112",
     "tags": "Basic Job, Dockworker, Registered, Technick",
     "sect": "Dockworker",
@@ -8794,6 +8813,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -8814,7 +8834,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Courier (d66 4–2) · Registered · Barang: Strider-Flea</p><p><strong>License:</strong> 5 XP while the Courier Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator leaves a mirage-trail of Sidhi for 3 ticks, ignoring unstable terrain and crowd obstruction while doubling her Dash distance. Couriers commonly use this alongside Lightness.</p>",
+    "description": "<p><strong>Basic Job:</strong> Courier (d66 4–2) · Registered · Barang: Strider-Flea</p><p><strong>License:</strong> 5 XP while the Courier Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator leaves a mirage-trail of Sidhi for 3 ticks, ignoring unstable terrain and crowd obstruction while doubling her Dash distance. Couriers commonly use this alongside Lightness.</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Courier, Registered, Technick",
     "sect": "Courier",
@@ -8836,6 +8856,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -8856,7 +8877,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Skybarge Deckhand (d66 4–3) · Registered · Barang: Kite-Moth</p><p><strong>License:</strong> 5 XP while the Skybarge Deckhand Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator snaps an invisible thread of Sidhi-rope up to 12m onto a rail, ledge, or cargo hook, reeling herself to it in 1 Act or yanking an unsecured object up to 5kg into her hand.</p>",
+    "description": "<p><strong>Basic Job:</strong> Skybarge Deckhand (d66 4–3) · Registered · Barang: Kite-Moth</p><p><strong>License:</strong> 5 XP while the Skybarge Deckhand Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator snaps an invisible thread of Sidhi-rope up to 12m onto a rail, ledge, or cargo hook, reeling herself to it in 1 Act or yanking an unsecured object up to 5kg into her hand.</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Skybarge Deckhand, Registered, Technick",
     "sect": "Skybarge Deckhand",
@@ -8878,6 +8899,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -8898,7 +8920,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Autocarriage Driver (d66 4–4) · Registered · Barang: Compass-Tick</p><p><strong>License:</strong> 5 XP while the Autocarriage Driver Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator senses the exact position, speed, and blind spots of every moving vehicle or ambush within 50m of her chassis, even through fog or walls.</p>",
+    "description": "<p><strong>Basic Job:</strong> Autocarriage Driver (d66 4–4) · Registered · Barang: Compass-Tick</p><p><strong>License:</strong> 5 XP while the Autocarriage Driver Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator senses the exact position, speed, and blind spots of every moving vehicle or ambush within 50m of her chassis, even through fog or walls.</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Autocarriage Driver, Registered, Technick",
     "sect": "Autocarriage Driver",
@@ -8920,6 +8942,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -8940,7 +8963,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Cable Lineman (d66 4–5) · Registered · Barang: Copper-Wasp</p><p><strong>License:</strong> 5 XP while the Cable Lineman Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator catches an electrical surge, electric attack, or live wire bare-handed, reducing electrical damage to 0 and discharging it into any metal surface or person she touches within 3 Ticks (2 BLAST damage + force a DEMAND 2 Stun Check).</p>",
+    "description": "<p><strong>Basic Job:</strong> Cable Lineman (d66 4–5) · Registered · Barang: Copper-Wasp</p><p><strong>License:</strong> 5 XP while the Cable Lineman Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator catches an electrical surge, electric attack, or live wire bare-handed, reducing electrical damage to 0 and discharging it into any metal surface or person she touches within 3 Ticks (2 BLAST damage + force a DEMAND 2 Stun Check).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Cable Lineman, Registered, Technick",
     "sect": "Cable Lineman",
@@ -8962,6 +8985,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -8982,7 +9006,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Night Watchman (d66 4–6) · Registered · Barang: Owl-Moth</p><p><strong>License:</strong> 5 XP while the Night Watchman Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's pupils glow faint amber, letting her see cleanly in pitch darkness out to 25m and spot footprints left within the last Hour as faint heat-smears.</p>",
+    "description": "<p><strong>Basic Job:</strong> Night Watchman (d66 4–6) · Registered · Barang: Owl-Moth</p><p><strong>License:</strong> 5 XP while the Night Watchman Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Registered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's pupils glow faint amber, letting her see cleanly in pitch darkness out to 25m and spot footprints left within the last Hour as faint heat-smears.</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Night Watchman, Registered, Technick",
     "sect": "Night Watchman",
@@ -9004,6 +9028,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -9024,7 +9049,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Scavenger (d66 5–1) · Unregistered · Barang: Scrap-Mantis</p><p><strong>License:</strong> 5 XP while the Scavenger Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator touches a broken tool, rusted lock, or dead radio to coax its lingering Akashic imprint back into working order for 1 Minute before it dies again.</p>",
+    "description": "<p><strong>Basic Job:</strong> Scavenger (d66 5–1) · Unregistered · Barang: Scrap-Mantis</p><p><strong>License:</strong> 5 XP while the Scavenger Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator touches a broken tool, rusted lock, or dead radio to coax its lingering Akashic imprint back into working order for 1 Minute before it dies again.</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Scavenger, Unregistered, Technick",
     "sect": "Scavenger",
@@ -9046,6 +9071,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -9066,7 +9092,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Culinarian (d66 5–2) · Unregistered · Barang: Wok-Drake</p><p><strong>License:</strong> 5 XP while the Culinarian Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator folds Sidhi into scraps so one pot feeds twice as many mouths, purges rot or mundane poison, and restores 1 Morale when eaten warm (once per Week per person).</p>",
+    "description": "<p><strong>Basic Job:</strong> Culinarian (d66 5–2) · Unregistered · Barang: Wok-Drake</p><p><strong>License:</strong> 5 XP while the Culinarian Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator folds Sidhi into scraps so one pot feeds twice as many mouths, purges rot or mundane poison, and restores 1 Morale when eaten warm (once per Week per person).</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Culinarian, Unregistered, Technick",
     "sect": "Culinarian",
@@ -9088,6 +9114,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -9108,7 +9135,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Botanist (d66 5–3) · Unregistered · Barang: Herb-Leech</p><p><strong>License:</strong> 5 XP while the Botanist Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator presses two fingers to a patient's wrist so their pulse echoes in her own veins, revealing exact Part HP, Poisons, and Ailments while halving Treatment duration.</p>",
+    "description": "<p><strong>Basic Job:</strong> Botanist (d66 5–3) · Unregistered · Barang: Herb-Leech</p><p><strong>License:</strong> 5 XP while the Botanist Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator presses two fingers to a patient's wrist so their pulse echoes in her own veins, revealing exact Part HP, Poisons, and Ailments while halving Treatment duration.</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Botanist, Unregistered, Technick",
     "sect": "Botanist",
@@ -9130,6 +9157,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 113,
       "cultivation": "",
@@ -9150,7 +9178,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Boatman (d66 5–4) · Unregistered · Barang: Water-Strider</p><p><strong>License:</strong> 5 XP while the Boatman Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator walks dry-shod across water, mud, or boiling sewage runoff as if on taut canvas, and holds her breath for PHYS x 5 Minutes. Boatmen often use this alongside Lightness to be able to move longer, but Silk Tide lets them stand still upon water.</p>",
+    "description": "<p><strong>Basic Job:</strong> Boatman (d66 5–4) · Unregistered · Barang: Water-Strider</p><p><strong>License:</strong> 5 XP while the Boatman Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator walks dry-shod across water, mud, or boiling sewage runoff as if on taut canvas, and holds her breath for PHYS x 5 Minutes. Boatmen often use this alongside Lightness to be able to move longer, but Silk Tide lets them stand still upon water.</p>",
     "source": "Rules 2.2, p.113",
     "tags": "Basic Job, Boatman, Unregistered, Technick",
     "sect": "Boatman",
@@ -9172,6 +9200,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9192,7 +9221,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Ghost-Sweeper (d66 5–5) · Unregistered · Barang: Incense-Moth</p><p><strong>License:</strong> 5 XP while the Ghost-Sweeper Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's irises turn smoky grey, allowing her to see Subtle Bodies, lingering death-imprints, and the faint vermilion pull of the nearest haunting within 30m.</p>",
+    "description": "<p><strong>Basic Job:</strong> Ghost-Sweeper (d66 5–5) · Unregistered · Barang: Incense-Moth</p><p><strong>License:</strong> 5 XP while the Ghost-Sweeper Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator's irises turn smoky grey, allowing her to see Subtle Bodies, lingering death-imprints, and the faint vermilion pull of the nearest haunting within 30m.</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Ghost-Sweeper, Unregistered, Technick",
     "sect": "Ghost-Sweeper",
@@ -9214,6 +9243,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "crown",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9234,7 +9264,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Dancer (d66 5–6) · Unregistered · Barang: Lantern-Fly</p><p><strong>License:</strong> 5 XP while the Dancer Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>Ambient neon and lamplight bend toward the Cultivator's silhouette, holding every gaze within 10m (+2d to performance or distraction; sneaking allies nearby gain +1d).</p>",
+    "description": "<p><strong>Basic Job:</strong> Dancer (d66 5–6) · Unregistered · Barang: Lantern-Fly</p><p><strong>License:</strong> 5 XP while the Dancer Barang is ingested. The Yantra itself is listed at 50♄: 10♄ for a Unregistered Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Crown Meridian.</p><p><strong>Needs:</strong> ❂</p><p>Ambient neon and lamplight bend toward the Cultivator's silhouette, holding every gaze within 10m (+2d to performance or distraction; sneaking allies nearby gain +1d).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Dancer, Unregistered, Technick",
     "sect": "Dancer",
@@ -9256,6 +9286,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "heart",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9276,7 +9307,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Revolutionary (d66 6–1) · Illegal · Barang: Spark-Ant</p><p><strong>License:</strong> 5 XP while the Revolutionary Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator burns a manifesto, map, or message to ash; its exact contents transmit silently into the mind of any one comrade she has met in the same city or Sphere, leaving zero paper or Intrajala trail.</p>",
+    "description": "<p><strong>Basic Job:</strong> Revolutionary (d66 6–1) · Illegal · Barang: Spark-Ant</p><p><strong>License:</strong> 5 XP while the Revolutionary Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Heart Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator burns a manifesto, map, or message to ash; its exact contents transmit silently into the mind of any one comrade she has met in the same city or Sphere, leaving zero paper or Intrajala trail.</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Revolutionary, Illegal, Technick",
     "sect": "Revolutionary",
@@ -9298,6 +9329,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9318,7 +9350,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Pugilist (d66 6–2) · Illegal · Barang: Knuckle-Wasp</p><p><strong>License:</strong> 5 XP while the Pugilist Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator smells fear-sweat and unpaid obligations, tracking any marked debtor or bleeding target by scent up to 1km and sensing when a person lies about money or hideouts.</p>",
+    "description": "<p><strong>Basic Job:</strong> Pugilist (d66 6–2) · Illegal · Barang: Knuckle-Wasp</p><p><strong>License:</strong> 5 XP while the Pugilist Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator smells fear-sweat and unpaid obligations, tracking any marked debtor or bleeding target by scent up to 1km and sensing when a person lies about money or hideouts.</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Pugilist, Illegal, Technick",
     "sect": "Pugilist",
@@ -9340,6 +9372,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9360,7 +9393,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Ninja (d66 6–3) · Illegal · Barang: Hollow-Gut Beetle</p><p><strong>License:</strong> 5 XP while the Ninja Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator folds up to 1kg of contraband (pills, Magicite, a Concealable blade) into an intramaterial pocket in her throat or stomach, invisible to mundane pat-downs and scanners.</p>",
+    "description": "<p><strong>Basic Job:</strong> Ninja (d66 6–3) · Illegal · Barang: Hollow-Gut Beetle</p><p><strong>License:</strong> 5 XP while the Ninja Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator folds up to 1kg of contraband (pills, Magicite, a Concealable blade) into an intramaterial pocket in her throat or stomach, invisible to mundane pat-downs and scanners.</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Ninja, Illegal, Technick",
     "sect": "Ninja",
@@ -9382,6 +9415,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9402,7 +9436,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Mime (d66 6–4) · Illegal · Barang: Static-Louse</p><p><strong>License:</strong> 5 XP while the Mime Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator touches a lock, camera, terminal, or Wrought Limb to flood it with ghost-static, jamming or disabling it for 3 Ticks (MND + CYBERNETIC HARUSPEX vs. target PHYS/WIT if resisted).</p>",
+    "description": "<p><strong>Basic Job:</strong> Mime (d66 6–4) · Illegal · Barang: Static-Louse</p><p><strong>License:</strong> 5 XP while the Mime Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator touches a lock, camera, terminal, or Wrought Limb to flood it with ghost-static, jamming or disabling it for 3 Ticks (MND + CYBERNETIC HARUSPEX vs. target PHYS/WIT if resisted).</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Mime, Illegal, Technick",
     "sect": "Mime",
@@ -9424,6 +9458,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "liver",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9444,7 +9479,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Thief (d66 6–5) · Illegal · Barang: Shadow-Flea</p><p><strong>License:</strong> 5 XP while the Thief Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator slides two fingers briefly into Subtle Matter to lift an item through a closed coat, locked glass case, or belt pouch within reach without breaking the surface.</p>",
+    "description": "<p><strong>Basic Job:</strong> Thief (d66 6–5) · Illegal · Barang: Shadow-Flea</p><p><strong>License:</strong> 5 XP while the Thief Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Liver Meridian.</p><p><strong>Needs:</strong> ✹</p><p>The Cultivator slides two fingers briefly into Subtle Matter to lift an item through a closed coat, locked glass case, or belt pouch within reach without breaking the surface.</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Thief, Illegal, Technick",
     "sect": "Thief",
@@ -9466,6 +9501,7 @@
    "effects": [],
    "flags": {
     "10kswordsfoundry": {
+     "meridian22": "spine",
      "sect21": {
       "sourcePage": 114,
       "cultivation": "",
@@ -9486,7 +9522,7 @@
     }
    },
    "system": {
-    "description": "<p><strong>Basic Job:</strong> Reaper (d66 6–6) · Illegal · Barang: Carrion-Maggot</p><p><strong>License:</strong> 5 XP while the Reaper Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator muffles all sound of blades, saws, and digging within 5m, stripping a Beast Core, Wrought Limb, or inert Barang cleanly from a corpse in 3 ticks.</p>",
+    "description": "<p><strong>Basic Job:</strong> Reaper (d66 6–6) · Illegal · Barang: Carrion-Maggot</p><p><strong>License:</strong> 5 XP while the Reaper Barang is ingested. The Yantra itself is listed at 50♄: 35♄ for a Illegal Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It slots into the Spine Meridian.</p><p><strong>Needs:</strong> ❂</p><p>The Cultivator muffles all sound of blades, saws, and digging within 5m, stripping a Beast Core, Wrought Limb, or inert Barang cleanly from a corpse in 3 ticks.</p>",
     "source": "Rules 2.2, p.114",
     "tags": "Basic Job, Reaper, Illegal, Technick",
     "sect": "Reaper",

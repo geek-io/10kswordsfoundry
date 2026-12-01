@@ -21,7 +21,7 @@ test("Rules 2.2 Basic Jobs (pp.110-114): 36 Jobs on the d66 with Status, wage, O
     if (job.status === "Unregistered") assert.ok(job.wage <= WAGE_TIERS_22.Deprived, `${name}: an Unregistered wage cannot exceed Deprived (p.107)`);
   }
   assert.deepEqual(BASIC_JOBS_22["Law Knight"], {code: "11", status: "State", group: "State Jobs", wage: 6, extra: "", ojt: "Beast Shrine", barang: "Iron-Badge Beetle", barangId: BASIC_JOBS_22["Law Knight"].barangId,
-    yantra: "Shadow Shackle", yantraId: BASIC_JOBS_22["Law Knight"].yantraId, cost: "✹", page: 110});
+    yantra: "Shadow Shackle", yantraId: BASIC_JOBS_22["Law Knight"].yantraId, cost: "✹", page: 110, meridian: "liver"});
   assert.deepEqual([BASIC_JOBS_22.Manager.wage, BASIC_JOBS_22.Manager.ojt, BASIC_JOBS_22.Manager.yantra], [9, "Organizing", "Clock Eye"]);
   assert.deepEqual([BASIC_JOBS_22.Judge.barang, BASIC_JOBS_22["Night Watchman"].barang], ["Seal-Hornet", "Owl-Moth"], "names the page layout joins are repaired");
   assert.deepEqual([BASIC_JOBS_22.Reaper.wage, BASIC_JOBS_22.Reaper.extra, BASIC_JOBS_22.Revolutionary.extra, BASIC_JOBS_22["Ghost-Sweeper"].wage], [1, "bounties", "Pouches", 1]);
@@ -38,13 +38,20 @@ test("Rules 2.2 Basic Jobs: the compendium holds each Yantra and each Barang", (
     const yantra = yantras.find(item => item._id === job.yantraId), bug = barang.find(item => item._id === job.barangId);
     assert.deepEqual([yantra.name, yantra.type, yantra.system.sect, yantra.system.burnArdor, yantra.system.installArdor], [job.yantra, "technique", name, job.cost === "✹" ? 1 : 0, job.cost === "❂" ? 1 : 0], name);
     assert.deepEqual([bug.name, bug.type, bug.system.sect, bug.system.cultivation, bug.system.ingested], [job.barang, "barang", name, job.ojt, false], name);
-    assert.equal(yantra.flags["10kswordsfoundry"].meridian22, undefined, "a Basic Yantra goes into any opened Meridian");
+    // 0.3.12: the revised 2.2 book prints each Basic Yantra's Meridian, always one of the four open at the start.
+    assert.equal(yantra.flags["10kswordsfoundry"].meridian22, job.meridian, name);
+    assert.ok(["crown", "heart", "spine", "liver"].includes(job.meridian), name);
+    assert.match(yantra.system.description, /It slots into the (Crown|Heart|Spine|Liver) Meridian\./, name);
     assert.equal(yantra.flags["10kswordsfoundry"].sect21.stars, 0, "no Cultivation Stars are needed to use it");
   }
   const shackle = yantras.find(item => item.name === "Shadow Shackle");
   assert.match(shackle.system.description, /stamps or points at a target's shadow within 10m/);
   assert.match(shackle.system.description, /0♄ for a State Job/);
   assert.match(yantras.find(item => item.name === "Debt Scent").system.description, /fear-sweat/);
+  assert.match(shackle.system.description, /Sidhi-iron/, "a word the revised layout joins is repaired");
+  const count = key => Object.values(BASIC_JOBS_22).filter(job => job.meridian === key).length;
+  assert.deepEqual([count("spine"), count("crown"), count("liver"), count("heart")], [13, 11, 8, 4]);
+  assert.deepEqual([BASIC_JOBS_22["Law Knight"].meridian, BASIC_JOBS_22.Arithmetician.meridian, BASIC_JOBS_22.Machinist.meridian, BASIC_JOBS_22.Reaper.meridian], ["liver", "crown", "heart", "spine"]);
 });
 
 test("Rules 2.2 Basic Jobs: License 5 XP, Yantra price by Job Status, OJT cap, wages (pp.107, 110, 221)", () => {
