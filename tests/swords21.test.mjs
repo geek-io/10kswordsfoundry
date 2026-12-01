@@ -7,10 +7,11 @@ globalThis.game = {settings: {get: () => rules}};
 const {firstReady21, readyOrder21, parseGambit21, nextGambitReady21, actReady21, flashReady21, flurryStep21, flurryEndReady21, stunReady21, tickState21,
   combatClass21, combatantClass21} = await import("../scripts/swords21.mjs");
 
-test("First READY is d6 + Speed, counted from the live Tick for late arrivals", () => {
-  assert.equal(firstReady21(1, 3), 4);
-  assert.equal(firstReady21(6, 6), 12);
-  assert.equal(firstReady21(2, 4, 5), 11);
+test("0.3.12: first READY is the d6 alone (2.2 p.24 revised), counted from the live Tick for late arrivals", () => {
+  assert.equal(firstReady21(1, 3), 1);
+  assert.equal(firstReady21(6, 6), 6, "Speed is no longer added");
+  assert.equal(firstReady21(2, 4, 5), 7);
+  assert.equal(firstReady21(0), 1, "a READY is never Tick 0");
 });
 
 test("Earliest READY sorts first; ties stay stable; combatants without a READY go last", () => {
@@ -19,10 +20,18 @@ test("Earliest READY sorts first; ties stay stable; combatants without a READY g
   assert.deepEqual(order, ["Kurasak", "Yuyan", "Raura", "Stone Lion", "Unrolled"]);
 });
 
-test("After an Act the next READY is Tick + Recovery; a Dash adds 1 (book example: Kurasak, Raura)", () => {
-  assert.equal(actReady21({tick: 3, recovery: 3, dash: true}), 7);
-  assert.equal(actReady21({tick: 6, recovery: 5}), 11);
-  assert.equal(actReady21({tick: 6, recovery: 0}), 7, "a READY always advances");
+test("0.3.12: an Act with a Roll adds the full Speed, one without adds 3; a Dash is one without (book example: Kurasak, Raura)", async () => {
+  const {recovery22, QUICK_RECOVERY_22, flashCost22} = await import("../scripts/rules21.mjs");
+  assert.equal(QUICK_RECOVERY_22, 3);
+  assert.deepEqual([recovery22(5, true), recovery22(5, false), recovery22(4), recovery22(2, true)], [5, 3, 4, 3], "never below 3");
+  // p.25: Kurasak Dashes on Tick 2, "His Recovery is 3 from Dash: he Acts again on Tick 5". Raura on Tick 6 is next READY on Tick 10 (Speed 4).
+  assert.equal(actReady21({tick: 2, recovery: 5, dash: true}), 5);
+  assert.equal(actReady21({tick: 6, recovery: 4}), 10);
+  assert.equal(actReady21({tick: 6, recovery: 6, rolled: false}), 9);
+  assert.equal(actReady21({tick: 6, recovery: 0}), 9, "a READY always advances, by at least 3");
+  assert.equal(actReady21({tick: 6, recovery: 5, dash: true, gambit: [9, 13, 17]}), 9, "a Gambit list replaces Recovery");
+  // p.24: the first Flash is free, then an accumulating +1 Flame.
+  assert.deepEqual([0, 1, 2, 3].map(flashCost22), [0, 1, 2, 3]);
 });
 
 test("Gambits plot READY Ticks instead of Recovery", () => {
@@ -87,11 +96,11 @@ test("Combat classes use Ticks only under 2.1 and leave 2.0.3 untouched", async 
   const combatant = Object.assign(new Combatant(), {actor: {system: {r21: {ticks: {speed: 4, recovery: 6}}}}, combat: {round: 0}});
   rules = "2.1";
   assert.ok(combat._sortCombatants(early, late) < 0);
-  assert.equal(combatant._getInitiativeFormula(), "1d6 + 6[Speed]", "d6 + Speed, and Speed includes the Speed Modifiers (2.2 pp.24, 241)");
+  assert.equal(combatant._getInitiativeFormula(), "1d6", "the d6 alone (2.2 p.24 revised)");
   combatant.combat = {round: 5};
-  assert.equal(combatant._getInitiativeFormula(), "1d6 + 6[Speed] + 5[Tick]", "rolled after the encounter began: counted from the live Tick, and labelled");
+  assert.equal(combatant._getInitiativeFormula(), "1d6 + 5[Tick]", "rolled after the encounter began: counted from the live Tick, and labelled");
   combatant.actor.system.r21.assets = [{key: "hummingbirdPulse", stars: 3}];
-  assert.equal(combatant._getInitiativeFormula(), "2d6kl1 + 6[Speed] + 5[Tick]", "Hummingbird Pulse: roll twice, keep the better (p.216)");
+  assert.equal(combatant._getInitiativeFormula(), "2d6kl1 + 5[Tick]", "Hummingbird Pulse: roll twice, keep the better (p.216)");
   combatant.actor.system.r21.assets = [];
   await combat.nextTurn(); await combat.previousTurn();
   rules = "2.0";
@@ -120,4 +129,46 @@ test("Casting on the tracker: READY moves to the Cast Tick, then Recovery from t
   await castStart22(actor, 3);
   assert.deepEqual(await castBreak22(actor), {ready: 10}); assert.equal(combatant.flags.ticks21.casting, null);
   delete globalThis.game.combat;
+});
+
+test("0.3.12 on the tracker: Act with and without a Roll, Dash, and Flash (first free, then +1 Flame each) against stand-ins", async () => {
+  const {act21, flash21, nextFlashCost22} = await import("../scripts/swords21.mjs");
+  const said = [];
+  const before = globalThis.foundry;
+  globalThis.foundry = {documents: {ChatMessage: {create: async data => { said.push(data.content); return data; }}}, applications: {api: {DialogV2: {confirm: async () => true}}}};
+  try {
+    const source = {ardor: {max: 3, burnt: 0, installed: 0}, scorch: 0, tempFlame: 0, flashes: 0};
+    const actor = {name: "Raura", isOwner: true, toObject: () => ({system: structuredClone(source)}),
+      get system() { return {...structuredClone(source), availableArdor: source.ardor.max - source.ardor.burnt - source.ardor.installed, r21: {ticks: {recovery: 5}}}; },
+      async update(changes) { for (const [key, value] of Object.entries(changes)) { const path = key.replace(/^system\./, "").split("."); let node = source; while (path.length > 1) node = node[path.shift()]; node[path[0]] = value; } }};
+    const store = {};
+    const combatant = {id: "c1", name: "Raura", isOwner: true, actor, initiative: 4, getFlag: () => store.ticks21,
+      async update(changes) { this.initiative = changes.initiative; store.ticks21 = changes["flags.10kswordsfoundry.ticks21"]; }};
+    const combat = {started: true, round: 4};
+    await act21(combat, combatant);
+    assert.equal(combatant.initiative, 9, "a Roll: Tick 4 + Speed 5");
+    assert.match(said.at(-1), /Recovery 5 \(a Roll: full Speed 5\) → next READY <strong>Tick 9<\/strong>/);
+    combat.round = 9;
+    await act21(combat, combatant, {rolled: false});
+    assert.equal(combatant.initiative, 12); assert.match(said.at(-1), /Acts without a Roll\. Recovery 3 \(no Roll: 3\)/);
+    combat.round = 12;
+    await act21(combat, combatant, {dash: true});
+    assert.equal(combatant.initiative, 15); assert.match(said.at(-1), /Dashes\. Recovery 3/);
+    // Flash during Recovery: free, then 1 Flame, then 2.
+    combat.round = 13;
+    assert.equal(nextFlashCost22(actor), 0);
+    await flash21(combat, combatant);
+    assert.deepEqual([source.flashes, source.ardor.burnt, combatant.initiative], [1, 0, 18]);
+    assert.match(said.at(-1), /their first Flash since sleeping, free/); assert.match(said.at(-1), /The next Flash burns 1 Flame/);
+    combat.round = 14;
+    await flash21(combat, combatant);
+    assert.deepEqual([source.flashes, source.ardor.burnt, combatant.initiative], [2, 1, 19]);
+    assert.match(said.at(-1), /burning 1 Flame \(Flash 2 since sleeping\)/);
+    combat.round = 15;
+    await flash21(combat, combatant);
+    assert.deepEqual([source.flashes, source.ardor.burnt, nextFlashCost22(actor)], [3, 3, 3]);
+    // A World Being on a Gambit can neither Flash nor Flurry.
+    store.ticks21 = {...store.ticks21, gambit: [9, 13, 17, 21]}; combat.round = 16;
+    await assert.rejects(() => flash21(combat, combatant), /runs on a Gambit and cannot Flash/);
+  } finally { globalThis.foundry = before; }
 });

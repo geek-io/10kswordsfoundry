@@ -44,6 +44,15 @@
    "sorting": "m",
    "sort": 400000,
    "color": null
+  },
+  {
+   "_id": "f8a082d0e32251e4",
+   "name": "Shrine of the Black Bodhisattva",
+   "folder": null,
+   "type": "Item",
+   "sorting": "a",
+   "sort": 900000,
+   "color": null
   }
  ],
  "items": [
@@ -2389,7 +2398,7 @@
       "head": 0
      },
      "morale": 0,
-     "weight": 1.0
+     "weight": 1
     },
     "consumable": {
      "enabled": false,
@@ -2582,7 +2591,7 @@
    "type": "gear",
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
-    "description": "<p><strong>Common Market Item · Hardware · 0.4 kg · 5 ♄</strong> · d66: [5][4]</p><p>Blind a security lens in 1 Action, tag revolutionary slogans (for Agitate shifts), or obscure a stolen vehicle's plates.</p>",
+    "description": "<p><strong>Common Market Item · Hardware · 0.4 kg · 5 ♄</strong> · d66: [5][4]</p><p>Blind a security lens in 1 Act, tag revolutionary slogans (for Agitate shifts), or obscure a stolen vehicle's plates.</p>",
     "source": "Rules 2.2, p.317",
     "rarity": "common",
     "quantity": 1,
@@ -3002,19 +3011,663 @@
   },
   {
    "_id": "5de842bafb39daa6",
-   "name": "Vending-Machine Luck Talisman",
+   "name": "Demon God Brew",
    "type": "gear",
    "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
    "system": {
-    "description": "<p><strong>Common Market Item · Elixir · 0.01 kg · 8 ♄</strong> · d66: [6][6]</p><p>Mass-printed paper charm; burn it to reroll a single failed die on a mundane Shift or Forage Check (one-time use).</p>",
+    "description": "<p><strong>Common Market Item · Elixir · 0.1 kg · 66 ♄</strong> · d66: [6][6]</p><p>Drinking the entirety of this refreshes all Flash cooldown, but only once per day.</p>",
     "source": "Rules 2.2, p.317",
     "rarity": "common",
     "quantity": 1,
     "slots": 1,
-    "magCost": 8,
+    "magCost": 66,
     "equipped": false,
     "gearSlot": "carry",
     "tags": "2.2, Common Market Item, Elixir",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": true
+    }
+   },
+   "effects": [],
+   "folder": "6e834a4d3154bffd",
+   "sort": 35000,
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "market22": {
+      "d66": "66",
+      "brand": "Elixir"
+     }
+    }
+   }
+  },
+  {
+   "_id": "8788df158b7b8387",
+   "name": "The Panacea",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Prestige Consumable · 0.1 kg · N/A</strong></p><p>When ingested: restore all HP to every Part, recover all burnt Flame, cure all poisons and ailments; a Cleaved Part regrows. It is rendered from the shintai: drinking it is cannibalism. Gain the Heart Attachment \"The Screaming Inside\"; each night, HRT + STILLNESS (Demand 2) or lose 1 max Morale (min 1) until the dead inside are freed (an exorcism or a funeral rite).</p><p><em>Catalog note: Using it from the sheet heals every Part and recovers all burnt Flame. The Attachment, the nightly Check and a regrown Part are the table's to apply.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+    "rarity": "prestige",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Consumable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": true,
+     "allBurntArdor": true,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 21
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 0
+  },
+  {
+   "_id": "018a0b52301affee",
+   "name": "The Black Bodhisattva",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Prestige Relic · 2 kg · N/A</strong></p><p>The Deathless Sidhi; the engine of the Stilling. Refine: 20 XP; fence: 10,000♄ to a Sect. Taking it breaks the Stilling (see The Trap, p.22). Destroying it ends the Stilling without the score.</p><p><em>Catalog note: The adventure prints three fence prices: 1,000,000♄ (p.4), 10,000♄ to a Sect (p.21) and 100,000♄ (p.22). No price is set on the item.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+    "rarity": "prestige",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Relic",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 2
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 21
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 1000
+  },
+  {
+   "_id": "4075bea2dc093577",
+   "name": "The Lunar Eye",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Prestige Esotery · 0.1 kg · N/A</strong></p><p>Eat it: see INTRA-INTs and Lunarfolk permanently (SUSURRATION sense), +1 max Morale, but one Part of your choice permanently loses 2 max HP (a finger, a toe, an eye necrotizes). Install it: permanent spirit sight, cannot be Ambushed, −1 die to FACE Checks against those who see the silver eye. Refine: 20 XP. Dropped by Senzen if she is slain.</p><p><em>Catalog note: Nothing is applied by the sheet; change max Morale and the Part by hand.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+    "rarity": "prestige",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Esotery",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 21
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 2000
+  },
+  {
+   "_id": "cc9116a752e05e02",
+   "name": "The Lunar Elixir",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Prestige Consumable · 0.1 kg · N/A</strong></p><p>Drink: +1 PHYS, +1 MOT, +1 HRT, +2 max Flame, heal all HP; Alignment becomes Absolutist; gain the Heart Attachment \"The Moon's Dream.\" One-way. The Fray drinks it if reduced to Phase 2. Hidden in the Mentra shrine's secret compartment (p.16).</p><p><em>Catalog note: Using it from the sheet heals every Part. The Cores, max Flame, Alignment and Attachment are changed by hand.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+    "rarity": "prestige",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Consumable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": true,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 21
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 3000
+  },
+  {
+   "_id": "13b3fa97eb7cc4a1",
+   "name": "Metorangya Monkstaff",
+   "type": "weapon",
+   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+   "system": {
+    "description": "<p><strong>Prestige Bludgeon · 2 kg · N/A</strong></p><p>HOLY ✦ RITUAL ✦ THUNDERING. +1 damage against Pseudognostics and Mad Death Mendicants. It lies before the shattered statue in the secret shrine. Worth about 50,000♄ to the right buyer (p.23).</p><p><em>Catalog note: Bludgeon Profile (Physique + 1 crush, +2 SPD, innate CRUSHING). The +1 against Pseudognostics and Mad Death Mendicants is added by hand. No Grip or Material is printed; Haft is assumed.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.14",
+    "rarity": "prestige",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "weaponType": "melee",
+    "range": 1,
+    "damageType": "impact",
+    "ammoFamily": "none",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Weapon",
+    "r21": {
+     "profile": "bludgeon",
+     "grip": "haft",
+     "damage": 2,
+     "damageBonus": 0,
+     "range": 0,
+     "rate": 1,
+     "capacity": 0,
+     "ferocious": 0,
+     "shield": 0,
+     "reach": 0,
+     "affinity": "",
+     "grade": "",
+     "morph": "",
+     "mods": {
+      "auto": false,
+      "crushing": false,
+      "great": false,
+      "colossal": false,
+      "doublehand": false,
+      "focus": false,
+      "blaze": false,
+      "artifact": false,
+      "smashing": false,
+      "piercing": false,
+      "lacerating": false,
+      "precise": false,
+      "shock": false,
+      "worn": false,
+      "concealable": false,
+      "holy": true,
+      "noetic": false,
+      "ritual": true,
+      "almighty": false,
+      "thundering": true,
+      "toxic": false,
+      "cover": false,
+      "wall": false,
+      "unblockable": false,
+      "undodgeable": false,
+      "visceral": false
+     },
+     "weight": 2
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 14
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 4000
+  },
+  {
+   "_id": "412645dc2e1e44b9",
+   "name": "HAECO Foldblade",
+   "type": "weapon",
+   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+   "system": {
+    "description": "<p><strong>Common Sword · 1,200 ♄</strong></p><p>CONCEALABLE. Carried by the Capital Knight (p.17): 5 cut/pierce at 1 m in her hands.</p><p><em>Catalog note: Sword Profile. No rarity, weight or Grip is printed; Common and Hilt are assumed.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 1200,
+    "equipped": false,
+    "gearSlot": "carry",
+    "weaponType": "melee",
+    "range": 1,
+    "damageType": "cut",
+    "ammoFamily": "none",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Weapon",
+    "r21": {
+     "profile": "sword",
+     "grip": "hilt",
+     "damage": 2,
+     "damageBonus": 0,
+     "range": 0,
+     "rate": 1,
+     "capacity": 0,
+     "ferocious": 0,
+     "shield": 0,
+     "reach": 0,
+     "affinity": "",
+     "grade": "",
+     "morph": "",
+     "mods": {
+      "auto": false,
+      "crushing": false,
+      "great": false,
+      "colossal": false,
+      "doublehand": false,
+      "focus": false,
+      "blaze": false,
+      "artifact": false,
+      "smashing": false,
+      "piercing": false,
+      "lacerating": false,
+      "precise": false,
+      "shock": false,
+      "worn": false,
+      "concealable": true,
+      "holy": false,
+      "noetic": false,
+      "ritual": false,
+      "almighty": false,
+      "thundering": false,
+      "toxic": false,
+      "cover": false,
+      "wall": false,
+      "unblockable": false,
+      "undodgeable": false,
+      "visceral": false
+     },
+     "weight": 0
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 21
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 5000
+  },
+  {
+   "_id": "3c6071c3ced5f9b3",
+   "name": "Abbot of the Moon Stole",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Prestige Accessory · 500,000 ♄</strong></p><p>+4 max Flame; once a day, after casting, enter Samadhi without a Check. Worn by Fray Xozanji. Worth about 500,000♄.</p><p><em>Catalog note: The +4 max Flame is not applied by the sheet. No weight is printed.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+    "rarity": "prestige",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 500000,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Accessory",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 21
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 6000
+  },
+  {
+   "_id": "c2a951e31925d931",
+   "name": "The Ledger of the 1,001st Harvest",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Enhanced Esotery · 0.5 kg · 10,000 ♄</strong></p><p>Evidence: the Guild's corpse-buy ledger with Xozanji's signatures. +3 dice as a Heart-level leverage against the Clergy or the Guild; 100,000♄ from the Union.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.14",
+    "rarity": "enhanced",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 10000,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Esotery",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.5
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 14
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 7000
+  },
+  {
+   "_id": "d7c963e651047574",
+   "name": "Prime-Mend Bandage",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Consumable · 0.1 kg · 100 ♄</strong></p><p>Heal 1 HP to one Part.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.10",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 100,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Consumable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 1,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 10
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 8000
+  },
+  {
+   "_id": "d0711b438acb9377",
+   "name": "Adarna Potion",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Uncommon Consumable · 0.1 kg · 300 ♄</strong></p><p>Heal 2 HP to one Part.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.13",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 300,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Consumable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 2,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 13
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 9000
+  },
+  {
+   "_id": "4d88630c1b02541f",
+   "name": "Talisman Paper: Fire",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Talisman · 0.01 kg · 20 ♄</strong></p><p>Apply to a weapon as an Act: for 1 minute it gains [BLAZE] — 2-in-6 to set the target Aflame.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.11",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 20,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Talisman",
     "r21": {
      "coverage": {
       "rleg": 0,
@@ -3035,23 +3688,717 @@
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false
     }
    },
    "effects": [],
-   "folder": "6e834a4d3154bffd",
-   "sort": 35000,
    "flags": {
     "10kswordsfoundry": {
      "rules21": {
       "pack": "goods-21"
      },
-     "market22": {
-      "d66": "66",
-      "brand": "Elixir"
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 11
      }
     }
-   }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 10000
+  },
+  {
+   "_id": "cfaa7a1569e8cd65",
+   "name": "High-Grade Shard",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Rare Magicite · 0.1 kg · 200,000 ♄</strong></p><p>Feeds 2 XP when refined. Two lie on the Mentra shrine.</p><p><em>Catalog note: No rarity is printed; Rare is assumed. Refining follows Rules 2.2 pp.200–201.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.16",
+    "rarity": "rare",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 200000,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Magicite",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 16
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 11000
+  },
+  {
+   "_id": "c1d38f26ac5cad9b",
+   "name": "Supreme-Grade Shard",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Rare Magicite · 0.1 kg · 300,000 ♄</strong></p><p>Feeds 3 XP when refined. On the coffee table in the Scriptorium.</p><p><em>Catalog note: No rarity is printed; Rare is assumed. Refining follows Rules 2.2 pp.200–201.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.14",
+    "rarity": "rare",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 300000,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Magicite",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.1
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 14
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 12000
+  },
+  {
+   "_id": "06b719f01cdd9912",
+   "name": "Lune Key",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Key · N/A</strong></p><p>One of two crescent keys: #1 in the Cloister desk's talisman cache (p.11), #2 in the alms-bowl at the Oratory altar's foot (p.13). Together they form the double crescent that opens the Scriptorium's south door to the Ossuary.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.9",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Key",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 9
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 13000
+  },
+  {
+   "_id": "86f1b7faa5c16027",
+   "name": "Hospital Ledgers",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Evidence · 200 ♄</strong></p><p>The names of the dead, hidden in the Ward. Worth +1 leverage in a Change God's Mind against the Clergy, or 200♄ to the right buyer.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.10",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 200,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Evidence",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 10
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 14000
+  },
+  {
+   "_id": "99243964bb46eb5c",
+   "name": "Pseudognostic's Sermon",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Evidence · 1,000 ♄</strong></p><p>The Fray's own notes, hidden in the Oratory. Worth +2 dice to learning his hours and 1,000♄ to the right Nent.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.13",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 1000,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Evidence",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 13
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 15000
+  },
+  {
+   "_id": "d04c478b8b8567df",
+   "name": "Chapel Sedative",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Drug · N/A</strong></p><p>From the Ward's drug cabinet. MND + MATERIAL GNOSIS (Demand 2) to identify it. It can be used on the guards, the incense, or the Fray's wine.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.10",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Drug",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 10
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 16000
+  },
+  {
+   "_id": "7ae6b6d5da03007c",
+   "name": "Lock of Senzen's Hair",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Common Leverage · N/A</strong></p><p>In the Mentra shrine's secret compartment: a leverage to sway the Fray.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.16",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Leverage",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 16
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 17000
+  },
+  {
+   "_id": "87eeb4e97963e863",
+   "name": "TTC People's Kiem 592 (key and registration)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Uncommon Vehicle · 12,000 ♄</strong></p><p>Xozanji's car, parked on the free road: a four-seat autocarriage; object Parts 30 Durability each; Speed 6 on the road. The getaway. The key and registration are a secret of the Cloister.</p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.11",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 12000,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Vehicle",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 11
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 18000
+  },
+  {
+   "_id": "5542d178b146888b",
+   "name": "Magick Manual: Eskatonian \"Scour\"",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Uncommon Yantra Manual · N/A</strong></p><p>On the Oratory altar. A Yantra Manual for Scour (Black Sorcery ✦✦ as the adventure prints it, p.21). These are Yantras that can be slotted in, but cause Deviation Checks: having the License does not automatically mean having access to it.</p><p><em>Catalog note: The Yantra itself is in the \"2.2 Job Yantras\" compendium. With a Manual a License costs half the XP (Rules 2.2 p.106): tick the Manual box when taking it.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.13",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Yantra Manual",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 13
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 19000
+  },
+  {
+   "_id": "4408c27af1e930e1",
+   "name": "Magick Manual: Eskatonian \"Scathe\"",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Uncommon Yantra Manual · N/A</strong></p><p>In the Scriptorium bookshelf. A Yantra Manual for Scathe (Black Sorcery ✦ as the adventure prints it, p.21). These are Yantras that can be slotted in, but cause Deviation Checks: having the License does not automatically mean having access to it.</p><p><em>Catalog note: The Yantra itself is in the \"2.2 Job Yantras\" compendium. With a Manual a License costs half the XP (Rules 2.2 p.106): tick the Manual box when taking it.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.14",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Yantra Manual",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 14
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 20000
+  },
+  {
+   "_id": "3309950443b4cc1b",
+   "name": "Technick Manual: Mendicant \"Vajra Strike\"",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Uncommon Yantra Manual · N/A</strong></p><p>In the Scriptorium. A Yantra Manual for Vajra Strike (Vajra Fist ✦ as the adventure prints it, p.21). These are Yantras that can be slotted in, but cause Deviation Checks: having the License does not automatically mean having access to it.</p><p><em>Catalog note: The Yantra itself is in the \"2.2 Job Yantras\" compendium. With a Manual a License costs half the XP (Rules 2.2 p.106): tick the Manual box when taking it.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.14",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Yantra Manual",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 14
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 21000
+  },
+  {
+   "_id": "e6d5dcec88bcc938",
+   "name": "Magick Manual: Immanent \"Balm\"",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Uncommon Yantra Manual · N/A</strong></p><p>In the Ossuary. A Yantra Manual for Balm (White Sorcery ✦ as the adventure prints it, p.21). These are Yantras that can be slotted in, but cause Deviation Checks: having the License does not automatically mean having access to it.</p><p><em>Catalog note: The Yantra itself is in the \"2.2 Job Yantras\" compendium. With a Manual a License costs half the XP (Rules 2.2 p.106): tick the Manual box when taking it.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.16",
+    "rarity": "uncommon",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Yantra Manual",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 16
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 22000
+  },
+  {
+   "_id": "11456b0d86741fc2",
+   "name": "Capital Armor Set",
+   "type": "fashion",
+   "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
+   "system": {
+    "description": "<p><strong>Common Armor Set · 20,000 ♄</strong></p><p><strong>Soak:</strong> Torso 3 · Limbs 2 · Head 2</p><p>Black carbon steel, the helmet featureless. Worn by the Capital Knight (p.17).</p><p><em>Catalog note: No rarity or weight is printed; Common is assumed.</em></p>",
+    "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 20000,
+    "equipped": false,
+    "gearSlot": "fashion",
+    "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Armor",
+    "r21": {
+     "coverage": {
+      "rleg": 2,
+      "lleg": 2,
+      "rarm": 2,
+      "larm": 2,
+      "torso": 3,
+      "head": 2
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "armor": 0,
+    "ardor": 0
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "rules21": {
+      "pack": "goods-21"
+     },
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 21
+     }
+    }
+   },
+   "folder": "f8a082d0e32251e4",
+   "sort": 23000
   }
  ]
 }

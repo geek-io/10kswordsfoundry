@@ -60,8 +60,8 @@ new.append(item('Instant Basic World Being (Sidhi 0 / Sidhi 1)',
 # ---- p.243 and p.370
 new.append(item('Gambits (predetermined READY Ticks)',
     '<p>Running multiple combatants at a time can be completely overwhelming and cause a lot of mental weight and overhead. To offset this, run Gambits.</p>'
-    '<p>Each WB will have a predetermined set of READY ticks. For example, a Dagger Goblin will have [6. 15. 24. 33. 40. 49...]. They do not need to roll Recovery, '
-    'and will have their READY ticks plotted out across the seconds. This means they cannot FLURRY. Reserve those for the WBs that need more mental bandwidth.</p>'
+    '<p>Each WB will have a predetermined set of READY ticks. Have quick WBs move at 7, and slower ones at 9. For example, a Dagger Goblin will have [9. 13. 17. 21. 25. 29...]. They do not need to roll Recovery, '
+    'and will have their READY ticks plotted out across the seconds. This means they cannot FLURRY nor FLASH. Reserve those for the WBs that need more mental bandwidth.</p>'
     '<p><em>On the Ticks tracker: Set Gambit on a combatant and type its READY Ticks.</em></p>',
     'p.243', ['Gambit'], 'rule', {}, f_run['_id'], 0))
 new.append(item('Running Larger Fights',

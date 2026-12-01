@@ -12,7 +12,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Shadow Shackle",
   "yantraId": "c2d2cf8502671bc5",
   "cost": "✹",
-  "page": 110
+  "page": 110,
+  "meridian": "liver"
  },
  "Arithmetician": {
   "code": "12",
@@ -26,7 +27,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Register Vision",
   "yantraId": "12ce8df6db55ac28",
   "cost": "❂",
-  "page": 110
+  "page": 110,
+  "meridian": "crown"
  },
  "Chemist": {
   "code": "13",
@@ -40,7 +42,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Chalk Lung",
   "yantraId": "6aff3eded8ea0357",
   "cost": "❂",
-  "page": 111
+  "page": 111,
+  "meridian": "liver"
  },
  "Machinist": {
   "code": "14",
@@ -54,7 +57,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Anchor Step",
   "yantraId": "301d5e6810ccee8c",
   "cost": "❂",
-  "page": 111
+  "page": 111,
+  "meridian": "heart"
  },
  "Musketeer": {
   "code": "15",
@@ -68,7 +72,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Subtle Bore",
   "yantraId": "81c8aac919b7ef34",
   "cost": "✹",
-  "page": 111
+  "page": 111,
+  "meridian": "liver"
  },
  "Judge": {
   "code": "16",
@@ -82,7 +87,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Writ of Trespass",
   "yantraId": "fd903ad3c18df7bc",
   "cost": "✹",
-  "page": 111
+  "page": 111,
+  "meridian": "heart"
  },
  "Clerk": {
   "code": "21",
@@ -96,7 +102,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Carbon Mind",
   "yantraId": "0e65bfe318c0f2c3",
   "cost": "❂",
-  "page": 111
+  "page": 111,
+  "meridian": "crown"
  },
  "Manager": {
   "code": "22",
@@ -110,7 +117,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Clock Eye",
   "yantraId": "e6e7295cb8454842",
   "cost": "❂",
-  "page": 111
+  "page": 111,
+  "meridian": "crown"
  },
  "Frycook": {
   "code": "23",
@@ -124,7 +132,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Fryer Skin",
   "yantraId": "f7ac5659c9fc0d98",
   "cost": "❂",
-  "page": 111
+  "page": 111,
+  "meridian": "liver"
  },
  "Barista": {
   "code": "24",
@@ -138,7 +147,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Thunder Brew",
   "yantraId": "4802ee239d17f73b",
   "cost": "✹",
-  "page": 111
+  "page": 111,
+  "meridian": "heart"
  },
  "Cashier": {
   "code": "25",
@@ -152,7 +162,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Price Glare",
   "yantraId": "c86bd204e2bdcd8a",
   "cost": "❂",
-  "page": 111
+  "page": 111,
+  "meridian": "crown"
  },
  "Orator": {
   "code": "26",
@@ -166,7 +177,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Earworm Sutra",
   "yantraId": "9585e2b21d705d19",
   "cost": "❂",
-  "page": 112
+  "page": 112,
+  "meridian": "crown"
  },
  "Construction Worker": {
   "code": "31",
@@ -180,7 +192,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Plaster Palm",
   "yantraId": "b3ccfadfd1920f52",
   "cost": "✹",
-  "page": 112
+  "page": 112,
+  "meridian": "spine"
  },
  "Line Assembler": {
   "code": "32",
@@ -194,7 +207,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Rhythm Weld",
   "yantraId": "eabc976f37af0ed0",
   "cost": "❂",
-  "page": 112
+  "page": 112,
+  "meridian": "spine"
  },
  "Vein Miner": {
   "code": "33",
@@ -208,7 +222,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Tass Sense",
   "yantraId": "7f535a63100d24f0",
   "cost": "❂",
-  "page": 112
+  "page": 112,
+  "meridian": "crown"
  },
  "Boiler Stoker": {
   "code": "34",
@@ -222,7 +237,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Ember Swallow",
   "yantraId": "551e4774e2358c8a",
   "cost": "✹",
-  "page": 112
+  "page": 112,
+  "meridian": "spine"
  },
  "Bio-Vat Technician": {
   "code": "35",
@@ -236,7 +252,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Flesh Culture",
   "yantraId": "fad714e7f5bab299",
   "cost": "✹",
-  "page": 112
+  "page": 112,
+  "meridian": "liver"
  },
  "Janitor": {
   "code": "36",
@@ -250,7 +267,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Unseen Uniform",
   "yantraId": "670cd6db149d1e10",
   "cost": "❂",
-  "page": 112
+  "page": 112,
+  "meridian": "crown"
  },
  "Dockworker": {
   "code": "41",
@@ -264,7 +282,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Deadweight Lift",
   "yantraId": "ddebcc8dae135bbe",
   "cost": "❂",
-  "page": 112
+  "page": 112,
+  "meridian": "spine"
  },
  "Courier": {
   "code": "42",
@@ -278,7 +297,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Slipstream Stride",
   "yantraId": "309f75d8bd73e188",
   "cost": "✹",
-  "page": 113
+  "page": 113,
+  "meridian": "spine"
  },
  "Skybarge Deckhand": {
   "code": "43",
@@ -292,7 +312,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Tether Pull",
   "yantraId": "be75ac4648afd786",
   "cost": "✹",
-  "page": 113
+  "page": 113,
+  "meridian": "spine"
  },
  "Autocarriage Driver": {
   "code": "44",
@@ -306,7 +327,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Phantom Lane",
   "yantraId": "7b3c10959b5dd876",
   "cost": "❂",
-  "page": 113
+  "page": 113,
+  "meridian": "crown"
  },
  "Cable Lineman": {
   "code": "45",
@@ -320,7 +342,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Arc Ground",
   "yantraId": "20905469a2911097",
   "cost": "✹",
-  "page": 113
+  "page": 113,
+  "meridian": "liver"
  },
  "Night Watchman": {
   "code": "46",
@@ -334,7 +357,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Lantern Eye",
   "yantraId": "73fb8190ef3f6e78",
   "cost": "❂",
-  "page": 113
+  "page": 113,
+  "meridian": "crown"
  },
  "Scavenger": {
   "code": "51",
@@ -348,7 +372,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Ghost Machine",
   "yantraId": "9c2befcc7291c199",
   "cost": "❂",
-  "page": 113
+  "page": 113,
+  "meridian": "spine"
  },
  "Culinarian": {
   "code": "52",
@@ -362,7 +387,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Hearth Sutra",
   "yantraId": "30ff4fedadafd8df",
   "cost": "❂",
-  "page": 113
+  "page": 113,
+  "meridian": "liver"
  },
  "Botanist": {
   "code": "53",
@@ -376,7 +402,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Sap Mirror",
   "yantraId": "f96e2766922819d4",
   "cost": "❂",
-  "page": 113
+  "page": 113,
+  "meridian": "spine"
  },
  "Boatman": {
   "code": "54",
@@ -390,7 +417,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Silk Tide",
   "yantraId": "34ab9b6bf2c4bd20",
   "cost": "❂",
-  "page": 113
+  "page": 113,
+  "meridian": "spine"
  },
  "Ghost-Sweeper": {
   "code": "55",
@@ -404,7 +432,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Ash Pupil",
   "yantraId": "db44e38f314f090e",
   "cost": "❂",
-  "page": 114
+  "page": 114,
+  "meridian": "crown"
  },
  "Dancer": {
   "code": "56",
@@ -418,7 +447,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Halo Glamour",
   "yantraId": "73090ec177afd663",
   "cost": "❂",
-  "page": 114
+  "page": 114,
+  "meridian": "crown"
  },
  "Revolutionary": {
   "code": "61",
@@ -432,7 +462,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Clandestine Flame",
   "yantraId": "6bdc44d2d944c8aa",
   "cost": "❂",
-  "page": 114
+  "page": 114,
+  "meridian": "heart"
  },
  "Pugilist": {
   "code": "62",
@@ -446,7 +477,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Debt Scent",
   "yantraId": "c3396b4e6388e878",
   "cost": "❂",
-  "page": 114
+  "page": 114,
+  "meridian": "spine"
  },
  "Ninja": {
   "code": "63",
@@ -460,7 +492,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Sidhi Crop",
   "yantraId": "5d102a4bd486c329",
   "cost": "❂",
-  "page": 114
+  "page": 114,
+  "meridian": "spine"
  },
  "Mime": {
   "code": "64",
@@ -474,7 +507,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Short Out",
   "yantraId": "c8b54060e1ba828b",
   "cost": "✹",
-  "page": 114
+  "page": 114,
+  "meridian": "spine"
  },
  "Thief": {
   "code": "65",
@@ -488,7 +522,8 @@ export const BASIC_JOBS_22 = {
   "yantra": "Phase Pick",
   "yantraId": "d1ca21546b69dbd8",
   "cost": "✹",
-  "page": 114
+  "page": 114,
+  "meridian": "liver"
  },
  "Reaper": {
   "code": "66",
@@ -502,6 +537,7 @@ export const BASIC_JOBS_22 = {
   "yantra": "Quiet Cut",
   "yantraId": "eb88d9f3668c64b7",
   "cost": "❂",
-  "page": 114
+  "page": 114,
+  "meridian": "spine"
  }
 };

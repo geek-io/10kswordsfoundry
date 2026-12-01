@@ -1,5 +1,5 @@
-import {occupiedSlots} from "./slots.mjs?v=0.3.11";
-import {modifierKeys} from "./modifiers.mjs?v=0.3.11";
+import {occupiedSlots} from "./slots.mjs?v=0.3.13";
+import {modifierKeys} from "./modifiers.mjs?v=0.3.13";
 export const sixesHTML = count => `<strong class="swords-sixes">Sixes: ${count}</strong>`;
 export function requireFreeHand(actor) {
   const occupied=new Set(actor.items.contents.flatMap(occupiedSlots));

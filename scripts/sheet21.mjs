@@ -1,18 +1,18 @@
 // Rules 2.1 character sheet context and actions. Used only when the GM selects the 2.1 ruleset.
 import {CORES, CULTIVATIONS_21, ASSETS_21, PARTS, PART_KEYS, CONDITIONS_21, ATTACHMENT_STRENGTHS, MAX_STARS,
-  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, abilityLimit21, recoverFlame21, consumableUse22, companions22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.11";
-import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.11";
-import {escapeHTML} from "./resolution.mjs?v=0.3.11";
+  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, abilityLimit21, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.13";
+import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.13";
+import {escapeHTML} from "./resolution.mjs?v=0.3.13";
 const SYSTEM_ID = "10kswordsfoundry";
-import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.11";
-import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.11";
-import {changeGodsMind21, rollDisposition21} from "./social21.mjs?v=0.3.11";
-import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.11";
-import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.11";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.11";
-import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.11";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.11";
-import {namedRating21} from "./rules21.mjs?v=0.3.11";
+import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.13";
+import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.13";
+import {changeGodsMind21, rollDisposition21} from "./social21.mjs?v=0.3.13";
+import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.13";
+import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.13";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.13";
+import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.13";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.13";
+import {namedRating21} from "./rules21.mjs?v=0.3.13";
 
 export const ACTOR_TEMPLATE_21 = "systems/10kswordsfoundry/templates/actor-21.hbs";
 const int = value => Math.trunc(Number(value) || 0);
@@ -126,6 +126,7 @@ export function prepareActor21(document, context) {
       xp: OPEN_MERIDIAN_XP_22, timings: Object.values(TIMINGS_22)},
     flame22: {isIC: !!globalThis.game?.user?.isGM, max: int(source.ardor?.max), burnt: int(source.ardor?.burnt), installed: int(source.ardor?.installed), scorch: Math.max(0, int(source.scorch)),
       temp: Math.max(0, int(source.tempFlame)), available: Math.max(0, int(source.ardor?.max) - int(source.ardor?.burnt) - int(source.ardor?.installed))},
+    flash22: {used: Math.max(0, int(source.flashes)), cost: flashCost22(source.flashes)},
     tempFlame22: {value: Math.max(0, int(source.tempFlame)), installed: Math.max(0, int(source.tempInstalled)), max: TEMP_FLAME_MAX_22, over: int(source.tempFlame) > TEMP_FLAME_MAX_22},
     weaponRows21: (document.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped).map(item => {
       const profile = weaponProfile21(item.system, {cores: document.system?.cores});
@@ -205,10 +206,13 @@ async function useConsumable21(actor, item) {
     if (overflow) changes["system.scorch"] = Math.max(0, int(changes["system.scorch"] ?? source.scorch)) + overflow;
   }
   if (changes["system.morale.value"] !== undefined) changes["system.morale.value"] = Math.min(changes["system.morale.value"], Math.max(actor.system.r21?.moraleMax ?? 0, int(source.morale?.value)));
+  // Demon God Brew (2.2 p.317): refreshes the Flash cooldown. "Once per day" is the table's to keep.
+  const flashes = consumable.flashReset ? Math.max(0, int(source.flashes)) : 0;
+  if (consumable.flashReset) changes["system.flashes"] = 0;
   await actor.update(changes);
   await actor.updateEmbeddedDocuments("Item", [{_id: item.id, "system.quantity": int(item.system.quantity) - 1}]);
   const healed = part && int(consumable.health) ? ` Healed ${int(consumable.health)} on ${PARTS[part].label}.` : "";
-  const message = await foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content: `<p><strong>${escapeHTML(item.name)}</strong> used.${healed}${used.recover ? ` Recovered ${used.recover} burnt Flame.` : ""}${used.temp ? ` Gained ${used.temp} Temp Flame${overflow ? ` (${overflow} over the ${TEMP_FLAME_MAX_22} that can be held became Scorch, 2.2 p.199)` : ""}.` : ""}${int(consumable.morale) ? ` Recovered ${int(consumable.morale)} Morale.` : ""}</p>`});
+  const message = await foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}), content: `<p><strong>${escapeHTML(item.name)}</strong> used.${healed}${used.recover ? ` Recovered ${used.recover} burnt Flame.` : ""}${used.temp ? ` Gained ${used.temp} Temp Flame${overflow ? ` (${overflow} over the ${TEMP_FLAME_MAX_22} that can be held became Scorch, 2.2 p.199)` : ""}.` : ""}${int(consumable.morale) ? ` Recovered ${int(consumable.morale)} Morale.` : ""}${consumable.flashReset ? ` Flash cooldown refreshed (${flashes} Flash${flashes === 1 ? "" : "es"} cleared): the next Flash is free.` : ""}</p>`});
   if (overflow) await deviationCheck21(actor, int(changes["system.scorch"]));
   return message;
 }
@@ -562,6 +566,9 @@ export const ACTIONS_21 = {
       row.owned = row.owned.filter(entry => entry !== pos);
       return this.document.update({[`flags.${SYSTEM_ID}.licenses22`]: rows});
     });
+  },
+  sleep22() {
+    return guard(this, async () => int(this.document.toObject().system.flashes) ? this.document.update({"system.flashes": 0}) : null);
   },
   endTempFlame22() {
     return guard(this, async () => {

@@ -1,19 +1,20 @@
-// Rules 2.1 structured scenes: TICKS (2.1 book pp.22-23). This replaces the earlier Round/Cut tracker.
+// Structured scenes: TICKS (Rules 2.2 pp.24-25, as revised 2026-12-01). This replaces the earlier Round/Cut tracker.
 // (File name swords21.mjs retained to avoid an esmodule rename across the deploy; the concept is "Ticks".)
 // Foundry's Combat tracker carries the scene: one engine round is one Tick (1 second); a combatant's initiative is the
 // Tick on which it is next READY, lowest first. Under 2.0.3 every class and hook here leaves the engine untouched.
-import {usesRules21} from "./rules-version.mjs?v=0.3.11";
-import {escapeHTML} from "./resolution.mjs?v=0.3.11";
-import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22} from "./rules21.mjs?v=0.3.11";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.11";
+import {usesRules21} from "./rules-version.mjs?v=0.3.13";
+import {escapeHTML} from "./resolution.mjs?v=0.3.13";
+import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, QUICK_RECOVERY_22, recovery22, flashCost22} from "./rules21.mjs?v=0.3.13";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.13";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
 const numeric = value => typeof value === "number" && Number.isFinite(value);
-export const FLASH_COST_21 = 2;
 
-/** p.22: entering a Structured Situation, roll a d6 and add Speed: that Tick is your first READY. Joining late counts from the live Tick. */
-export function firstReady21(d6, speed, tick = 0) { return Math.max(0, int(tick)) + Math.max(1, Math.min(6, int(d6) || 1)) + Math.max(0, int(speed)); }
+/** p.24 (revised): "roll 1d6 to find out when you are first READY. If your starting READY Tick is Tick 5, then you can only Act on TICK 5."
+ *  Speed is no longer added (the p.25 example and the Quick Rules Reference agree; the tail of the p.241 example still adds it).
+ *  Joining late counts from the live Tick. The `speed` argument is kept for callers and ignored. */
+export function firstReady21(d6, speed = 0, tick = 0) { return Math.max(0, int(tick)) + Math.max(1, Math.min(6, int(d6) || 1)); }
 
 /** Earliest READY first. Combatants without a READY go last; ties (simultaneous Acts) keep a stable order. */
 export function readyOrder21(a, b) {
@@ -31,19 +32,21 @@ export function parseGambit21(text) {
 /** The next plotted READY after this Tick, or null when the list has run out. */
 export function nextGambitReady21(list, tick) { return parseGambit21(list).find(value => value > int(tick)) ?? null; }
 
-/** p.22: after an Act, next READY = this Tick + RECOVERY (Speed + Speed Modifiers); a Dash adds +1. Gambit lists replace Recovery (p.129). */
-export function actReady21({tick, recovery, dash = false, gambit = null} = {}) {
+/** p.24 (revised): after an Act that triggers a Roll, next READY = this Tick + SPEED; after one that does not (a Dash, p.25), this Tick + 3.
+ *  Gambit lists replace Recovery (p.243). `dash` is accepted as another way of saying the Act was not rolled. */
+export function actReady21({tick, recovery, rolled = true, dash = false, gambit = null} = {}) {
   const now = Math.max(0, int(tick));
   if (gambit?.length) {
     const next = nextGambitReady21(gambit, now);
-    if (next !== null) return next + (dash ? 1 : 0);
+    if (next !== null) return next;
   }
-  return now + Math.max(1, int(recovery)) + (dash ? 1 : 0);
+  return now + recovery22(recovery, rolled && !dash);
 }
 
 /**
- * p.22 FLASH: during Recovery, burn 2 Flame to Act now, then add RECOVERY "to that Tick instead, moving their real ACT further back".
+ * p.24 FLASH: during Recovery, Act now, then "add their full RECOVERY to that Tick instead, pushing their next READY further back".
  * Read as: next READY = the Flash Tick + RECOVERY, never earlier than the READY they already had (recorded ambiguity).
+ * The first Flash since 8 hours of sleep is free; each one after burns an accumulating +1 Flame (flashCost22).
  */
 export function flashReady21({tick, ready, recovery} = {}) {
   const now = Math.max(0, int(tick));
@@ -98,15 +101,15 @@ const recoveryOf = combatant => {
   return Math.max(1, int(system?.r21?.ticks?.recovery) || ticksSpeed21(system?.cores?.wit, system?.cores?.mnd));
 };
 
-/** Combatant document for 2.1/2.2 worlds: first READY = live Tick + d6 + Speed, where Speed is Base Speed + Speed Modifiers (Rules 2.2 p.24;
- *  the p.241 example adds the sword's +1). Hummingbird Pulse rolls the d6 twice and keeps the lower. */
+/** Combatant document for 2.2 worlds: first READY = live Tick + d6 (Rules 2.2 p.24 as revised; Speed is no longer added).
+ *  Hummingbird Pulse rolls the d6 twice and keeps the lower. */
 export function combatantClass21(Base) {
   return class TicksCombatant extends Base {
     _getInitiativeFormula() {
       if (!usesRules21()) return super._getInitiativeFormula();
       // The two numbers are labelled on the roll card: a roll made after the encounter began counts from the live Tick.
       const tick = Math.max(0, int(this.combat?.round ?? this.parent?.round));
-      return `${readyDice21(this.actor?.system?.r21?.assets)} + ${recoveryOf(this)}[Speed]${tick ? ` + ${tick}[Tick]` : ""}`;
+      return `${readyDice21(this.actor?.system?.r21?.assets)}${tick ? ` + ${tick}[Tick]` : ""}`;
     }
   };
 }
@@ -128,17 +131,18 @@ function need(combat, combatant) {
 const patch = (combatant, initiative, changes) => combatant.update({initiative, [`flags.${SYSTEM}.ticks21`]: {...flags(combatant), ...changes}});
 
 /** Act (optionally a Dash, Hold or Anticipate): sets the next READY and announces it. */
-export async function act21(combat, combatant, {dash = false, hold = "", trigger = ""} = {}) {
+export async function act21(combat, combatant, {dash = false, rolled = true, hold = "", trigger = ""} = {}) {
   const tick = need(combat, combatant), state = flags(combatant);
-  if (numeric(combatant.initiative) && combatant.initiative > tick) throw new Error(`${combatant.name} is in Recovery until Tick ${combatant.initiative}. Flash (2 Flame) to Act now.`);
+  if (numeric(combatant.initiative) && combatant.initiative > tick) throw new Error(`${combatant.name} is in Recovery until Tick ${combatant.initiative}. Flash to Act now.`);
   if (state.flurry?.count) throw new Error(`${combatant.name} is mid-Flurry: continue from the KILL THE BUDDHA card or end the Flurry.`);
-  const recovery = recoveryOf(combatant), ready = actReady21({tick, recovery, dash, gambit: state.gambit});
+  const quick = dash || !rolled, speed = recoveryOf(combatant), recovery = recovery22(speed, !quick), ready = actReady21({tick, recovery: speed, rolled: !quick, gambit: state.gambit});
   const held = hold ? {kind: hold, trigger: String(trigger ?? "").trim(), since: tick} : null;
   await patch(combatant, ready, {held, flurry: null, acted: tick});
   const what = hold === "anticipate" ? `Anticipates${held.trigger ? `: “${escapeHTML(held.trigger)}”` : ""}. It goes off immediately before that Action, as long as that is before Tick ${ready}`
     : hold === "hold" ? `Holds their Act${held.trigger ? `: “${escapeHTML(held.trigger)}”` : ""}. It fires when that happens, and expires when they are READY again on Tick ${ready}`
-    : dash ? "Acts and Dashes (+1 Recovery)" : "Acts";
-  return say(combatant, `<strong>Tick ${tick}: ${escapeHTML(combatant.name)}</strong> ${what}. ${state.gambit?.length ? "Gambit" : `Recovery ${recovery + (dash ? 1 : 0)}`} → next READY <strong>Tick ${ready}</strong> (2.1 p.22).`);
+    : dash ? "Dashes" : quick ? "Acts without a Roll" : "Acts";
+  const why = hold ? "" : quick ? ` (no Roll: ${QUICK_RECOVERY_22})` : ` (a Roll: full Speed ${speed})`;
+  return say(combatant, `<strong>Tick ${tick}: ${escapeHTML(combatant.name)}</strong> ${what}. ${state.gambit?.length ? "Gambit" : `Recovery ${recovery}${why}`} → next READY <strong>Tick ${ready}</strong> (2.2 p.24).`);
 }
 
 /** Resolve a Held or Anticipated Act: the READY already figured stays as it is. */
@@ -146,23 +150,27 @@ export async function release21(combat, combatant) {
   const tick = need(combat, combatant), held = flags(combatant).held;
   if (!held) throw new Error(`${combatant.name} is not holding an Act.`);
   await patch(combatant, combatant.initiative, {held: null});
-  return say(combatant, `<strong>Tick ${tick}: ${escapeHTML(combatant.name)}</strong> ${held.kind === "anticipate" ? `acts on what they Anticipated${held.trigger ? ` (“${escapeHTML(held.trigger)}”)` : ""}, immediately before it` : "resolves their Held Act"}. Next READY stays Tick ${combatant.initiative} (2.1 p.22).`);
+  return say(combatant, `<strong>Tick ${tick}: ${escapeHTML(combatant.name)}</strong> ${held.kind === "anticipate" ? `acts on what they Anticipated${held.trigger ? ` (“${escapeHTML(held.trigger)}”)` : ""}, immediately before it` : "resolves their Held Act"}. Next READY stays Tick ${combatant.initiative} (2.2 p.24).`);
 }
 
-/** FLASH: burn 2 Flame during Recovery to Act now. */
+/** FLASH: Act now during Recovery. The first since 8 hours of sleep is free; each one after burns an accumulating +1 Flame (2.2 p.24). */
 export async function flash21(combat, combatant) {
   const tick = need(combat, combatant), actor = combatant.actor;
   if (!actor) throw new Error("This combatant has no actor to burn Flame.");
+  if (flags(combatant).gambit?.length) throw new Error(`${combatant.name} runs on a Gambit and cannot Flash (2.2 p.243).`);
   const recovery = recoveryOf(combatant), ready = flashReady21({tick, ready: combatant.initiative, recovery});
-  const source = actor.toObject().system, temp = Math.max(0, int(source.tempFlame));
-  if (FLASH_COST_21 > int(actor.system.availableArdor) + temp && !await confirmScorch21(actor, {burn: FLASH_COST_21, name: "Flash"})) return null;
-  const spent = spendFlame21(source.ardor, source.scorch, {burn: FLASH_COST_21, temp});
-  await actor.update({"system.ardor.burnt": spent.burnt, "system.ardor.installed": spent.installed, "system.scorch": spent.scorch, ...(temp ? {"system.tempFlame": spent.temp} : {})});
+  const source = actor.toObject().system, temp = Math.max(0, int(source.tempFlame)), used = Math.max(0, int(source.flashes)), cost = flashCost22(used);
+  if (cost > int(actor.system.availableArdor) + temp && !await confirmScorch21(actor, {burn: cost, name: "Flash"})) return null;
+  const spent = cost ? spendFlame21(source.ardor, source.scorch, {burn: cost, temp}) : null;
+  await actor.update({"system.flashes": used + 1, ...(spent ? {"system.ardor.burnt": spent.burnt, "system.ardor.installed": spent.installed, "system.scorch": spent.scorch, ...(temp ? {"system.tempFlame": spent.temp} : {})} : {})});
   await patch(combatant, ready, {});
-  const message = await say(combatant, `<strong>Tick ${tick}: ${escapeHTML(combatant.name)} FLASHES</strong>, burning ${FLASH_COST_21} Flame to Act now, even before someone's KILL THE BUDDHA. Resolve their Act first. READY was Tick ${combatant.initiative}; Recovery ${recovery} from this Tick → next READY <strong>Tick ${ready}</strong> (2.1 p.22).`);
-  if (spent.added) await deviationCheck21(actor, spent.scorch);
+  const paid = cost ? `burning ${cost} Flame (Flash ${used + 1} since sleeping)` : "their first Flash since sleeping, free";
+  const message = await say(combatant, `<strong>Tick ${tick}: ${escapeHTML(combatant.name)} FLASHES</strong>, ${paid}, to Act now, even before someone's KILL THE BUDDHA. Resolve their Act first. READY was Tick ${combatant.initiative}; Recovery ${recovery} from this Tick → next READY <strong>Tick ${ready}</strong>. The next Flash burns ${flashCost22(used + 1)} Flame; 8 hours of sleep clears the count (2.2 p.24).`);
+  if (spent?.added) await deviationCheck21(actor, spent.scorch);
   return message;
 }
+/** What the next Flash costs this actor, for the tracker button. */
+export const nextFlashCost22 = actor => flashCost22(actor?.system?.flashes);
 
 /** Called when a Flurry button is pressed on a KILL THE BUDDHA card: the flurrier acts again next Tick with no Recovery. */
 export async function noteFlurry21(actor) {
@@ -183,7 +191,7 @@ export async function flurryFromTracker21(combatant) {
   if (!combatant.isOwner) throw new Error("A GM or this combatant's owner must Flurry.");
   const next = int(flags(combatant).flurry?.count) + 1;
   await noteFlurry21(actor);
-  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.11");
+  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.13");
   return killTheBuddha(actor, {source: combatant.token?.object ?? undefined, flurry: next});
 }
 
@@ -241,8 +249,8 @@ export async function stunPush21(actor) {
 async function setGambit(combatant) {
   const current = (flags(combatant).gambit ?? []).join(", ");
   const text = await foundry.applications.api.DialogV2.prompt({window: {title: `${combatant.name}: Gambit READY Ticks`},
-    content: `<label>READY Ticks<input name="ticks" value="${escapeHTML(current)}" placeholder="6, 15, 24, 33, 40, 49"></label>
-      <p class="hint">A WB on a Gambit has its READY Ticks plotted out, rolls no Recovery and cannot Flurry (2.1 p.129). Leave empty to use Speed and Recovery again.</p>`,
+    content: `<label>READY Ticks<input name="ticks" value="${escapeHTML(current)}" placeholder="9, 13, 17, 21, 25, 29"></label>
+      <p class="hint">A WB on a Gambit has its READY Ticks plotted out, rolls no Recovery and cannot Flurry nor Flash. Have quick WBs move at 7, and slower ones at 9 (2.2 p.243). Leave empty to use Speed and Recovery again.</p>`,
     ok: {label: "Set Gambit", callback: (event, button) => button.form.elements.ticks.value}, rejectClose: false});
   if (text === null || text === undefined) return null;
   const gambit = parseGambit21(text), tick = tickOf(combatant.combat ?? combatant.parent);
@@ -267,7 +275,7 @@ async function onTick(combat, changes) {
   if (!state.ready.length && !lapsed.length) return;
   const names = list => list.map(entry => escapeHTML(entry.name)).join(", ");
   const waiting = state.waiting.filter(entry => !lapsed.some(gone => gone.id === entry.id));
-  const content = `<section class="r21-chat"><h3>Tick ${tick}</h3><p>Everyone who can may Step. ${state.ready.length ? `<strong>READY:</strong> ${names(state.ready)}${state.ready.length > 1 ? " — they Act simultaneously; settle opposed Acts by the fiction or a Conflict Check" : ""}.` : ""}
+  const content = `<section class="r21-chat"><h3>Tick ${tick}</h3><p>Everyone who can may Step or Manipulate. ${state.ready.length ? `<strong>READY:</strong> ${names(state.ready)}${state.ready.length > 1 ? " — they Act simultaneously; settle opposed Acts by the fiction or a Conflict Check" : ""}.` : ""}
     ${waiting.length ? ` Held or Anticipated Acts: ${names(waiting)}.` : ""}${lapsed.length ? ` Unused Held Acts lapse: ${names(lapsed)}.` : ""}</p></section>`;
   await foundry.documents.ChatMessage.create({content, speaker: {alias: "Ticks"}});
 }
@@ -287,8 +295,8 @@ function ticksPanel(combat) {
   const tick = tickOf(combat), state = tickState21(combat.combatants.contents.map(view), tick);
   const names = list => list.map(entry => escapeHTML(entry.name)).join(", ");
   panel.innerHTML = !combat.started
-    ? `<p><strong>Tick 0.</strong> Roll each first READY (d6 + Speed), then begin the encounter to tick up to Tick 1.</p>`
-    : `<p><strong>Tick ${tick}</strong> · 1 second · everyone may Step</p>
+    ? `<p><strong>Tick 0.</strong> Roll each first READY (1d6), then begin the encounter to tick up to Tick 1.</p>`
+    : `<p><strong>Tick ${tick}</strong> · 1 second · everyone may Step or Manipulate</p>
        <p>${state.ready.length ? `<strong>READY:</strong> ${names(state.ready)}` : "Nobody is READY."}${state.nextReady !== null ? ` · next READY Tick ${state.nextReady}` : ""}${state.unrolled.length ? ` · no READY yet: ${names(state.unrolled)}` : ""}</p>`;
   if (!combat.started) return panel;
   if (game.user.isGM) {
@@ -309,8 +317,9 @@ function ticksPanel(combat) {
     const flurryButton = () => button(count ? `Flurry again (${count + 1} of ${FLURRY_CONTINUATIONS_22})` : "Flurry", "After winning a KILL THE BUDDHA or a Combat Maneuver (or as the Attacker on a Tie): KILL THE BUDDHA again next Tick with no Recovery. 1 Opener + 2 Continuations.", () => flurryFromTracker21(combatant));
     if (count) { if (count < FLURRY_CONTINUATIONS_22 && combatant.actor) row.append(flurryButton()); row.append(button("End Flurry", "The Flurry ends: Recovery + 1 per continuation, Off-Balanced until the next READY", () => endFlurry21(combat, combatant))); }
     else if (combatant.initiative <= tick) row.append(
-      button("Act", "Act, then Recovery until your next READY", () => act21(combat, combatant)),
-      button("Dash", "Act with a Dash: +1 Recovery", () => act21(combat, combatant, {dash: true})),
+      button("Act (Roll)", "An Act that triggers a Roll: next READY is this Tick + your full Speed", () => act21(combat, combatant)),
+      button("Act (no Roll)", "An Act with no Roll: next READY is this Tick + 3", () => act21(combat, combatant, {rolled: false})),
+      button("Dash", "A Dash is an Act with no Roll: next READY is this Tick + 3", () => act21(combat, combatant, {dash: true})),
       button("Hold", "Hold your Act: say what you act on; it expires when you are READY again", async () => {
         const trigger = await askTrigger(combatant);
         if (trigger !== null && trigger !== undefined) await act21(combat, combatant, {hold: "hold", trigger});
@@ -318,7 +327,7 @@ function ticksPanel(combat) {
     else {
       if (combatant.actor && !info.gambit?.length) row.append(flurryButton());
       if (info.held) row.append(button("Release", "Resolve the Held or Anticipated Act now", () => release21(combat, combatant)));
-      row.append(button(`Flash ✹${FLASH_COST_21}`, "During Recovery, burn 2 Flame to Act now", () => flash21(combat, combatant)));
+      if (!info.gambit?.length) { const cost = nextFlashCost22(combatant.actor); row.append(button(cost ? `Flash ✹${cost}` : "Flash (free)", "During Recovery, Act now. The first Flash since 8 hours of sleep is free; each one after burns an accumulating +1 Flame", () => flash21(combat, combatant))); }
     }
     panel.append(row);
   }
@@ -342,7 +351,7 @@ export function registerTicks21() {
   Hooks.on("updateCombatant", (combatant, changes) => { if (usesRules21() && changes.flags?.[SYSTEM]) ui.combat?.render(); });
   Hooks.on("getCombatantContextOptions", (app, options) => {
     const combatantFor = li => (app.viewed ?? game.combat)?.combatants.get(li.dataset.combatantId);
-    options.push({label: "Gambit READY Ticks (2.1)", icon: "fa-solid fa-list-ol",
+    options.push({label: "Gambit READY Ticks", icon: "fa-solid fa-list-ol",
       visible: li => usesRules21() && !!game.user.isGM && !!combatantFor(li),
       onClick: (event, li) => { const combatant = combatantFor(li); if (combatant) run(setGambit(combatant)); }});
   });

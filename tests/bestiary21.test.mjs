@@ -6,7 +6,9 @@ import {readFileSync} from "node:fs";
 // system's own stat-block importer. The World Being reference Items are moved to 2.2 by tools/worldbeings22/gen22.py.
 const SYSTEM = "10kswordsfoundry";
 const manifest = JSON.parse(readFileSync("system.json", "utf8"));
-const {folders, actors} = JSON.parse(readFileSync("data/bestiary-21.json", "utf8"));
+// Adventure World Beings (0.3.13) share the pack in folders of their own; tests/shrine22.test.mjs covers them.
+const pack21 = JSON.parse(readFileSync("data/bestiary-21.json", "utf8"));
+const actors = pack21.actors.filter(actor => !actor.flags["10kswordsfoundry"].adventure22), folders = pack21.folders.filter(folder => actors.some(actor => actor.folder === folder._id));
 const yantras = JSON.parse(readFileSync("data/sects-21.json", "utf8")).items;
 const byName = Object.fromEntries(actors.map(actor => [actor.name, actor]));
 const soak = actor => Object.fromEntries(Object.entries(actor.system.parts).map(([key, part]) => [key, part.soakBase]));
@@ -97,5 +99,5 @@ test("World Being reference Items are what Rules 2.2 prints", () => {
   assert.match(text("Instant Basic World Being (Sidhi 0 / Sidhi 1)"), /Parts HP 7 \/ 9 · Flame 1 \/ 2 · Morale 4 \/ 6 · Speed 4/);
   assert.match(text("Material (2d6)"), /grants \+1 HP healed/);
   assert.match(text("Folk Encounter (2d6)"), /<td>7<\/td><td>Bandit<\/td>/);
-  assert.match(text("Gambits (predetermined READY Ticks)"), /\[6\. 15\. 24\. 33\. 40\. 49\.\.\.\]/);
+  assert.match(text("Gambits (predetermined READY Ticks)"), /\[9\. 13\. 17\. 21\. 25\. 29\.\.\.\]/);
 });

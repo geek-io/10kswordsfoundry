@@ -18,8 +18,9 @@ GROUPS={1:("State","State Jobs"),2:("Registered","Registered: Office, Service & 
 # Macca for the Yantra by Job Status (p.110): listed 50, State 0, Registered / Unregistered 10, Illegal 35.
 PRICE={"State":0,"Registered":10,"Unregistered":10,"Illegal":35}
 # Words the page layout joins or splits.
-FIX={"SealHornet":"Seal-Hornet","OwlMoth":"Owl-Moth","fearsweat":"fear-sweat","Spit in the Face of God":"Spit In The Face Of God","Thews and Sinews":"Thews And Sinews","use thing alongside":"use this alongside"}
+FIX={"Sidhiiron":"Sidhi-iron","dryshod":"dry-shod","SealHornet":"Seal-Hornet","OwlMoth":"Owl-Moth","fearsweat":"fear-sweat","Spit in the Face of God":"Spit In The Face Of God","Thews and Sinews":"Thews And Sinews","use thing alongside":"use this alongside"}
 SMALL={"and","of","the","in"}
+MERIDIAN_KEYS={"Crown":"crown","Heart":"heart","Spine":"spine","Liver":"liver","Throat":"throat","Solar Plexus":"solar","Arm":"arm","Hand":"hand","Navel":"navel","Root":"root","Leg":"leg","Feet":"feet"}
 def title(name):
     words=name.lower().split()
     return " ".join("-".join(part.capitalize() for part in w.split("-")) if (i==0 or w not in SMALL) else w for i,w in enumerate(words))
@@ -43,18 +44,21 @@ rows=[]
 for job in jobs:
     text=" ".join(job["lines"])
     for wrong,right in FIX.items(): text=text.replace(wrong,right)
-    match=re.match(r"Wage (\d+)♄ per day(?: \+ ([A-Za-z\-]+))? \| OJT (.+?) \+✦ ?\| Barang: (.+?) ([A-Z][A-Za-z'\-]+(?: [A-Z][A-Za-z'\-]+)*) \(([✹❂]+)\) (.+)$",text)
+    # The revised 2.2 book (2026-12-01) prints the Yantra's Meridian before its name: "Barang: Iron-Badge Beetle Liver: Shadow Shackle (✹)".
+    named=re.match(r"Wage (\d+)♄ per day(?: \+ ([A-Za-z\-]+))? \| OJT (.+?) \+✦ ?\| Barang: (.+?) (Crown|Heart|Spine|Liver|Throat|Solar Plexus|Arm|Hand|Navel|Root|Leg|Feet): (.+?) \(([✹❂]+)\) (.+)$",text)
+    match=named or re.match(r"Wage (\d+)♄ per day(?: \+ ([A-Za-z\-]+))? \| OJT (.+?) \+✦ ?\| Barang: (.+?) ([A-Z][A-Za-z'\-]+(?: [A-Z][A-Za-z'\-]+)*) \(([✹❂]+)\) (.+)$",text)
     assert match,(job["name"],text[:160])
-    wage,extra,ojt,barang,yantra,cost,effect=match.groups()
+    if named: wage,extra,ojt,barang,meridian,yantra,cost,effect=named.groups()
+    else: (wage,extra,ojt,barang,yantra,cost,effect),meridian=match.groups(),""
     # "Barang: Iron-Badge Beetle Shadow Shackle (✹)": the Barang is the insect name, the Yantra the words before the glyph.
-    words=(barang+" "+yantra).split(); best=None
-    for cut in range(1,len(words)):
+    words=(barang+" "+yantra).split(); best=len(barang.split()) if named else None
+    for cut in ([] if named else range(1,len(words))):
         left=words[:cut]
         if re.search(r"(Beetle|Silverfish|Tick|Mite|Wasp|Cricket|Ant|Roach|Hornet|Worm|Flea|Cicada|Termite|Moth|Louse|Mantis|Drake|Leech|Strider|Fly|Maggot)$",left[-1]): best=cut
     assert best,(job["name"],words)
     status,group=GROUPS[int(job["code"][0])]
     rows.append({"code":job["code"],"name":job["name"],"status":status,"group":group,"wage":int(wage),"extra":extra or "","ojt":ojt,"barang":" ".join(words[:best]),
-                 "yantra":" ".join(words[best:]),"cost":cost,"effect":effect.strip(),"page":job["page"]})
+                 "yantra":" ".join(words[best:]),"cost":cost,"effect":effect.strip(),"page":job["page"],"meridian":meridian})
 rows.sort(key=lambda row:row["code"])
 assert [row["code"] for row in rows]==[f"{a}{b}" for a in range(1,7) for b in range(1,7)],[row["code"] for row in rows]
 
@@ -74,11 +78,11 @@ for index,(status,group) in enumerate(GROUPS.values()):
 for index,row in enumerate(rows):
     burn=row["cost"].count("✹"); install=row["cost"].count("❂"); price=PRICE[row["status"]]
     description=(f"<p><strong>Basic Job:</strong> {esc(row['name'])} (d66 {row['code'][0]}–{row['code'][1]}) · {row['status']} · Barang: {esc(row['barang'])}</p>"
-        f"<p><strong>License:</strong> 5 XP while the {esc(row['name'])} Barang is ingested. The Yantra itself is listed at 50♄: {price}♄ for a {row['status']} Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). It occupies 1 opened Meridian of your choice.</p>"
+        f"<p><strong>License:</strong> 5 XP while the {esc(row['name'])} Barang is ingested. The Yantra itself is listed at 50♄: {price}♄ for a {row['status']} Job (0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal). {('It slots into the ' + row['meridian'] + ' Meridian.') if row['meridian'] else 'It occupies 1 opened Meridian of your choice.'}</p>"
         f"<p><strong>Needs:</strong> {row['cost']}</p><p>{esc(row['effect'])}</p>")
     row["yantraId"]=hid("basic22","yantra",row["name"])
     sects["items"].append({"_id":row["yantraId"],"name":row["yantra"],"type":"technique","img":ICON+"technique.svg","folder":group_ids[row["group"]],"sort":index*100000,"effects":[],
-        "flags":{"10kswordsfoundry":{"sect21":{"sourcePage":row["page"],"cultivation":"","stars":0,"needs":row["cost"],"weaponRequirement":"","license":"","rules":"2.2","basic":True,
+        "flags":{"10kswordsfoundry":{**({"meridian22":MERIDIAN_KEYS[row["meridian"]]} if row["meridian"] else {}),"sect21":{"sourcePage":row["page"],"cultivation":"","stars":0,"needs":row["cost"],"weaponRequirement":"","license":"","rules":"2.2","basic":True,
             "job":row["name"],"code":row["code"],"status":row["status"],"price":50,"statusPrice":price,"timing":"","samadhi":""}}},
         "system":{"description":description,"source":f"Rules 2.2, p.{row['page']}","tags":f"Basic Job, {row['name']}, {row['status']}, Technick","sect":row["name"],"rank":"","sidhi":0,"apCost":0,
             "burnArdor":burn,"installArdor":install,"equipped":False}})
@@ -96,7 +100,7 @@ for index,row in enumerate(rows):
     row["barangId"]=hid("basic22","barang",row["name"])
     wage=f"{row['wage']}♄ per day"+(f" + {row['extra']}" if row["extra"] else "")
     description=(f"<p><strong>Basic Job:</strong> {esc(row['name'])} (d66 {row['code'][0]}–{row['code'][1]}) · {row['status']} · {row['group']}</p>"
-        f"<p><strong>Wage:</strong> {wage} · <strong>On-the-Job Training:</strong> {esc(row['ojt'])} +✦ · <strong>Yantra:</strong> {esc(row['yantra'])} ({row['cost']})</p>"
+        f"<p><strong>Wage:</strong> {wage} · <strong>On-the-Job Training:</strong> {esc(row['ojt'])} +✦ · <strong>Yantra:</strong> {esc(row['yantra'])} ({row['cost']}{', ' + row['meridian'] + ' Meridian' if row['meridian'] else ''})</p>"
         "<p>Ingesting a Basic Job's Barang grants +1✦ OJT in its listed Cultivation (capped at ✦✦✦) and access to its 1 Supernatural Yantra. Internalizing a Basic Yantra occupies 1 Opened Meridian "
         "and costs 5 XP + 50♄ (0♄ State; 10♄ Registered/Unregistered; 35♄ Illegal). During Cultivator Discovery the starting Basic Job's Yantra is free (2.2 p.110).</p>")
     barang["items"].append({"_id":row["barangId"],"name":row["barang"],"type":"barang","img":ICON+"barang.svg","folder":bfold,"sort":index*100000,"effects":[],
@@ -106,7 +110,7 @@ json.dump(barang,open(os.path.join(ROOT,"data/barang-21.json"),"w"),ensure_ascii
 
 # --- scripts/basic-jobs22.mjs
 table={row["name"]:{"code":row["code"],"status":row["status"],"group":row["group"],"wage":row["wage"],"extra":row["extra"],"ojt":row["ojt"],"barang":row["barang"],"barangId":row["barangId"],
-    "yantra":row["yantra"],"yantraId":row["yantraId"],"cost":row["cost"],"page":row["page"]} for row in rows}
+    "yantra":row["yantra"],"yantraId":row["yantraId"],"cost":row["cost"],"page":row["page"],"meridian":MERIDIAN_KEYS.get(row["meridian"],"")} for row in rows}
 open(os.path.join(ROOT,"scripts/basic-jobs22.mjs"),"w").write("// Generated by tools/jobs22/basic22.py from the Rules 2.2 rulebook, pp.110-114. Do not edit by hand.\n"
     "export const BASIC_JOBS_22 = "+json.dumps(table,ensure_ascii=False,indent=1)+";\n")
 for row in rows: print(row["code"],row["name"],"|",row["status"],"|",row["wage"],row["extra"],"|",row["ojt"],"|",row["barang"],"|",row["yantra"],row["cost"],"|",row["effect"][:50])

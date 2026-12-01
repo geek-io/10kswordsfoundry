@@ -140,8 +140,21 @@ FIX = {'smokeinduced': 'smoke-induced', 'Sidhi/ Bureau': 'Sidhi/Bureau'}
 for code, page, name, brand, price, weight, text in market:
     for a, b in FIX.items(): text = text.replace(a, b)
     desc = f'<p><strong>Common Market Item · {esc(brand)} · {weight:g} kg · {price:,} ♄</strong> · d66: [{code[0]}][{code[1]}]</p><p>{esc(text)}</p>'
-    add('goods-21', 'Common Market Items', gear(name, desc, page, 'common', price, weight, f'2.2, Common Market Item, {brand}', flags22={'market22': {'d66': code, 'brand': brand}}), key=f'market22|{code}')
+    # Revised 2.2 (2026-12-01), [6][6] Demon God Brew: "refreshes all Flash cooldown, but only once per day". Use clears the Flash count.
+    use = {'enabled': True, 'flashReset': True} if 'refreshes all Flash cooldown' in text else None
+    add('goods-21', 'Common Market Items', gear(name, desc, page, 'common', price, weight, f'2.2, Common Market Item, {brand}', consumable=use, flags22={'market22': {'d66': code, 'brand': brand}}), key=f'market22|{code}')
 report.append(f'goods-21: {len(market)} Common Market Items (pp.315-317)')
+
+# Revised 2.2 (2026-12-01), p.327: Bow 50 m (was 250), Crossbow 30 m (125), Longgun 100 m (400). A weapon that prints its own range keeps it.
+RANGE22 = {'bow': 50, 'crossbow': 30, 'longgun': 100}
+ranged = 0
+for it in data['weapons-21']['items']:
+    r = it['system'].get('r21', {})
+    if it['type'] == 'weapon' and r.get('profile') in RANGE22 and not r.get('range') and it['system'].get('range') != RANGE22[r['profile']]:
+        it['system']['range'] = RANGE22[r['profile']]; ranged += 1
+    if it['name'] == 'AWW Compound Yumi' and r.get('range') != 100:   # "+50m range" on the Bow's 50 m
+        r['range'] = 100; it['system']['range'] = 100; ranged += 1
+report.append(f'weapons-21: {ranged} profile ranges set to the revised p.327 figures')
 
 # p.201 Fuel: "N ✦ NAME / text / Cost 4♄ | 0.3kg Common | +1 Temp Flame (1 Hour) | 1 Torso damage".
 t = page_text(201); t = t[t.index('FUEL'):]

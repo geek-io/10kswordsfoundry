@@ -8,6 +8,15 @@
    "sorting": "a",
    "sort": 0,
    "color": null
+  },
+  {
+   "_id": "730cfddc54818c7a",
+   "name": "Shrine of the Black Bodhisattva",
+   "folder": null,
+   "type": "Actor",
+   "sorting": "m",
+   "sort": 100000,
+   "color": null
   }
  ],
  "actors": [
@@ -2212,7 +2221,7 @@
       "description": "<p><strong>Stat block:</strong> LONGGUN (5d/8d/10d) · 5/6/7 pierce · 400m · DR 18 · 24 rifle rounds</p><p>Printed pool 5d; the sheet rolls Motorics + Hand-Eye Coordination (5d). Choose pierce damage when applying it.</p>",
       "source": "World Being stat block",
       "weaponType": "ranged",
-      "range": 400,
+      "range": 100,
       "ammoFamily": "none",
       "r21": {
        "profile": "longgun",
@@ -2635,7 +2644,7 @@
       "description": "<p><strong>Stat block:</strong> LONGGUN (5d/8d/10d) · 5/6/7 pierce · 400m · DR 18 · 24 rifle rounds</p><p>Printed pool 8d; the sheet rolls Motorics + Hand-Eye Coordination (8d). Choose pierce damage when applying it.</p>",
       "source": "World Being stat block",
       "weaponType": "ranged",
-      "range": 400,
+      "range": 100,
       "ammoFamily": "none",
       "r21": {
        "profile": "longgun",
@@ -3100,7 +3109,7 @@
       "description": "<p><strong>Stat block:</strong> LONGGUN (5d/8d/10d) · 5/6/7 pierce · 400m · DR 18 · 24 rifle rounds</p><p>Printed pool 10d; the sheet rolls Motorics + Hand-Eye Coordination (10d). Choose pierce damage when applying it.</p>",
       "source": "World Being stat block",
       "weaponType": "ranged",
-      "range": 400,
+      "range": 100,
       "ammoFamily": "none",
       "r21": {
        "profile": "longgun",
@@ -4579,7 +4588,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range).</p><p><strong>Stat block (Technick · Spine · ✹):</strong> Reflex; Empty Hand Blocks any incoming attack, including ranged fire, Magicks, or unblockable strikes.</p>",
+      "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>to attempt to Block any incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand. Not an automatic block success.</p><p>Winning the defensive Kill The Buddha allows them to move their Basic Move.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage.</p><p><strong>Stat block (Technick · Spine · ✹):</strong> Reflex; Empty Hand Blocks any incoming attack, including ranged fire, Magicks, or unblockable strikes.</p>",
       "source": "Rules 2.2, p.161",
       "tags": "Mendicant, Vajra Fist, ✦✦, Technick",
       "sect": "Mendicant",
@@ -4609,7 +4618,7 @@
         "meridian": "spine",
         "open": true,
         "timing": "Reflex",
-        "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range)."
+        "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage."
        }
       }
      },
@@ -5019,7 +5028,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range).</p><p><strong>Stat block (Technick · Spine · ✹):</strong> Reflex; Empty Hand Blocks any incoming attack, including ranged fire, Magicks, or unblockable strikes.</p>",
+      "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>to attempt to Block any incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand. Not an automatic block success.</p><p>Winning the defensive Kill The Buddha allows them to move their Basic Move.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage.</p><p><strong>Stat block (Technick · Spine · ✹):</strong> Reflex; Empty Hand Blocks any incoming attack, including ranged fire, Magicks, or unblockable strikes.</p>",
       "source": "Rules 2.2, p.161",
       "tags": "Mendicant, Vajra Fist, ✦✦, Technick",
       "sect": "Mendicant",
@@ -5049,7 +5058,7 @@
         "meridian": "spine",
         "open": true,
         "timing": "Reflex",
-        "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range)."
+        "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage."
        }
       }
      },
@@ -5103,7 +5112,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>VAJRA FIST is not just a premier striking style, but also a premier grappling style. It features lion-maw like hand movements to manipulate a target's weaponry and limbs. Endlessly applicable to all combat theaters.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Hit] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>When struck in melee, before damage resolves, burns ✹ to execute 1 counter-grasp (may burn + ✹ for a second):</p><p>✦ establish Control over the striking Limb/weapon</p><p>✦ Disarm a Controlled Limb</p><p>✦ deal Empty Hand damage to an already Controlled Limb.</p><p><strong>Samadhi:</strong> Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker.</p><p><strong>Stat block (Technick · Arm · ✹):</strong> Reflex on melee Hit (before damage): Control striking Limb or weapon, Disarm Controlled Limb, or deal Empty Hand damage to it.</p>",
+      "description": "<p><em>VAJRA FIST is not just a premier striking style, but also a premier grappling style. It features lion-maw like hand movements to manipulate a target's weaponry and limbs. Endlessly applicable to all combat theaters.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Damage] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>When struck in melee, before damage resolves, burns ✹ to execute 1 counter-grasp (may burn + ✹ for a second):</p><p>✦ establish Control over the striking Limb/weapon</p><p>✦ Disarm a Controlled Limb</p><p>✦ deal Empty Hand damage to an already Controlled Limb.</p><p>You can only use this as much as you have usable Limbs.</p><p><strong>Samadhi:</strong> Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker.</p><p><strong>Stat block (Technick · Arm · ✹):</strong> Reflex on melee Hit (before damage): Control striking Limb or weapon, Disarm Controlled Limb, or deal Empty Hand damage to it.</p>",
       "source": "Rules 2.2, p.162",
       "tags": "Mendicant, Vajra Fist, ✦✦, Technick",
       "sect": "Mendicant",
@@ -5132,7 +5141,7 @@
         "price": 500,
         "meridian": "arm",
         "open": false,
-        "timing": "Reflex [On Suffering Hit]",
+        "timing": "Reflex [On Suffering Damage]",
         "samadhi": "Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker."
        }
       }
@@ -5501,7 +5510,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range).</p><p><strong>Stat block (Technick · Spine · ✹):</strong> Reflex; Empty Hand Blocks any incoming attack, including ranged fire, Magicks, or unblockable strikes.</p>",
+      "description": "<p><em>Vajra Warrior Atu used this to deflect a nuclear spear. The boxer stills her breath and condenses a film of Iron Sidhi across their forearms and palms. She attunes her energy to the exact moment of an incoming blow.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board C2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ✹</p><p>Condenses a mirror-film of Iron Sidhi</p><p>to attempt to Block any incoming attack—even ranged fire, Magicks, or Unblockable strikes—with her Empty Hand. Not an automatic block success.</p><p>Winning the defensive Kill The Buddha allows them to move their Basic Move.</p><p><strong>Samadhi:</strong> Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage.</p><p><strong>Stat block (Technick · Spine · ✹):</strong> Reflex; Empty Hand Blocks any incoming attack, including ranged fire, Magicks, or unblockable strikes.</p>",
       "source": "Rules 2.2, p.161",
       "tags": "Mendicant, Vajra Fist, ✦✦, Technick",
       "sect": "Mendicant",
@@ -5531,7 +5540,7 @@
         "meridian": "spine",
         "open": true,
         "timing": "Reflex",
-        "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range)."
+        "samadhi": "Winning the defensive Kill The Buddha reflects the attacker's own weapon or Magick damage straight back at them (even at range). This stacks on top of their own damage."
        }
       }
      },
@@ -5585,7 +5594,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>VAJRA FIST is not just a premier striking style, but also a premier grappling style. It features lion-maw like hand movements to manipulate a target's weaponry and limbs. Endlessly applicable to all combat theaters.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Hit] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>When struck in melee, before damage resolves, burns ✹ to execute 1 counter-grasp (may burn + ✹ for a second):</p><p>✦ establish Control over the striking Limb/weapon</p><p>✦ Disarm a Controlled Limb</p><p>✦ deal Empty Hand damage to an already Controlled Limb.</p><p><strong>Samadhi:</strong> Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker.</p><p><strong>Stat block (Technick · Arm · ✹):</strong> Reflex on melee Hit (before damage): Control striking Limb or weapon, Disarm Controlled Limb, or deal Empty Hand damage to it.</p>",
+      "description": "<p><em>VAJRA FIST is not just a premier striking style, but also a premier grappling style. It features lion-maw like hand movements to manipulate a target's weaponry and limbs. Endlessly applicable to all combat theaters.</em></p><p><strong>License:</strong> Vajra Fist ✦✦ · Mendicant License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Reflex [On Suffering Damage] · <strong>Meridian:</strong> Arm · <strong>Needs:</strong> ✹</p><p>When struck in melee, before damage resolves, burns ✹ to execute 1 counter-grasp (may burn + ✹ for a second):</p><p>✦ establish Control over the striking Limb/weapon</p><p>✦ Disarm a Controlled Limb</p><p>✦ deal Empty Hand damage to an already Controlled Limb.</p><p>You can only use this as much as you have usable Limbs.</p><p><strong>Samadhi:</strong> Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker.</p><p><strong>Stat block (Technick · Arm · ✹):</strong> Reflex on melee Hit (before damage): Control striking Limb or weapon, Disarm Controlled Limb, or deal Empty Hand damage to it.</p>",
       "source": "Rules 2.2, p.162",
       "tags": "Mendicant, Vajra Fist, ✦✦, Technick",
       "sect": "Mendicant",
@@ -5614,7 +5623,7 @@
         "price": 500,
         "meridian": "arm",
         "open": false,
-        "timing": "Reflex [On Suffering Hit]",
+        "timing": "Reflex [On Suffering Damage]",
         "samadhi": "Performs 2 counter-grasps for a single ✹ and inflicts Off-Balanced on the attacker."
        }
       }
@@ -5854,7 +5863,7 @@
       "description": "<p><strong>Stat block:</strong> BOW (4d/9d/10d) · 3/6/6 pierce · 250m · DR 18 · 20 arrows</p><p>Printed pool 4d; the sheet rolls Motorics + Hand-Eye Coordination (4d). Choose pierce damage when applying it.</p>",
       "source": "World Being stat block",
       "weaponType": "ranged",
-      "range": 250,
+      "range": 50,
       "ammoFamily": "none",
       "r21": {
        "profile": "bow",
@@ -5891,7 +5900,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part (0 Strikes for Break on Limbs/Torso; 1 Strike for Break Head).</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> After damaging a Part, non-[AUTO] shots magnetize to it (0 Strikes Break Limb/ Torso; 1 Strike Head).</p>",
+      "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part.</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> After damaging a Part, non-[AUTO] shots magnetize to it.</p>",
       "source": "Rules 2.2, p.141",
       "tags": "Houyi, Solar Bow, ✦, Technick",
       "sect": "Houyi",
@@ -6202,7 +6211,7 @@
       "description": "<p><strong>Stat block:</strong> BOW (4d/9d/10d) · 3/6/6 pierce · 250m · DR 18 · 20 arrows</p><p>Printed pool 9d; the sheet rolls Motorics + Hand-Eye Coordination (9d). Choose pierce damage when applying it.</p>",
       "source": "World Being stat block",
       "weaponType": "ranged",
-      "range": 250,
+      "range": 50,
       "ammoFamily": "none",
       "r21": {
        "profile": "bow",
@@ -6239,7 +6248,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part (0 Strikes for Break on Limbs/Torso; 1 Strike for Break Head).</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> After damaging a Part, non-[AUTO] shots magnetize to it (0 Strikes Break Limb/ Torso; 1 Strike Head).</p>",
+      "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part.</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> After damaging a Part, non-[AUTO] shots magnetize to it.</p>",
       "source": "Rules 2.2, p.141",
       "tags": "Houyi, Solar Bow, ✦, Technick",
       "sect": "Houyi",
@@ -6592,7 +6601,7 @@
       "description": "<p><strong>Stat block:</strong> BOW (4d/9d/10d) · 3/6/6 pierce · 250m · DR 18 · 20 arrows</p><p>Printed pool 10d; the sheet rolls Motorics + Hand-Eye Coordination (10d). Choose pierce damage when applying it.</p>",
       "source": "World Being stat block",
       "weaponType": "ranged",
-      "range": 250,
+      "range": 50,
       "ammoFamily": "none",
       "r21": {
        "profile": "bow",
@@ -6629,7 +6638,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part (0 Strikes for Break on Limbs/Torso; 1 Strike for Break Head).</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> After damaging a Part, non-[AUTO] shots magnetize to it (0 Strikes Break Limb/ Torso; 1 Strike Head).</p>",
+      "description": "<p><em>The first technique taught to all Dragonfly Cutters. Gain control over the battlefield through controlled breathing and sharp eyesight.</em></p><p><strong>License:</strong> Solar Bow ✦ · Houyi License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Install [On Hit] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>After damaging a Part or spot on an object, locks her breath onto that exact point—every subsequent non- [AUTO] shot magnetizes to the locked Part.</p><p><strong>Samadhi:</strong> May lock onto a visible Part before firing (Install [Act], no prior Hit needed), and shots against the locked Part ignore 1 additional Soak.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> After damaging a Part, non-[AUTO] shots magnetize to it.</p>",
       "source": "Rules 2.2, p.141",
       "tags": "Houyi, Solar Bow, ✦, Technick",
       "sect": "Houyi",
@@ -10618,7 +10627,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND m—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals normal weapon-scale damage directly to Body Parts.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> Spoken logic weapon out to 10 + MND m (MND + Immortal Science vs. HRT + Stillness): 1 Morale loss per Net Strike (max 3), or Body Part damage if at 0 Morale.</p>",
+      "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND meters—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals [MND] true damage directly to a random part instead.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> Spoken logic weapon out to 10 + MND m (MND + Immortal Science vs. HRT + Stillness): 1 Morale loss per Net Strike (max 3), or Body Part damage if at 0 Morale.</p>",
       "source": "Rules 2.2, p.185",
       "tags": "Ultramystic, Immortal Science, ✦✦, Technick",
       "sect": "Ultramystic",
@@ -10927,7 +10936,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND m—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals normal weapon-scale damage directly to Body Parts.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> Spoken logic weapon out to 10 + MND m (MND + Immortal Science vs. HRT + Stillness): 1 Morale loss per Net Strike (max 3), or Body Part damage if at 0 Morale.</p>",
+      "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND meters—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals [MND] true damage directly to a random part instead.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> Spoken logic weapon out to 10 + MND m (MND + Immortal Science vs. HRT + Stillness): 1 Morale loss per Net Strike (max 3), or Body Part damage if at 0 Morale.</p>",
       "source": "Rules 2.2, p.185",
       "tags": "Ultramystic, Immortal Science, ✦✦, Technick",
       "sect": "Ultramystic",
@@ -11278,7 +11287,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND m—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals normal weapon-scale damage directly to Body Parts.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> Spoken logic weapon out to 10 + MND m (MND + Immortal Science vs. HRT + Stillness): 1 Morale loss per Net Strike (max 3), or Body Part damage if at 0 Morale.</p>",
+      "description": "<p><em>They call us terrorists. They call us bandits. They call us mountaineers and forest-dwellers and enemies of peace. Peace is the word they use for our silence. We will not be silent. We will not be peaceful. We will be violent, and our violence will be the only honest prayer the Utter Islands has ever heard.</em></p><p><strong>License:</strong> Immortal Science ✦✦ · Ultramystic License Board B1 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> ❂</p><p>Wields spoken materialist logic as a weapon out to 10 + MND meters—rolling MND + IMMORTAL SCIENCE on a Kill The Buddha (vs. HRT + STILLNESS) to inflict 1 Morale loss per Net Strike (max 3); if the target is already at 0 Morale, deals [MND] true damage directly to a random part instead.</p><p><strong>Samadhi:</strong> Winning a Sword of Logic clash also inflicts Off-Balanced and strips 1 point of magickal Barrier.</p><p><strong>Stat block (Technick · Crown · ❂):</strong> Spoken logic weapon out to 10 + MND m (MND + Immortal Science vs. HRT + Stillness): 1 Morale loss per Net Strike (max 3), or Body Part damage if at 0 Morale.</p>",
       "source": "Rules 2.2, p.185",
       "tags": "Ultramystic, Immortal Science, ✦✦, Technick",
       "sect": "Ultramystic",
@@ -12780,7 +12789,7 @@
      "name": "Hold the Throat",
      "type": "trait",
      "system": {
-      "description": "<p>On a Break to a Limb or Head, establishes Control and silences the target (no speech or Magick Mantras until freed).</p>",
+      "description": "<p>Upon damaging a Limb or Head, establishes Control and silences the target (no speech or Magick Mantras until freed).</p>",
       "source": "World Being stat block",
       "tags": "2.1, World Being, Trait",
       "level": 1,
@@ -15254,7 +15263,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>Trickster Devils, permeating across all cultures, have passed down their knowledge to create a Sect of Con Men, known as the Wicked Devil Grins. They cultivate confident and suave gentlemen that will exploit the social structures established by liberal society.</em></p><p><strong>License:</strong> Consummate Lie ✦✦ · Luciferian License Board B3 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Wickedly misleading footwork and feints let her roll FAC + CONSUMMATE LIE on melee Kill The Buddhas and Feint Maneuvers while Installed.</p><p><strong>Samadhi:</strong> Winning a Feint (or a Control Follow-Up) steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes.</p><p><strong>Stat block (Technick · Spine · ❂):</strong> Hypnotic coiling footwork lets it roll FAC + Consummate Lie (10d) on melee Kill The Buddhas and Feints while Installed.</p>",
+      "description": "<p><em>Trickster Devils, permeating across all cultures, have passed down their knowledge to create a Sect of Con Men, known as the Wicked Devil Grins. They cultivate confident and suave gentlemen that will exploit the social structures established by liberal society.</em></p><p><strong>License:</strong> Consummate Lie ✦✦ · Luciferian License Board B3 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Wickedly misleading footwork and feints let her roll FAC + CONSUMMATE LIE on melee Kill The Buddhas and Feint Maneuvers while Installed.</p><p><strong>Samadhi:</strong> Winning a Feint steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes.</p><p><strong>Stat block (Technick · Spine · ❂):</strong> Hypnotic coiling footwork lets it roll FAC + Consummate Lie (10d) on melee Kill The Buddhas and Feints while Installed.</p>",
       "source": "Rules 2.2, p.157",
       "tags": "Luciferian, Consummate Lie, ✦✦, Technick",
       "sect": "Luciferian",
@@ -15284,7 +15293,7 @@
         "meridian": "spine",
         "open": true,
         "timing": "Install [Act]",
-        "samadhi": "Winning a Feint (or a Control Follow-Up) steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes."
+        "samadhi": "Winning a Feint steals 1 small accessible item (magazine, keycard, talisman) from the target and raises her Flurry cap to 4 Kill The Buddhas against Off-Balanced foes."
        }
       }
      },
@@ -16210,7 +16219,7 @@
      "type": "technique",
      "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
      "system": {
-      "description": "<p><em>The Dracontines used to be an ancient elite vanguard that fought for the Shennin Heavenly Empress: the Invincible Sword Princess. After the Revolutions, they were subjected to rigorous criticism and rehabilitation. Even in the End of All Things, a large number of Dracontines are sympathetic to the Revolutionist Alignments.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board B3 · Yantra 2,000♄</p><p><strong>Timing:</strong> Act / Reflex · <strong>Meridian:</strong> Leg · <strong>Needs:</strong> ✹✹</p><p>With a Polearm or Dagger, choose 1:</p><p>✦ Wheel-Back Thrust (Act): Flash-steps 2m past an adjacent foe and thrusts backward into their blind spot—an undodgeable Kill The Buddha (may still be Blocked; counts as a Flurry Opener).</p><p>✦ Sky-Vault Parry (Reflex): When targeted by a melee Kill The Buddha, rolls MOT + SKY DRAGON to Dodge—if she wins, she vaults behind the attacker and launches them 3m upward (Juggled) into her next Tick or an ally's Tag-Team Relay.</p><p><strong>Samadhi:</strong> Sky-Vault Parry launches the foe 5m upward and lets her immediately follow them into the air as a 0-Recovery Continuation.</p><p><strong>Stat block (Technick · Leg · ✹✹):</strong> Wheel-Back Thrust (Act: flashes 2m past a foe for an undodgeable Bite/Tail Kill The Buddha), or Sky-Vault Parry (Reflex: Dodges with MOT + Sky Dragon; on win, launches attacker 3m upward Juggled).</p>",
+      "description": "<p><em>The Dracontines used to be an ancient elite vanguard that fought for the Shennin Heavenly Empress: the Invincible Sword Princess. After the Revolutions, they were subjected to rigorous criticism and rehabilitation. Even in the End of All Things, a large number of Dracontines are sympathetic to the Revolutionist Alignments.</em></p><p><strong>License:</strong> Sky Dragon ✦✦✦ · Dracontine License Board B3 · Yantra 2,000♄</p><p><strong>Timing:</strong> Act / Reflex · <strong>Meridian:</strong> Leg · <strong>Needs:</strong> ✹✹</p><p>With a Polearm or Dagger, choose 1:</p><p>✦ Wheel-Back Thrust (Act): Flash-steps 2m past an adjacent foe and thrusts backward into their blind spot—an undodgeable Kill The Buddha (may still be Blocked; counts as a Flurry Opener).</p><p>✦ Sky-Vault Parry (Reflex): When targeted by a melee Kill The Buddha, rolls [MOT + SKY DRAGON] to Dodge all incoming—if she wins, she vaults behind the attacker and launches them 3m upward (Juggled) into her next Tick or an ally's Tag-Team Relay.</p><p><strong>Samadhi:</strong> Sky-Vault Parry launches the foe 5m upward and lets her immediately follow them into the air as a 0-Recovery Continuation.</p><p><strong>Stat block (Technick · Leg · ✹✹):</strong> Wheel-Back Thrust (Act: flashes 2m past a foe for an undodgeable Bite/Tail Kill The Buddha), or Sky-Vault Parry (Reflex: Dodges with MOT + Sky Dragon; on win, launches attacker 3m upward Juggled).</p>",
       "source": "Rules 2.2, p.130",
       "tags": "Dracontine, Sky Dragon, ✦✦✦, Technick",
       "sect": "Dracontine",
@@ -20043,7 +20052,7 @@
      "type": "magick",
      "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
      "system": {
-      "description": "<p><em>\"Nothing in the world is difficult. only the mind makes it so.\" — Wukong Shi Hou.</em></p><p><strong>License:</strong> Sage Body ✦✦ · Wukong License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Cast 1 [Install] / Reflex · <strong>Meridian:</strong> Throat · <strong>Needs:</strong> ❂</p><p>Cast: PHYS + SAGE BODY</p><p>Mantra: TAMRA SIRSA LOHA PADA ·</p><p>Mudra: Sword</p><p>Effect: Turns her entire body into solid stone—impervious to all damage and immovable (counts as terrain), though she cannot act or move until she uninstalls ❂ (Reflex). Any melee attacker who strikes her stone form must pass DEMAND 2 PHYS + ADAMANCE or be Stunned (+3 Ticks)</p><p><strong>Samadhi:</strong> May invoke Copper Head Iron Limbs as a Reflex on suffering a Hit (0 Cast Time) once per Samadhi, rebounding 2 CRUSH onto the attacker.</p><p><strong>Stat block (Magick · Throat · ❂❂ · Cast 1):</strong> PHYS + Sage Body · Solid stone (impervious, immovable, cannot Act until Reflex uninstall); melee attackers roll PHYS + Adamance or Stunned (+3 Ticks).</p>",
+      "description": "<p><em>\"Nothing in the world is difficult. only the mind makes it so.\" — Wukong Shi Hou.</em></p><p><strong>License:</strong> Sage Body ✦✦ · Wukong License Board A2 · Yantra 500♄</p><p><strong>Timing:</strong> Cast 1 [Install] / Reflex · <strong>Meridian:</strong> Throat · <strong>Needs:</strong> ❂</p><p>Cast: PHYS + SAGE BODY</p><p>Mantra: TAMRA SIRSA LOHA PADA</p><p>Mudra: Sword</p><p>Effect: Turns her entire body into solid stone—impervious to all damage and immovable (counts as terrain), though she cannot act or move until she uninstalls ❂ (Reflex). Any melee attacker who strikes her stone form must pass DEMAND 2 PHYS + ADAMANCE or be Stunned (+3 Ticks)</p><p><strong>Samadhi:</strong> May invoke Copper Head Iron Limbs as a Reflex on suffering a Hit (0 Cast Time) once per Samadhi, rebounding 2 CRUSH onto the attacker.</p><p><strong>Stat block (Magick · Throat · ❂❂ · Cast 1):</strong> PHYS + Sage Body · Solid stone (impervious, immovable, cannot Act until Reflex uninstall); melee attackers roll PHYS + Adamance or Stunned (+3 Ticks).</p>",
       "source": "Rules 2.2, p.190",
       "tags": "Wukong, Sage Body, ✦✦, Magick",
       "sect": "Wukong",
@@ -21873,6 +21882,2237 @@
      "bestiary21": {
       "page": 396,
       "rules": "2.2"
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "b3199fd86e5d0de8",
+   "name": "Wandering Dead",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 0,
+   "system": {
+    "sidhi": 0,
+    "cores": {
+     "phy": 2,
+     "mot": 2,
+     "mnd": 1,
+     "wit": 1,
+     "voc": 1,
+     "spi": 2
+    },
+    "skills": {
+     "beastShrine": 2,
+     "thewsSinews": 1
+    },
+    "esoteric": [],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 1,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Wandering Dead</strong> ✦ exdead · Sidhi 0</p><p><strong>Printed:</strong> Move 2 · Dash 4 · Step 1 Speed 4 · Flame 1 Parts HP 7</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.10.</strong> Disposition: Violent. Gambits: 3... 7... 11... 15... 19... 23... 27... 31... No Morale. The man on the bed (p.10) rises as a Wandering Dead with 2 fewer HP per Part.</p>"
+   },
+   "items": [
+    {
+     "name": "Empty Hand",
+     "type": "weapon",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> EMPTY HAND (4d) · 2 crush · 1m</p><p>Printed pool 4d; the sheet rolls Physique + Beast Shrine (4d). Choose crush damage when applying it.</p>",
+      "source": "World Being stat block",
+      "weaponType": "melee",
+      "range": 1,
+      "ammoFamily": "none",
+      "damageType": "impact",
+      "r21": {
+       "profile": "empty",
+       "grip": "",
+       "damage": 2,
+       "damageBonus": 0,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {},
+       "weight": 0
+      },
+      "equipped": true,
+      "gearSlot": "right",
+      "ammoId": ""
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "_id": "0b767f052bc628a6",
+     "sort": 1000,
+     "effects": []
+    },
+    {
+     "name": "Reanimated",
+     "type": "trait",
+     "system": {
+      "description": "<p>Immune to Bleeding, poison, Stun, and social effects; no Morale; cannot be reasoned with. Collapses when 3 Parts are Disabled or its Head is Cleaved.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "05655dd2e531246f",
+     "sort": 2000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Wandering Dead",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 10,
+      "gambit": [
+       3,
+       7,
+       11,
+       15,
+       19,
+       23,
+       27,
+       31
+      ]
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "25c3a964ca788332",
+   "name": "Senzen, the Forsaken Daughter",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 1000,
+   "system": {
+    "sidhi": 1,
+    "cores": {
+     "phy": 4,
+     "mot": 4,
+     "mnd": 1,
+     "wit": 2,
+     "voc": 2,
+     "spi": 3
+    },
+    "skills": {
+     "beastShrine": 3,
+     "thewsSinews": 3,
+     "adamance": 2,
+     "stillness": 2
+    },
+    "esoteric": [
+     {
+      "name": "Devil Beast",
+      "value": 4,
+      "core": "spi"
+     }
+    ],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 2,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moraleBonus": 0,
+    "morale": {
+     "value": 6
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Senzen, the Forsaken Daughter</strong> ✦ beast-man · Sidhi 1</p><p><em>An orphan the Fray took \"as an act of kindness\". She does not fight back.</em></p><p><strong>Printed:</strong> Move 4 · Dash 8 · Step 2 Speed 4 · Flame 2 · Morale 6 Parts HP 10</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.12.</strong> Printed as [LEVEL 3]. Disposition: Friendly (2d6 = 9). Attachments: Heart \"The orphanage — a home.\" Firm \"My dog-half is still me.\" Held \"The Fray will come back for me.\" Want: the Panacea, so she can walk again. Drops the Lunar Eye if slain.</p>"
+   },
+   "items": [
+    {
+     "name": "Beast Claws",
+     "type": "weapon",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> BEAST CLAWS (8d) · 6 crush · 1m</p><p>Printed pool 8d; the sheet rolls Physique + Beast Shrine (7d). Choose crush damage when applying it.</p>",
+      "source": "World Being stat block",
+      "weaponType": "melee",
+      "range": 1,
+      "ammoFamily": "none",
+      "damageType": "impact",
+      "r21": {
+       "profile": "empty",
+       "grip": "",
+       "damage": 2,
+       "damageBonus": 2,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {},
+       "weight": 0
+      },
+      "equipped": true,
+      "gearSlot": "right",
+      "ammoId": ""
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "_id": "7f971748ca100093",
+     "sort": 1000,
+     "effects": []
+    },
+    {
+     "name": "Manananggal Technique",
+     "type": "technique",
+     "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
+     "system": {
+      "description": "<p><em>…and she would bring about midnight in an arc across the wheel…</em></p><p><strong>License:</strong> Devil Beast ✦✦ · Aswang License Board B2 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Splits herself cleanly at the waist—leaving her lower body behind while her upper torso unfurls bat-wings and flies at double Basic Move (up to a 120m tether from her lower half). Any attack against her stationary lower body damages her directly (it has 0 Defense if found). If ❂ drops while separated (e.g., Stunned), her upper body falls Prone and drags itself at 1m Move until she reinstalls ❂ or reattaches</p><p><strong>Samadhi:</strong> Her trailing viscera whip out with REACH 3m (Control on Hit), her airborne Flurry cap rises to 4 Kill The Buddhas, and she may burn ✹ as a Reflex to snap instantly back onto her lower half</p><p><strong>Stat block (Technick · Spine · ❂):</strong> Install [Act]; splits at the waist; upper body flies at double Basic Move (8m), up to a 120m tether from her lower half; any attack against her stationary lower body damages her directly (0 Defense if found).</p>",
+      "source": "Rules 2.2, p.121",
+      "tags": "Aswang, Devil Beast, ✦✦, Technick",
+      "sect": "Aswang",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 0,
+      "installArdor": 1,
+      "equipped": false
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "spine",
+       "sect21": {
+        "sourcePage": 121,
+        "cultivation": "Devil Beast",
+        "stars": 2,
+        "needs": "❂",
+        "weaponRequirement": "",
+        "license": "Devil Beast",
+        "rules": "2.2",
+        "job": "Aswang",
+        "board": "B2",
+        "start": false,
+        "price": 500,
+        "meridian": "spine",
+        "open": true,
+        "timing": "Install [Act]",
+        "samadhi": "Her trailing viscera whip out with REACH 3m (Control on Hit), her airborne Flurry cap rises to 4 Kill The Buddhas, and she may burn ✹ as a Reflex to snap instantly back onto her lower half"
+       }
+      }
+     },
+     "_id": "1a58a42316089bb3",
+     "sort": 2000
+    },
+    {
+     "name": "Aswang Fang",
+     "type": "technique",
+     "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
+     "system": {
+      "description": "<p><em>…and every sword strike is met with a dancing thorn of scarlet…</em></p><p><strong>License:</strong> Devil Beast ✦ · Aswang License Board B1 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> On Hit [❂] / Reflex [Uninstall &amp; Burn] · <strong>Meridian:</strong> Liver (open from the start)</p><p>Drawing blood injects a scarlet [FANG] tether (+1 damage from all sources; purged via PHYS + ADAMANCE vs. HRT + DEVIL BEAST). Uninstalling as a Reflex dissolves her into mist or bats to erupt beside the victim (counts as a Flurry Continuation mid-combo).</p><p><strong>Samadhi:</strong> Scents the [FANG] across the same city, and erupting beside the victim grants an immediate Act before their next READY.</p><p><strong>Stat block (Technick · Liver · ❂):</strong> On Hit [❂] / Reflex [Uninstall &amp; Burn]; drawing blood injects [FANG] (+1 damage from all sources; purge PHYS + ADAMANCE vs. HRT + DEVIL BEAST).</p>",
+      "source": "Rules 2.2, p.121",
+      "tags": "Aswang, Devil Beast, ✦, Technick",
+      "sect": "Aswang",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 0,
+      "installArdor": 0,
+      "equipped": false
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "liver",
+       "sect21": {
+        "sourcePage": 121,
+        "cultivation": "Devil Beast",
+        "stars": 1,
+        "needs": "",
+        "weaponRequirement": "",
+        "license": "Devil Beast",
+        "rules": "2.2",
+        "job": "Aswang",
+        "board": "B1",
+        "start": true,
+        "price": 150,
+        "meridian": "liver",
+        "open": true,
+        "timing": "On Hit [❂] / Reflex [Uninstall & Burn]",
+        "samadhi": "Scents the [FANG] across the same city, and erupting beside the victim grants an immediate Act before their next READY."
+       }
+      }
+     },
+     "_id": "6a4855c85bf1afab",
+     "sort": 3000
+    },
+    {
+     "name": "Beast-Man",
+     "type": "trait",
+     "system": {
+      "description": "<p>Her Empty Hand is [CRUSHING] and deals +2.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "2de0ffc0f5856f7c",
+     "sort": 4000,
+     "effects": []
+    },
+    {
+     "name": "Does Not Fight Back",
+     "type": "trait",
+     "system": {
+      "description": "<p>She does not fight back.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "1d0628f2c421f061",
+     "sort": 5000,
+     "effects": []
+    },
+    {
+     "name": "Berserk",
+     "type": "trait",
+     "system": {
+      "description": "<p>At 3 Disabled Parts her Beast half takes over until pinned or the Panacea is used.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "1ea9d4c1c3f7f16b",
+     "sort": 6000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Senzen, the Forsaken Daughter",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 12
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "3164a1cccabed0ea",
+   "name": "Pseudognostic",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 2000,
+   "system": {
+    "sidhi": 2,
+    "cores": {
+     "phy": 2,
+     "mot": 2,
+     "mnd": 3,
+     "wit": 2,
+     "voc": 1,
+     "spi": 4
+    },
+    "skills": {
+     "susurration": 3,
+     "stillness": 3,
+     "beastShrine": 1,
+     "thewsSinews": 1
+    },
+    "esoteric": [],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 3,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moraleBonus": 0,
+    "morale": {
+     "value": 8
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Pseudognostic</strong> ✦ human · Sidhi 2</p><p><strong>Printed:</strong> Move 2 · Dash 4 · Step 1 Speed 4 · Flame 3 · Morale 8 Parts HP 9</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.13.</strong> Two to six sleepwalk through the Oratory. Waking one wakes all. Soak 0.</p>"
+   },
+   "items": [
+    {
+     "name": "Searing Gnosis",
+     "type": "technique",
+     "system": {
+      "description": "<p><strong>Stat block (Technick):</strong> CHECK 7d vs. the target's HRT + STILLNESS. Deal 2 Morale loss. If Shattered, their mind joins the Choir (an exorcism can still fetch them back).</p>",
+      "source": "World Being stat block",
+      "apCost": 0,
+      "burnArdor": 0,
+      "installArdor": 0,
+      "equipped": false
+     },
+     "flags": {},
+     "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
+     "_id": "bcd9cbc083db1cfb",
+     "sort": 1000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Pseudognostic",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 13
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "c426d080c9b1992e",
+   "name": "Armor Ghost",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 3000,
+   "system": {
+    "sidhi": 1,
+    "cores": {
+     "phy": 3,
+     "mot": 3,
+     "mnd": 2,
+     "wit": 3,
+     "voc": 2,
+     "spi": 4
+    },
+    "skills": {
+     "beastShrine": 3,
+     "thewsSinews": 2,
+     "stillness": 2,
+     "susurration": 2
+    },
+    "esoteric": [],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 3,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 3,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 3,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 3,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 3,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 3,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 4,
+     "burnt": 0,
+     "installed": 0
+    },
+    "notes": "<p><strong>Armor Ghost</strong> ✦ ghost · Sidhi 1</p><p><strong>Printed:</strong> Speed 5 · Flame 4 Parts HP 9</p><p><strong>Armor:</strong> GHOST ARMOR — All Soak 3. Its Soak is on the Parts; the pieces are carried unequipped.</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.15.</strong> Printed: SIDHI 1 · FLAME 4 — SPEED 5. No Move is printed. Disposition: Neutral. Attachments: Heart \"An honorable death.\" Held \"My mask.\" Sundang: +1 vs Limbs.</p>"
+   },
+   "items": [
+    {
+     "name": "Ghost Armor",
+     "type": "fashion",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> GHOST ARMOR — All Soak 3</p>",
+      "source": "World Being stat block",
+      "gearSlot": "fashion",
+      "r21": {
+       "coverage": {
+        "rleg": 3,
+        "lleg": 3,
+        "rarm": 3,
+        "larm": 3,
+        "torso": 3,
+        "head": 3
+       },
+       "morale": 0,
+       "weight": 0
+      },
+      "equipped": false
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
+     "_id": "f52219e3b693196d",
+     "sort": 1000,
+     "effects": []
+    },
+    {
+     "name": "Sundang",
+     "type": "weapon",
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "effects": [],
+     "system": {
+      "description": "<p>The everyman's tool. For chopping, cutting, clearing weeds, opening coconuts, jamming machines, and so on. Also good for killing people.</p><p><strong>Common Base Saber · 1 kg · 5 ♄</strong></p><p><strong>Hilt · Saber · Physique + Beast Shrine · 1 m · Physique + 1 cut damage</strong></p><p><strong>Profile:</strong> +2 SPD. +1 damage against Limbs.</p><p><strong>Stat block:</strong> SUNDANG (6d) · 4 cut · 1m</p><p>Printed pool 6d; the sheet rolls Physique + Beast Shrine (6d). Choose cut damage when applying it.</p>",
+      "source": "Rules 2.2, p.331",
+      "rarity": "common",
+      "quantity": 1,
+      "slots": 1,
+      "magCost": 5,
+      "equipped": true,
+      "gearSlot": "right",
+      "weaponType": "melee",
+      "range": 1,
+      "damageType": "cut",
+      "ammoFamily": "none",
+      "tags": "2.2, Weapon, Saber",
+      "r21": {
+       "profile": "saber",
+       "grip": "hilt",
+       "damage": 2,
+       "damageBonus": 0,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {
+        "auto": false,
+        "crushing": false,
+        "great": false,
+        "colossal": false,
+        "doublehand": false,
+        "focus": false,
+        "blaze": false,
+        "artifact": false,
+        "smashing": false,
+        "piercing": false,
+        "lacerating": false,
+        "precise": false,
+        "shock": false,
+        "worn": false,
+        "concealable": false,
+        "holy": false,
+        "noetic": false,
+        "ritual": false,
+        "almighty": false,
+        "thundering": false,
+        "toxic": false,
+        "cover": false,
+        "wall": false,
+        "unblockable": false,
+        "undodgeable": false,
+        "visceral": false
+       },
+       "weight": 1
+      },
+      "ammoId": ""
+     },
+     "flags": {
+      "10kswordsfoundry": {
+       "rules21": {
+        "pack": "weapons-21"
+       }
+      }
+     },
+     "_id": "fe4060bc27fd2bb0",
+     "sort": 2000
+    },
+    {
+     "name": "Rectangle Shield",
+     "type": "weapon",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> RECTANGLE SHIELD (6d) · 3 crush · 1m</p><p>Printed pool 6d; the sheet rolls Physique + Beast Shrine (6d). Choose crush damage when applying it.</p>",
+      "source": "World Being stat block",
+      "weaponType": "melee",
+      "range": 1,
+      "ammoFamily": "none",
+      "damageType": "impact",
+      "r21": {
+       "profile": "shield",
+       "grip": "",
+       "damage": 2,
+       "damageBonus": 0,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {},
+       "weight": 0
+      },
+      "equipped": true,
+      "gearSlot": "left",
+      "ammoId": ""
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "_id": "1638ba038f590dd3",
+     "sort": 3000,
+     "effects": []
+    },
+    {
+     "name": "Ghost",
+     "type": "trait",
+     "system": {
+      "description": "<p>Cannot be grappled; ignores Bleeding, poison, Stun; destroyed at Morale 0.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "70b04c7c2f3fd9b1",
+     "sort": 4000,
+     "effects": []
+    },
+    {
+     "name": "Honor-Bound",
+     "type": "trait",
+     "system": {
+      "description": "<p>Accepts a single duel.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "9e6dafe2abc1f061",
+     "sort": 5000,
+     "effects": []
+    },
+    {
+     "name": "Exorcism",
+     "type": "trait",
+     "system": {
+      "description": "<p>HRT + SUSURRATION, Demand 1, Goal 4, Limit 7: success shatters it (its armor and Sundang are salvage; the chapel's Stilling gutters).</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "2037d5de2f4ee205",
+     "sort": 6000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Armor Ghost",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 15
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "3e74a42184c06740",
+   "name": "Sage of Corpses",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 4000,
+   "system": {
+    "sidhi": 1,
+    "cores": {
+     "phy": 2,
+     "mot": 2,
+     "mnd": 3,
+     "wit": 2,
+     "voc": 1,
+     "spi": 4
+    },
+    "skills": {
+     "susurration": 2,
+     "stillness": 2,
+     "beastShrine": 1
+    },
+    "esoteric": [
+     {
+      "name": "Black Sorcery",
+      "value": 3,
+      "core": "spi"
+     }
+    ],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 2,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 2,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 2,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 2,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 2,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 2,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 4,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Sage of Corpses</strong> ✦ exdead · Sidhi 1</p><p><strong>Printed:</strong> Move 2 Speed 4 · Flame 4 Parts HP 10</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.15.</strong> Printed: PARTS 10 each · SIDHI 1 · FLAME 4/4 · SPEED 4 · BASIC MOVE 2m. Disposition: Violent. No Morale.</p>"
+   },
+   "items": [
+    {
+     "name": "Ritual Knife",
+     "type": "weapon",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> RITUAL KNIFE (3d) · 2 cut (cut/pierce) · 1m · RITUAL</p><p>Printed pool 3d; the sheet rolls Motorics + Beast Shrine (3d). Choose cut damage when applying it.</p>",
+      "source": "World Being stat block",
+      "weaponType": "melee",
+      "range": 1,
+      "ammoFamily": "none",
+      "damageType": "cut",
+      "r21": {
+       "profile": "dagger",
+       "grip": "",
+       "damage": 2,
+       "damageBonus": 0,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {
+        "ritual": true
+       },
+       "weight": 0
+      },
+      "equipped": true,
+      "gearSlot": "right",
+      "ammoId": ""
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "_id": "e86f36d9d736739e",
+     "sort": 1000,
+     "effects": []
+    },
+    {
+     "name": "Scathe",
+     "type": "magick",
+     "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
+     "system": {
+      "description": "<p><em>Eskatonians grew out of the Scarlet Cadre. Those who followed the Metteya Scriptures, the Future Enlightened One, who will turn the Wheel, and face the world back to the Law.</em></p><p><strong>License:</strong> Black Sorcery ✦✦ · Eskatonian License Board B3 · Yantra 500♄</p><p><strong>Timing:</strong> Cast 3 · <strong>Meridian:</strong> Solar Plexus · <strong>Needs:</strong> ✹</p><p>Cast: MND + BLACK SORCERY vs. Dodge</p><p>Mantra: LAGYAB VARAM ·</p><p>Mudra: Earth → Heat → Spear</p><p>Effect: Erupts a 2m-radius Fulmination of roiling black fire within 20m, dealing 2 + Sidhi BLAST and setting targets Aflame.</p><p><strong>Samadhi:</strong> [✦] Radius widens to 4m and melts the floor into glowing slag dealing 2 BLAST to anyone crossing it for 1 incense.</p><p><strong>Stat block (Magick · ✹ · Cast 3):</strong> BLACK SORCERY ✦✦; MND + BLACK SORCERY vs. Dodge; 20m, 2m radius, 3 BLAST + Aflame.</p>",
+      "source": "Rules 2.2, p.134",
+      "tags": "Eskatonian, Black Sorcery, ✦✦, Magick",
+      "sect": "Eskatonian",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 1,
+      "installArdor": 0,
+      "equipped": false,
+      "mantra": "LAGYAB VARAM",
+      "mudra": "Earth → Heat → Spear",
+      "mudraHands": 1,
+      "attackPool": "spi",
+      "defensePool": "grc",
+      "r21": {
+       "potency": 3,
+       "castTime": "3",
+       "core": "mnd",
+       "skill": "Black Sorcery",
+       "bonus": 0
+      }
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "solar",
+       "sect21": {
+        "sourcePage": 134,
+        "cultivation": "Black Sorcery",
+        "stars": 2,
+        "needs": "✹",
+        "weaponRequirement": "",
+        "license": "Black Sorcery",
+        "rules": "2.2",
+        "job": "Eskatonian",
+        "board": "B3",
+        "start": false,
+        "price": 500,
+        "meridian": "solar",
+        "open": false,
+        "timing": "Cast 3",
+        "samadhi": "[✦] Radius widens to 4m and melts the floor into glowing slag dealing 2 BLAST to anyone crossing it for 1 incense."
+       }
+      }
+     },
+     "_id": "0eeb93cf12d9d580",
+     "sort": 2000
+    },
+    {
+     "name": "Scour",
+     "type": "magick",
+     "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
+     "system": {
+      "description": "<p><em>All destruction ticks the hand toward Metteya ʼ s imminent manifestation, her Final Rebirth: where Metteya is said to herald the Seven Suns, which will scour Hingsajagra and begin it anew. To this end, all Eschatonians endeavor to bring about this Final Rebirth, otherwise known as the Great Equilibirum, which shall herald about a new Universe.</em></p><p><strong>License:</strong> Black Sorcery ✦✦✦ · Eskatonian License Board C1 · Yantra 2,000♄</p><p><strong>Timing:</strong> Cast 2 · <strong>Meridian:</strong> Throat · <strong>Needs:</strong> ✹</p><p>MND + BLACK SORCERY Mantra: TEGUS VARAM</p><p>Mudra: Heaven → Stillness → Intent</p><p>Effect: Drains all heat from a point within 20m, flash-freezing a 3m-wide, 3m-tall pillar of solid ice (DR 30); targets inside who fail DEMAND [2 + Sidhi] MOT + THEWS are encased (Control on all Parts until broken free)</p><p><strong>Samadhi:</strong> [✦✦✦] Encased targets also suffer 2 CRUSH from thermal shock and become Stunned (+3 Ticks) when the ice shatters.</p><p><strong>Stat block (Magick · ✹ · Cast 2):</strong> BLACK SORCERY ✦✦✦; MND + BLACK SORCERY; 20m; a 3m-wide, 3m-tall pillar of solid ice (DR 30); targets inside who fail DEMAND 3 MOT + THEWS are encased (Control on all Parts until broken free).</p>",
+      "source": "Rules 2.2, p.135",
+      "tags": "Eskatonian, Black Sorcery, ✦✦✦, Magick",
+      "sect": "Eskatonian",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 1,
+      "installArdor": 0,
+      "equipped": false,
+      "mantra": "TEGUS VARAM",
+      "mudra": "Heaven → Stillness → Intent",
+      "mudraHands": 1,
+      "attackPool": "spi",
+      "defensePool": "grc",
+      "r21": {
+       "potency": 2,
+       "castTime": "2",
+       "core": "mnd",
+       "skill": "Black Sorcery",
+       "bonus": 0
+      }
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "throat",
+       "sect21": {
+        "sourcePage": 135,
+        "cultivation": "Black Sorcery",
+        "stars": 3,
+        "needs": "✹",
+        "weaponRequirement": "",
+        "license": "Black Sorcery",
+        "rules": "2.2",
+        "job": "Eskatonian",
+        "board": "C1",
+        "start": false,
+        "price": 2000,
+        "meridian": "throat",
+        "open": false,
+        "timing": "Cast 2",
+        "samadhi": "[✦✦✦] Encased targets also suffer 2 CRUSH from thermal shock and become Stunned (+3 Ticks) when the ice shatters."
+       }
+      }
+     },
+     "_id": "42623b0521f7cff3",
+     "sort": 3000
+    },
+    {
+     "name": "Exdead",
+     "type": "trait",
+     "system": {
+      "description": "<p>Immune to Bleeding, poison, Stun, and social effects; no Morale.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "219530680498dc41",
+     "sort": 4000,
+     "effects": []
+    },
+    {
+     "name": "Darkflame",
+     "type": "trait",
+     "system": {
+      "description": "<p>If its SCATHE Charge is broken, it explodes in Dark Flame, dealing 4 blast damage to all in 3m radius and setting aflame. Loses SCATHE for the night.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "1257d72b7f4436bc",
+     "sort": 5000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Sage of Corpses",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 15
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "1b68c51f765b5cf9",
+   "name": "Twinlord Giant Demon",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 5000,
+   "system": {
+    "sidhi": 1,
+    "cores": {
+     "phy": 5,
+     "mot": 2,
+     "mnd": 1,
+     "wit": 2,
+     "voc": 1,
+     "spi": 4
+    },
+    "skills": {
+     "beastShrine": 5,
+     "thewsSinews": 4,
+     "adamance": 3
+    },
+    "esoteric": [],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 3,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 3,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 3,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 3,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 3,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 3,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 4,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moveBonus": -1,
+    "notes": "<p><strong>Twinlord Giant Demon</strong> ✦ demon · Sidhi 1</p><p><strong>Printed:</strong> Move 1 · Dash 3 Speed 6 · Flame 4 Parts HP 14</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.15.</strong> Printed: PARTS 14 HP each · SIDHI 1 · FLAME 4 · SPEED 6: BASIC MOVE 1m · DASH 3m. Disposition: Violent. Ultra Greatknife: Saber, COLOSSAL, FEROCIOUS 2.</p>"
+   },
+   "items": [
+    {
+     "name": "Ultra Greatknife",
+     "type": "weapon",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> ULTRA GREATKNIFE (9d) · 9 cut · 1m · profile saber · COLOSSAL · FEROCIOUS 2</p><p>Printed pool 9d; the sheet rolls Physique + Beast Shrine (10d). Choose cut damage when applying it.</p>",
+      "source": "World Being stat block",
+      "weaponType": "melee",
+      "range": 1,
+      "ammoFamily": "none",
+      "damageType": "cut",
+      "r21": {
+       "profile": "saber",
+       "grip": "",
+       "damage": 2,
+       "damageBonus": 3,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 2,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {
+        "colossal": true
+       },
+       "weight": 0
+      },
+      "equipped": true,
+      "gearSlot": "right",
+      "ammoId": ""
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "_id": "172708853dd78e53",
+     "sort": 1000,
+     "effects": []
+    },
+    {
+     "name": "Size 2",
+     "type": "trait",
+     "system": {
+      "description": "<p>+3 max HP per Part; others are −2 dice to Knockback/Knockdown it; it cannot be Juggled.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "bed18c215dcb0e5a",
+     "sort": 2000,
+     "effects": []
+    },
+    {
+     "name": "Blinded",
+     "type": "trait",
+     "system": {
+      "description": "<p>Perceives only within 3m.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "575afe27aef4a414",
+     "sort": 3000,
+     "effects": []
+    },
+    {
+     "name": "Adamant",
+     "type": "trait",
+     "system": {
+      "description": "<p>Cannot be Stunned.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "1c34966ef3dbdb1e",
+     "sort": 4000,
+     "effects": []
+    },
+    {
+     "name": "Murderer",
+     "type": "trait",
+     "system": {
+      "description": "<p>Never checks Morale.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "1d732cf5f58b9137",
+     "sort": 5000,
+     "effects": []
+    },
+    {
+     "name": "Demon",
+     "type": "trait",
+     "system": {
+      "description": "<p>Demon.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "36b8852926daa8bc",
+     "sort": 6000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Twinlord Giant Demon",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 15
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "33606046ea3bc189",
+   "name": "Capital Knight",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 6000,
+   "system": {
+    "sidhi": 1,
+    "cores": {
+     "phy": 4,
+     "mot": 3,
+     "mnd": 2,
+     "wit": 3,
+     "voc": 2,
+     "spi": 3
+    },
+    "skills": {
+     "beastShrine": 4,
+     "adamance": 3,
+     "plutomancy": 3,
+     "mandateOfHeaven": 2,
+     "stillness": 2
+    },
+    "esoteric": [],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 2,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 2,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 2,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 2,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 3,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 2,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 2,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moraleBonus": 0,
+    "morale": {
+     "value": 6
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Capital Knight</strong> ✦ human · Sidhi 1</p><p><em>A warrior in black carbon steel, helmet featureless.</em></p><p><strong>Printed:</strong> Move 3 · Dash 7 · Step 1 Speed 5 · Flame 2 · Morale 6 Parts HP 10</p><p><strong>Armor:</strong> CAPITAL ARMOR SET — Limbs/Head Soak 2 · Torso Soak 3. Its Soak is on the Parts; the pieces are carried unequipped.</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.17.</strong> Disposition: Neutral; turnable with a Risk-level Change God's Mind (p.16). Attachments: Heart \"The Abbot — he saved me.\" Firm \"My oath to the RNC.\" Held \"My armor.\" Shares her armor, Foldblade, shield, 1,000♄, and a d6 × 100♄ purse. Rectangle Shield: +0 SPD, COVER.</p>"
+   },
+   "items": [
+    {
+     "name": "Capital Armor Set",
+     "type": "fashion",
+     "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
+     "system": {
+      "description": "<p><strong>Common Armor Set · 20,000 ♄</strong></p><p><strong>Soak:</strong> Torso 3 · Limbs 2 · Head 2</p><p>Black carbon steel, the helmet featureless. Worn by the Capital Knight (p.17).</p><p><em>Catalog note: No rarity or weight is printed; Common is assumed.</em></p><p><strong>Stat block:</strong> CAPITAL ARMOR SET — Limbs/Head Soak 2 · Torso Soak 3</p>",
+      "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+      "rarity": "common",
+      "quantity": 1,
+      "slots": 1,
+      "magCost": 20000,
+      "equipped": false,
+      "gearSlot": "fashion",
+      "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Armor",
+      "r21": {
+       "coverage": {
+        "rleg": 2,
+        "lleg": 2,
+        "rarm": 2,
+        "larm": 2,
+        "torso": 3,
+        "head": 2
+       },
+       "morale": 0,
+       "weight": 0
+      },
+      "armor": 0,
+      "ardor": 0
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "rules21": {
+        "pack": "goods-21"
+       },
+       "adventure22": {
+        "name": "Shrine of the Black Bodhisattva",
+        "page": 21
+       }
+      }
+     },
+     "_id": "a67151a4455e9395",
+     "sort": 1000
+    },
+    {
+     "name": "HAECO Foldblade",
+     "type": "weapon",
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "system": {
+      "description": "<p><strong>Common Sword · 1,200 ♄</strong></p><p>CONCEALABLE. Carried by the Capital Knight (p.17): 5 cut/pierce at 1 m in her hands.</p><p><em>Catalog note: Sword Profile. No rarity, weight or Grip is printed; Common and Hilt are assumed.</em></p><p><strong>Stat block:</strong> HAECO FOLDBLADE (8d) · 5 cut (cut/pierce) · 1m</p><p>Printed pool 8d; the sheet rolls Physique + Beast Shrine (8d). Choose cut damage when applying it.</p>",
+      "source": "Shrine of the Black Bodhisattva 2.2, p.21",
+      "rarity": "common",
+      "quantity": 1,
+      "slots": 1,
+      "magCost": 1200,
+      "equipped": true,
+      "gearSlot": "right",
+      "weaponType": "melee",
+      "range": 1,
+      "damageType": "cut",
+      "ammoFamily": "none",
+      "tags": "2.2, Adventure, Shrine of the Black Bodhisattva, Weapon",
+      "r21": {
+       "profile": "sword",
+       "grip": "hilt",
+       "damage": 2,
+       "damageBonus": 0,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {
+        "auto": false,
+        "crushing": false,
+        "great": false,
+        "colossal": false,
+        "doublehand": false,
+        "focus": false,
+        "blaze": false,
+        "artifact": false,
+        "smashing": false,
+        "piercing": false,
+        "lacerating": false,
+        "precise": false,
+        "shock": false,
+        "worn": false,
+        "concealable": true,
+        "holy": false,
+        "noetic": false,
+        "ritual": false,
+        "almighty": false,
+        "thundering": false,
+        "toxic": false,
+        "cover": false,
+        "wall": false,
+        "unblockable": false,
+        "undodgeable": false,
+        "visceral": false
+       },
+       "weight": 0
+      },
+      "ammoId": ""
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "rules21": {
+        "pack": "goods-21"
+       },
+       "adventure22": {
+        "name": "Shrine of the Black Bodhisattva",
+        "page": 21
+       }
+      }
+     },
+     "_id": "41920e5f125cd755",
+     "sort": 2000
+    },
+    {
+     "name": "Rectangle Shield",
+     "type": "weapon",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> RECTANGLE SHIELD (8d) · 4 crush · 1m</p><p>Printed pool 8d; the sheet rolls Physique + Beast Shrine (8d). Choose crush damage when applying it.</p>",
+      "source": "World Being stat block",
+      "weaponType": "melee",
+      "range": 1,
+      "ammoFamily": "none",
+      "damageType": "impact",
+      "r21": {
+       "profile": "shield",
+       "grip": "",
+       "damage": 2,
+       "damageBonus": 0,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {
+        "cover": true
+       },
+       "weight": 0
+      },
+      "equipped": true,
+      "gearSlot": "left",
+      "ammoId": ""
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "_id": "bdf8bddc6aa0c702",
+     "sort": 3000,
+     "effects": []
+    },
+    {
+     "name": "Coin Toss",
+     "type": "technique",
+     "system": {
+      "description": "<p><strong>Stat block (Technick · ✹):</strong> Throw a coin up to 12m; CHECK PLUTOMANCY 3 + FAC 2 = 5 dice vs. the target's WIT + STILLNESS; on a win the coin inflicts Stunned (+3 Ticks), she swaps places with it, and makes a free KILL THE BUDDHA against the Stunned target.</p>",
+      "source": "World Being stat block",
+      "apCost": 0,
+      "burnArdor": 1,
+      "installArdor": 0,
+      "equipped": false
+     },
+     "flags": {},
+     "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
+     "_id": "729831913f1c9f9d",
+     "sort": 4000,
+     "effects": []
+    },
+    {
+     "name": "Gild Slash",
+     "type": "technique",
+     "system": {
+      "description": "<p><strong>Stat block (Technick · ✹✹):</strong> Spend 1,000♄: her weapon gains [FEROCIOUS 2] and +2 damage for 3 minutes.</p>",
+      "source": "World Being stat block",
+      "apCost": 0,
+      "burnArdor": 2,
+      "installArdor": 0,
+      "equipped": false
+     },
+     "flags": {},
+     "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
+     "_id": "957b3bb85c08a001",
+     "sort": 5000,
+     "effects": []
+    },
+    {
+     "name": "Military Standard",
+     "type": "trait",
+     "system": {
+      "description": "<p>+2 dice on discipline, rank, and formation.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "319b4e1c57b72eb5",
+     "sort": 6000,
+     "effects": []
+    },
+    {
+     "name": "Hollowed",
+     "type": "trait",
+     "system": {
+      "description": "<p>If she or the Abbot is wounded in her sight, −1 die on her next Check.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "3ce0b1bce5f11f74",
+     "sort": 7000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Capital Knight",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 17
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "a0300af2813bb8ed",
+   "name": "Fray Xozanji",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 7000,
+   "system": {
+    "sidhi": 3,
+    "cores": {
+     "phy": 2,
+     "mot": 3,
+     "mnd": 4,
+     "wit": 3,
+     "voc": 2,
+     "spi": 5
+    },
+    "skills": {
+     "susurration": 4,
+     "stillness": 4,
+     "succorTriage": 3,
+     "beastShrine": 2
+    },
+    "esoteric": [
+     {
+      "name": "Black Sorcery",
+      "value": 4,
+      "core": "spi"
+     },
+     {
+      "name": "Devil Beast",
+      "value": 3,
+      "core": "spi"
+     },
+     {
+      "name": "Vajra Fist",
+      "value": 3,
+      "core": "spi"
+     }
+    ],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 4,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moraleBonus": 0,
+    "morale": {
+     "value": 10
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Fray Xozanji</strong> ✦ human · Sidhi 3</p><p><em>A fervent devotee of the Witch Immortal Mentra.</em></p><p><strong>Printed:</strong> Move 3 · Dash 5 · Step 1 Speed 4 · Flame 4 · Morale 10 Parts HP 10</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.19.</strong> Printed: Flame 4/4 (max 8 with his stole). Empty Hand (MOON DANCER): attacks use HRT: HRT 5 + BEAST SHRINE 2 (7d) · 5 crush + 1 true. Disposition: Neutral. Attachments: Heart \"Mentra's dream of the Moon.\" Firm \"My Enlightenment — the Actuarian is my body.\" Held \"The orphans are specimens.\" Swaying him: a Ruin-level Change God's Mind. Success turns him Violent, but he falters: −2d Defenses and −1 die to his Phase 1 attacks for the fight. The Rite of the Seventh Arm (p.18): Demand 5 · Duration one hour · Goal 12 · Limit 3; MND + BLACK SORCERY (8 dice) each hour. Carries the Panacea, the Lunar Elixir and the Abbot of the Moon Stole.</p>"
+   },
+   "items": [
+    {
+     "name": "Empty Hand",
+     "type": "weapon",
+     "system": {
+      "description": "<p><strong>Stat block:</strong> EMPTY HAND (7d) · 5 crush (+1 true; MOON DANCER, attacks use HRT) · 1m</p><p>Printed pool 7d; the sheet rolls Physique + Beast Shrine (4d). Choose crush damage when applying it.</p>",
+      "source": "World Being stat block",
+      "weaponType": "melee",
+      "range": 1,
+      "ammoFamily": "none",
+      "damageType": "impact",
+      "r21": {
+       "profile": "empty",
+       "grip": "",
+       "damage": 2,
+       "damageBonus": 3,
+       "range": 0,
+       "rate": 1,
+       "capacity": 0,
+       "ferocious": 0,
+       "shield": 0,
+       "reach": 0,
+       "affinity": "",
+       "grade": "",
+       "morph": "",
+       "mods": {},
+       "weight": 0
+      },
+      "equipped": true,
+      "gearSlot": "right",
+      "ammoId": ""
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
+     "_id": "d3ff084ad9f5a108",
+     "sort": 1000,
+     "effects": []
+    },
+    {
+     "name": "Scathe",
+     "type": "magick",
+     "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
+     "system": {
+      "description": "<p><em>Eskatonians grew out of the Scarlet Cadre. Those who followed the Metteya Scriptures, the Future Enlightened One, who will turn the Wheel, and face the world back to the Law.</em></p><p><strong>License:</strong> Black Sorcery ✦✦ · Eskatonian License Board B3 · Yantra 500♄</p><p><strong>Timing:</strong> Cast 3 · <strong>Meridian:</strong> Solar Plexus · <strong>Needs:</strong> ✹</p><p>Cast: MND + BLACK SORCERY vs. Dodge</p><p>Mantra: LAGYAB VARAM ·</p><p>Mudra: Earth → Heat → Spear</p><p>Effect: Erupts a 2m-radius Fulmination of roiling black fire within 20m, dealing 2 + Sidhi BLAST and setting targets Aflame.</p><p><strong>Samadhi:</strong> [✦] Radius widens to 4m and melts the floor into glowing slag dealing 2 BLAST to anyone crossing it for 1 incense.</p><p><strong>Stat block (Magick · ✹ · Cast 3):</strong> BLACK SORCERY ✦✦; MND + BLACK SORCERY vs. Dodge; 20m, 2m radius, 5 BLAST + Aflame.</p>",
+      "source": "Rules 2.2, p.134",
+      "tags": "Eskatonian, Black Sorcery, ✦✦, Magick",
+      "sect": "Eskatonian",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 1,
+      "installArdor": 0,
+      "equipped": false,
+      "mantra": "LAGYAB VARAM",
+      "mudra": "Earth → Heat → Spear",
+      "mudraHands": 1,
+      "attackPool": "spi",
+      "defensePool": "grc",
+      "r21": {
+       "potency": 3,
+       "castTime": "3",
+       "core": "mnd",
+       "skill": "Black Sorcery",
+       "bonus": 0
+      }
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "solar",
+       "sect21": {
+        "sourcePage": 134,
+        "cultivation": "Black Sorcery",
+        "stars": 2,
+        "needs": "✹",
+        "weaponRequirement": "",
+        "license": "Black Sorcery",
+        "rules": "2.2",
+        "job": "Eskatonian",
+        "board": "B3",
+        "start": false,
+        "price": 500,
+        "meridian": "solar",
+        "open": false,
+        "timing": "Cast 3",
+        "samadhi": "[✦] Radius widens to 4m and melts the floor into glowing slag dealing 2 BLAST to anyone crossing it for 1 incense."
+       }
+      }
+     },
+     "_id": "2ccb70a650d6fff7",
+     "sort": 2000
+    },
+    {
+     "name": "Scour",
+     "type": "magick",
+     "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
+     "system": {
+      "description": "<p><em>All destruction ticks the hand toward Metteya ʼ s imminent manifestation, her Final Rebirth: where Metteya is said to herald the Seven Suns, which will scour Hingsajagra and begin it anew. To this end, all Eschatonians endeavor to bring about this Final Rebirth, otherwise known as the Great Equilibirum, which shall herald about a new Universe.</em></p><p><strong>License:</strong> Black Sorcery ✦✦✦ · Eskatonian License Board C1 · Yantra 2,000♄</p><p><strong>Timing:</strong> Cast 2 · <strong>Meridian:</strong> Throat · <strong>Needs:</strong> ✹</p><p>MND + BLACK SORCERY Mantra: TEGUS VARAM</p><p>Mudra: Heaven → Stillness → Intent</p><p>Effect: Drains all heat from a point within 20m, flash-freezing a 3m-wide, 3m-tall pillar of solid ice (DR 30); targets inside who fail DEMAND [2 + Sidhi] MOT + THEWS are encased (Control on all Parts until broken free)</p><p><strong>Samadhi:</strong> [✦✦✦] Encased targets also suffer 2 CRUSH from thermal shock and become Stunned (+3 Ticks) when the ice shatters.</p><p><strong>Stat block (Magick · ✹ · Cast 2):</strong> BLACK SORCERY ✦✦✦; MND + BLACK SORCERY; 20m; a 3m-wide, 3m-tall pillar of solid ice (DR 30); targets inside who fail DEMAND 5 MOT + THEWS are encased (Control on all Parts until broken free).</p>",
+      "source": "Rules 2.2, p.135",
+      "tags": "Eskatonian, Black Sorcery, ✦✦✦, Magick",
+      "sect": "Eskatonian",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 1,
+      "installArdor": 0,
+      "equipped": false,
+      "mantra": "TEGUS VARAM",
+      "mudra": "Heaven → Stillness → Intent",
+      "mudraHands": 1,
+      "attackPool": "spi",
+      "defensePool": "grc",
+      "r21": {
+       "potency": 2,
+       "castTime": "2",
+       "core": "mnd",
+       "skill": "Black Sorcery",
+       "bonus": 0
+      }
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "throat",
+       "sect21": {
+        "sourcePage": 135,
+        "cultivation": "Black Sorcery",
+        "stars": 3,
+        "needs": "✹",
+        "weaponRequirement": "",
+        "license": "Black Sorcery",
+        "rules": "2.2",
+        "job": "Eskatonian",
+        "board": "C1",
+        "start": false,
+        "price": 2000,
+        "meridian": "throat",
+        "open": false,
+        "timing": "Cast 2",
+        "samadhi": "[✦✦✦] Encased targets also suffer 2 CRUSH from thermal shock and become Stunned (+3 Ticks) when the ice shatters."
+       }
+      }
+     },
+     "_id": "8ca5b4c61940b82e",
+     "sort": 3000
+    },
+    {
+     "name": "Fulm",
+     "type": "magick",
+     "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
+     "system": {
+      "description": "<p><em>Like a pistol, throw a hand out and summon a shard of annihilation.</em></p><p><strong>License:</strong> Black Sorcery ✦ · Eskatonian License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> Cast 1 · <strong>Meridian:</strong> Crown (open from the start) · <strong>Needs:</strong> —</p><p>Cast: MND + BLACK SORCERY vs. Dodge</p><p>Mantra: VARAM</p><p>Mudra: Spear → Dragon</p><p>Effect: Snaps a crackling shard of black annihilation up to 10 × Black Sorcery m, blasting one target for 2 BLAST without ammunition.</p><p><strong>Samadhi:</strong> [✦✦✦] Deals 2 + Sidhi BLAST, shatters Light cover, and inflicts 3m Knockback.</p><p><strong>Stat block (Magick · 0 Flame · Cast 1):</strong> BLACK SORCERY ✦; MND + BLACK SORCERY vs. Dodge; 10 × Black Sorcery (40m) bolt; 2 BLAST.</p>",
+      "source": "Rules 2.2, p.133",
+      "tags": "Eskatonian, Black Sorcery, ✦, Magick",
+      "sect": "Eskatonian",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 0,
+      "installArdor": 0,
+      "equipped": false,
+      "mantra": "VARAM",
+      "mudra": "Spear → Dragon",
+      "mudraHands": 1,
+      "attackPool": "spi",
+      "defensePool": "grc",
+      "r21": {
+       "potency": 1,
+       "castTime": "1",
+       "core": "mnd",
+       "skill": "Black Sorcery",
+       "bonus": 0
+      }
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "crown",
+       "sect21": {
+        "sourcePage": 133,
+        "cultivation": "Black Sorcery",
+        "stars": 1,
+        "needs": "—",
+        "weaponRequirement": "",
+        "license": "Black Sorcery",
+        "rules": "2.2",
+        "job": "Eskatonian",
+        "board": "B2",
+        "start": true,
+        "price": 150,
+        "meridian": "crown",
+        "open": true,
+        "timing": "Cast 1",
+        "samadhi": "[✦✦✦] Deals 2 + Sidhi BLAST, shatters Light cover, and inflicts 3m Knockback."
+       }
+      }
+     },
+     "_id": "60ae8a94f2b71afd",
+     "sort": 4000
+    },
+    {
+     "name": "Vajra Strike",
+     "type": "technique",
+     "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
+     "system": {
+      "description": "<p><em>Created by ancient Vajra Boxer Rasun, he used this to slay the first cosmic dragon. A flaw in Rasun's early technique gave rise to this cornerstone. He found that if he released his Sidhi a fraction of a second after his fist connected, the lagging energy would ignite on the target's surface, creating a secondary, explosive impact.</em></p><p><strong>License:</strong> Vajra Fist ✦ · Mendicant License Board B2 (★ opening tile) · Yantra 150♄</p><p><strong>Timing:</strong> On Hit · <strong>Meridian:</strong> Liver (open from the start) · <strong>Needs:</strong> ✹</p><p>Delays her Sidhi detonation a heartbeat past impact—choose 1:</p><p>✦ Lagging Blast (at the end of next Tick's Steps, the struck Part suffers 2 BLAST)</p><p>✦ Ignite (sets target Aflame)</p><p>✦ Thunder-Push (4 + Sidhi m Knockback; up to 20m on objects ≤100kg).</p><p><strong>Samadhi:</strong> Triggers two options at once on the same Hit, and Lagging Blast deals 2 + Sidhi BLAST</p><p><strong>Stat block (Technick · ✹):</strong> VAJRA FIST ✦; Empty Hand; On Hit, choose 1: 2 BLAST at end of next Tick's Steps, Aflame, or 4 + Sidhi m Knockback.</p>",
+      "source": "Rules 2.2, p.161",
+      "tags": "Mendicant, Vajra Fist, ✦, Technick",
+      "sect": "Mendicant",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 1,
+      "installArdor": 0,
+      "equipped": false
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "liver",
+       "sect21": {
+        "sourcePage": 161,
+        "cultivation": "Vajra Fist",
+        "stars": 1,
+        "needs": "✹",
+        "weaponRequirement": "",
+        "license": "Vajra Fist",
+        "rules": "2.2",
+        "job": "Mendicant",
+        "board": "B2",
+        "start": true,
+        "price": 150,
+        "meridian": "liver",
+        "open": true,
+        "timing": "On Hit",
+        "samadhi": "Triggers two options at once on the same Hit, and Lagging Blast deals 2 + Sidhi BLAST"
+       }
+      }
+     },
+     "_id": "06532c11c1c91cd1",
+     "sort": 5000
+    },
+    {
+     "name": "Manananggal Technique",
+     "type": "technique",
+     "img": "systems/10kswordsfoundry/assets/icons/technique.svg",
+     "system": {
+      "description": "<p><em>…and she would bring about midnight in an arc across the wheel…</em></p><p><strong>License:</strong> Devil Beast ✦✦ · Aswang License Board B2 · Yantra 500♄</p><p><strong>Timing:</strong> Install [Act] · <strong>Meridian:</strong> Spine (open from the start) · <strong>Needs:</strong> ❂</p><p>Splits herself cleanly at the waist—leaving her lower body behind while her upper torso unfurls bat-wings and flies at double Basic Move (up to a 120m tether from her lower half). Any attack against her stationary lower body damages her directly (it has 0 Defense if found). If ❂ drops while separated (e.g., Stunned), her upper body falls Prone and drags itself at 1m Move until she reinstalls ❂ or reattaches</p><p><strong>Samadhi:</strong> Her trailing viscera whip out with REACH 3m (Control on Hit), her airborne Flurry cap rises to 4 Kill The Buddhas, and she may burn ✹ as a Reflex to snap instantly back onto her lower half</p><p><strong>Stat block (Technick · Spine · ❂):</strong> DEVIL BEAST ✦✦; Install [Act]; splits at the waist; upper body flies at double Basic Move (6m), up to a 120m tether from his lower half; any attack against his stationary lower body damages him directly (0 Defense if found).</p>",
+      "source": "Rules 2.2, p.121",
+      "tags": "Aswang, Devil Beast, ✦✦, Technick",
+      "sect": "Aswang",
+      "rank": "",
+      "sidhi": 0,
+      "apCost": 0,
+      "burnArdor": 0,
+      "installArdor": 1,
+      "equipped": false
+     },
+     "effects": [],
+     "flags": {
+      "10kswordsfoundry": {
+       "meridian22": "spine",
+       "sect21": {
+        "sourcePage": 121,
+        "cultivation": "Devil Beast",
+        "stars": 2,
+        "needs": "❂",
+        "weaponRequirement": "",
+        "license": "Devil Beast",
+        "rules": "2.2",
+        "job": "Aswang",
+        "board": "B2",
+        "start": false,
+        "price": 500,
+        "meridian": "spine",
+        "open": true,
+        "timing": "Install [Act]",
+        "samadhi": "Her trailing viscera whip out with REACH 3m (Control on Hit), her airborne Flurry cap rises to 4 Kill The Buddhas, and she may burn ✹ as a Reflex to snap instantly back onto her lower half"
+       }
+      }
+     },
+     "_id": "eb486baaf87e04e9",
+     "sort": 6000
+    },
+    {
+     "name": "Moon Dancer",
+     "type": "trait",
+     "system": {
+      "description": "<p>Attacks use HRT; a Lunarfiend rides him.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "da1ef6a08672480d",
+     "sort": 7000,
+     "effects": []
+    },
+    {
+     "name": "Mad Death Mendicant",
+     "type": "trait",
+     "system": {
+      "description": "<p>+2 dice to SUCCOR AND TRIAGE on the dead.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "d2f905045113d7d4",
+     "sort": 8000,
+     "effects": []
+    },
+    {
+     "name": "Abbot of the Moon",
+     "type": "trait",
+     "system": {
+      "description": "<p>+4 max Flame; once a day, after casting, enter Samadhi without a Check.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "22cbc70a2bbde6bd",
+     "sort": 9000,
+     "effects": []
+    },
+    {
+     "name": "Phases",
+     "type": "trait",
+     "system": {
+      "description": "<p>When 3 Parts are Disabled or a Part is Cleaved, he spends his next Act drinking the LUNAR ELIXIR: he becomes the Actuarian, all Cleaved and Disabled Parts return to 1 HP, and then he heals 3 HP on every Part.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "8ec4b2bac7f4b89d",
+     "sort": 10000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Fray Xozanji",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 19
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "6617564bf0ca67e0",
+   "name": "Xozanji, Actuarian of the Moon Immortal",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "730cfddc54818c7a",
+   "sort": 8000,
+   "system": {
+    "sidhi": 4,
+    "cores": {
+     "phy": 3,
+     "mot": 4,
+     "mnd": 5,
+     "wit": 3,
+     "voc": 2,
+     "spi": 5
+    },
+    "skills": {
+     "susurration": 5,
+     "stillness": 5,
+     "beastShrine": 3
+    },
+    "esoteric": [
+     {
+      "name": "Black Sorcery",
+      "value": 5,
+      "core": "spi"
+     },
+     {
+      "name": "Devil Beast",
+      "value": 4,
+      "core": "spi"
+     },
+     {
+      "name": "Vajra Fist",
+      "value": 4,
+      "core": "spi"
+     }
+    ],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 11,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moraleBonus": 0,
+    "morale": {
+     "value": 11
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Xozanji, Actuarian of the Moon Immortal</strong> ✦ lunarfiend · Sidhi 4</p><p><em>The Moon Actuarian, collector of ♄ for the infinite progress of the Moon.</em></p><p><strong>Printed:</strong> Move 4 · Dash 7 · Step 2 Speed 4 · Flame 11 · Morale 11 Parts HP 12</p><p><strong>Shrine of the Black Bodhisattva 2.2, p.20.</strong> Phase 2 of Fray Xozanji. Printed: flight 4m · Soak 0. Disposition: Absolute; he does not negotiate in Phase 2. Lunar Enlightenment Code: LUNAR HOLLOW SUTRA ✦✦✦; Mantra TA BI SA BI; Mudras Dragon → Wisdom → Thunderbolt; CHARGE 8.</p>"
+   },
+   "items": [
+    {
+     "name": "Lunar Enlightenment Code",
+     "type": "magick",
+     "system": {
+      "description": "<p><strong>Stat block (Magick · ✹✹ · Cast 8):</strong> LUNAR HOLLOW SUTRA ✦✦✦; TA BI SA BI | Dragon → Wisdom → Thunderbolt; CHECK HRT 5 + SUSURRATION 5 = 10 dice vs each target's HRT + STILLNESS; CHARGE 8; every being within 20m not of his Alignment (Facsist) suffers 1 Morale Loss and 1 true damage to the Head.</p>",
+      "source": "World Being stat block",
+      "apCost": 0,
+      "burnArdor": 2,
+      "installArdor": 0,
+      "r21": {
+       "castTime": "8",
+       "core": "spi",
+       "skill": "Susurration",
+       "bonus": 0
+      },
+      "equipped": false,
+      "mantra": "TA BI SA BI",
+      "mudra": "Dragon → Wisdom → Thunderbolt"
+     },
+     "flags": {},
+     "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
+     "_id": "f87828109015375b",
+     "sort": 1000,
+     "effects": []
+    },
+    {
+     "name": "Holy Moon Scythe",
+     "type": "magick",
+     "system": {
+      "description": "<p><strong>Stat block (Magick · ✹✹):</strong> Summon a [PRESTIGE] [HOLY] [REACH 2] CLEAVER (3m reach, 5 cut, +2 SPD, +1 vs INTRA-INTs).</p>",
+      "source": "World Being stat block",
+      "apCost": 0,
+      "burnArdor": 2,
+      "installArdor": 0,
+      "r21": {
+       "castTime": "0"
+      },
+      "equipped": false
+     },
+     "flags": {},
+     "img": "systems/10kswordsfoundry/assets/icons/magick.svg",
+     "_id": "73ba49f775a3d10e",
+     "sort": 2000,
+     "effects": []
+    },
+    {
+     "name": "Lunatic",
+     "type": "trait",
+     "system": {
+      "description": "<p>Parts he damages cannot be healed until he is destroyed or an exorcism (SUSURRATION, Demand 3) is performed on the wound.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "9bf71c016aabafd1",
+     "sort": 3000,
+     "effects": []
+    },
+    {
+     "name": "Divine Mien",
+     "type": "trait",
+     "system": {
+      "description": "<p>His Self-Flame is 8+, celestial and otherworldly for 30 minutes.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "283d788b24b2a77c",
+     "sort": 4000,
+     "effects": []
+    },
+    {
+     "name": "Seven Arms",
+     "type": "trait",
+     "system": {
+      "description": "<p>He can hold the Scythe and cast.</p>",
+      "source": "World Being stat block",
+      "tags": "2.1, World Being, Trait",
+      "level": 1,
+      "active": true
+     },
+     "img": "systems/10kswordsfoundry/assets/icons/trait.svg",
+     "_id": "00096fa322c92e51",
+     "sort": 5000,
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Xozanji, Actuarian of the Moon Immortal",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "adventure22": {
+      "name": "Shrine of the Black Bodhisattva",
+      "page": 20
      },
      "rules21": {
       "pack": "bestiary-21"

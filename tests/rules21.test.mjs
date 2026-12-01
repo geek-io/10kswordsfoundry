@@ -166,7 +166,7 @@ test("Firefight range bands and firing modes (pp.29–30)", () => {
 test("weapon profiles: pools, ranges, damage and GREAT/COLOSSAL/ARTIFACT (pp.38, 64–66)", () => {
   assert.deepEqual((({key, core, skill, damage}) => ({key, core, skill, damage}))(weaponProfile21(null)), {key: "empty", core: "phy", skill: "beastShrine", damage: 1});
   const rifle = weaponProfile21({r21: {profile: "longgun", damage: 2, rate: 4, mods: {auto: true}}});
-  assert.deepEqual([rifle.core, rifle.skill, rifle.range, rifle.ranged, rifle.rate, rifle.auto], ["mot", "handEye", 400, true, 4, true]);
+  assert.deepEqual([rifle.core, rifle.skill, rifle.range, rifle.ranged, rifle.rate, rifle.auto], ["mot", "handEye", 100, true, 4, true]);
   const great = weaponProfile21({r21: {profile: "polearm", damage: 2, mods: {great: true, artifact: true}}});
   assert.deepEqual([great.range, great.damage, great.bonus, great.spd], [3, 4, 2, 4], "ARTIFACT also deals +1 damage (RK p.32); GREAT is +2 Speed modifier and no longer -1 to Checks (2.1 p.194)");
   const colossal = weaponProfile21({r21: {profile: "cleaver", damage: 2, mods: {colossal: true, undodgeable: true}}});
