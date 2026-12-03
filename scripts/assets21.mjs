@@ -1,7 +1,8 @@
 // Rules 2.1 Assets and Barang as Items (2026-11 test run). Assets: 2.1 rulebook pp.211–218 (earlier: Alpha pp.44–48); Barang: Alpha pp.50–51 and the playtest Sects.
-import {ASSETS_21, CULTIVATIONS_21, advancementCost, sectCultivationNames21} from "./rules21.mjs?v=0.3.13";
-import {BASIC_JOBS_22, OJT_CAP_22, ojtRating22} from "./licenses22.mjs?v=0.3.13";
-import {escapeHTML} from "./resolution.mjs?v=0.3.13";
+import {ASSETS_21, CULTIVATIONS_21, advancementCost, sectCultivationNames21} from "./rules21.mjs?v=0.3.22";
+import {BASIC_JOBS_22, OJT_CAP_22, ojtRating22} from "./licenses22.mjs?v=0.3.22";
+import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+import {spendXp22} from "./refine22.mjs?v=0.3.22";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -53,9 +54,9 @@ export async function raiseAsset21(actor, item) {
   const {next, xp} = advancementCost("asset", stars), have = int(actor.toObject().system.xp);
   if (have < xp) throw new Error(`${item.name} ${"✦".repeat(next)} costs ${xp} XP; you have ${have}.`);
   const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Sidhi Progression"},
-    content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(item.name)} to ${"✦".repeat(next)}?</p><p class="hint">Gaining an Asset must make sense in the fiction and costs 4 × the new Asset rating in XP (Alpha p.5).</p>`, rejectClose: false});
+    content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(item.name)} to ${"✦".repeat(next)}?</p><p class="hint">Gaining an Asset must make sense in the fiction and costs 4 × the new Asset rating in XP (2.2 p.198).</p>`, rejectClose: false});
   if (!ok) return null;
-  await actor.update({"system.xp": have - xp});
+  await actor.update(spendXp22(actor.toObject().system, xp));
   return actor.updateEmbeddedDocuments("Item", [{_id: item.id, "system.stars": next}]);
 }
 
@@ -103,7 +104,7 @@ export function licenseBarangWarning21(actor, item) {
   const sect = norm(item.system?.sect);
   const ingested = (actor.items?.contents ?? []).filter(entry => entry.type === "barang" && entry.system.ingested);
   if (ingested.some(entry => names.has(norm(entry.system.cultivation)) || (sect && norm(entry.system.sect) === sect))) return "";
-  return `${item.name}: a new ${sect21.cultivation} License needs the ${item.system?.sect || "Sect"}'s Barang ingested (Alpha p.5). Licenses already Cultivated stay usable.`;
+  return `${item.name}: a new ${sect21.cultivation} License needs the ${item.system?.sect || "Sect"}'s Barang ingested (2.2 p.106). Licenses already Cultivated stay usable.`;
 }
 
 /** One-time world migration: rows of the older 2.1 Asset list become Asset items. Only the active GM runs it. */

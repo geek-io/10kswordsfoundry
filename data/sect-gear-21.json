@@ -1657,6 +1657,11 @@
       "price": 10000,
       "timing": "Passive",
       "samadhi": "While worn, immune to Stunned, and may spend 1 banked Flame to cut any White Sorcery Cast Time by 1 Tick (min 1)."
+     },
+     "hygiene22": {
+      "always": [
+       "clothing"
+      ]
      }
     }
    }
@@ -3164,6 +3169,11 @@
       "price": 2000,
       "timing": "Passive / Install [Act]",
       "samadhi": "Perfume cloud expands to 10m (inflicting −2d on hostile WIT/HRT + STILLNESS Checks inside), and Diplomatic Immunity rises to DEMAND 3."
+     },
+     "hygiene22": {
+      "always": [
+       "freshness"
+      ]
      }
     }
    }

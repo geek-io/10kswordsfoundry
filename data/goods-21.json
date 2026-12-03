@@ -53,6 +53,15 @@
    "sorting": "a",
    "sort": 900000,
    "color": null
+  },
+  {
+   "_id": "21bf43117d757880",
+   "name": "Food & Cooking",
+   "folder": null,
+   "type": "Item",
+   "sorting": "m",
+   "sort": 800000,
+   "color": null
   }
  ],
  "items": [
@@ -1182,14 +1191,16 @@
      "weight": 0.2
     },
     "consumable": {
-     "enabled": false,
+     "enabled": true,
      "apCost": 0,
      "health": 0,
      "burntArdor": 0,
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": "freshness"
     }
    },
    "effects": [],
@@ -1235,14 +1246,16 @@
      "weight": 0.2
     },
     "consumable": {
-     "enabled": false,
+     "enabled": true,
      "apCost": 0,
      "health": 0,
      "burntArdor": 0,
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": "freshness"
     }
    },
    "effects": [],
@@ -1288,14 +1301,16 @@
      "weight": 0.05
     },
     "consumable": {
-     "enabled": false,
+     "enabled": true,
      "apCost": 0,
      "health": 0,
      "burntArdor": 0,
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": "grooming"
     }
    },
    "effects": [],
@@ -1341,14 +1356,16 @@
      "weight": 0.8
     },
     "consumable": {
-     "enabled": false,
+     "enabled": true,
      "apCost": 0,
      "health": 0,
      "burntArdor": 0,
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": "cover"
     }
    },
    "effects": [],
@@ -1447,14 +1464,16 @@
      "weight": 0.05
     },
     "consumable": {
-     "enabled": false,
+     "enabled": true,
      "apCost": 0,
      "health": 0,
      "burntArdor": 0,
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": "clothing"
     }
    },
    "effects": [],
@@ -1606,14 +1625,16 @@
      "weight": 0.4
     },
     "consumable": {
-     "enabled": false,
+     "enabled": true,
      "apCost": 0,
      "health": 0,
      "burntArdor": 0,
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
     }
    },
    "effects": [],
@@ -1627,6 +1648,12 @@
      "market22": {
       "d66": "23",
       "brand": "Street Stall"
+     },
+     "food22": {
+      "cats": [
+       "protein",
+       "side"
+      ]
      }
     }
    }
@@ -1712,14 +1739,16 @@
      "weight": 0.4
     },
     "consumable": {
-     "enabled": false,
+     "enabled": true,
      "apCost": 0,
      "health": 0,
      "burntArdor": 0,
      "morale": 0,
      "allHealth": false,
      "allBurntArdor": false,
-     "tempFlame": 0
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
     }
    },
    "effects": [],
@@ -1733,6 +1762,9 @@
      "market22": {
       "d66": "25",
       "brand": "TTC"
+     },
+     "food22": {
+      "ration": true
      }
     }
    }
@@ -4399,6 +4431,1620 @@
    },
    "folder": "f8a082d0e32251e4",
    "sort": 23000
+  },
+  {
+   "_id": "c60caccfc71d1708",
+   "name": "Steamed White Rice",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Carbohydrate · d6: 1 · 2 ♄</strong></p><p><strong>Steady Labor:</strong> Ignore the +1 Recovery penalty on your first Dash each Structured Situation.</p><p><em>On the sheet: Shown on the sheet. The revised Ticks rules (p.24) give a Dash a flat Recovery 3, so there is no +1 to ignore.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 2,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Carbohydrate",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "steamedRice",
+      "cat": "carb"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 0
+  },
+  {
+   "_id": "dad88222ea6ee985",
+   "name": "Red or Black Mountain Rice",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Carbohydrate · d6: 2 · 3 ♄</strong></p><p><strong>Slow Burn:</strong> Grants +2 Barrier.</p><p><em>On the sheet: When eaten, +2 Barrier on the Part or Morale you choose (Barriers never stack: the higher one is kept).</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Carbohydrate",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "mountainRice",
+      "cat": "carb"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 1000
+  },
+  {
+   "_id": "875c8a76caafdcb7",
+   "name": "Coconut Rice (Sinangag sa Gata)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Carbohydrate · d6: 3 · 4 ♄</strong></p><p><strong>Full Belly:</strong> Gain +1 to up to three PHYS based Checks.</p><p><em>On the sheet: Three uses. The Check dialog offers +1 die on a Physique Check while uses remain.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Carbohydrate",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "coconutRice",
+      "cat": "carb"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 2000
+  },
+  {
+   "_id": "326a41ce137824fa",
+   "name": "Boiled Taro or Sweet Potato (Kamote)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Carbohydrate · d6: 4 · 3 ♄</strong></p><p><strong>Hauler's Back:</strong> Ignore the first tier of Overburden and gain +1d on lifting, climbing, or hauling Checks.</p><p><em>On the sheet: The first tier of Overburden (up to ×2 the Carry Limit) is ignored for Checks, Movement and Speed. Add the +1d on lifting, climbing or hauling by hand.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Carbohydrate",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "taro",
+      "cat": "carb"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 3000
+  },
+  {
+   "_id": "3c1d296e6df39a49",
+   "name": "Toasted Millet Porridge (Lugaw)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Carbohydrate · d6: 5 · 4 ♄</strong></p><p><strong>Quick Feet:</strong> Gain +1m Basic Move when moving during a Flurry or retreating.</p><p><em>On the sheet: Shown on the sheet.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 4,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Carbohydrate",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "millet",
+      "cat": "carb"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 4000
+  },
+  {
+   "_id": "a2b51372bf508437",
+   "name": "Garlic Fried Rice (Sinangag)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Carbohydrate · d6: 6 · 6 ♄</strong></p><p><strong>Early Shift:</strong> Subtract −1 from your 1d6 + Speed starting READY roll (minimum Tick 1).</p><p><em>On the sheet: The first READY roll on the Ticks tracker is 1d6 − 1, never below 1.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 6,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Carbohydrate",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "garlicRice",
+      "cat": "carb"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 5000
+  },
+  {
+   "_id": "15a5f9dca97b4260",
+   "name": "Canned Sardines or Dried Tilapia",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Protein · d6: 1 · 2 ♄</strong></p><p><strong>Salt-Grit:</strong> Gain +1d on Stun Checks against Head-hit Stun and Knockback collisions.</p><p><em>On the sheet: +1 die on the sheet's Stun Check. Add it by hand on Knockback collisions.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 2,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Protein",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "sardines",
+      "cat": "protein"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 6000
+  },
+  {
+   "_id": "6756ab31a2c56417",
+   "name": "Grilled Milkfish (Bangus) or Squid",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Protein · d6: 2 · 5 ♄</strong></p><p><strong>Iron Sinew:</strong> 1-in-6 chance of getting +1d on a Control Combat Maneuver.</p><p><em>On the sheet: Find an Opening → Control rolls a d6; on a 6 the Check gets +1 die.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Protein",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "milkfish",
+      "cat": "protein"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 7000
+  },
+  {
+   "_id": "912d58afc76bed60",
+   "name": "Braised Pork or Chicken Adobo",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Protein · d6: 3 · 7 ♄</strong></p><p><strong>Heavy Hand:</strong> Every net Strike also pushes 1m after the KILL THE BUDDHA.</p><p><em>On the sheet: Shown on the sheet.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 7,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Protein",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "adobo",
+      "cat": "protein"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 8000
+  },
+  {
+   "_id": "57ad49285e84ef83",
+   "name": "Stewed Carabao or Beef Shank (Bulalo)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Protein · d6: 4 · 8 ♄</strong></p><p><strong>Marrow-Thick:</strong> Gain an additional +1 Max HP on your Torso and Head while Fed or Well-Fed.</p><p><em>On the sheet: +1 maximum HP on the Torso and Head while the meal lasts.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 8,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Protein",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "bulalo",
+      "cat": "protein"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 9000
+  },
+  {
+   "_id": "3d961501b49a5687",
+   "name": "Oysters, Mussels, or Octopus",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Protein · d6: 5 · 8 ♄</strong></p><p><strong>Slick Grip:</strong> Foes suffer −1d when attempting to establish Control over your Limbs or Weapons.</p><p><em>On the sheet: A foe's Control on one of your Limbs, or a Disarm, rolls −1 die when you are the target.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 8,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Protein",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "oysters",
+      "cat": "protein"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 10000
+  },
+  {
+   "_id": "1eb7178aeea8848a",
+   "name": "Foraged Spirit-Mushrooms (Kabute)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Protein · d6: 6 · 12 ♄</strong></p><p><strong>Womb-charged:</strong> Gain +1 temp Flame while Well-Fed.</p><p><em>On the sheet: When a Well-Fed meal is eaten, +1 Temp Flame (held Temp Flame is capped at 3; more becomes Scorch).</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 12,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Protein",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "kabute",
+      "cat": "protein"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 11000
+  },
+  {
+   "_id": "97250e3a2250cf7c",
+   "name": "Sautéed Water Spinach (Kangkong)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Vegetable · d6: 1 · 2 ♄</strong></p><p><strong>Clotting Leaf:</strong> Reduce Bleeding damage after 1 minute by 2 (min 1) and ignore the −1d penalty from your first Bleeding Part.</p><p><em>On the sheet: The −1 Bleeding penalty on physical Checks is ignored. Reduce the Bleeding damage by hand.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 2,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Vegetable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "kangkong",
+      "cat": "veggie"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 12000
+  },
+  {
+   "_id": "c74aafb3852916de",
+   "name": "Bitter Gourd (Ampalaya)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Vegetable · d6: 2 · 2 ♄</strong></p><p><strong>Bitter Bile:</strong> Gain +2d against poisons, venoms, infections, and Deviation Checks.</p><p><em>On the sheet: +2 dice on Deviation Checks. Add them by hand against poisons, venoms and infections.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 2,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Vegetable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "ampalaya",
+      "cat": "veggie"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 13000
+  },
+  {
+   "_id": "95b0a81d2f49b8aa",
+   "name": "Moringa Leaf Soup (Malunggay)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Vegetable · d6: 3 · 3 ♄</strong></p><p><strong>Green Balm:</strong> Any Healing you receive (Pills, White Sorcery, or triage) restores +1 extra HP (once per Part while Fed).</p><p><em>On the sheet: Shown on the sheet.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Vegetable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "moringa",
+      "cat": "veggie"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 14000
+  },
+  {
+   "_id": "268ed8b899a83584",
+   "name": "Daikon Radish & Cabbage",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Vegetable · d6: 4 · 5 ♄</strong></p><p><strong>Cool Meridian:</strong> Reduce all Aflame damage by 1.</p><p><em>On the sheet: Shown on the sheet.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Vegetable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "daikon",
+      "cat": "veggie"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 15000
+  },
+  {
+   "_id": "5611225c8be32470",
+   "name": "Daikon Charred Eggplant & String Beans",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Vegetable · d6: 5 · 3 ♄</strong></p><p><strong>Grounded Stance:</strong> Reduce all incoming Knockback distances by 1m (minimum 1m).</p><p><em>On the sheet: Shown on the sheet.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Vegetable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "eggplant",
+      "cat": "veggie"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 16000
+  },
+  {
+   "_id": "56343b259f582c13",
+   "name": "Crisp Celery & Okra",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Vegetable · d6: 6 · 5 ♄</strong></p><p><strong>Clear Mind:</strong> Gain +1d on [MND/HRT + STILLNESS] Checks and Countermagick rolls.</p><p><em>On the sheet: +1 die on Mind or Heart + Stillness Checks (Social Defense included) and on Countermagick.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Vegetable",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "celery",
+      "cat": "veggie"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 17000
+  },
+  {
+   "_id": "35f82a193115e89e",
+   "name": "Spiced Cane Vinegar (Sukang Sili)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Side · d6: 1 · 5 ♄</strong></p><p><strong>Wake-Up Sting:</strong> Once while Well-Fed, immediately clear Off-Balance on your READY Tick at 0 Recovery.</p><p><em>On the sheet: Use it from the sheet: clears Off-Balanced.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Side",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "sukangSili",
+      "cat": "side"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 18000
+  },
+  {
+   "_id": "3d6812bb392ed5ab",
+   "name": "Fried Anchovies (Dilis) & Soy Sauce",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Side · d6: 2 · 3 ♄</strong></p><p><strong>Second Wind:</strong> Immediately Heal 1 Morale upon finishing the meal.</p><p><em>On the sheet: When eaten, heals 1 Morale (up to the maximum).</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 3,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Side",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "dilis",
+      "cat": "side"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 19000
+  },
+  {
+   "_id": "fe8e3a83b86f1213",
+   "name": "Pickled Papaya (Atchara)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Side · d6: 3 · 5 ♄</strong></p><p><strong>Fresh Palate:</strong> Reduce your Hygiene Social penalty by 1 tier (e.g., Musty → Clean, Dirty → Musty) while Well-Fed.</p><p><em>On the sheet: While Well-Fed, the sheet's Hygiene tier is one better.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Side",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "atchara",
+      "cat": "side"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 20000
+  },
+  {
+   "_id": "8df74f654f153d9d",
+   "name": "Raw Fish in Vinegar (Kinilaw) & Chilis",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Side · d6: 4 · 7 ♄</strong></p><p><strong>Fire in the Belly:</strong> Once while Well-Fed, if a Hit would Disable a Part, keep it at 1 HP instead (does not prevent Cleave).</p><p><em>On the sheet: Use it from the sheet on the Part: its damage is set to leave 1 HP.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 7,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Side",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "kinilaw",
+      "cat": "side"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 21000
+  },
+  {
+   "_id": "f8181af44d95617e",
+   "name": "Salted Duck Egg (Itlog na Maalat)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Side · d6: 5 · 10 ♄</strong></p><p><strong>Lucky Bite:</strong> Once while Well-Fed, reroll 1 die on a single non-Magick Check.</p><p><em>On the sheet: Use it from the sheet to mark it spent; reroll the die by hand.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 10,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Side",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "duckEgg",
+      "cat": "side"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 22000
+  },
+  {
+   "_id": "b2b47a42c06ca064",
+   "name": "Steamed or Glutinous Rice Cake (Puto / Kakanin)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Side · d6: 6 · 5 ♄</strong></p><p><strong>Sweet Flow:</strong> Once while Well-Fed, enter Samadhi (Flow) on 3+ Net Strikes in a Conflict Check instead of 4+.</p><p><em>On the sheet: Use it from the sheet when a Conflict Check wins by 3: it sets Samadhi.</em></p><p class=\"hint\">Eat it with others for a meal: a Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed (+3 HP to all Parts), less is Fed (+1). Fed lasts 1 + PHYS hours; a Carb doubles it. Unrefrigerated raw meat or fish spoils in 1 Day (p.258).</p>",
+    "source": "Rules 2.2, p.257",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 5,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Side",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0.25
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "key": "puto",
+      "cat": "side"
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "effects": [],
+   "folder": "21bf43117d757880",
+   "sort": 23000
+  },
+  {
+   "_id": "0a63cfaca3164214",
+   "name": "Corpo Quick-Food / Emergency Ration",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p><strong>Corpo / Ration Shortcut</strong> (p.258)</p><p>Corpo quick-food or emergency rations prevent starvation and count as Fed (+1 Max HP), but carry no Meal Buffs and taste like chalk or tin. Outside of Spheres, orbital stations and star barges offer corpo-fabricated quick-food, which taste and give the same nutrients, but have a slightly off or muted taste to them (p.256).</p><p><em>Catalog note: no price or weight is printed.</em></p>",
+    "source": "Rules 2.2, p.258",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Food, Ration",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": true,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "food22": {
+      "ration": true
+     },
+     "survival22": {
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "folder": "21bf43117d757880",
+   "sort": 24000
+  },
+  {
+   "_id": "d0d96e9dc14a1613",
+   "name": "Food and Eating (rules)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>Eating a Full Meal makes sure you're Well-Fed. Eating only up to 3/4 of a Full Meal (for example, eating some junk food or a burger without lettuce) only makes you Fed.</p>\n<ul><li><strong>Fed.</strong> +1 HP to all Parts.</li><li><strong>Well-Fed.</strong> +3 HP to all Parts.</li></ul>\n<p><strong>Fed and Well-Fed are the same status.</strong> Well-Fed overwrites Fed. You cannot extend the extension of Fed. You cannot stack Fed and Well-Fed. <strong>All Meal Buffs expire when that instance of Fed ends.</strong></p>\n<p><strong>Fed status lasts for 1 + PHYS hours.</strong> Eating a new meal does not extend the hours, and the new meal can only confer one of its meal benefits. How long a cultivator can benefit from their food largely depends on their own bodily composition and the quality of the food. Better food components can grant better food buffs.</p>\n<p>Eating before going out becomes an important aspect of surviving. Failing to do so comes with penalties to basic survival. More premium and healthier food grants more benefits.</p>\n<p><strong>Outside of Spheres,</strong> orbital stations and star barges offer corpo-fabricated quick-food, which taste and give the same nutrients, but have a slightly off or muted taste to them.</p>\n<p>Foraging for food out in the wilds requires an appropriate 10 minutes long <strong>DEMAND 2 WIT + PRIMEVAL MIND</strong> Check. This might be more difficult when it comes to lunar colonies, orbital stations, alien planets, and so on.</p>\n<h3>CARBOHYDRATES</h3><ol><li><strong>Steamed White Rice</strong> [2♄] — <em>Steady Labor</em>: Ignore the +1 Recovery penalty on your first Dash each Structured Situation.</li><li><strong>Red or Black Mountain Rice</strong> [3♄] — <em>Slow Burn</em>: Grants +2 Barrier.</li><li><strong>Coconut Rice (Sinangag sa Gata)</strong> [4♄] — <em>Full Belly</em>: Gain +1 to up to three PHYS based Checks.</li><li><strong>Boiled Taro or Sweet Potato (Kamote)</strong> [3♄] — <em>Hauler's Back</em>: Ignore the first tier of Overburden and gain +1d on lifting, climbing, or hauling Checks.</li><li><strong>Toasted Millet Porridge (Lugaw)</strong> [4♄] — <em>Quick Feet</em>: Gain +1m Basic Move when moving during a Flurry or retreating.</li><li><strong>Garlic Fried Rice (Sinangag)</strong> [6♄] — <em>Early Shift</em>: Subtract −1 from your 1d6 + Speed starting READY roll (minimum Tick 1).</li></ol><h3>PROTEINS</h3><ol><li><strong>Canned Sardines or Dried Tilapia</strong> [2♄] — <em>Salt-Grit</em>: Gain +1d on Stun Checks against Head-hit Stun and Knockback collisions.</li><li><strong>Grilled Milkfish (Bangus) or Squid</strong> [5♄] — <em>Iron Sinew</em>: 1-in-6 chance of getting +1d on a Control Combat Maneuver.</li><li><strong>Braised Pork or Chicken Adobo</strong> [7♄] — <em>Heavy Hand</em>: Every net Strike also pushes 1m after the KILL THE BUDDHA.</li><li><strong>Stewed Carabao or Beef Shank (Bulalo)</strong> [8♄] — <em>Marrow-Thick</em>: Gain an additional +1 Max HP on your Torso and Head while Fed or Well-Fed.</li><li><strong>Oysters, Mussels, or Octopus</strong> [8♄] — <em>Slick Grip</em>: Foes suffer −1d when attempting to establish Control over your Limbs or Weapons.</li><li><strong>Foraged Spirit-Mushrooms (Kabute)</strong> [12♄] — <em>Womb-charged</em>: Gain +1 temp Flame while Well-Fed.</li></ol><h3>VEGETABLES</h3><ol><li><strong>Sautéed Water Spinach (Kangkong)</strong> [2♄] — <em>Clotting Leaf</em>: Reduce Bleeding damage after 1 minute by 2 (min 1) and ignore the −1d penalty from your first Bleeding Part.</li><li><strong>Bitter Gourd (Ampalaya)</strong> [2♄] — <em>Bitter Bile</em>: Gain +2d against poisons, venoms, infections, and Deviation Checks.</li><li><strong>Moringa Leaf Soup (Malunggay)</strong> [3♄] — <em>Green Balm</em>: Any Healing you receive (Pills, White Sorcery, or triage) restores +1 extra HP (once per Part while Fed).</li><li><strong>Daikon Radish &amp; Cabbage</strong> [5♄] — <em>Cool Meridian</em>: Reduce all Aflame damage by 1.</li><li><strong>Daikon Charred Eggplant &amp; String Beans</strong> [3♄] — <em>Grounded Stance</em>: Reduce all incoming Knockback distances by 1m (minimum 1m).</li><li><strong>Crisp Celery &amp; Okra</strong> [5♄] — <em>Clear Mind</em>: Gain +1d on [MND/HRT + STILLNESS] Checks and Countermagick rolls.</li></ol><h3>SIDES</h3><ol><li><strong>Spiced Cane Vinegar (Sukang Sili)</strong> [5♄] — <em>Wake-Up Sting</em>: Once while Well-Fed, immediately clear Off-Balance on your READY Tick at 0 Recovery.</li><li><strong>Fried Anchovies (Dilis) &amp; Soy Sauce</strong> [3♄] — <em>Second Wind</em>: Immediately Heal 1 Morale upon finishing the meal.</li><li><strong>Pickled Papaya (Atchara)</strong> [5♄] — <em>Fresh Palate</em>: Reduce your Hygiene Social penalty by 1 tier (e.g., Musty → Clean, Dirty → Musty) while Well-Fed.</li><li><strong>Raw Fish in Vinegar (Kinilaw) &amp; Chilis</strong> [7♄] — <em>Fire in the Belly</em>: Once while Well-Fed, if a Hit would Disable a Part, keep it at 1 HP instead (does not prevent Cleave).</li><li><strong>Salted Duck Egg (Itlog na Maalat)</strong> [10♄] — <em>Lucky Bite</em>: Once while Well-Fed, reroll 1 die on a single non-Magick Check.</li><li><strong>Steamed or Glutinous Rice Cake (Puto / Kakanin)</strong> [5♄] — <em>Sweet Flow</em>: Once while Well-Fed, enter Samadhi (Flow) on 3+ Net Strikes in a Conflict Check instead of 4+.</li></ol>\n<p><strong>Skipping Basket food</strong> (pp.219, 246): natural wound healing time doubles; −1d on all physical Checks until you eat two proper meals in a Day. The Basket's food (2♄/day) keeps you fed and healing, but grants no Meal Buffs or Temporary Flame.</p>\n<p class=\"hint\">On the sheet (Overview → Food &amp; Hygiene): Eat, Cook and Forage; the status adds its HP to every Part; Meal Buffs are listed with what the system does for each.</p>",
+    "source": "Rules 2.2, p.256",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Rules reference",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "survival22": {
+      "reference": true,
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "folder": "21bf43117d757880",
+   "sort": 25000
+  },
+  {
+   "_id": "f267ead802590e50",
+   "name": "Cooking (rules)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>Cooking turns raw ingredients (Carbs, Proteins, Veggies, Sides—foraged, scavenged, or bought) into hot meals before heading out. It takes 30 minutes at a stove, camp-fire, or hotplate and produces 1–2 servings (plus +1 serving per excess Strike on the Check).</p>\n<p><strong>The Cooking Check:</strong> DEMAND 2 (3 in harsh conditions) [MND/WIT + MANUAL LABOR]</p>\n<ul><li><strong>Success:</strong> You cook a proper meal from your ingredients. If you combine at least 2 parts, it counts as Fed (+1 Max HP to all Parts); a full 4-part meal (1 Carb, 1 Protein, 1 Veggie, 1 Side) counts as Well-Fed (+3 Max HP to all Parts). Each ingredient used grants its Meal Buff for 1 + PHYS hours (doubled to 2 × [1 + PHYS] hours if the meal includes a Carb).</li>\n<li><strong>Excess Strikes:</strong> Every 2 excess Strikes either adds +1 extra serving or grants +1 Temp Flame for 1 hour to anyone eating it hot.</li>\n<li><strong>Failure:</strong> You burn or ruin the batch. The ingredients are wasted, and anyone forced to eat it takes −1d on their next Check until they eat something proper or wash out the taste.</li></ul>\n<p><strong>Some Adjustments</strong></p>\n<ul><li><strong>Spoilage:</strong> Cooked meals keep for 8 hours unless kept cold/sealed; unrefrigerated raw meat or fish spoils in 1 Day.</li>\n<li><strong>Corpo / Ration Shortcuts:</strong> Corpo quick-food or emergency rations prevent starvation and count as Fed (+1 Max HP), but carry no Meal Buffs and taste like chalk or tin.</li>\n<li><strong>Spirit &amp; Sidhi Kitchens:</strong> Cooking with a Soot Sprite INTRA-INT lets the finished meal also heal 1 Morale when eaten, while cooking in a Blessed Ring or Exalted Heart kitchen with proper gear grants +1d to the Cooking Check.</li></ul>\n<p class=\"hint\">On the sheet: Cook uses one of each chosen ingredient and makes a Cooked Meal item (or a Ruined Meal) with the servings; anyone holding it eats it with Eat or Use.</p>",
+    "source": "Rules 2.2, p.258",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Rules reference",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "survival22": {
+      "reference": true,
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "folder": "21bf43117d757880",
+   "sort": 26000
+  },
+  {
+   "_id": "15c598468af2452d",
+   "name": "Hygiene (rules)",
+   "type": "gear",
+   "img": "systems/10kswordsfoundry/assets/icons/gear.svg",
+   "system": {
+    "description": "<p>Hygiene is contingent on three things: <strong>Clothing, Grooming, and Freshness.</strong></p>\n<ul><li>You need clean clothes.</li><li>You must shower with soap.</li><li>You need to brush your hair and teeth.</li></ul>\n<p>If missing one, you are <strong>Musty</strong> (−1d to all Social Checks). Missing two is <strong>Dirty</strong> (−3d to all Social Checks). Missing all three is <strong>Unhygienic</strong> (−5d to all Social Checks).</p>\n<p>Some actions can cause one to become dirty (rolling into mud, getting caked in blood, and so on).</p>\n<p>Hygiene is an external reality: Samadhi does not remove it (p.205). Housing (pp.219, 246–250): skipping Utilities &amp; Upkeep means waking Dirty (−3d Social) each morning unless you pay 1♄ to wash; some homes clear Dirty daily or are never Dirty. Items (pp.315–316): Fresh-Shift Wet Wipes clear Freshness; a Lye-Soap Brick satisfies Freshness; Mint-Ash Chewsticks satisfy Grooming; Coin-Op Laundromat Tokens restore Clothing; a Knockoff AWW Zip-Hoodie downgrades Dirty to Musty for 1 Scene; a Foldable Plastic Umbrella prevents weather-induced Dirty. The Immanent White Robes always satisfy Clothing (p.147); the Celestial Courtesan Perfume always satisfies Freshness (p.175). Pickled Papaya (Atchara) reduces the penalty by 1 tier while Well-Fed (p.257).</p>\n<p class=\"hint\">On the sheet: three boxes for Clothing, Grooming and Freshness, the tier and its dice, Got dirty and Wash &amp; change. Social Checks (Change God's Mind, and Checks marked Social) take the dice.</p>",
+    "source": "Rules 2.2, p.260",
+    "rarity": "common",
+    "quantity": 1,
+    "slots": 1,
+    "magCost": 0,
+    "equipped": false,
+    "gearSlot": "carry",
+    "tags": "2.2, Rules reference",
+    "r21": {
+     "coverage": {
+      "rleg": 0,
+      "lleg": 0,
+      "rarm": 0,
+      "larm": 0,
+      "torso": 0,
+      "head": 0
+     },
+     "morale": 0,
+     "weight": 0
+    },
+    "consumable": {
+     "enabled": false,
+     "apCost": 0,
+     "health": 0,
+     "burntArdor": 0,
+     "morale": 0,
+     "allHealth": false,
+     "allBurntArdor": false,
+     "tempFlame": 0,
+     "flashReset": false,
+     "hygiene": ""
+    }
+   },
+   "effects": [],
+   "flags": {
+    "10kswordsfoundry": {
+     "survival22": {
+      "reference": true,
+      "catalog": true
+     },
+     "rules21": {
+      "pack": "goods-21"
+     }
+    }
+   },
+   "folder": "21bf43117d757880",
+   "sort": 27000
   }
  ]
 }

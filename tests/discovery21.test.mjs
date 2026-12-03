@@ -147,7 +147,7 @@ test("a finished Proletarian passes every Sutra, and so does a Petit Bourgeois w
   assert.match(check.notes.sect.join(" "), /Law Knight \(State\): 6♄ per day; its Barang Iron-Badge Beetle, \+✦ On-the-Job Training in Beast Shrine/);
   const petit = discoveryCheck21(bourgeois());
   assert.deepEqual(Object.values(petit.issues).flat(), []);
-  assert.match(petit.notes.assets.join(" "), /Petit Bourgeoisie starts with Capital ✦ on top of the 3 Stars to buy \(p\.60\)/);
+  assert.match(petit.notes.assets.join(" "), /Petit Bourgeoisie starts with Capital ✦ on top of the 3 Stars to buy \(2\.2 p\.60\)/);
   assert.match(petit.notes.sect.join(" "), /Petit Bourgeoisie also chooses an Advanced Job at Sutra 7.*Law Knight \(State\)|Law Knight \(State\).*Petit Bourgeoisie also chooses an Advanced Job at Sutra 7/);
 });
 
@@ -171,11 +171,11 @@ test("each Sutra's rule is enforced", () => {
   const rich = change => { const draft = bourgeois(); change(draft); return discoveryCheck21(draft).issues.sect.join(" "); };
   assert.match(rich(d => { d.sect = ""; d.licenses = []; }), /Choose an Advanced Job and ingest its Barang/);
   assert.match(rich(d => { d.licenses = []; }), /Take the Job's first License, the ★ tile of its Board/);
-  assert.match(rich(d => { d.licenses = [tile("A2")]; }), /Asuri: open the Board with its ★ License, Black Red Demon Thews, first \(p\.115\)/);
+  assert.match(rich(d => { d.licenses = [tile("A2")]; }), /Asuri: open the Board with its ★ License, Black Red Demon Thews, first \(2\.2 p\.115\)/);
   assert.match(rich(d => { d.licenses.push(tile("A2")); }), /This start gives 1 License \(2 chosen\); more cost 10 XP each/);
   // Sutra 9 (optional): ✦✦, two Licenses in Board order, 46 Foundation; any Class may be given it.
   assert.match(rich(d => { d.sutra9 = true; }), /Choose 2 Licenses from the Job's Board \(1 chosen\)/);
-  assert.match(rich(d => { d.sutra9 = true; d.licenses.push(tile("A1")); }), /Lilithian Flower Method is not orthogonally next to a Asuri License you hold \(p\.115\)/);
+  assert.match(rich(d => { d.sutra9 = true; d.licenses.push(tile("A1")); }), /Lilithian Flower Method is not orthogonally next to a Asuri License you hold \(2\.2 p\.115\)/);
   assert.equal(rich(d => { d.sutra9 = true; d.licenses.push(tile("A2")); }), "");
   assert.deepEqual(broken(d => { d.sutra9 = true; d.sect = "Asuri"; d.cultivation = "Demon Body"; d.barang = "Six-Armed Asura Spider"; d.licenses = [tile("B2"), tile("C2")]; }).sect, [], "a Proletarian keeps the Basic Job beside a Sutra 9 Job");
   // A License above the Job Cultivation can be held; the sheet will not activate it (p.108).
@@ -210,7 +210,7 @@ test("starting XP is spent on Sidhi Progression at its printed costs (2.2 p.198)
   const check = discoveryCheck21(draft);
   assert.deepEqual([check.issues.start, check.issues.assets, check.issues.sect, check.issues.cultivations], [[], [], [], []], "XP purchases sit on top of the Class's Sutras");
   assert.match(check.notes.assets.join(" "), /1 Asset Star past the Class's 3 are bought with 4 XP/);
-  assert.match(check.notes.sect.join(" "), /1 License bought with XP: the Macca price of each Yantra or Gear \(p\.198\) is not taken from the starting Macca/);
+  assert.match(check.notes.sect.join(" "), /1 License bought with XP: the Macca price of each Yantra or Gear \(2\.2 p\.106\) is not taken from the starting Macca/);
   const system = rules.actorSystem21(draft);
   assert.deepEqual([system.cores.phy, system.skills.adamance, system.skills.chronicle, system.esoteric[0].value, system.sidhi, system.ardor.max, system.xp, system.foundation], [4, 3, 1, 2, 1, 2, 23, 52]);
   assert.match(system.notes, /Starting Sidhi/);
@@ -401,7 +401,7 @@ test("Supply over the Carry Limit warns, is allowed, and carries the p.315 penal
   assert.equal(context.shop.rows[0].covers, "Head 2"); assert.equal(context.carry.over, true); assert.equal(context.supplyRows[0].covers, "Right Arm 1, Left Arm 1, Torso 1");
   const {stateModifiers} = await import("../scripts/rules21.mjs");
   assert.deepEqual(stateModifiers({}, {encumbrance: 2}).parts, [{label: "Over Carry Limit", value: -2}]);
-  assert.deepEqual(stateModifiers({conditions21: {encumbered: true}}, {encumbrance: 2}).parts, [{label: "Encumbered", value: -4}], "the hand-set condition is not added on top");
+  assert.deepEqual(stateModifiers({conditions21: {encumbered: true}}, {encumbrance: 2}).parts, [{label: "Over Carry Limit", value: -2}], "an old hand-set Encumbered tick does nothing (0.3.16)");
   assert.equal(stateModifiers({}, {}).total, 0);
 });
 
@@ -560,7 +560,7 @@ test("another Advanced Job is bought with XP: ingesting gives ✦, further Stars
   const row = pos => { const found = context.extraSects[0].rows.find(entry => entry.pos === pos); return [found.name, found.costsXp, found.chosen]; };
   assert.deepEqual([row("B2"), row("C2"), row("A2")], [["Sky Dancing", false, true], ["Wyrm Tooth", false, true], ["Air Rave: High Wind", true, false]]);
   let check = discoveryCheck21(app.draft);
-  assert.deepEqual(check.issues.sect, []); assert.match(check.notes.sect.join(" "), /Ingesting it gives Sky Dragon ✦ \(p\.107\); ✦✦ costs 6 XP, and each License costs 10 XP.*The Barang itself has no printed price/);
+  assert.deepEqual(check.issues.sect, []); assert.match(check.notes.sect.join(" "), /Ingesting it gives Sky Dragon ✦ \(2\.2 p\.107\); ✦✦ costs 6 XP, and each License costs 10 XP.*The Barang itself has no printed price/);
   const system = rules.actorSystem21(app.draft);
   assert.deepEqual(system.esoteric, [{name: "Demon Body", value: 1, core: "spi"}, {name: "Sky Dragon", value: 2, core: "spi"}]);
   const catalog = await tool.discoveryCatalog21(); actors.length = 0;

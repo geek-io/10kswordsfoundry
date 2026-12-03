@@ -50,7 +50,7 @@ export function declare21(state, key, rank, {text = "", target = "", bonus = fal
     if (!participant.bonus[rank]) throw new Error(`${participant.name} has no bonus ${RANK_LABEL[rank]} Opening from a Counter.`);
     participant.bonus[rank] -= 1;
   } else {
-    if (rank !== next.tier) throw new Error(`${RANK_LABEL[rank]} Openings act in the ${RANK_LABEL[rank]} tier; it is now the ${RANK_LABEL[next.tier]} tier (p.23).`);
+    if (rank !== next.tier) throw new Error(`${RANK_LABEL[rank]} Openings act in the ${RANK_LABEL[rank]} tier; it is now the ${RANK_LABEL[next.tier]} tier (2.1 draft p.23).`);
     if (!participant.open[rank]) throw new Error(`${participant.name} has no ${RANK_LABEL[rank]} Opening left.`);
     participant.open[rank] -= 1;
   }
@@ -69,7 +69,7 @@ export function counter21(state, key, rank, declarationId, {text = ""} = {}) {
   if (!target || target.kind !== "maneuver") throw new Error("Choose a maneuver to Counter.");
   if (target.countered) throw new Error("That maneuver has already been Countered.");
   if (target.by === key) throw new Error("You cannot Counter your own maneuver.");
-  if (!target.bonus && target.tier !== next.tier) throw new Error("Counters only apply to the current Strike Rank (p.26).");
+  if (!target.bonus && target.tier !== next.tier) throw new Error("Counters only apply to the current Strike Rank (2.1 draft p.26).");
   if (!RANK[rank] || RANK[rank] < RANK[target.rank]) throw new Error(`Countering a ${RANK_LABEL[target.rank]} Opening needs a ${RANK_LABEL[target.rank]} Opening or better.`);
   if (participant.open[rank]) participant.open[rank] -= 1;
   else if (participant.bonus[rank]) participant.bonus[rank] -= 1;
@@ -95,7 +95,7 @@ export function fuse21(state, key, rank) {
   const up = {quick: "solid", solid: "perfect"}[rank];
   if (!up) throw new Error("Only Quick or Solid Openings can be fused.");
   if (participant.open[rank] < 2) throw new Error(`Fusing needs two ${RANK_LABEL[rank]} Openings.`);
-  if (up === "perfect" && participant.fusedPerfect >= 1) throw new Error("Only one extra Perfect Opening can be gained by fusing (p.25).");
+  if (up === "perfect" && participant.fusedPerfect >= 1) throw new Error("Only one extra Perfect Opening can be gained by fusing (2.1 draft p.25).");
   participant.open[rank] -= 2;
   participant.open[up] += 1;
   if (up === "perfect") participant.fusedPerfect += 1;

@@ -1,11 +1,11 @@
-import {defaultItemIcon} from './item-icons.mjs?v=0.3.13';
-import {titleCase,paragraphText} from "./import-format.mjs?v=0.3.13";
-import {itemFolders,checkedFolder} from "./import-folders.mjs?v=0.3.13";
-import {IMPORT_TYPES,parseImport} from './import-data.mjs?v=0.3.13';
-import {escapeHTML} from './resolution.mjs?v=0.3.13';
-import {editorValue} from './rich-text.mjs?v=0.3.13';
-import {validateWeapon} from './weapons.mjs?v=0.3.13';
-import {clearLibraryCache} from './library-service.mjs?v=0.3.13';
+import {defaultItemIcon} from './item-icons.mjs?v=0.3.22';
+import {titleCase,paragraphText} from "./import-format.mjs?v=0.3.22";
+import {itemFolders,checkedFolder} from "./import-folders.mjs?v=0.3.22";
+import {IMPORT_TYPES,parseImport} from './import-data.mjs?v=0.3.22';
+import {escapeHTML} from './resolution.mjs?v=0.3.22';
+import {editorValue} from './rich-text.mjs?v=0.3.22';
+import {validateWeapon} from './weapons.mjs?v=0.3.22';
+import {clearLibraryCache} from './library-service.mjs?v=0.3.22';
 export function validateImport(items,{rules21=false}={}) {
  return items.map((item,index)=>{
   try {
@@ -29,6 +29,6 @@ export function validateImport(items,{rules21=false}={}) {
  });
 }
 export async function openImporter(defaultFolder="") {
- const {openItemCreator}=await import('./item-creator.mjs?v=0.3.13');
+ const {openItemCreator}=await import('./item-creator.mjs?v=0.3.22');
  return openItemCreator('mass',defaultFolder);
 }

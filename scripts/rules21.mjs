@@ -2,6 +2,8 @@
 // for deterministic testing. Older page references use the manuscript's PDF page numbers; "Alpha p." marks the 2.1 Alpha.
 // The 2.0.3 rules never import this module.
 
+import {mealActive22, activeBuffs22, mealHp22, hygieneTier22, HUNGRY_22, RUINED_22} from "./survival22.mjs?v=0.3.22";
+
 export const RULES_SETTING = "rulesVersion";
 export const RULES_CHOICES = Object.freeze({"2.1": "2.2 — current rulebook (default)", "2.0": "2.0.3 — earlier rulebook"});
 
@@ -22,36 +24,36 @@ export const CORE_FROM_20 = Object.freeze(Object.fromEntries(Object.entries(CORE
 // pp.77–85: the 30 basic Cultivations, rated 0–5 Stars. `core` is a convenience default for the
 // roll dialog only; the table chooses the Core that fits the action (p.5).
 export const CULTIVATIONS_21 = Object.freeze({
-  adamance: {label: "Adamance", core: "phy", page: 77, text: "Resistance, endurance, perseverance; hunger, thirst, heat, cold, sleeplessness."},
-  aestheticGlossolalia: {label: "Aesthetic Glossolalia", core: "voc", page: 78, text: "Expression and art: writing, music, image, movement, performance."},
-  beastShrine: {label: "Beast Shrine", core: "phy", page: 78, text: "Close-range violence, weapons, pugilism, grappling, guarding."},
-  bleedingHeart: {label: "Bleeding Heart", core: "voc", page: 78, text: "Empathy; appeal to emotions, understand feelings."},
-  chronicle: {label: "Chronicle", core: "mnd", page: 78, text: "Academia, history, literature, philosophy; scholarly research."},
-  concreteAnalysis: {label: "Concrete Analysis", core: "wit", page: 79, text: "Investigation, evidence, reconstructing events."},
-  cultOfPersonality: {label: "Cult of Personality", core: "voc", page: 79, text: "Presence, charisma, speeches, commanding attention."},
-  cyberneticHaruspex: {label: "Cybernetic Haruspex", core: "mnd", page: 79, text: "The Intrajala: programming, networks, machine interfaces."},
-  dialectics: {label: "Dialectics", core: "mnd", page: 80, text: "Logic, syllogism, philosophy, mathematics, contradictions."},
-  espionage: {label: "Espionage", core: "wit", page: 80, text: "Spycraft, surveillance, operational security."},
-  handEye: {label: "Hand-Eye Coordination", core: "mot", page: 80, text: "Dexterity, sleight of hand, locks, aiming guns and bows."},
-  machinePhysics: {label: "Machine Physics", core: "mnd", page: 80, text: "Engineering; diagnosing, repairing, modifying machines."},
-  mandateOfHeaven: {label: "Mandate of Heaven", core: "mnd", page: 81, text: "Law: national, international, and (at 5 Stars) Cosmic."},
-  manualLabor: {label: "Manual Labor", core: "phy", page: 81, text: "Work, fabrication, toil, construction, maintenance."},
-  materialGnosis: {label: "Material Gnosis", core: "mnd", page: 81, text: "Sciences and natural philosophy; experiment and measurement."},
-  mechanizedSeance: {label: "Mechanized Seance", core: "mot", page: 81, text: "Flight and spacecraft operation; Mobile Armors."},
-  organizing: {label: "Organizing", core: "mnd", page: 82, text: "Organization, mobilization, logistics, budgets."},
-  pavementSutra: {label: "Pavement Sutra", core: "wit", page: 82, text: "Street-smarts: lodgings, work, passage, rumors."},
-  peripheralOracle: {label: "Peripheral Oracle", core: "wit", page: 82, text: "Senses: observation, listening, searching."},
-  plutomancy: {label: "Plutomancy", core: "mnd", page: 82, text: "Economics, value, class relations, finance."},
-  primevalMind: {label: "Primeval Mind", core: "wit", page: 83, text: "Survival: foraging, tracking, shelter, weather, beasts."},
-  pulitika: {label: "Pulitika", core: "mnd", page: 83, text: "Politics, power, the art of war."},
-  shadowPraxis: {label: "Shadow Praxis", core: "mot", page: 83, text: "Stealth: concealment, quiet movement, stalking."},
-  spitInTheFace: {label: "Spit In The Face Of God", core: "voc", page: 83, text: "Lying, bluffing, socializing, reading behavior."},
-  stillness: {label: "Stillness", core: "spi", page: 84, text: "Composure, meditation, deliberate action under duress."},
-  succorTriage: {label: "Succor and Triage", core: "mnd", page: 84, text: "Medicine: first aid, diagnosis, treatment, surgery."},
-  susurration: {label: "Susurration", core: "spi", page: 84, text: "Spiritual perception of xenolifeforms and anomalies."},
-  thewsSinews: {label: "Thews And Sinews", core: "phy", page: 85, text: "Athletics: running, climbing, swimming, lifting."},
-  weaponOfCritique: {label: "Weapon of Critique", core: "voc", page: 85, text: "Rhetoric and argument; debating, explaining ideas."},
-  wheelCommunion: {label: "Wheel Communion", core: "mot", page: 85, text: "Land and near-surface vehicles; cycles, skeiners."}
+  adamance: {label: "Adamance", core: "phy", page: "2.2 p.30", text: "Resistance, endurance, perseverance; hunger, thirst, heat, cold, sleeplessness."},
+  aestheticGlossolalia: {label: "Aesthetic Glossolalia", core: "voc", page: "2.2 p.30", text: "Expression and art: writing, music, image, movement, performance."},
+  beastShrine: {label: "Beast Shrine", core: "phy", page: "2.2 p.30", text: "Close-range violence, weapons, pugilism, grappling, guarding."},
+  bleedingHeart: {label: "Bleeding Heart", core: "voc", page: "2.2 p.30", text: "Empathy; appeal to emotions, understand feelings."},
+  chronicle: {label: "Chronicle", core: "mnd", page: "2.2 p.31", text: "Academia, history, literature, philosophy; scholarly research."},
+  concreteAnalysis: {label: "Concrete Analysis", core: "wit", page: "2.2 p.31", text: "Investigation, evidence, reconstructing events."},
+  cultOfPersonality: {label: "Cult of Personality", core: "voc", page: "2.2 p.31", text: "Presence, charisma, speeches, commanding attention."},
+  cyberneticHaruspex: {label: "Cybernetic Haruspex", core: "mnd", page: "2.2 p.31", text: "The Intrajala: programming, networks, machine interfaces."},
+  dialectics: {label: "Dialectics", core: "mnd", page: "2.2 p.32", text: "Logic, syllogism, philosophy, mathematics, contradictions."},
+  espionage: {label: "Espionage", core: "wit", page: "2.2 p.32", text: "Spycraft, surveillance, operational security."},
+  handEye: {label: "Hand-Eye Coordination", core: "mot", page: "2.2 p.32", text: "Dexterity, sleight of hand, locks, aiming guns and bows."},
+  machinePhysics: {label: "Machine Physics", core: "mnd", page: "2.2 p.32", text: "Engineering; diagnosing, repairing, modifying machines."},
+  mandateOfHeaven: {label: "Mandate of Heaven", core: "mnd", page: "2.2 p.32", text: "Law: national, international, and (at 5 Stars) Cosmic."},
+  manualLabor: {label: "Manual Labor", core: "phy", page: "2.2 p.33", text: "Work, fabrication, toil, construction, maintenance."},
+  materialGnosis: {label: "Material Gnosis", core: "mnd", page: "2.2 p.33", text: "Sciences and natural philosophy; experiment and measurement."},
+  mechanizedSeance: {label: "Mechanized Seance", core: "mot", page: "2.2 p.33", text: "Flight and spacecraft operation; Mobile Armors."},
+  organizing: {label: "Organizing", core: "mnd", page: "2.2 p.33", text: "Organization, mobilization, logistics, budgets."},
+  pavementSutra: {label: "Pavement Sutra", core: "wit", page: "2.2 p.33", text: "Street-smarts: lodgings, work, passage, rumors."},
+  peripheralOracle: {label: "Peripheral Oracle", core: "wit", page: "2.2 p.34", text: "Senses: observation, listening, searching."},
+  plutomancy: {label: "Plutomancy", core: "mnd", page: "2.2 p.34", text: "Economics, value, class relations, finance."},
+  primevalMind: {label: "Primeval Mind", core: "wit", page: "2.2 p.34", text: "Survival: foraging, tracking, shelter, weather, beasts."},
+  pulitika: {label: "Pulitika", core: "mnd", page: "2.2 p.34", text: "Politics, power, the art of war."},
+  shadowPraxis: {label: "Shadow Praxis", core: "mot", page: "2.2 p.34", text: "Stealth: concealment, quiet movement, stalking."},
+  spitInTheFace: {label: "Spit In The Face Of God", core: "voc", page: "2.2 p.34", text: "Lying, bluffing, socializing, reading behavior."},
+  stillness: {label: "Stillness", core: "spi", page: "2.2 p.35", text: "Composure, meditation, deliberate action under duress."},
+  succorTriage: {label: "Succor and Triage", core: "mnd", page: "2.2 p.35", text: "Medicine: first aid, diagnosis, treatment, surgery."},
+  susurration: {label: "Susurration", core: "spi", page: "2.2 p.35", text: "Spiritual perception of xenolifeforms and anomalies."},
+  thewsSinews: {label: "Thews And Sinews", core: "phy", page: "2.2 p.36", text: "Athletics: running, climbing, swimming, lifting."},
+  weaponOfCritique: {label: "Weapon of Critique", core: "voc", page: "2.2 p.36", text: "Rhetoric and argument; debating, explaining ideas."},
+  wheelCommunion: {label: "Wheel Communion", core: "mot", page: "2.2 p.36", text: "Land and near-surface vehicles; cycles, skeiners."}
 });
 export const CULTIVATION_KEYS_21 = Object.freeze(Object.keys(CULTIVATIONS_21));
 export const MAX_STARS = 5;
@@ -146,18 +148,18 @@ export const partFromD6 = roll => PART_KEYS.find(key => PARTS[key].d6 === roll) 
 
 // pp.13, 32–36: states that alter Checks or Openings. Kept separate from the 2.0 conditions.
 export const CONDITIONS_21 = Object.freeze({
-  bleeding: {label: "Bleeding", page: 34, text: "A Bleeding Part loses [10 - Physique] HP (at least 1) after a minute and gives -1 to physical Checks. Does not stack on the same Part, but each Bleeding Part adds its -1 penalty."},
-  offBalanced: {label: "Off-Balanced", page: 232, text: "-2 on the next Check in a KILL THE BUDDHA, and cannot deal counter-damage (lasts until the next turn ends). From Onslaught, Volley, a Feint, or the end of a Flurry."},
-  control: {label: "Control", page: "KTB 2.1", text: "A Part is grappled or pinned and cannot be moved (which Part is noted when the Control is set). Breaking free costs an Action, or the Fiction."},
-  stunned: {label: "Stunned", page: 238, text: "READY is pushed back 3 Ticks. For those Ticks: no Acts or voluntary movement, any Magick being cast breaks, all Installed Flame drops, and defense dice in a KILL THE BUDDHA are halved. Does not stack. From a failed Stun Check (Demand 3 Heart + Adamance, p.235)."},
-  knockdown: {label: "Knocked Down", page: 35, text: "Move only 2 m/s and -2 to Checks until you get up."},
-  juggled: {label: "Juggled", page: 35, text: "Spinning in the air: lose all Openings and cannot Counter; attackers gain +2 dice."},
-  burning: {label: "Aflame", page: 153, text: "Whole body, not per Part: 1 blast damage to a random Part every Tick; -1 to all Checks. Putting it out takes an Action and a fitting Check; water ends it. Inferno (burning oil, thermite, lava, magick fire): 2 blast damage per second, only drowned or starved of fuel."},
-  suppressed: {label: "Suppressed", page: "Alpha 10", text: "Pinned by Suppression Fire: duck into cover or run out of the area; no other action for 3 seconds or until the Cut ends."},
-  samadhi: {label: "Samadhi", page: 205, text: "+2 dice to all Checks; ignores Bleeding, Winded, Fatigue and Off-Balanced (encumbrance, terrain, darkness and the like still apply); heals 1 Burnt Flame on first entering it, once a day; Samadhi effects of Yantras are open. Flow lasts 10 Ticks, Concentration up to a minute, Violence 10 Ticks."},
-  encumbered: {label: "Encumbered", page: 63, text: "-4 to all Checks."},
-  drunk: {label: "Drunk", page: 14, text: "-2 to Checks until sober."},
-  deviation: {label: "Sidhi Deviation", page: 18, text: "Every Cultivation falls to 1; learned Magicks and Technicks cannot be used."}
+  bleeding: {label: "Bleeding", page: "2.2 p.232", text: "A Bleeding Part loses [10 - Physique] HP (at least 1) after a minute and gives -1 to physical Checks. Does not stack on the same Part, but each Bleeding Part adds its -1 penalty."},
+  offBalanced: {label: "Off-Balanced", page: "2.2 p.232", text: "-2 on the next Check in a KILL THE BUDDHA, and cannot deal counter-damage (lasts until the next turn ends). From Onslaught, Volley, a Feint, or the end of a Flurry."},
+  control: {label: "Control", page: "2.2 p.230", text: "A Part is grappled or pinned and cannot be moved (which Part is noted when the Control is set). Breaking free costs an Action, or the Fiction."},
+  stunned: {label: "Stunned", page: "2.2 p.238", text: "READY is pushed back 3 Ticks. For those Ticks: no Acts or voluntary movement, any Magick being cast breaks, all Installed Flame drops, and defense dice in a KILL THE BUDDHA are halved. Does not stack. From a failed Stun Check (Demand 3 Heart + Adamance, 2.2 p.235)."},
+  knockdown: {label: "Knocked Down", page: "2.2 p.237", text: "Move only 2 m/s and -2 to Checks until you get up."},
+  juggled: {label: "Juggled", page: "2.2 p.236", text: "Airborne: keeps the Act, but has no stable footing and no control of its trajectory; cannot do anything that needs either without support or a fitting technique. Falls 1 m per Tick."},
+  burning: {label: "Aflame", page: "2.2 p.265", text: "Whole body, not per Part: 1 blast damage to a random Part every Tick; -1 to all Checks. Putting it out takes an Action and a fitting Check; water ends it. Inferno (burning oil, thermite, lava, magick fire): 2 blast damage per second, only drowned or starved of fuel."},
+  suppressed: {label: "Suppressed", page: "Alpha p.10", text: "Pinned by Suppression Fire: duck into cover or run out of the area; no other action for 3 seconds or until the Cut ends."},
+  samadhi: {label: "Samadhi", page: "2.2 p.205", text: "+2 dice to all Checks; ignores Bleeding, Winded, Fatigue and Off-Balanced (encumbrance, terrain, darkness and the like still apply); heals 1 Burnt Flame on first entering it, once a day; Samadhi effects of Yantras are open. Flow lasts 10 Ticks, Concentration up to a minute, Violence 10 Ticks."},
+  drunk: {label: "Drunk", page: "2.2 p.261", text: "-2 to Checks until sober."},
+  hangover: {label: "Hungover", page: "2.2 p.260", text: "After a bender, a failed Demand 3 (4) PHYS + Adamance Check: -1 to all Checks until the Day ends."},
+  deviation: {label: "Sidhi Deviation", page: "2.2 p.204", text: "Every Cultivation falls to 1; learned Magicks and Technicks cannot be used."}
 });
 
 // KILL THE BUDDHA damage types, chosen by weapon at the point of damage. Rules 2.2 p.232: Pierce ignores 1 Soak (was 2), Blast ignores 2 (was all).
@@ -332,8 +334,10 @@ export function speed(system) {
 }
 
 /** p.216 Hummingbird Pulse: roll the d6 at the start of a Structured Situation twice and take the better (lower, so earlier) result. */
-export function readyDice21(assets = []) {
-  return assetStars(assets, "hummingbirdPulse") > 0 ? "2d6kl1" : "1d6";
+export function readyDice21(assets = [], {earlyShift = false} = {}) {
+  const dice = assetStars(assets, "hummingbirdPulse") > 0 ? "2d6kl1" : "1d6";
+  // Rules 2.2 p.256 Early Shift (Garlic Fried Rice): -1 on the starting READY roll, minimum Tick 1.
+  return earlyShift ? `max(${dice} - 1, 1)` : dice;
 }
 
 /** 2.1 book p.164: Morale maximum = 1 + Heart + Stillness, plus effects and equipped gear. */
@@ -344,9 +348,11 @@ export function moraleMaximum(system, gearBonus = 0) {
 /** p.63: Carry Limit = 10 kg + Physique × 10 kg. */
 export function carryLimit(system) { return 10 + 10 * Math.max(0, int(system.cores?.phy)); }
 /** 2.1 book p.182: carrying over the Carry Limit up to x2 is tier 2 (-2 Checks and Movement, +2 Speed), up to x3 tier 3, and so on. */
-export function encumbrance21(carriedKg, limit) {
+export function encumbrance21(carriedKg, limit, {ignoreFirst = false} = {}) {
   const kg = Number(carriedKg) || 0, cap = Math.max(1, Number(limit) || 0);
-  return kg > cap ? Math.max(2, Math.ceil(kg / cap)) : 0;
+  const tier = kg > cap ? Math.max(2, Math.ceil(kg / cap)) : 0;
+  // Rules 2.2 p.256 Hauler's Back (Boiled Taro): "Ignore the first tier of Overburden", the band up to x2 the Carry Limit.
+  return ignoreFirst && tier === 2 ? 0 : tier;
 }
 /** Ticks timing for an actor (Rules 2.2 p.24): `speed` is the Base Speed of 4; `recovery` is SPEED = Base Speed + Speed Modifiers
  *  (the heavier SPD of the readied weapons, encumbrance, and the sheet's Speed modifier `system.speedBonus`), never below 3.
@@ -360,12 +366,13 @@ export function ticks21(system, {weaponSpd = 0, encumbrance = 0} = {}) {
 /** 2.1 book p.132: Basic Move = Motorics m/s, Dash = Motorics + Physique, Step = Basic Move / 2 (rounded down; the book's
  * example gives Motorics 2 a Step of 1 m); 3D movement at half. p.182 encumbrance: over the Carry Limit, up to x2 = -2 Movement
  * (and -2 Checks, +2 Speed), up to x3 = -3, and so on. Disabled legs, knockdown, Spring-Tendon Legs and the Movement bonus as before. */
-export function movement(system, {disabledLegs = 0, carriedKg = 0, cutSeconds = 3} = {}) {
+export function movement(system, {disabledLegs = 0, carriedKg = 0, cutSeconds = 3, ignoreFirst = false} = {}) {
   const bonus = int(system.moveBonus) + assetStars(system.assets, "springTendonLegs");
   let basic = Math.max(0, int(system.cores?.mot)) + bonus;
   const notes = [];
   const over = Math.max(0, Number(carriedKg) - carryLimit(system));
-  const overload = encumbrance21(carriedKg, carryLimit(system));
+  const overload = encumbrance21(carriedKg, carryLimit(system), {ignoreFirst});
+  if (ignoreFirst && !overload && encumbrance21(carriedKg, carryLimit(system))) notes.push("Hauler's Back (Boiled Taro): the first tier of Overburden is ignored.");
   if (overload) {
     basic = Math.max(1, basic - overload);
     notes.push(`Encumbered: -${overload} m/s, -${overload} to all Checks, +${overload} Speed. No Lightness Technique.`);
@@ -388,22 +395,34 @@ export function movement(system, {disabledLegs = 0, carriedKg = 0, cutSeconds = 
 }
 
 /** Automatic Check modifiers that follow from the character's state (pp.13–14, 32–35, 63; Alpha pp.16–17, 52–53). */
-export function stateModifiers(system, {core = "", disabledTorso = false, encumbrance = 0, ktb = false} = {}) {
+export function stateModifiers(system, {core = "", disabledTorso = false, encumbrance = 0, ktb = false, skill = "", social = false, kind = "", assets = system.assets} = {}) {
   const c = system.conditions21 ?? {};
+  const meal = system.r21?.meal ?? {}, buffs = meal.buffs ?? [];
   let parts = [];
   // Rules 2.2 p.235: a Disabled Torso leaves you Winded, -1 to all Checks (earlier books: -4).
   if (disabledTorso) parts.push({label: "Torso Disabled (Winded)", value: -1, internal: true});
   // Rules 2.2 p.232: Off-Balanced is -2 on the next Check in a KILL THE BUDDHA.
   if (ktb && c.offBalanced) parts.push({label: "Off-Balanced", value: -2, internal: true});
-  if (c.encumbered) parts.push({label: "Encumbered", value: -4});
-  // 2.1 book p.182: carrying over the Carry Limit is -tier to all Checks. The Encumbered condition, when set by hand, stands in for it.
-  else if (int(encumbrance) > 0) parts.push({label: "Over Carry Limit", value: -int(encumbrance)});
+  // Rules 2.2 p.315: carrying over the Carry Limit is -tier to all Checks (the hand-set Encumbered condition was removed in 0.3.16).
+  if (int(encumbrance) > 0) parts.push({label: "Over Carry Limit", value: -int(encumbrance)});
   if (c.knockdown) parts.push({label: "Knocked Down", value: -2});
   if (c.drunk) parts.push({label: "Drunk", value: -2});
   if (c.burning) parts.push({label: "Aflame", value: -1});
-  if (c.bleeding && ["phy", "mot"].includes(core)) parts.push({label: "Bleeding (physical Check)", value: -1, internal: true});
-  const fatigue = Math.max(0, int(system.fatigue) - assetStars(system.assets, "sleeplessSoul"));
-  if (fatigue) parts.push({label: "Fatigue", value: -fatigue, internal: true});
+  // Rules 2.2 p.257 Clotting Leaf (Kangkong): ignore the -1d from your first Bleeding Part.
+  if (c.bleeding && ["phy", "mot"].includes(core) && !buffs.includes("kangkong")) parts.push({label: "Bleeding (physical Check)", value: -1, internal: true});
+  // Rules 2.2 pp.219, 246: Basket food skipped: -1d on all physical Checks until two proper meals. p.258: a ruined meal, -1d until something proper.
+  if (system.meal22?.hungry && ["phy", "mot"].includes(core)) parts.push({label: "Hungry (skipped Basket food)", value: HUNGRY_22.dice});
+  if (system.meal22?.ruined) parts.push({label: "Ruined meal", value: RUINED_22.dice});
+  // Rules 2.2 p.260: Hygiene is -1 / -3 / -5 dice on all Social Checks. It is an external reality: Samadhi does not remove it (p.205).
+  if (social && int(system.r21?.hygiene?.dice)) parts.push({label: `Hygiene: ${system.r21.hygiene.label}`, value: int(system.r21.hygiene.dice)});
+  // Meal Buffs (pp.256-257).
+  if (buffs.includes("celery") && (((core === "mnd" || core === "spi") && skill === "stillness") || kind === "countermagick")) parts.push({label: "Clear Mind (Celery & Okra)", value: 1});
+  if (buffs.includes("sardines") && kind === "stun") parts.push({label: "Salt-Grit (Sardines)", value: 1});
+  if (buffs.includes("ampalaya") && kind === "deviation") parts.push({label: "Bitter Bile (Ampalaya)", value: 2});
+  // Rules 2.2 p.260: Fatigue Levels (up to 6), -1 each. Sleepless Soul ignores up to its Stars (p.101); a Dragon-Kick Energy Can all of them (p.316).
+  const fatigue = system.endure22?.ignoreFatigue ? 0 : Math.max(0, Math.min(6, int(system.fatigue)) - assetStars(assets, "sleeplessSoul"));
+  if (fatigue) parts.push({label: "Fatigue", value: -fatigue, internal: true, fatigue: true});
+  if (c.hangover) parts.push({label: "Hungover", value: -1, internal: true});
   const scorch = Math.max(0, int(system.scorch));
   if (scorch) parts.push({label: "Scorch", value: -scorch});
   const samadhi = !!c.samadhi;
@@ -488,7 +507,7 @@ export function firingMode(mode, {rate = 1, auto = false, distance = null} = {})
 // 2.1 book pp.192–195: Grips, Profiles, Modifiers, Material Grades and Affinities. Damage is a Core plus the Profile's bonus (Empty Hand deals PHYS).
 export const GRIPS = Object.freeze({hilt: {label: "Hilt", mods: 2}, haft: {label: "Haft", mods: 3}, riser: {label: "Riser", mods: 3}, stock: {label: "Stock", mods: 2}});
 export const PROFILES = Object.freeze({
-  empty: {spd: 0, label: "Empty Hand", grip: null, core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 0, note: "Deals PHYS damage with no innate damage type (2.1 p.192); usually needed to establish Control."},
+  empty: {spd: 0, label: "Empty Hand", grip: null, core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 0, note: "Deals PHYS damage with no innate damage type (2.2 p.326); usually needed to establish Control."},
   dagger: {spd: 0, label: "Dagger", grip: "hilt", core: "mot", skill: "beastShrine", range: 1, ranged: false, dmgCore: "mot", dmgAdd: 0, note: "On a KILL, deal piercing damage to the Torso."},
   saber: {spd: 2, label: "Saber", grip: "hilt", core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 1, note: "+1 damage against Limbs."},
   sword: {spd: 1, label: "Sword", grip: "hilt", core: "phy", altCore: "mot", skill: "beastShrine", range: 1, ranged: false, dmgCore: "used", dmgAdd: 1, note: "Physique or Motorics + Beast Shrine; damage uses the same Core."},
@@ -496,7 +515,7 @@ export const PROFILES = Object.freeze({
   bludgeon: {spd: 2, label: "Bludgeon", grip: "haft", core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 1, crushing: true, note: "Innate CRUSHING: soaking 1 damage costs 2 Soak."},
   cleaver: {spd: 2, label: "Cleaver", grip: "haft", core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 2, note: "x2 damage when chopping wood."},
   polearm: {spd: 2, label: "Polearm", grip: "haft", core: "phy", skill: "beastShrine", range: 3, ranged: false, dmgCore: "phy", dmgAdd: 1, note: "3 m reach."},
-  shield: {spd: 0, label: "Shield", grip: "haft", core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 0, cover: "light", note: "Innate COVER: Light Cover while you are behind it (2.1 p.192)."},
+  shield: {spd: 0, label: "Shield", grip: "haft", core: "phy", skill: "beastShrine", range: 1, ranged: false, dmgCore: "phy", dmgAdd: 0, cover: "light", note: "Innate COVER: Light Cover while you are behind it (2.2 pp.326, 328)."},
   launcher: {spd: 1, label: "Launcher", grip: "haft", core: "mot", skill: "handEye", range: 20, ranged: true, dmgCore: "mot", dmgAdd: 0, note: "Slings, slingshots, slingstaffs."},
   bow: {spd: 2, label: "Bow", grip: "riser", core: "mot", skill: "handEye", range: 50, ranged: true, dmgCore: "mot", dmgAdd: 1, note: "Needs Physique 2+; requires Arrows."},
   crossbow: {spd: 2, label: "Crossbow", grip: "stock", core: "mot", skill: "handEye", range: 30, ranged: true, dmgCore: "mot", dmgAdd: 1, note: "Requires Bolts; silent."},
@@ -727,8 +746,15 @@ export function itemWeight(items = []) {
 }
 
 /** Derived 2.1 values for an actor. `items` are plain item data ({type, system}). */
-export function derive21(system, items = []) {
+export function derive21(system, items = [], {now = null} = {}) {
   const worn = items.filter(item => item?.system?.equipped && item.system.r21 && item.type !== "weapon");
+  // Rules 2.2 pp.256-258: a running meal adds Part HP and its Meal Buffs; p.260 Hygiene from the three parts and worn items.
+  const mealOn = mealActive22(system.meal22, now), buffs = activeBuffs22(system.meal22, now);
+  const meal = {active: mealOn, status: mealOn ? system.meal22.status : "", buffs, used: [...(system.meal22?.used ?? [])], fullBelly: mealOn ? int(system.meal22?.fullBelly) : 0,
+    until: Number(system.meal22?.until) || 0, hungry: !!system.meal22?.hungry, ruined: !!system.meal22?.ruined, expired: !!system.meal22?.status && !mealOn};
+  const always = [...new Set(worn.flatMap(item => [item.flags?.["10kswordsfoundry"]?.hygiene22?.always ?? []].flat()).filter(Boolean))];
+  const hygiene = {...hygieneTier22(system.hygiene22 ?? {}, {always, covered: !!system.hygiene22?.covered, palate: buffs.includes("atchara")}), always};
+  const taro = buffs.includes("taro");
   // Armor Mods (2.1 p.202): Reinforced, Mourning Lacquer, Retributive Script and Magnetic add +1 Soak to the Parts the piece covers.
   const modsOn = key => worn.map(item => armorModOn21(item, key)).filter(Boolean);
   const coverage = key => worn.reduce((sum, item) => sum + Math.max(0, int(item.system.r21.coverage?.[key])), 0) + modsOn(key).reduce((sum, mod) => sum + ARMOR_MODS_21[mod].soak, 0);
@@ -738,7 +764,7 @@ export function derive21(system, items = []) {
   const parts = {};
   for (const key of PART_KEYS) {
     const stored = system.parts?.[key] ?? {};
-    const max = partMaximum(key, {bonus: stored.hpBonus, assets, physique: system.cores?.phy, sidhi: system.sidhi});
+    const max = partMaximum(key, {bonus: int(stored.hpBonus) + mealHp22(system.meal22, key, now), assets, physique: system.cores?.phy, sidhi: system.sidhi});
     const soakMax = Math.max(0, int(stored.soakBase)) + coverage(key);
     parts[key] = {...partState(max, stored.damage), label: PARTS[key].label, barrier: Math.max(0, int(stored.barrier)), soakMax, soak: Math.max(0, soakMax - Math.max(0, int(stored.soakLost))), armorMods: modsOn(key)};
   }
@@ -748,8 +774,8 @@ export function derive21(system, items = []) {
   const sidhi = Math.max(0, int(system.sidhi));
   return {parts, assets, flameMax: flameMaximum21(sidhi), meridians: openMeridians22(system).length, tempFlame: Math.max(0, int(system.tempFlame)), scorch: Math.max(0, int(system.scorch)), speed: speed(system), moraleMax, morale: Math.max(0, Math.min(moraleMax, int(system.morale?.value))),
     shattered: int(system.morale?.value) <= 0, carryLimit: carryLimit(system),
-    itemKg, carriedKg, movement: movement(system, {disabledLegs, carriedKg}),
-    ticks: ticks21(system, {encumbrance: encumbrance21(carriedKg, carryLimit(system)),
+    itemKg, carriedKg, movement: movement(system, {disabledLegs, carriedKg, ignoreFirst: taro}), meal, hygiene,
+    ticks: ticks21(system, {encumbrance: encumbrance21(carriedKg, carryLimit(system), {ignoreFirst: taro}),
       weaponSpd: Math.max(0, ...items.filter(item => item?.type === "weapon" && item.system?.equipped).map(item => weaponProfile21(item.system).spd))}),
     disabled: PART_KEYS.filter(key => parts[key].disabled)};
 }

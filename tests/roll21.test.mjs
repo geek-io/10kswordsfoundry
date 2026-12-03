@@ -70,11 +70,9 @@ test("Full Auto adds Rate × 3 dice, rolls random Parts and requires AUTO", asyn
   await assert.rejects(() => killTheBuddha(actor), /AUTO/);
 });
 
-test("Juggled and Stunned characters cannot KILL THE BUDDHA", async () => {
+test("Stunned characters cannot KILL THE BUDDHA; Juggled ones keep their Act (2.2 p.236)", async () => {
   const actor = makeActor();
-  await actor.update({"system.conditions21.juggled": true});
-  await assert.rejects(() => killTheBuddha(actor), /Juggled/);
-  await actor.update({"system.conditions21.juggled": false, "system.conditions21.stunned": true});
+  await actor.update({"system.conditions21.stunned": true});
   await assert.rejects(() => killTheBuddha(actor), /Stunned/);
 });
 

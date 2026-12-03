@@ -39,7 +39,7 @@ test("catalogs hold every item of the 2.2 Gear chapter (pp.315-341, Fuel p.201) 
   assert.ok(!byName["Demon God Black Sorcery Beads"], "renamed on the 2.2 card (p.340)");
   assert.equal(load("weapons-21").items.filter(item => item.name.endsWith("(profile)")).length, 13, "twelve Profiles and the Shield");
   assert.deepEqual(Object.keys(packs).map(name => load(name).items.length), [61, 26, 21, 12, 11], "2.2 adds the Acupoint Needles and six Fuels");
-  assert.equal(load("goods-21").items.filter(item => !item.flags["10kswordsfoundry"].adventure22).length, 60, "24 goods + the 36 Common Market Items (adventure treasures aside)");
+  assert.equal(load("goods-21").items.filter(item => !item.flags["10kswordsfoundry"].adventure22 && !item.flags["10kswordsfoundry"].survival22).length, 60, "24 goods + the 36 Common Market Items (adventure treasures and the Food & Cooking folder aside)");
   // Renamed items keep their compendium id, so a re-import updates them in place.
   assert.deepEqual([byName["ELIXIR Potion"]._id, byName["Clean Necktie"]._id].map(id => id.length), [16, 16]);
   assert.equal(byName["TMNI Blowgun"]._id, "3a44628652d08081");

@@ -13,6 +13,119 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.3.22
+
+**Glean and Conviction** (Rules 2.2 pp.299–303). On the sheet: Identity → **Attachments**.
+
+- **Glean…** (p.299): learn another's Attachments.
+  - **Interaction** is an opposed Check: WIT + Spit In The Face Of God against the target's WIT + Stillness, Shadow Praxis, Espionage or Spit In The Face Of God (the target's owner or the GM picks from the chat card; ties go to the target). On a success the target's owner or the GM presses **Reveal** and picks an Attachment, the Disposition, or writes something; it is whispered to the Gleaner's owners and the GM. On a failure the attempt is blocked for a while.
+  - **Observation**, **Rumors** and **Investigation** roll a Check you pick against the table's Demand (default 2). A **Rhetoric premise** (p.303) is MND + Dialectics against 2.
+  - **Violence** points to Change God's Mind with the Threatening approach.
+- **Conviction as a social Project** (p.301): strengthening Held → Firm or weakening Firm → Held takes 2 weekly Conflict Checks; Firm ↔ Heart takes 4. The Change God's Mind dialog starts the Project or continues one; each defense card shows the running totals, and only the last Check decides: the influencer needs more total Strikes than the target (ties to the target). Persistence then works as usual. The Project shows under Overview → Projects & Crafting, where **Roll Check** opens Change God's Mind for its next Check.
+
+# v 0.3.21
+
+**Projects and Crafting** (Rules 2.2 pp.26, 342–343). On the sheet: Overview → **Projects & Crafting**.
+
+- **Projects** (Extended Checks, p.26): a Demand per Check, a Duration between Checks, a Goal of Successes and a Limit of Checks. **New Project…** starts any one (research, a pill, an Agitate campaign). **Roll Check** rolls the next one with a Core and Cultivation you pick (Esoteric Cultivations included); a success adds 1 plus every excess Strike. The Project completes at the Goal, or ends at the Limit with its share of the Goal.
+- **Craft…** (pp.342–343): pick a Weapon or Armor piece on the sheet, then **refit** it (pay only for the Mods and Material) or **make a new one on its pattern** (half its price, rounded up, plus the rest). Choose the Material (Base, War Ceramic, Heavenly Silk, Dragonsteel, Noosteel, Numenweave), the Mods to fit (priced by tier: Light 0♄, Heavy 250♄, Standard 1,500♄, Apex 4,000♄), a Grade step (Refined 1,000♄, Divine 5,000♄), an Affinity change, and the salvage you put in.
+  - The dialog prices the design, lists the requirements (Cultivation, components, Refinery or Loom, Flame), takes the ♄, can burn the Flame, and starts a Project on the most demanding row of *Do the Work* (1 hour / Goal 4, 1 day / Goal 6, 1 day / Goal 8, 3 days / Goal 12).
+  - When the Project reaches its Goal, the Mods, Grade, Affinity and Material go onto the item (or onto the new copy).
+  - Rule-Breakers (ALMIGHTY, UNBLOCKABLE, UNDODGEABLE) and Immortal Grade are refused.
+
+# v 0.3.20
+
+**Perversions** (Rules 2.2 pp.199, 203, 206, 209). On the sheet: Identity → **Perversions**.
+
+- **Gain a Perversion…:** roll a d66 or choose from the 36 on p.209; the entry is added from the 2.2 Cultivator Discovery compendium and posted to chat. A result the character already has is rolled again.
+- **Self-Negation** now offers the Stage's Perversion right after ascending (close the dialog to do it later).
+- The panel lists the character's Perversions and says how many are still owed (one per Sidhi Stage).
+- The 36 compendium entries now cite 2.2 p.209 (their text is unchanged; the table is word-for-word the 2.1 one). The packs are rebuilt.
+
+# v 0.3.19
+
+**Refining, Foundation and Stage Ascension** (Rules 2.2 pp.198–201). On the sheet: Identity → **Sidhi Progression & Funds**.
+
+- **Refine…:** turn something into XP. Magicite Shards and Chunks (1, 2, 3, 8, 16, 24 XP), Cultivation Pills and Beast Cores (1, 3, 5, 15 XP), a new locale or a place of power (5 XP), a Sidhi-dense item (10 XP) or a rare Spiritual Treasure (20 XP), or any other amount. Several at once; optionally buy them at the market price.
+  - Magicite needs a Refinery: a Sect sanctuary or a campsite, shrine, altar or cauldron (free), a rented Refinery session (1,000♄), or home — but not at home in a Week whose Fuel & Light went unpaid.
+- **Foundation:** a new field. Every XP spent on the sheet (Core and Cultivation Stars, Esoteric Cultivations, Assets, Licenses, Meridians) is added to it.
+- **Self-Negation (ascend):** once Foundation reaches the next Stage's threshold (50, 150, 300, 500, 750, 1,050), the button ascends one Stage: [next Stage] months alone and 10,000 × [next Stage]♄ paid from Savings or Carried Mag. Max Flame and Part HP follow the Stage; the card reminds you to gain a Perversion.
+
+# v 0.3.18
+
+**Fatigue and Endurance** (Rules 2.2 pp.260–261). On the sheet: Overview → **Fatigue & Endurance**, under Food & Hygiene.
+
+- **Fatigue Levels:** 0 to 6, each −1 to all Checks. Click the diamonds or type the number. The Combat tab's Conditions shows the current total.
+- **Labor…:** log hours of manual labor. The allowance is PHYS + Adamance or Manual Labor, whichever is higher; each hour past it adds a Fatigue Level.
+- **Collapse:** a Check that Fatigue brings to 0 dice or fewer is rolled as a 0-dice Check, and costs 1 Morale (the Morale Barrier first) and 1 damage to the Head, Soak ignored.
+- **Rest 8 hours:** clears all Fatigue (only 1 Level in the Bintang Sign-Loft, unless you have a Sleepless Soul), resets the hours of labor and hours awake, and clears a hangover, the drink count and Drunk.
+- **Clear 1 Level:** medicine, or a Barista's Thunder Brew.
+- **Stay awake:** after 24 hours, Demand 1 PHYS + Adamance, +1 per further 24 hours. Sleepless Soul adds its Stars; the Spritz-Zero Soda adds +1.
+- **Have a drink / After the bender:** past PHYS + Adamance strong drinks you are Drunk (−2). After a bender, Demand 3 (4) PHYS + Adamance or **Hungover** (new condition, −1 to all Checks until the Day ends).
+- **Ignoring Fatigue (Dragon-Kick):** a tick box that sets the Fatigue penalty aside while the can lasts.
+- **Hold breath** time (PHYS × 30 seconds) is shown.
+- **Fix:** Sleepless Soul now counts when it is an Asset item (it was only read from the old Asset list).
+- Pull Overtime's Fatigue now stops at 6.
+
+# v 0.3.17
+
+**The Work Week and Settlement Days** (Rules 2.2 pp.95, 219–221, 246–250). On the sheet: Overview → **Week & Settlement**, under Job & Wage.
+
+- **Housing:** pick one of the eighteen New Selorong rentals (Peripheral Shanties, the Blessed Ring, the Exalted Heart), a Squat, or custom housing with your own Rent. Roommates split the Rent. The panel shows the District, the Rent, capacity, Virulence and the place's perks.
+- **Weekly Basket:** 28♄, 42♄ or 70♄ by District, split into Food, Utilities & Upkeep, Fuel & Light, Clothing & Repair and Medicine. The housing discounts apply (Merkabah, Abraxas, Bintang), and so does the Semiproletarian side-holding (−7♄/Week).
+- **Start Week:** pay the Basket (untick an item to skip it), choose a Shift Stance and collect the Wage. The Intercessor's Rupture d6 is whispered to the GM.
+  - **Stances:** Keep Your Head Down, Pull Overtime, Skim & Scout, Agitate, Take Leave.
+  - **Skipping Basket items:**
+    - Food makes you Hungry.
+    - Utilities wakes you Dirty.
+    - Fuel costs 1 Morale at the Week's end.
+    - Clothing is counted for the Moon's end.
+    - Medicine is noted.
+- **Notices:** 1–2 is Probation (the Wage drops one Tier); 3 is Fired & Delisted (no Wage, Unregistered). Take Leave and a failed Agitate add Notices; Overtime can clear one.
+- **Settlement Days:** pay Rent, Cultivation Dues (30♄ Basic, 100♄ Advanced, 0♄ Unregistered or Illegal), Debt (1/10 of the principal), Kin dues and Reincarnation Insurance, and choose each Capital's Extraction Stance. Then a new Moon begins on Day 1.
+- A Squat has No Shelter: wound healing time doubles on the sheet.
+
+# v 0.3.16
+
+**Three rules decisions for Rules 2.2** (the user's choices after the 0.3.15 page check).
+
+- **Juggled follows 2.2 p.236.** A Juggled combatant keeps its Act: it can KILL THE BUDDHA, and the "Target is Juggled (+2)" box is gone. The condition reads: airborne, no stable footing or control of its trajectory, falls 1 m per Tick. The older Openings engine option keeps its own rule.
+- **The hand-set Encumbered condition is removed.** Carrying over the Carry Limit already gives −2, −3 and so on, worked out from carried weight (2.2 p.315). An old tick on a sheet does nothing and is dropped when the sheet is saved.
+- **The Sidhi Realm Technique limit is gone.** 2.2 limits Yantras by open Meridians, which the Technicks panel already counts. The Sidhi Realm field stays, without a number.
+- **Scorch is unchanged:** returning or released Flame still pays off Scorch first (user decision).
+
+# v 0.3.15
+
+**Page references checked against the revised 2.2 rulebook.** Every page number the 2.2 sheet, dialogs, chat cards and Discovery show was looked up in the December 2026 printing (page numbers are the printed ones, which match the PDF pages).
+
+- **Now on 2.2 pages:** Checks and Demand (p.23), Ticks, Flash, Hold and Step (p.24), movement and swimming (p.254), Kill The Buddha, Firefight, cover, Ambush, Stun, Incapacitation and healing (pp.229–238), Flame, Scorch and Deviation (pp.199–204), Jobs, Barang and Licenses (pp.105–115), Sidhi Progression (pp.198–199), Assets (pp.95–102), Morale (pp.296–297), Attachments (p.298), Change God's Mind (pp.299–309), weapons, MORPH, VISCERAL and armor (pp.326–336), Discovery (pp.56–76).
+- **Cultivation tooltips** now cite pp.30–36 (they showed 2.1 book pages 77–85). **Condition notes** cite 2.2 pages where the condition is in the 2.2 book.
+- **Labelled by source** where 2.2 does not print the rule: the Openings exchange (the older engine option) says "2.1 draft"; Suppression Fire, Gambit Openings and the Sidhi Realm Technique limit say "Alpha".
+- **Rule text corrected while checking:** a shaky Attachment gives **+4** (2.2 p.309; was +3); the Morale hint reads 1 + Heart + Stillness (the sheet already counted the 1); the movement hint describes Step, Casting and Flurry movement as 2.2 prints them; the market hint no longer says 2.1 rulebook.
+
+# v 0.3.14
+
+**Food, Cooking and Hygiene** (Rules 2.2 pp.256–260, with skipped Basket food from pp.219 and 246). On the sheet: Overview → **Food & Hygiene**.
+
+- **Fed and Well-Fed.** Eating up to 3/4 of a meal makes you Fed (+1 HP to every Part); a Full Meal (Carb, Protein, Vegetable, Side) makes you Well-Fed (+3). It lasts 1 + PHYS hours, doubled with a Carb, counted on the world clock. A second meal while fed does not extend the hours, may raise Fed to Well-Fed, and adds only one of its Meal Buffs (you choose which). The HP shows on the Body panel and goes away when the meal ends.
+- **All 24 ingredients and their Meal Buffs** (pp.256–257) are in "2.2 Market Goods" → *Food & Cooking*, with Corpo quick-food and three rules references (Food and Eating, Cooking, Hygiene). The sheet lists each active buff, its text and what the system does with it. Automated:
+  - **Meal HP:** Marrow-Thick +1 HP on the Torso and Head.
+  - **On eating:** Slow Burn +2 Barrier (you choose where); Second Wind +1 Morale; Womb-charged +1 Temp Flame.
+  - **Rolls:** Full Belly +1 on three Physique Checks; Salt-Grit +1d on Stun Checks; Bitter Bile +2d on Deviation Checks; Clear Mind +1d on MND/HRT + Stillness and Countermagick.
+  - **Combat and movement:** Early Shift −1 on the first READY (minimum 1); Hauler's Back ignores the first tier of Overburden; Clotting Leaf ignores the Bleeding penalty; Iron Sinew's 1-in-6 on Control; Slick Grip −1d to foes Controlling your Limbs.
+  - **Use from the sheet:** the four "once while Well-Fed" buffs (Wake-Up Sting clears Off-Balanced, Fire in the Belly keeps a Part at 1 HP, Lucky Bite, Sweet Flow sets Samadhi).
+- **Eat** takes food from the pack (one serving each) and food bought on the spot. **Cook** rolls MND or WIT + Manual Labor (DEMAND 2, 3 in harsh conditions; +1d in a proper kitchen) and makes a Cooked Meal item with its servings, Meal Buffs, Soot Sprite Morale, and the excess-Strike bonus (servings or Temp Flame). A failure makes a Ruined Meal. Cooked meals keep 8 hours. **Forage** rolls WIT + Primeval Mind (DEMAND 2) and adds the ingredient you pick or roll.
+- **Hungry** (skipped Basket food): −1d on physical Checks and doubled healing times until two proper meals. **Ruined meal:** −1d until something proper is eaten.
+- **Hygiene** (p.260): Clothing, Grooming and Freshness boxes. Missing one is Musty (−1d Social Checks), two is Dirty (−3d), all three is Unhygienic (−5d). Change God's Mind and any Check marked Social take the dice; Samadhi does not remove them.
+  - **Buttons:** Got dirty and Wash & change.
+  - **Hygiene items:** Wet Wipes, Lye-Soap, Chewsticks, Laundromat Tokens and the Zip-Hoodie work from their Use button.
+  - **Worn gear:** the Immanent White Robes always satisfy Clothing; the Sapphire Vestments' perfume always satisfies Freshness.
+  - **Fresh Palate** (Atchara) improves the tier by one while Well-Fed.
+
+**After updating:** existing actors start Not fed and Clean. Drag ingredients from the compendium, or use Eat → "Bought and eaten on the spot".
+
+What the book leaves open is in the [plan](docs/rules-2.2-delta-and-plan.md) under Readings (0.3.14). Tests and the checklist: [docs/testing-0.3.14.md](docs/testing-0.3.14.md).
+
 # v 0.3.13
 
 **Shrine of the Black Bodhisattva 2.2**: the adventure's World Beings and treasures are in the compendiums.

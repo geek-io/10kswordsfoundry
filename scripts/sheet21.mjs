@@ -1,18 +1,26 @@
 // Rules 2.1 character sheet context and actions. Used only when the GM selects the 2.1 ruleset.
 import {CORES, CULTIVATIONS_21, ASSETS_21, PARTS, PART_KEYS, CONDITIONS_21, ATTACHMENT_STRENGTHS, MAX_STARS,
-  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, abilityLimit21, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.13";
-import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.13";
-import {escapeHTML} from "./resolution.mjs?v=0.3.13";
+  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.22";
+import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.22";
+import {escapeHTML} from "./resolution.mjs?v=0.3.22";
 const SYSTEM_ID = "10kswordsfoundry";
-import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.13";
-import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.13";
-import {changeGodsMind21, rollDisposition21} from "./social21.mjs?v=0.3.13";
-import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.13";
-import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.13";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.13";
-import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.13";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.13";
-import {namedRating21} from "./rules21.mjs?v=0.3.13";
+import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.22";
+import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.22";
+import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.22";
+import {glean22} from "./glean22.mjs?v=0.3.22";
+import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.22";
+import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.22";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.22";
+import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.22";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.22";
+import {namedRating21} from "./rules21.mjs?v=0.3.22";
+import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.22";
+import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.22";
+import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.22";
+import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.22";
+import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.22";
+import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.22";
+import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.22";
 
 export const ACTOR_TEMPLATE_21 = "systems/10kswordsfoundry/templates/actor-21.hbs";
 const int = value => Math.trunc(Number(value) || 0);
@@ -101,7 +109,8 @@ export function prepareActor21(document, context) {
     coreChoices: Object.fromEntries(Object.entries(CORES).map(([key, core]) => [key, core.label])),
     partRows: PART_KEYS.map(key => {
       const part = derived.parts[key], stored = source.parts?.[key] ?? {};
-      const heal = healingDays(part.damage);
+      // Rules 2.2 pp.219, 246: skipping Basket food doubles natural wound healing time; so does having No Shelter (a Squat, p.220).
+      const heal = healingDays(part.damage, {sheltered: !source.meal22?.hungry && source.econ22?.housing !== "squat"});
       return {key, ...part, hpBonus: stored.hpBonus ?? 0, soakBase: stored.soakBase ?? 0, soakLost: stored.soakLost ?? 0,
         boxes: Array.from({length: part.max + cleaveDepth(part.max)}, (_, index) => ({value: index + 1, taken: index < part.damage, cleave: index >= part.max})),
         healing: part.damage ? `next point heals in ${heal.next} day(s); ${heal.full} day(s) to full` : "", tone: part.cleaved ? "cleaved" : part.disabled ? "disabled" : part.damage ? "wounded" : "whole"};
@@ -126,6 +135,12 @@ export function prepareActor21(document, context) {
       xp: OPEN_MERIDIAN_XP_22, timings: Object.values(TIMINGS_22)},
     flame22: {isIC: !!globalThis.game?.user?.isGM, max: int(source.ardor?.max), burnt: int(source.ardor?.burnt), installed: int(source.ardor?.installed), scorch: Math.max(0, int(source.scorch)),
       temp: Math.max(0, int(source.tempFlame)), available: Math.max(0, int(source.ardor?.max) - int(source.ardor?.burnt) - int(source.ardor?.installed))},
+    survival22: survivalContext22(document),
+    economy22: economyContext22(document),
+    endurance22: enduranceContext22(document),
+    progression22: progressionContext22(document),
+    perversions22: perversionContext22(document),
+    projects22: projectContext22(document).map(p => p.kind === "conviction" ? convictionStatus22(p) : p),
     flash22: {used: Math.max(0, int(source.flashes)), cost: flashCost22(source.flashes)},
     tempFlame22: {value: Math.max(0, int(source.tempFlame)), installed: Math.max(0, int(source.tempInstalled)), max: TEMP_FLAME_MAX_22, over: int(source.tempFlame) > TEMP_FLAME_MAX_22},
     weaponRows21: (document.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped).map(item => {
@@ -140,10 +155,7 @@ export function prepareActor21(document, context) {
     castingName: casting?.name ?? "", castingTick: int(source.casting?.castTick), castingMove: castingMove22(derived.movement?.basic),
     technickRows21: technickRows21(document),
     dispositionChoices21: Object.fromEntries(Object.entries(DISPOSITIONS21).map(([key, entry]) => [key, `${entry.label} (${entry.range}: ${entry.modifier >= 0 ? "+" : ""}${entry.modifier})`])),
-    realmChoices21: Object.fromEntries(Object.entries(SIDHI_REALMS).map(([key, realm]) => [key, `${realm.label} (${realm.limit} Esoteric Techniques)`])),
-    techniqueCount21: abilityCount,
-    techniqueLimit21: abilityLimit21(source.sidhiRealm),
-    techniqueOver21: abilityCount > abilityLimit21(source.sidhiRealm),
+    realmChoices21: Object.fromEntries(Object.entries(SIDHI_REALMS).map(([key, realm]) => [key, realm.label])),
     licenses: (context.licenses ?? []).map(license => {
       const item = document.items.get(license.id), qualified = qualifiesForLicense21(system, item?.system);
       return {...license, qualified, active: qualified && license.equipped, status: !qualified ? "Core prerequisites not met" : license.equipped ? "Equipped" : "Unequipped"};
@@ -179,6 +191,9 @@ export function consumableRecovery21(system, consumable, part) {
 }
 
 async function useConsumable21(actor, item) {
+  // Rules 2.2 pp.256-258: food is eaten through the meal dialog; pp.315-316: hygiene items change Hygiene.
+  if (item?.flags?.[SYSTEM_ID]?.food22) return eat22(actor, {itemId: item.id});
+  if (item?.system?.consumable?.hygiene) return useHygieneItem22(actor, item);
   const consumable = item?.system?.consumable;
   if (item?.type !== "gear" || !consumable?.enabled) throw new Error("This item is not a configured consumable.");
   if (int(item.system.quantity) < 1) throw new Error(`No ${item.name} remain.`);
@@ -254,13 +269,13 @@ export async function morphWeapon21(actor, item) {
   let key = options[0];
   if (options.length > 1) {
     key = await foundry.applications.api.DialogV2.prompt({window: {title: `Morph ${item.name}`},
-      content: `<label>Morph into<select name="profile">${options.map(option => `<option value="${option}">${escapeHTML(PROFILES[option].label)}</option>`).join("")}</select></label><p class="hint">MORPH takes an Action (2.1 p.194).</p>`,
+      content: `<label>Morph into<select name="profile">${options.map(option => `<option value="${option}">${escapeHTML(PROFILES[option].label)}</option>`).join("")}</select></label><p class="hint">MORPH takes an Act (2.2 p.328).</p>`,
       ok: {label: "Morph", callback: (event, button) => button.form.elements.profile.value}, rejectClose: false});
     if (!key) return null;
   }
   await item.update(morphChanges21(key));
   return foundry.documents.ChatMessage.create({speaker: foundry.documents.ChatMessage.getSpeaker({actor}),
-    content: `<section class="r21-chat"><p><strong>${escapeHTML(actor.name)}</strong> morphs <strong>${escapeHTML(item.name)}</strong> into a ${escapeHTML(PROFILES[key].label)} (MORPH, an Action; 2.1 p.194).</p></section>`});
+    content: `<section class="r21-chat"><p><strong>${escapeHTML(actor.name)}</strong> morphs <strong>${escapeHTML(item.name)}</strong> into a ${escapeHTML(PROFILES[key].label)} (MORPH, an Act; 2.2 p.328).</p></section>`});
 }
 
 export const ACTIONS_21 = {
@@ -269,6 +284,7 @@ export const ACTIONS_21 = {
   ktb21(event, target) { return guard(this, () => killTheBuddha(this.document, {weaponId: target.dataset.itemId ?? ""})); },
   opening21(event, target) { return guard(this, () => findOpening21(this.document, {maneuver: target.dataset.maneuver ?? "", weaponId: target.dataset.itemId ?? ""})); },
   cgm21() { return guard(this, () => changeGodsMind21(this.document)); },
+  glean22() { return guard(this, () => glean22(this.document)); },
   rollDisposition21() { return guard(this, () => rollDisposition21(this.document)); },
   activate21(event, target) { return guard(this, () => activateTechnick21(this.document, this.document.items.get(target.dataset.itemId), {sheet: this})); },
   release21(event, target) { return guard(this, () => releaseTechnick21(this.document, this.document.items.get(target.dataset.itemId))); },
@@ -330,7 +346,7 @@ export const ACTIONS_21 = {
   },
   repairSoak21() {
     return guard(this, async () => {
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Repair armor"}, content: "<p>Restore all lost Soak? Repairing needs an expert with a relevant Cultivation at 2 Stars or more (p.67).</p>", rejectClose: false});
+      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Repair armor"}, content: "<p>Restore all lost Soak? Repairing needs an expert with a relevant Cultivation at 2 Stars or more (2.2 p.336).</p>", rejectClose: false});
       if (ok) return this.document.update(Object.fromEntries(PART_KEYS.map(key => [`system.parts.${key}.soakLost`, 0])));
       return null;
     });
@@ -363,10 +379,10 @@ export const ACTIONS_21 = {
       const {next, xp} = advancementCost(kind === "core" ? "core" : "cultivation", source[group][key]);
       if (source.xp < xp) throw new Error(`${table[key].label} ${next} costs ${xp} XP; you have ${source.xp}.`);
       const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Sidhi Progression"},
-        content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(table[key].label)} to ${next}?</p><p class="hint">${kind === "core" ? "A new Core star costs 5 × the new rating." : "A new Cultivation star costs 3 × the new rating and must make sense in the fiction; otherwise it takes that many weeks of training."} (p.9)</p>`,
+        content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(table[key].label)} to ${next}?</p><p class="hint">${kind === "core" ? "A new Core star costs 5 × the new rating." : "A new Cultivation star costs 3 × the new rating and must make sense in the fiction; otherwise it takes that many weeks of training."} (2.2 p.198)</p>`,
         rejectClose: false});
       if (!ok) return null;
-      return this.document.update({[`system.${group}.${key}`]: next, "system.xp": source.xp - xp});
+      return this.document.update({[`system.${group}.${key}`]: next, ...spendXp22(source, xp)});
     });
   },
   openMeridian22(event, target) {
@@ -377,7 +393,7 @@ export const ACTIONS_21 = {
       const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Open a Meridian"},
         content: `<p>Spend <strong>${OPEN_MERIDIAN_XP_22} XP</strong> to open the <strong>${escapeHTML(MERIDIANS_22[key].label)}</strong> Meridian?</p><p class="hint">${escapeHTML(MERIDIANS_22[key].text)}. Soul Surgery: a 1-day clinic or acupuncture session at a Refinery, 1,000♄ (2.2 p.198). The Macca is not taken off the sheet.</p>`, rejectClose: false});
       if (!ok) return null;
-      return this.document.update({[`system.meridians22.${key}`]: true, "system.xp": int(source.xp) - OPEN_MERIDIAN_XP_22});
+      return this.document.update({[`system.meridians22.${key}`]: true, ...spendXp22(source, OPEN_MERIDIAN_XP_22)});
     });
   },
   closeMeridian22(event, target) {
@@ -458,7 +474,7 @@ export const ACTIONS_21 = {
       if (!row.owned.includes(pos)) row.owned.push(pos);
       let data = null;
       if (input.buy) data = await licensedItems22(tile);
-      await actor.update({[`flags.${SYSTEM_ID}.licenses22`]: rows, "system.xp": int(source.xp) - cost, ...(input.buy ? {"system.mag": mag - tile.price} : {})});
+      await actor.update({[`flags.${SYSTEM_ID}.licenses22`]: rows, ...spendXp22(source, cost), ...(input.buy ? {"system.mag": mag - tile.price} : {})});
       if (data) await actor.createEmbeddedDocuments("Item", data);
       await getDocumentClass("ChatMessage").create({speaker: getDocumentClass("ChatMessage").getSpeaker({actor}),
         content: `<div class="r21-chat"><h3>${escapeHTML(actor.name)}: new License</h3><p><strong>${escapeHTML(tile.name)}</strong> (${escapeHTML(tile.kind)} · ${STAR_22(tile.stars)}) on the ${escapeHTML(job)} License Board, tile ${pos}.</p><p>${cost ? `${cost} XP spent${input.manual ? " (Yantra Manual)" : ""}` : "No XP spent (GM grant)"}${input.buy ? ` · ${int(tile.price).toLocaleString("en-US")}♄ paid for the ${kind}` : ` · the ${kind} is not bought yet`}.</p></div>`});
@@ -496,7 +512,7 @@ export const ACTIONS_21 = {
           ${barang ? "" : `<p class="capacity-warning">The ${escapeHTML(info.job)} Barang is not ingested. As GM you may grant it anyway.</p>`}
           <p>A Basic Yantra's License costs <strong>${BASIC_LICENSE_XP_22} XP</strong> and the Yantra takes 1 opened Meridian of your choice (2.2 p.110). You have ${int(source.xp)} XP.</p>
           <label class="attack-option"><input type="checkbox" name="manual"> I have its Yantra Manual (half XP, rounded up: ${licenseXp22({basic: true, manual: true})})</label>
-          <label class="attack-option"><input type="checkbox" name="free"> No XP and no Macca: this is my starting Basic Job (Cultivator Discovery, p.110)${isGM ? ", or a GM grant" : ""}</label>
+          <label class="attack-option"><input type="checkbox" name="free"> No XP and no Macca: this is my starting Basic Job (Cultivator Discovery, 2.2 p.110)${isGM ? ", or a GM grant" : ""}</label>
           <label class="attack-option"><input type="checkbox" name="buy" ${mag >= info.price ? "checked" : ""}> Also buy the Yantra now for ${info.price}♄ (Carried Mag: ${mag.toLocaleString("en-US")}♄) and put it on the sheet</label>
           <p class="hint">Listed at 50♄: 0♄ for a State Job, 10♄ Registered or Unregistered, 35♄ Illegal. This Job is ${escapeHTML(info.status)}: ${info.price}♄.</p>`,
         ok: {label: "Take License", callback: (event, button) => { const f = button.form.elements; return {manual: f.manual.checked, free: f.free.checked, buy: f.buy.checked}; }}, rejectClose: false});
@@ -507,7 +523,7 @@ export const ACTIONS_21 = {
       const rows = recorded22(actor), row = rows.find(entry => entry.job === info.job) ?? rows[rows.push({job: info.job, owned: []}) - 1];
       if (!row.owned.includes("Y")) row.owned.push("Y");
       const data = get ? await licensedItemData22({pack: "sects-21", id: info.yantraId, name: info.yantra}) : null;
-      await actor.update({[`flags.${SYSTEM_ID}.licenses22`]: rows, "system.xp": int(source.xp) - cost, ...(get ? {"system.mag": mag - price} : {})});
+      await actor.update({[`flags.${SYSTEM_ID}.licenses22`]: rows, ...spendXp22(source, cost), ...(get ? {"system.mag": mag - price} : {})});
       if (data) await actor.createEmbeddedDocuments("Item", [data]);
       await getDocumentClass("ChatMessage").create({speaker: getDocumentClass("ChatMessage").getSpeaker({actor}),
         content: `<div class="r21-chat"><h3>${escapeHTML(actor.name)}: new License</h3><p><strong>${escapeHTML(info.yantra)}</strong>, the ${escapeHTML(info.job)} Yantra.</p><p>${input.free ? "Starting Job or grant: no XP, no Macca" : `${cost} XP spent${input.manual ? " (Yantra Manual)" : ""}${input.buy ? ` · ${price}♄ paid for the Yantra` : " · the Yantra is not bought yet"}`}.</p></div>`});
@@ -567,6 +583,37 @@ export const ACTIONS_21 = {
       return this.document.update({[`flags.${SYSTEM_ID}.licenses22`]: rows});
     });
   },
+  eat22() { return guard(this, () => eat22(this.document)); },
+  startWeek22() { return guard(this, () => startWeek22(this.document)); },
+  refine22() { return guard(this, () => refine22(this.document)); },
+  ascend22() { return guard(this, () => ascend22(this.document)); },
+  perversion22() { return guard(this, () => gainPerversion22(this.document)); },
+  craft22() { return guard(this, () => craft22(this.document)); },
+  newProject22() { return guard(this, () => newProjectDialog22(this.document)); },
+  rollProject22(event, target) { if (projects22(this.document).find(p => p.id === target.dataset.id)?.kind === "conviction") return guard(this, () => changeGodsMind21(this.document, {projectId: target.dataset.id})); return guard(this, () => rollProject22(this.document, target.dataset.id, {onDone: (actor, project) => project.kind === "craft" ? finishCraft22(actor, project) : null})); },
+  removeProject22(event, target) {
+    return guard(this, async () => {
+      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Remove Project"}, content: "<p>Remove this Project from the sheet? Nothing paid is returned.</p>", rejectClose: false});
+      return ok ? removeProject22(this.document, target.dataset.id) : null;
+    });
+  },
+  labor22() { return guard(this, () => labor22(this.document)); },
+  rest22() { return guard(this, () => rest22(this.document)); },
+  clearFatigue22() { return guard(this, () => clearFatigue22(this.document)); },
+  stayAwake22() { return guard(this, () => stayAwake22(this.document)); },
+  drink22() { return guard(this, () => drink22(this.document)); },
+  bender22() { return guard(this, () => bender22(this.document)); },
+  setFatigue22(event, target) {
+    if (!this.isEditable) return null;
+    const value = Number(target.dataset.value), current = Math.trunc(Number(this.document.system.fatigue) || 0);
+    return this.document.update({"system.fatigue": Math.max(0, current === value ? value - 1 : value)});
+  },
+  settlement22() { return guard(this, () => settlement22(this.document)); },
+  cook22() { return guard(this, () => cook22(this.document)); },
+  forage22() { return guard(this, () => forage22(this.document)); },
+  endMeal22() { return guard(this, () => endMealNow22(this.document)); },
+  spendBuff22(event, target) { return guard(this, () => spendBuff22(this.document, target.dataset.key)); },
+  hygiene22(event, target) { return guard(this, () => hygiene22(this.document, target.dataset.what)); },
   sleep22() {
     return guard(this, async () => int(this.document.toObject().system.flashes) ? this.document.update({"system.flashes": 0}) : null);
   },
@@ -594,10 +641,10 @@ export const ACTIONS_21 = {
       const label = entry.name || "Esoteric Cultivation";
       if (int(source.xp) < xp) throw new Error(`${label} ${next} costs ${xp} XP; you have ${int(source.xp)}.`);
       const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Sidhi Progression"},
-        content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(label)} to ${next}?</p><p class="hint">A new Cultivation star costs 3 × the new rating and must make sense in the fiction; otherwise it takes that many weeks of training. (p.9)</p>`,
+        content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(label)} to ${next}?</p><p class="hint">A new Cultivation star costs 3 × the new rating and must make sense in the fiction; otherwise it takes that many weeks of training. (2.2 p.198)</p>`,
         rejectClose: false});
       if (!ok) return null;
-      return this.document.update({[`system.esoteric.${index}.value`]: next, "system.xp": int(source.xp) - xp});
+      return this.document.update({[`system.esoteric.${index}.value`]: next, ...spendXp22(source, xp)});
     });
   }
 };
