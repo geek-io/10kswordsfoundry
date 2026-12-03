@@ -2394,9 +2394,9 @@
    "effects": [],
    "sort": 0,
    "system": {
-    "description": "<p><strong>Perversion · d66 [1][1]</strong></p><p>While you talk, a second, much quieter voice echoes after you speaking in indecipherable language.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 11",
+    "description": "<p><strong>Perversion · d66 [1][1]</strong></p><p>While you talk, a second, much quieter voice echoes after you speaking in indecipherable language.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 11",
     "level": 1,
     "active": false
    },
@@ -2420,9 +2420,9 @@
    "effects": [],
    "sort": 1000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [1][2]</strong></p><p>You grow horns or snake eyes or devil wings (on your back or around your waist) or longer fangs.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 12",
+    "description": "<p><strong>Perversion · d66 [1][2]</strong></p><p>You grow horns or snake eyes or devil wings (on your back or around your waist) or longer fangs.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 12",
     "level": 1,
     "active": false
    },
@@ -2446,9 +2446,9 @@
    "effects": [],
    "sort": 2000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [1][3]</strong></p><p>Your skin starts to glow, as if burning from within.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 13",
+    "description": "<p><strong>Perversion · d66 [1][3]</strong></p><p>Your skin starts to glow, as if burning from within.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 13",
     "level": 1,
     "active": false
    },
@@ -2472,9 +2472,9 @@
    "effects": [],
    "sort": 3000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [1][4]</strong></p><p>A subtle halo or celestial ribbon-sash now follows your every move.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 14",
+    "description": "<p><strong>Perversion · d66 [1][4]</strong></p><p>A subtle halo or celestial ribbon-sash now follows your every move.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 14",
     "level": 1,
     "active": false
    },
@@ -2498,9 +2498,9 @@
    "effects": [],
    "sort": 4000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [1][5]</strong></p><p>Sage tattoos cleave across your body.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 15",
+    "description": "<p><strong>Perversion · d66 [1][5]</strong></p><p>Sage tattoos cleave across your body.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 15",
     "level": 1,
     "active": false
    },
@@ -2524,9 +2524,9 @@
    "effects": [],
    "sort": 5000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [1][6]</strong></p><p>Flowers bloom or wither where you walk upon, if on soil.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 16",
+    "description": "<p><strong>Perversion · d66 [1][6]</strong></p><p>Flowers bloom or wither where you walk upon, if on soil.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 16",
     "level": 1,
     "active": false
    },
@@ -2550,9 +2550,9 @@
    "effects": [],
    "sort": 6000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [2][1]</strong></p><p>Your pupils become the shape of diamonds.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 21",
+    "description": "<p><strong>Perversion · d66 [2][1]</strong></p><p>Your pupils become the shape of diamonds.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 21",
     "level": 1,
     "active": false
    },
@@ -2576,9 +2576,9 @@
    "effects": [],
    "sort": 7000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [2][2]</strong></p><p>You grow a phantom face beside your first face.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 22",
+    "description": "<p><strong>Perversion · d66 [2][2]</strong></p><p>You grow a phantom face beside your first face.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 22",
     "level": 1,
     "active": false
    },
@@ -2602,9 +2602,9 @@
    "effects": [],
    "sort": 8000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [2][3]</strong></p><p>You grow to a freakishly tall height.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 23",
+    "description": "<p><strong>Perversion · d66 [2][3]</strong></p><p>You grow to a freakishly tall height.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 23",
     "level": 1,
     "active": false
    },
@@ -2628,9 +2628,9 @@
    "effects": [],
    "sort": 9000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [2][4]</strong></p><p>Your skin takes on an almost porcelain-like quality.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 24",
+    "description": "<p><strong>Perversion · d66 [2][4]</strong></p><p>Your skin takes on an almost porcelain-like quality.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 24",
     "level": 1,
     "active": false
    },
@@ -2654,9 +2654,9 @@
    "effects": [],
    "sort": 10000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [2][5]</strong></p><p>Your hands become longer than your torso, reaching below your knees.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 25",
+    "description": "<p><strong>Perversion · d66 [2][5]</strong></p><p>Your hands become longer than your torso, reaching below your knees.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 25",
     "level": 1,
     "active": false
    },
@@ -2680,9 +2680,9 @@
    "effects": [],
    "sort": 11000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [2][6]</strong></p><p>Your teeth are perfectly even and count only to 40.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 26",
+    "description": "<p><strong>Perversion · d66 [2][6]</strong></p><p>Your teeth are perfectly even and count only to 40.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 26",
     "level": 1,
     "active": false
    },
@@ -2706,9 +2706,9 @@
    "effects": [],
    "sort": 12000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [3][1]</strong></p><p>A subtle third eye erupts from your brow, looking like a gem or a starburst.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 31",
+    "description": "<p><strong>Perversion · d66 [3][1]</strong></p><p>A subtle third eye erupts from your brow, looking like a gem or a starburst.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 31",
     "level": 1,
     "active": false
    },
@@ -2732,9 +2732,9 @@
    "effects": [],
    "sort": 13000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [3][2]</strong></p><p>Your hair permanently becomes bright white and bioluminescent</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 32",
+    "description": "<p><strong>Perversion · d66 [3][2]</strong></p><p>Your hair permanently becomes bright white and bioluminescent</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 32",
     "level": 1,
     "active": false
    },
@@ -2758,9 +2758,9 @@
    "effects": [],
    "sort": 14000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [3][3]</strong></p><p>You become unable to lie. If you do, your eyes bleed liquid Light.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 33",
+    "description": "<p><strong>Perversion · d66 [3][3]</strong></p><p>You become unable to lie. If you do, your eyes bleed liquid Light.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 33",
     "level": 1,
     "active": false
    },
@@ -2784,9 +2784,9 @@
    "effects": [],
    "sort": 15000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [3][4]</strong></p><p>Your skin becomes so pale and translucent that people can see slightly through you.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.70",
-    "tags": "2.1, Perversion, d66 34",
+    "description": "<p><strong>Perversion · d66 [3][4]</strong></p><p>Your skin becomes so pale and translucent that people can see slightly through you.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 34",
     "level": 1,
     "active": false
    },
@@ -2810,9 +2810,9 @@
    "effects": [],
    "sort": 16000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [3][5]</strong></p><p>Flowers, crystals, or tiny bells spontaneously appear in your hair or around your head.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 35",
+    "description": "<p><strong>Perversion · d66 [3][5]</strong></p><p>Flowers, crystals, or tiny bells spontaneously appear in your hair or around your head.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 35",
     "level": 1,
     "active": false
    },
@@ -2836,9 +2836,9 @@
    "effects": [],
    "sort": 17000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [3][6]</strong></p><p>You don't have a pulse anymore, and your breath is cold. Your eyes’ sclera turn black and your irises white.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 36",
+    "description": "<p><strong>Perversion · d66 [3][6]</strong></p><p>You don't have a pulse anymore, and your breath is cold. Your eyes’ sclera turn black and your irises white.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 36",
     "level": 1,
     "active": false
    },
@@ -2862,9 +2862,9 @@
    "effects": [],
    "sort": 18000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [4][1]</strong></p><p>Stigmata cavities erupt around your hands, feet, and your brow</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 41",
+    "description": "<p><strong>Perversion · d66 [4][1]</strong></p><p>Stigmata cavities erupt around your hands, feet, and your brow</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 41",
     "level": 1,
     "active": false
    },
@@ -2888,9 +2888,9 @@
    "effects": [],
    "sort": 19000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [4][2]</strong></p><p>You become unable to eat one kind of food (choose which one). Eating it causes extreme nausea, vomiting, and 2 IMPACT.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 42",
+    "description": "<p><strong>Perversion · d66 [4][2]</strong></p><p>You become unable to eat one kind of food (choose which one). Eating it causes extreme nausea, vomiting, and 2 IMPACT.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 42",
     "level": 1,
     "active": false
    },
@@ -2914,9 +2914,9 @@
    "effects": [],
    "sort": 20000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [4][3]</strong></p><p>A second set of eyes appear occasionally above or below your first ones.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 43",
+    "description": "<p><strong>Perversion · d66 [4][3]</strong></p><p>A second set of eyes appear occasionally above or below your first ones.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 43",
     "level": 1,
     "active": false
    },
@@ -2940,9 +2940,9 @@
    "effects": [],
    "sort": 21000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [4][4]</strong></p><p>Lines run up and down your skin like dermal porcelain segmantation.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 44",
+    "description": "<p><strong>Perversion · d66 [4][4]</strong></p><p>Lines run up and down your skin like dermal porcelain segmantation.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 44",
     "level": 1,
     "active": false
    },
@@ -2966,9 +2966,9 @@
    "effects": [],
    "sort": 22000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [4][5]</strong></p><p>You grow wings that wrap around your waist or chest, which can be folded away. Feathers grow in random spots where hair should be.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 45",
+    "description": "<p><strong>Perversion · d66 [4][5]</strong></p><p>You grow wings that wrap around your waist or chest, which can be folded away. Feathers grow in random spots where hair should be.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 45",
     "level": 1,
     "active": false
    },
@@ -2992,9 +2992,9 @@
    "effects": [],
    "sort": 23000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [4][6]</strong></p><p>Your skin becomes spotless like a marble statue and you grow fangs and long claws on your hands and feet.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 46",
+    "description": "<p><strong>Perversion · d66 [4][6]</strong></p><p>Your skin becomes spotless like a marble statue and you grow fangs and long claws on your hands and feet.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 46",
     "level": 1,
     "active": false
    },
@@ -3018,9 +3018,9 @@
    "effects": [],
    "sort": 24000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [5][1]</strong></p><p>Your skin takes on a bio-synthetic texture.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 51",
+    "description": "<p><strong>Perversion · d66 [5][1]</strong></p><p>Your skin takes on a bio-synthetic texture.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 51",
     "level": 1,
     "active": false
    },
@@ -3044,9 +3044,9 @@
    "effects": [],
    "sort": 25000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [5][2]</strong></p><p>Your eyes become Sidhi lenses. They glow with a faint black light and display scrolling mantra when you concentrate.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 52",
+    "description": "<p><strong>Perversion · d66 [5][2]</strong></p><p>Your eyes become Sidhi lenses. They glow with a faint black light and display scrolling mantra when you concentrate.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 52",
     "level": 1,
     "active": false
    },
@@ -3070,9 +3070,9 @@
    "effects": [],
    "sort": 26000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [5][3]</strong></p><p>Your voice gains a metallic resonance: like a second, synthesized voice harmonized with yours.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 53",
+    "description": "<p><strong>Perversion · d66 [5][3]</strong></p><p>Your voice gains a metallic resonance: like a second, synthesized voice harmonized with yours.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 53",
     "level": 1,
     "active": false
    },
@@ -3096,9 +3096,9 @@
    "effects": [],
    "sort": 27000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [5][4]</strong></p><p>One of your limbs is entirely replaced with a plastic-and-mantra construct. It ticks faintly when you move.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 54",
+    "description": "<p><strong>Perversion · d66 [5][4]</strong></p><p>One of your limbs is entirely replaced with a plastic-and-mantra construct. It ticks faintly when you move.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 54",
     "level": 1,
     "active": false
    },
@@ -3122,9 +3122,9 @@
    "effects": [],
    "sort": 28000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [5][5]</strong></p><p>Wires grow out of your spine and veins.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 55",
+    "description": "<p><strong>Perversion · d66 [5][5]</strong></p><p>Wires grow out of your spine and veins.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 55",
     "level": 1,
     "active": false
    },
@@ -3148,9 +3148,9 @@
    "effects": [],
    "sort": 29000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [5][6]</strong></p><p>Dyadic mandala spins about your eyes, heart, or forehead.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 56",
+    "description": "<p><strong>Perversion · d66 [5][6]</strong></p><p>Dyadic mandala spins about your eyes, heart, or forehead.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 56",
     "level": 1,
     "active": false
    },
@@ -3174,9 +3174,9 @@
    "effects": [],
    "sort": 30000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [6][1]</strong></p><p>A flower blossoms from your eye, or brow, or mouth. You can still see or speak perfectly but you have that flower now.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 61",
+    "description": "<p><strong>Perversion · d66 [6][1]</strong></p><p>A flower blossoms from your eye, or brow, or mouth. You can still see or speak perfectly but you have that flower now.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 61",
     "level": 1,
     "active": false
    },
@@ -3200,9 +3200,9 @@
    "effects": [],
    "sort": 31000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [6][2]</strong></p><p>You grow a demon tail that spirals out of your tailbone.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 62",
+    "description": "<p><strong>Perversion · d66 [6][2]</strong></p><p>You grow a demon tail that spirals out of your tailbone.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 62",
     "level": 1,
     "active": false
    },
@@ -3226,9 +3226,9 @@
    "effects": [],
    "sort": 32000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [6][3]</strong></p><p>You look like a corpse. Uncannily so. Vampiric, gaunt, skin the alabaster allure of death.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 63",
+    "description": "<p><strong>Perversion · d66 [6][3]</strong></p><p>You look like a corpse. Uncannily so. Vampiric, gaunt, skin the alabaster allure of death.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 63",
     "level": 1,
     "active": false
    },
@@ -3252,9 +3252,9 @@
    "effects": [],
    "sort": 33000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [6][4]</strong></p><p>Your orifices sometimes bleed indigo blood—the blood of death.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 64",
+    "description": "<p><strong>Perversion · d66 [6][4]</strong></p><p>Your orifices sometimes bleed indigo blood—the blood of death.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 64",
     "level": 1,
     "active": false
    },
@@ -3278,9 +3278,9 @@
    "effects": [],
    "sort": 34000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [6][5]</strong></p><p>At times, handprints appear on your bare skin. The grip of those you've killed…</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 65",
+    "description": "<p><strong>Perversion · d66 [6][5]</strong></p><p>At times, handprints appear on your bare skin. The grip of those you've killed…</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 65",
     "level": 1,
     "active": false
    },
@@ -3304,9 +3304,9 @@
    "effects": [],
    "sort": 35000,
    "system": {
-    "description": "<p><strong>Perversion · d66 [6][6]</strong></p><p>You cast no reflection—none on video cameras, none on silver, none on brass, none on any kind of mirror. Only black water mixed with the blood of the dead shows you now.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (book p.70).</em></p>",
-    "source": "Rules 2.1 (2.1 player-facing book), p.71",
-    "tags": "2.1, Perversion, d66 66",
+    "description": "<p><strong>Perversion · d66 [6][6]</strong></p><p>You cast no reflection—none on video cameras, none on silver, none on brass, none on any kind of mirror. Only black water mixed with the blood of the dead shows you now.</p><p><em>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). One manifests with each Stage (p.206).</em></p>",
+    "source": "Rules 2.2, p.209",
+    "tags": "2.2, Perversion, d66 66",
     "level": 1,
     "active": false
    },

@@ -1,14 +1,14 @@
 // Rules 2.1 Technick activation: License and weapon checks, burning (✹) or installing (❂) Flame, areas and targets.
 // The 2.1 manuscript has no separate Technick chapter; costs and Licenses follow the Sect entries (NEEDS, LICENSE) and pp.100–101.
-import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.13";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.13";
-import {escapeHTML} from "./resolution.mjs?v=0.3.13";
-import {saveChanges} from "./save-changes.mjs?v=0.3.13";
-import {occupiedSlots} from "./slots.mjs?v=0.3.13";
-import {installationChanges} from "./ability-state.mjs?v=0.3.13";
-import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.13";
-import {collectTargets} from "./targeting21.mjs?v=0.3.13";
-import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.13";
+import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.22";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.22";
+import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+import {saveChanges} from "./save-changes.mjs?v=0.3.22";
+import {occupiedSlots} from "./slots.mjs?v=0.3.22";
+import {installationChanges} from "./ability-state.mjs?v=0.3.22";
+import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.22";
+import {collectTargets} from "./targeting21.mjs?v=0.3.22";
+import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.22";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -27,7 +27,7 @@ export function technickState21(actor, item) {
   const weapon = weaponRequirement21(info.weapon, weapons, {freeHand: hasFreeHand(actor)});
   const problems = [];
   if (actor.system.conditions21?.stunned) problems.push("Stunned: you cannot do anything until your head clears.");
-  if (actor.system.conditions21?.deviation) problems.push("Sidhi Deviation: learned Technicks cannot be used (p.18).");
+  if (actor.system.conditions21?.deviation) problems.push("Sidhi Deviation: learned Technicks cannot be used (2.2 p.204).");
   if (!license.met) problems.push(`License: ${info.cultivation} ${stars(info.stars)} needed (you have ${license.rating ?? "none"}). Add it under Esoteric Cultivations.`);
   if (!weapon.met) problems.push(`Needs ${info.weapon}.`);
   return {info, license, weapon, problems};

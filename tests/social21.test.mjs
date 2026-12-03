@@ -48,7 +48,7 @@ test("Leverage, Disposition, mobs and material shifts adjust the initiator's dic
   assert.deepEqual(rules.influenceModifiers21({purpose: "risk", leverage: 1}).parts, [{label: "No Firm Attachment to leverage", value: -3}]);
   assert.equal(rules.influenceModifiers21({purpose: "risk", leverage: 2}).total, 0);
   assert.equal(rules.influenceModifiers21({purpose: "implant"}).total, 0);
-  assert.equal(rules.influenceModifiers21({purpose: "favor", leverage: 1, disposition: "hostile", mob: 2, materialShift: true, shaky: true, adjustment: 1}).total, -3 - 2 + 4 + 3 + 1);
+  assert.equal(rules.influenceModifiers21({purpose: "favor", leverage: 1, disposition: "hostile", mob: 2, materialShift: true, shaky: true, adjustment: 1}).total, -3 - 2 + 4 + 4 + 1, "a shaky Attachment is +4 (2.2 p.309)");
   assert.deepEqual([2, 3, 5, 8, 9, 11, 12].map(rules.dispositionFromRoll21), ["violent", "hostile", "hostile", "neutral", "friendly", "friendly", "enthusiastic"]);
 });
 

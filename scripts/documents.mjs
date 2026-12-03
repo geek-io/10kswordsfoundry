@@ -1,8 +1,8 @@
-import {conditionStats,injuryChanges} from "./conditions.mjs?v=0.3.13";
-import { equipmentEffectSuppressed } from "./effects.mjs?v=0.3.13";
-import { modifierProfile } from "./modifiers.mjs?v=0.3.13";
-import {derive21} from './rules21.mjs?v=0.3.13';
-import {resolveEffectValue} from './effect-values.mjs?v=0.3.13';
+import {conditionStats,injuryChanges} from "./conditions.mjs?v=0.3.22";
+import { equipmentEffectSuppressed } from "./effects.mjs?v=0.3.22";
+import { modifierProfile } from "./modifiers.mjs?v=0.3.22";
+import {derive21} from './rules21.mjs?v=0.3.22';
+import {resolveEffectValue} from './effect-values.mjs?v=0.3.22';
 export class SwordsActiveEffect extends foundry.documents.ActiveEffect {
   static applyChange(target,change,options={}){
     try{return super.applyChange(target,{...change,value:resolveEffectValue(change.value,change.effect,target)},options);}
@@ -54,6 +54,6 @@ export class SwordsActor extends foundry.documents.Actor {
     this.system.movement=Math.max(0,this.system.movement+penalty);
     Object.assign(this.system,conditionStats(this.system));
     // Rules 2.1 derived values; computed for every actor but displayed only when 2.1 is selected.
-    try{this.system.r21=derive21(this.system,this.items.contents);}catch(error){console.warn("10,000 Swords | 2.1 derived data failed.",error);}
+    try{this.system.r21=derive21(this.system,this.items.contents,{now:globalThis.game?.time?.worldTime??null});}catch(error){console.warn("10,000 Swords | 2.1 derived data failed.",error);}
   }
 }

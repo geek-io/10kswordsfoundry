@@ -8,13 +8,13 @@ export const PURPOSES21 = Object.freeze({
   favor: {label: "Favor: a small or inconvenient task", needs: 1, morale: 1, kind: "act"},
   risk: {label: "Risk: a risky or greatly inconvenient task", needs: 2, morale: 2, kind: "act"},
   ruin: {label: "Ruin: life-threatening, life-changing or years-long", needs: 3, morale: 3, kind: "act"},
-  implant: {label: "Implant a Held Attachment", needs: 0, morale: 1, kind: "attachment", note: "Cannot contradict a strong existing belief (p.44)."},
+  implant: {label: "Implant a Held Attachment", needs: 0, morale: 1, kind: "attachment", note: "Cannot contradict a strong existing belief (2.2 p.301)."},
   destroy: {label: "Weaken a Held Attachment (destroys it)", needs: 0, morale: 1, kind: "attachment"},
   heldToFirm: {label: "Strengthen Held → Firm (a week)", needs: 1, morale: 2, kind: "attachment", project: {checks: 2, days: 7}},
   firmToHeld: {label: "Weaken Firm → Held (two weeks)", needs: 1, morale: 2, kind: "attachment", project: {checks: 2, days: 7}},
   firmToHeart: {label: "Strengthen Firm → Heart (a month)", needs: 2, morale: 3, kind: "attachment", project: {checks: 4, days: 7}},
   heartToFirm: {label: "Weaken Heart → Firm (a month)", needs: 2, morale: 3, kind: "attachment", project: {checks: 4, days: 7}},
-  inflame: {label: "Inflame an emotion", needs: 0, morale: 2, kind: "feeling", note: "The target chooses how it manifests; it counts as a Firm Attachment for Social Defense (p.46)."}
+  inflame: {label: "Inflame an emotion", needs: 0, morale: 2, kind: "feeling", note: "The target chooses how it manifests; it counts as a Firm Attachment for Social Defense (2.2 p.303)."}
 });
 
 /** p.43, 47, 49: approaches and the Core + Cultivation they use. */
@@ -54,7 +54,7 @@ export function influenceModifiers21({purpose = "favor", leverage = 0, dispositi
   if (mood?.modifier) parts.push({label: `Disposition: ${mood.label}`, value: mood.modifier});
   if (int(mob) > 0) parts.push({label: `Mob size ${Math.min(5, int(mob))}`, value: -Math.min(5, int(mob))});
   if (materialShift) parts.push({label: "Material shift", value: 4});
-  if (shaky) parts.push({label: "Shaky Attachment", value: 3});
+  if (shaky) parts.push({label: "Shaky Attachment", value: 4});
   if (int(adjustment)) parts.push({label: "Adjustment", value: int(adjustment)});
   return {parts, total: parts.reduce((sum, part) => sum + part.value, 0)};
 }
@@ -96,4 +96,13 @@ export function persistence21({purpose = "favor", leverage = 0, morale = 0, invo
   if (int(morale) < cost) return {allowed: false, cost, reason: `Needs ${cost} Morale; only ${int(morale)} left.`};
   if (info.kind === "act" && int(invoked) < Math.max(1, int(leverage))) return {allowed: false, cost, reason: `Invoke a different Attachment of ${STRENGTH_LABEL[Math.max(1, int(leverage))]} strength or better.`};
   return {allowed: true, cost, reason: ""};
+}
+
+/**
+ * Rules 2.2 p.301 Conviction as a social Project: one Conflict Check every 7 days, 2 Checks (Held ↔ Firm) or 4 (Firm ↔ Heart);
+ * the influencer must have more total Strikes than the target by the end of the Limit. Bonuses apply to every Check.
+ */
+export function convictionStep22({priorInit = 0, priorDef = 0, initStrikes = 0, defStrikes = 0, checkNo = 1, limit = 2} = {}) {
+  const initTotal = int(priorInit) + int(initStrikes), defTotal = int(priorDef) + int(defStrikes), final = int(checkNo) >= int(limit);
+  return {initTotal, defTotal, final, success: final && initTotal > defTotal};
 }

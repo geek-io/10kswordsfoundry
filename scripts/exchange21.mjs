@@ -1,8 +1,8 @@
 // Rules 2.1 KILL THE BUDDHA exchange card: everyone's Openings in one chat card, resolved tier by tier (pp.23–28).
 // The active GM writes the card; players' actions reach the GM through the system socket.
-import {newExchange21, applyOperation21, landing21, RANK, RANK_LABEL, TIERS} from "./exchange-state21.mjs?v=0.3.13";
-import {damagePart} from "./roll21.mjs?v=0.3.13";
-import {escapeHTML} from "./resolution.mjs?v=0.3.13";
+import {newExchange21, applyOperation21, landing21, RANK, RANK_LABEL, TIERS} from "./exchange-state21.mjs?v=0.3.22";
+import {damagePart} from "./roll21.mjs?v=0.3.22";
+import {escapeHTML} from "./resolution.mjs?v=0.3.22";
 
 const SYSTEM = "10kswordsfoundry";
 const SOCKET = `system.${SYSTEM}`;
@@ -116,7 +116,7 @@ async function onAction(message, action, data) {
     const targets = [["", "— no target —"], ...state.participants.filter(entry => entry.key !== actor.key).map(entry => [entry.key, entry.name])];
     const input = await prompt(`${actor.name}: act`, `<label>Opening<select name="rank">${options(ranks)}</select></label>
       <label>Maneuver<input name="text" placeholder="Strike the Torso, shove 1 m, disarm…"></label><label>Target<select name="target">${options(targets)}</select></label>
-      <p class="hint">Quick: Torso strikes, step 1 m, shove, grab. Solid: Limb or Torso strikes, Control a Limb, disarm, knockback 2 m. Perfect: any Part incl. Head, headshot after aiming, throws (pp.24–25).</p>`,
+      <p class="hint">Quick: Torso strikes, step 1 m, shove, grab. Solid: Limb or Torso strikes, Control a Limb, disarm, knockback 2 m. Perfect: any Part incl. Head, headshot after aiming, throws (2.1 draft pp.24–25).</p>`,
       f => ({rank: f.rank.value, text: f.text.value, target: f.target.value}));
     if (!input) return null;
     const [rank, bonus] = input.rank.split("|");
@@ -129,7 +129,7 @@ async function onAction(message, action, data) {
       .map(rank => [`${entry.key}|${rank}`, `${entry.name}: ${RANK_LABEL[rank]}${rank === "perfect" && target.rank === "quick" ? " (Overwhelming)" : RANK[rank] - RANK[target.rank] === 1 ? " (Greater)" : ""}`]));
     if (!choices.length) throw new Error(`Countering a ${RANK_LABEL[target.rank]} Opening needs a ${RANK_LABEL[target.rank]} Opening or better.`);
     const input = await prompt("Counter", `<label>Counter with<select name="who">${options(choices)}</select></label><label>How (it must follow the fiction)<input name="text" placeholder="Parry with the blade…"></label>
-      <p class="hint">A fired bullet usually cannot be Countered without cover or luck (p.26).</p>`, f => ({who: f.who.value, text: f.text.value}));
+      <p class="hint">A fired bullet usually cannot be Countered without cover or luck (2.1 draft p.26).</p>`, f => ({who: f.who.value, text: f.text.value}));
     if (!input) return null;
     const [key, rank] = input.who.split("|");
     return requestExchangeOp21(message, {type: "counter", args: [key, rank, target.id, {text: input.text}]});
@@ -137,7 +137,7 @@ async function onAction(message, action, data) {
   if (action === "fuse" || action === "sidhi") {
     const actor = me(data.key);
     const ranks = action === "fuse" ? [["quick", "Two Quick → Solid"], ["solid", "Two Solid → Perfect"]] : [["whiff", "Whiff → Quick"], ["quick", "Quick → Solid"], ["solid", "Solid → Perfect"]];
-    const input = await prompt(action === "fuse" ? `${actor.name}: fuse` : `${actor.name}: burn 1 Sidhi`, `<label>Opening<select name="rank">${options(ranks)}</select></label>${action === "sidhi" ? "<p class=\"hint\">Cultivators only. Deduct the Sidhi yourself (p.26).</p>" : ""}`, f => f.rank.value);
+    const input = await prompt(action === "fuse" ? `${actor.name}: fuse` : `${actor.name}: burn 1 Sidhi`, `<label>Opening<select name="rank">${options(ranks)}</select></label>${action === "sidhi" ? "<p class=\"hint\">Cultivators only. Deduct the Sidhi yourself (2.1 draft p.26).</p>" : ""}`, f => f.rank.value);
     if (!input) return null;
     return requestExchangeOp21(message, {type: action, args: [actor.key, input]});
   }
@@ -150,7 +150,7 @@ async function onAction(message, action, data) {
     if (!victim.isOwner && !game.user.isGM) throw new Error(`A GM or the owner of ${target.name} must apply this damage.`);
     const torso = entry.rank === "quick" ? "torso" : "";
     return damagePart(victim, "", {part: torso, amount: attacker.damage, crushing: attacker.crushing, ignoreSoak: !!attacker.piercing, visceral: !!attacker.visceral,
-      hint: `${attacker.name}'s ${RANK_LABEL[entry.rank]} maneuver: ${entry.text || "strike"}. Quick strikes hit the Torso; Solid a Limb or Torso; Perfect any Part (pp.24–25).`});
+      hint: `${attacker.name}'s ${RANK_LABEL[entry.rank]} maneuver: ${entry.text || "strike"}. Quick strikes hit the Torso; Solid a Limb or Torso; Perfect any Part (2.1 draft pp.24–25).`});
   }
   return null;
 }

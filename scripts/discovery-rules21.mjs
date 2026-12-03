@@ -7,9 +7,9 @@
 // and cultivate it (p.108). The book prints no price for that Barang, so the tool charges what p.198 does print: the Job Cultivation's
 // Stars past the ✦ that ingesting gives (3 × the new rating) and 10 XP for each License.
 // Nothing here touches Foundry, so the creation tool, the chat card and the tests all read the same rules.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.3.13";
-import {escapeHTML} from "./resolution.mjs?v=0.3.13";
-import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.3.13";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.3.22";
+import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.3.22";
 
 const int = value => Math.trunc(Number(value) || 0);
 const text = value => String(value ?? "").trim();
@@ -323,7 +323,7 @@ export function carryCheck21(draft) {
   const limit = carryLimit({cores: draft.cores}), kg = Math.round((draft.supply ?? []).reduce((sum, row) => sum + Math.max(0, Number(row.kg) || 0) * Math.max(1, int(row.qty)), 0) * 100) / 100;
   const tier = encumbrance21(kg, limit);
   return {limit, kg, tier, over: tier > 0, physique: int(draft.cores?.phy),
-    text: tier ? `Carrying ${kg} kg against a Carry Limit of ${limit} kg: -${tier} to all Checks, -${tier} m/s Movement, +${tier} Speed, and no Lightness Technique (p.315).` : ""};
+    text: tier ? `Carrying ${kg} kg against a Carry Limit of ${limit} kg: -${tier} to all Checks, -${tier} m/s Movement, +${tier} Speed, and no Lightness Technique (2.2 p.315).` : ""};
 }
 
 /** Sutras 2 and 3: the ratings a dropdown may still offer, given what is left in the pool. The current value always stays. */
@@ -348,8 +348,8 @@ export function discoveryCheck21(input) {
 
   if (!draft.start.agreed) issues.start.push("Confirm that this starting Sidhi Stage and XP are what you and your Intercessor agreed on.");
   if (xp.left < 0) issues.start.push(`${xp.spent} XP is spent; the start gives ${xp.start}. Take ${-xp.left} XP of purchases back.`);
-  if (xp.sidhi > 0) notes.start.push(`Starting at Sidhi ${xp.sidhi} (${xp.stage.name}) counts the Tribulations and the ♄ burnt to ascend (pp.198-199) as already done.`);
-  if (xp.left > 0 && xp.start > 0) notes.start.push(`${xp.left} XP is not spent yet. Foundation is spent XP (p.198); what is left goes onto the sheet as XP.`);
+  if (xp.sidhi > 0) notes.start.push(`Starting at Sidhi ${xp.sidhi} (${xp.stage.name}) counts the Tribulations and the ♄ burnt to ascend (2.2 pp.199, 206) as already done.`);
+  if (xp.left > 0 && xp.start > 0) notes.start.push(`${xp.left} XP is not spent yet. Foundation is spent XP (2.2 p.199); what is left goes onto the sheet as XP.`);
   if (xp.next && draft.start.mode === "xp" && xp.start > xp.stage.foundation) notes.start.push(`${xp.start} XP is past Sidhi ${xp.sidhi} (${xp.stage.foundation}) but short of Sidhi ${xp.next.stage}, which needs ${xp.next.foundation}.`);
 
   if (info.subtypes.length && !info.subtypes.some(entry => entry.label === draft.subtype)) issues.class.push(`Roll or choose the ${info.label} ${info.subtypeLabel.toLowerCase()} (d6).`);
@@ -364,24 +364,24 @@ export function discoveryCheck21(input) {
   }
 
   const assets = assetBudget21(draft), seen = new Set();
-  if (info.grants.length) notes.assets.push(`${info.label} starts with ${info.grants.map(row => `${ASSETS_21[row.key].label} ${stars21(row.stars)}`).join(" and ")} on top of the ${info.assets} Stars to buy (p.${info.page}); they are added to the character for you.`);
+  if (info.grants.length) notes.assets.push(`${info.label} starts with ${info.grants.map(row => `${ASSETS_21[row.key].label} ${stars21(row.stars)}`).join(" and ")} on top of the ${info.assets} Stars to buy (2.2 p.${info.page}); they are added to the character for you.`);
   if (assets.left < 0 && !xp.start) issues.assets.push(`${assets.spent} Asset Stars bought; ${info.label} starts with ${assets.budget}.`);
-  else if (assets.left < 0) notes.assets.push(`${assets.xpStars} Asset Star${assets.xpStars === 1 ? "" : "s"} past the Class's ${assets.budget} are bought with ${assets.xpCost} XP (4 × the new rating, p.198).`);
+  else if (assets.left < 0) notes.assets.push(`${assets.xpStars} Asset Star${assets.xpStars === 1 ? "" : "s"} past the Class's ${assets.budget} are bought with ${assets.xpCost} XP (4 × the new rating, 2.2 p.198).`);
   else if (assets.left > 0) notes.assets.push(`${assets.left} Asset Star${assets.left === 1 ? "" : "s"} left unspent.`);
   for (const row of draft.assets) {
     const asset = ASSETS_21[row.key];
-    if (!asset.code) { issues.assets.push(`${asset.label} is not one of the 36 starting Assets (pp.95-102).`); continue; }
+    if (!asset.code) { issues.assets.push(`${asset.label} is not one of the 36 starting Assets (2.2 pp.95–102).`); continue; }
     if (row.stars < asset.min || row.stars > asset.max) issues.assets.push(`${asset.label} takes ${asset.min === asset.max ? stars21(asset.min) : `${stars21(asset.min)}–${stars21(asset.max)}`}; it has ${row.stars || "no"} Star${row.stars === 1 ? "" : "s"}.`);
-    if (seen.has(row.key) && row.key !== "capital") notes.assets.push(`${asset.label} is taken more than once; only Capital says you can hold several (p.95).`);
+    if (seen.has(row.key) && row.key !== "capital") notes.assets.push(`${asset.label} is taken more than once; only Capital says you can hold several (2.2 p.95).`);
     seen.add(row.key);
-    if (row.key === "debt") notes.assets.push("Debt is a Firm Attachment, “I owe [Creditor]”, and lends the item named (p.95): add both.");
+    if (row.key === "debt") notes.assets.push("Debt is a Firm Attachment, “I owe [Creditor]”, and lends the item named (2.2 p.95): add both.");
   }
 
   const supply = supplyBudget21(draft);
   if (!draft.maccaD6) issues.supply.push(`Roll the d6 for starting Macca (${info.maccaPerD6.toLocaleString("en-US")} × d6).`);
   else if (supply.left < 0) issues.supply.push(`Supply costs ${supply.spent.toLocaleString("en-US")} Macca; starting Macca is ${supply.total.toLocaleString("en-US")}.`);
   if (supply.free) notes.supply.push(`${supply.free} Supply line${supply.free === 1 ? " is" : "s are"} marked free (Class Supply, Debt or Patron).`);
-  if (info.supply && !supply.free) notes.supply.push(`${info.label} Supply: ${info.supply} (p.${info.page}).`);
+  if (info.supply && !supply.free) notes.supply.push(`${info.label} Supply: ${info.supply} (2.2 p.${info.page}).`);
   const carry = carryCheck21(draft);
   if (carry.over) notes.supply.push(carry.text);
 
@@ -396,10 +396,10 @@ export function discoveryCheck21(input) {
   const basic = BASIC_JOBS_22[draft.basicJob], advanced = advancedStart22(draft), free = startLicenses21(draft);
   {
     if (!basic) issues.sect.push("Choose or roll (d66) a Basic Job.");
-    else notes.sect.push(`${draft.basicJob} (${basic.status}): ${jobInfo22(draft.basicJob).wageText}; its Barang ${basic.barang}, +✦ On-the-Job Training in ${basic.ojt} (never above ✦✦✦) and its Yantra ${basic.yantra}, free at Discovery (p.110).`);
+    else notes.sect.push(`${draft.basicJob} (${basic.status}): ${jobInfo22(draft.basicJob).wageText}; its Barang ${basic.barang}, +✦ On-the-Job Training in ${basic.ojt} (never above ✦✦✦) and its Yantra ${basic.yantra}, free at Discovery (2.2 p.110).`);
   }
-  if (bourgeois22(draft)) notes.sect.push(`${info.label} also chooses an Advanced Job at Sutra 7: +✦ in its Cultivation and its first License (p.56). Its Barang is the one ingested; the Basic Job's Barang is carried.`);
-  if (draft.sutra9) notes.sect.push(`Sutra 9 is optional and the Intercessor's call: an Advanced Job at ✦✦ in its Cultivation, ${SUTRA9_LICENSES_22} Licenses from its Board and ${SUTRA9_FOUNDATION_22} Foundation (p.56).`);
+  if (bourgeois22(draft)) notes.sect.push(`${info.label} also chooses an Advanced Job at Sutra 7: +✦ in its Cultivation and its first License (2.2 p.56). Its Barang is the one ingested; the Basic Job's Barang is carried.`);
+  if (draft.sutra9) notes.sect.push(`Sutra 9 is optional and the Intercessor's call: an Advanced Job at ✦✦ in its Cultivation, ${SUTRA9_LICENSES_22} Licenses from its Board and ${SUTRA9_FOUNDATION_22} Foundation (2.2 p.56).`);
   if (advanced) {
     if (!draft.sect) issues.sect.push("Choose an Advanced Job and ingest its Barang.");
     const firstSect = draft.licenses.filter(row => row.sect === draft.sect).length;
@@ -409,22 +409,22 @@ export function discoveryCheck21(input) {
   if (draft.extraSects.length && !xp.start) issues.sect.push("Another Advanced Job is bought with XP, and this start has none. Remove it, or agree on XP in step 1.");
   for (const extra of draft.extraSects) {
     if (extra.sect === draft.sect) issues.sect.push(`${extra.sect} is already the starting Advanced Job.`);
-    else notes.sect.push(`${extra.sect}: another Barang can be ingested and cultivated without losing what was learned (p.108); it is created carried, since the sheet keeps one Barang ingested. Ingesting it gives ${extra.cultivation} ✦ (p.107)${extra.stars > 1 ? `; ${stars21(extra.stars)} costs ${steps(1, extra.stars - 1, 3)} XP` : ""}, and each License costs 10 XP (p.198). The Barang itself has no printed price.`);
+    else notes.sect.push(`${extra.sect}: another Barang can be ingested and cultivated without losing what was learned (2.2 p.108); it is created carried, since the sheet keeps one Barang ingested. Ingesting it gives ${extra.cultivation} ✦ (2.2 p.107)${extra.stars > 1 ? `; ${stars21(extra.stars)} costs ${steps(1, extra.stars - 1, 3)} XP` : ""}, and each License costs 10 XP (2.2 p.198). The Barang itself has no printed price.`);
   }
   const held = new Set([advanced ? draft.sect : "", ...draft.extraSects.map(row => row.sect)].filter(Boolean));
   for (const job of new Set(draft.licenses.map(row => row.sect))) {
     const mine = draft.licenses.filter(row => row.sect === job);
     if (!held.has(job)) { issues.sect.push(`${mine.map(row => row.name).join(", ")}: ${job} is not a Job this Cultivator holds.`); continue; }
     const order = boardOrder22(job, mine.map(row => row.pos));
-    if (!order.opened) issues.sect.push(`${job}: open the Board with its ★ License, ${order.startName}, first (p.115).`);
-    else for (const pos of order.stray) issues.sect.push(`${mine.find(row => row.pos === pos)?.name ?? pos} is not orthogonally next to a ${job} License you hold (p.115).`);
+    if (!order.opened) issues.sect.push(`${job}: open the Board with its ★ License, ${order.startName}, first (2.2 p.115).`);
+    else for (const pos of order.stray) issues.sect.push(`${mine.find(row => row.pos === pos)?.name ?? pos} is not orthogonally next to a ${job} License you hold (2.2 p.115).`);
     const stars = sectStarsFor21(draft, job);
-    for (const license of mine) if (license.stars > stars) notes.sect.push(`${license.name} is ${stars21(license.stars)}; ${license.cultivation || "the Job Cultivation"} is ${stars21(stars) || "at no Stars"}. The License can be held, but the sheet will not activate it until the Cultivation is there (p.108).`);
+    for (const license of mine) if (license.stars > stars) notes.sect.push(`${license.name} is ${stars21(license.stars)}; ${license.cultivation || "the Job Cultivation"} is ${stars21(stars) || "at no Stars"}. The License can be held, but the sheet will not activate it until the Cultivation is there (2.2 p.108).`);
   }
   const yantras = yantraCount22(draft);
   if (yantras > xp.meridians) issues.sect.push(`${yantras} Yantras need as many open Meridians; ${xp.meridians} are open at the start (2.2 p.202). Gear needs none.`);
   const paid = draft.licenses.length - freeLicenses21(draft);
-  if (paid > 0) notes.sect.push(`${paid} License${paid === 1 ? "" : "s"} bought with XP: the Macca price of each Yantra or Gear (p.198) is not taken from the starting Macca; settle it with the Intercessor.`);
+  if (paid > 0) notes.sect.push(`${paid} License${paid === 1 ? "" : "s"} bought with XP: the Macca price of each Yantra or Gear (2.2 p.106) is not taken from the starting Macca; settle it with the Intercessor.`);
   if (draft.sect && advanced && !text(draft.sectStory)) notes.sect.push("How the Cultivator came by the Job and its training is not written down yet.");
 
   if (!draft.sidhiColor) issues.sidhi.push("Choose the color of the Cultivator's Sidhi.");

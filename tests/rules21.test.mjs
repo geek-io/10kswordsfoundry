@@ -145,10 +145,10 @@ test("healing takes X days per point, X = current damage; doubled without rest (
   assert.deepEqual(healingDays(0), {next: 0, full: 0});
 });
 
-test("state modifiers: Torso Disabled, Encumbered, Knockdown, Drunk, Bleeding on physical Checks, Fatigue", () => {
+test("state modifiers: Torso Disabled, Knockdown, Drunk, Bleeding on physical Checks, Fatigue; no hand-set Encumbered", () => {
   const system = actor({conditions21: {bleeding: true, encumbered: true}, fatigue: 2});
-  assert.equal(stateModifiers(system, {core: "phy"}).total, -1 - 4 - 2);
-  assert.equal(stateModifiers(system, {core: "mnd"}).total, -4 - 2);
+  assert.equal(stateModifiers(system, {core: "phy"}).total, -1 - 2);
+  assert.equal(stateModifiers(system, {core: "mnd"}).total, -2);
   assert.equal(stateModifiers(actor(), {disabledTorso: true}).total, -1, "Winded is -1 (2.2 p.235)");
   assert.equal(stateModifiers(actor({fatigue: 2, assets: [{key: "sleeplessSoul", stars: 2}]})).total, 0);
 });

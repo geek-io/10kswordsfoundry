@@ -4,16 +4,17 @@ import {CORES, CULTIVATIONS_21, PARTS, PART_KEYS, ATTACHMENT_STRENGTHS, checkFor
   applyPartDamage, partState, targetReach, openingRank, sectCultivationNames21, withoutPenalties, entersFlow, canSuppress, spendFlame21,
   DAMAGE_TYPES_21, DAMAGE_TYPE_KEYS, damageOptions21, ARMOR_MODS_21, MANEUVERS_21, MANEUVER_KEYS, maneuverOutcome21, ticksSpeed21, flurryReadyDelay21,
   COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, aimDice22, ktbDamage22, ktbLanding22, blockNeedsSpecial22,
-  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22} from "./rules21.mjs?v=0.3.13";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.13";
-import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.13";
-import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.13";
-import {escapeHTML} from "./resolution.mjs?v=0.3.13";
-import {occupiedSlots} from "./slots.mjs?v=0.3.13";
-import {useWeapon} from "./equipment.mjs?v=0.3.13";
-import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.13";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.13";
-import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.13";
+  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.22";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.22";
+import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.22";
+import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.22";
+import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.22";
+import {occupiedSlots} from "./slots.mjs?v=0.3.22";
+import {useWeapon} from "./equipment.mjs?v=0.3.22";
+import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.22";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.22";
+import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.22";
 
 const SYSTEM = "10kswordsfoundry";
 /** Which KILL THE BUDDHA engine the world uses: "openings" (default, the Quick/Solid/Perfect exchange) or "strikes" (the 2.1 Block/Dodge rewrite). */
@@ -69,8 +70,9 @@ function blockedByState(actor) {
   if (actor.system.conditions21?.stunned) throw new Error("Stunned: no Acts or voluntary movement until the 3 Ticks are over (2.2 p.238). You can still defend, with halved dice.");
 }
 
-function stateFor(actor, core, {ktb = false} = {}) {
-  return stateModifiers(actor.system, {core, ktb, disabledTorso: !!actor.system.r21?.parts?.torso?.disabled, encumbrance: actor.system.r21?.movement?.encumbrance});
+function stateFor(actor, core, {ktb = false, skill = "", social = false, kind = ""} = {}) {
+  return stateModifiers(actor.system, {core, ktb, skill, social, kind, disabledTorso: !!actor.system.r21?.parts?.torso?.disabled, encumbrance: actor.system.r21?.movement?.encumbrance,
+    assets: allAssets21(actor.system, actor.items?.contents ?? [])});
 }
 
 async function evaluate(pool) {
@@ -144,7 +146,7 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
     ? `<p class="r21-result"><strong>Tie.</strong> ${defStrikes} Strike${defStrikes === 1 ? "" : "s"} cancel all ${attackerStrikes} — no damage. The attacker may Flurry.</p>`
     : `<p class="r21-result ${defenderWins ? "success" : "failure"}"><strong>${escapeHTML(defenderWins ? defender.name : attackerTarget.name)} wins by ${net} Strike${net === 1 ? "" : "s"}</strong> — attacker ${attackerStrikes} vs ${escapeHTML(label)} ${defStrikes}.${defenderWins && !noCounter ? " The Defender deals the damage." : ""}</p>
        ${noCounter ? `<p><strong>No counter-damage.</strong> ${escapeHTML(noCounter)}</p>`
-         : `<p><strong>${dealt} damage</strong> (${escapeHTML(damageText)}: ${damage}${net > 1 ? ` + ${net - 1} for the Net Strikes after the first` : ""}) to ${escapeHTML(lands)}. Choose the damage type when you apply it (2.2 p.231).</p>${defenderWins && data.ranged && !hasDistance ? `<p class="hint">Ranged attack with no distance on the card: if the shooter is outside ${escapeHTML(defender.name)}'s reach, this defense only evades.</p>` : ""}`}`;
+         : `<p><strong>${dealt} damage</strong> (${escapeHTML(damageText)}: ${damage}${net > 1 ? ` + ${net - 1} for the Net Strikes after the first` : ""}) to ${escapeHTML(lands)}. Choose the damage type when you apply it (2.2 pp.231–232).</p>${defenderWins && data.ranged && !hasDistance ? `<p class="hint">Ranged attack with no distance on the card: if the shooter is outside ${escapeHTML(defender.name)}'s reach, this defense only evades.</p>` : ""}`}`;
   // Cover (p.122): each instance of ranged damage has a 2-in-6 (Light) or 4-in-6 (Heavy) chance of hitting the cover instead.
   let coverHTML = "";
   if (!defenderWins && net > 0 && data.ranged && COVER_21[data.cover]) {
@@ -237,6 +239,16 @@ export async function findOpening21(actor, {maneuver: chosenManeuver = "", weapo
     atkCore = spec.altCore && input.face ? spec.altCore : spec.atkCore; atkSkill = spec.atkSkill;
     // 2.2 p.230 (revised): the Control Check is -1d against a Limb and -3d against the Head.
     if (spec.aimed) { const dice = aimDice22(input.seize === "head" ? "head" : input.seize === "torso" ? "torso" : "rarm"); if (dice) mods.push({label: `Seizing ${input.seize === "head" ? "the Head" : "a Limb"}`, value: dice}); }
+    // Rules 2.2 p.256 Iron Sinew (Grilled Milkfish): 1-in-6 chance of +1d on a Control Combat Maneuver.
+    if (input.maneuver === "control" && system.r21?.meal?.buffs?.includes("milkfish")) {
+      const d6 = await new foundry.dice.Roll("1d6").evaluate(), face = activeResults(d6)[0];
+      mods.push({label: `Iron Sinew (Milkfish): d6 = ${face}${face === 6 ? "" : ", no bonus"}`, value: face === 6 ? 1 : 0});
+    }
+    // Rules 2.2 p.257 Slick Grip (Oysters): foes suffer -1d establishing Control over your Limbs or Weapons (a Limb Control, or a Disarm).
+    if ((input.maneuver === "control" && input.seize === "limb") || input.maneuver === "disarm") {
+      const slick = aimed.map(target => { try { return foundry.utils.fromUuidSync(target.actorUuid); } catch { return null; } }).filter(target => target?.system?.r21?.meal?.buffs?.includes("oysters"));
+      if (slick.length) mods.push({label: `Slick Grip (${slick.map(target => target.name).join(", ")})`, value: -1});
+    }
     atkLabel = spec.emptyHand ? "Empty Hand" : `${CORES[atkCore].abbr} + ${escapeHTML(CULTIVATIONS_21[atkSkill]?.label ?? atkSkill)}`;
   }
   const state = stateFor(actor, atkCore);
@@ -252,7 +264,7 @@ export async function findOpening21(actor, {maneuver: chosenManeuver = "", weapo
     const html = `<h3>Find an Opening · ${escapeHTML(spec.label)}</h3>
       <p class="r21-result"><strong>${strikes} Strike${strikes === 1 ? "" : "s"}</strong> · ${atkLabel}.</p>
       ${diceHTML(results)}
-      <p>Pool ${pool}: ${CORES[atkCore].abbr} ${coreValue} + ${escapeHTML(rating.label)} ${rating.value}. ${formula}</p>${partsHTML([...mods.filter(mod => mod.value), ...state.parts])}
+      <p>Pool ${pool}: ${CORES[atkCore].abbr} ${coreValue} + ${escapeHTML(rating.label)} ${rating.value}. ${formula}</p>${partsHTML([...mods.filter(mod => mod.value || /Iron Sinew/.test(mod.label)), ...state.parts])}
       <p class="hint">${escapeHTML(spec.text)}</p>
       ${spec.needsControl ? `<p class="hint">Requires a Part already Controlled (seize one with Control first).</p>` : ""}
       ${maneuverTargetsHTML(targets, maneuverResistLabel(spec))}`;
@@ -302,37 +314,46 @@ async function post(actor, roll, html, flags = {}) {
 /** p.5: Core + Cultivation against Demand. */
 export async function rollCheck21(actor, {core = "phy", skill = ""} = {}) {
   blockedByState(actor);
-  const system = actor.system;
+  const system = actor.system, fullBelly = int(system.r21?.meal?.buffs?.includes("coconutRice") ? system.r21.meal.fullBelly : 0);
   const input = await DialogV2().prompt({
     window: {title: "Check · Core + Cultivation"},
     content: `<label>Core<select name="core">${coreOptions(core)}</select></label>
       <label>Cultivation<select name="skill">${skillOptions(system, skill)}</select></label>
       <label>Demand<input name="demand" type="number" min="1" step="1" value="2"></label>
       <label>Bonus / penalty dice<input name="adjustment" type="number" step="1" value="0"></label>
-      <label><input type="checkbox" name="fact"> Applying an established Fact (+4, p.61)</label>
-      <p class="hint">Demand 1 is routine; 6+ is nigh impossible (p.5).</p>`,
+      <label><input type="checkbox" name="fact"> Applying an established Fact (+4, 2.2 p.272)</label>
+      <label data-tooltip="Hygiene (2.2 p.260) takes dice off Social Checks: ${escapeHTML(system.r21?.hygiene?.label ?? "Clean")} ${int(system.r21?.hygiene?.dice) || 0}."><input type="checkbox" name="social" ${core === "voc" ? "checked" : ""}> Social Check (Hygiene applies)</label>
+      ${fullBelly ? `<label><input type="checkbox" name="fullBelly" checked> Full Belly (Coconut Rice): +1 on a Physique Check (${fullBelly} left, 2.2 p.256)</label>` : ""}
+      <p class="hint">Demand 1 is routine; 6+ is nigh impossible (2.2 p.23).</p>`,
     ok: {label: "Roll", callback: (event, button) => {
       const f = button.form.elements;
-      return {core: f.core.value, skill: f.skill.value, demand: Number(f.demand.value), adjustment: Number(f.adjustment.value), fact: f.fact.checked};
+      return {core: f.core.value, skill: f.skill.value, demand: Number(f.demand.value), adjustment: Number(f.adjustment.value), fact: f.fact.checked, social: !!f.social?.checked, fullBelly: !!f.fullBelly?.checked};
     }}, rejectClose: false
   });
   if (!input) return null;
   if (!CORES[input.core] || !Number.isSafeInteger(input.demand) || input.demand < 1 || !Number.isSafeInteger(input.adjustment)) throw new Error("Choose a Core, a positive Demand and whole-number adjustments.");
-  const rating = skillRating(system, input.skill), state = stateFor(actor, input.core);
+  const rating = skillRating(system, input.skill), state = stateFor(actor, input.core, {skill: input.skill, social: input.social});
   const coreValue = int(system.cores?.[input.core]);
   const adjustment = state.ignorePenalties ? Math.max(0, input.adjustment) : input.adjustment;
+  // Rules 2.2 p.256 Full Belly: +1 to up to three Physique Checks (read as +1 die).
+  const belly = input.fullBelly && fullBelly > 0 && input.core === "phy";
+  if (belly) { state.parts.push({label: `Full Belly (Coconut Rice, ${fullBelly - 1} left)`, value: 1}); state.total += 1; if (actor.isOwner) await actor.update({"system.meal22.fullBelly": fullBelly - 1}); }
   const pool = coreValue + rating.value + state.total + adjustment + (input.fact ? 4 : 0) + int(system.checkBonus);
   const {roll, formula, results} = await evaluate(pool);
   const strikes = results.filter(value => value >= 4).length, success = strikes >= input.demand;
   const extra = Math.max(0, strikes - input.demand);
   const flow = entersFlow(strikes, input.demand) && !system.conditions21?.samadhi;
   if (flow && actor.isOwner) await actor.update({"system.conditions21.samadhi": true});
+  // Rules 2.2 p.260: Fatigue bringing the pool to 0 or lower costs 1 Morale and 1 damage to the Head.
+  const fatigueCounted = -(state.parts.find(part => part.fatigue)?.value ?? 0), collapse = fatigueCollapse22(pool, fatigueCounted);
   const html = `<h3>${CORES[input.core].label} + ${escapeHTML(rating.label)}</h3>
     <p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${input.demand} — ${success ? "Success" : "Failure"}${success && extra ? ` (${extra} excess)` : ""}</p>
     ${diceHTML(results)}
     <p>Pool ${pool}: ${CORES[input.core].abbr} ${coreValue} + ${escapeHTML(rating.label)} ${rating.value}${input.fact ? " + Fact 4" : ""}${adjustment ? ` ${signed(adjustment)} adjustment` : ""}${adjustment !== input.adjustment ? " (penalty ignored in Samadhi)" : ""}. ${pool <= 0 ? `Fallback: ${formula}, only the kept die counts.` : formula}</p>${partsHTML(state.parts)}
     ${flow ? `<p class="r21-result success"><strong>Flow:</strong> Strikes reached the Demand + 3. ${escapeHTML(actor.name ?? "The Wanderer")} enters Samadhi for ${SAMADHI_TICKS_22} Ticks (+2 dice; Bleeding, Winded, Fatigue and Off-Balanced ignored). Clear Samadhi under Conditions when it ends (2.2 p.205).</p>` : ""}`;
-  return post(actor, roll, html, {[SYSTEM]: {check21: {core: input.core, skill: input.skill, strikes, demand: input.demand, success, flow}}});
+  const message = await post(actor, roll, html + (collapse ? `<p class="r21-warning"><strong>Fatigue collapse:</strong> Fatigue brought the pool to 0 (2.2 p.260): −1 Morale and 1 damage to the Head.</p>` : ""), {[SYSTEM]: {check21: {core: input.core, skill: input.skill, strikes, demand: input.demand, success, flow, collapse}}});
+  if (collapse && actor.isOwner) await fatigueCollapseEffects22(actor);
+  return message;
 }
 
 function freeHandsForMagick(actor) {
@@ -372,7 +393,7 @@ export async function castMagick21(actor, magick, {sheet = null} = {}) {
 
 async function declareCast22(actor, magick, {sheet = null} = {}) {
   blockedByState(actor);
-  if (actor.system.conditions21?.deviation) throw new Error("Sidhi Deviation: learned Magicks cannot be cast (p.18).");
+  if (actor.system.conditions21?.deviation) throw new Error("Sidhi Deviation: learned Magicks cannot be cast (2.2 p.204).");
   freeHandsForMagick(actor);
   if (magick.system.equipped && int(magick.system.paidArdor) > 0) throw new Error(`${magick.name} is already Installed. Release it before casting it again.`);
   const profile = castProfile22(magick), previous = castingState22(actor.system);
@@ -521,7 +542,7 @@ export async function countermagick22(actor, {name = "", caster = "", skill = ""
   });
   if (!input) return null;
   if (!Number.isSafeInteger(input.adjustment)) throw new Error("The adjustment must be a whole number.");
-  const rating = skillRating(system, input.skill), state = stateFor(actor, "mnd");
+  const rating = skillRating(system, input.skill), state = stateFor(actor, "mnd", {kind: "countermagick"});
   const pool = int(system.cores?.mnd) + rating.value + input.adjustment + state.total + int(system.checkBonus);
   const {roll, formula, results} = await evaluate(pool);
   const strikes = results.filter(value => value >= 4).length;
@@ -561,7 +582,8 @@ async function randomParts(count) {
 export async function killTheBuddha(actor, {weaponId = "", targets: chosenTargets, source: chosenSource, flurry = 0} = {}) {
   blockedByState(actor);
   const system = actor.system;
-  if (system.conditions21?.juggled) throw new Error("Juggled: you have no Openings in this KILL THE BUDDHA (p.35).");
+  // 2.2 p.236: a Juggled combatant keeps its Act; only the Openings engine (2.1 draft p.35) takes its Openings away.
+  if (system.conditions21?.juggled && ktbEngine21() !== "strikes") throw new Error("Juggled: you have no Openings in this KILL THE BUDDHA (2.1 draft p.35).");
   const weapons = (actor.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
   const chosen = weapons.find(weapon => weapon.id === weaponId) ?? null;
   const preview = weaponProfile21(chosen?.system ?? null, {cores: system.cores});
@@ -587,8 +609,8 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
       <label>Core<select name="core">${coreOptions(preview.core)}</select></label>
       <label>Cultivation<select name="skill">${skillOptions(system, preview.skill)}</select></label>
       <label>Bonus / penalty dice<input name="adjustment" type="number" step="1" value="0"></label></div>
-      ${aimedHTML}<p class="hint">Physique + Beast Shrine to strike or parry; Motorics + Beast Shrine to move or dodge; Motorics + Hand-Eye Coordination to shoot (p.22).</p></fieldset>
-      <fieldset class="attack-group"><legend>${strikesEngine ? "Ranged (Firefight, 2.1 p.119)" : "Ranged (Firefight, p.29)"}</legend><div class="attack-fields">
+      ${aimedHTML}<p class="hint">Physique + Beast Shrine to strike or parry; Motorics + Beast Shrine to move or dodge; Motorics + Hand-Eye Coordination to shoot (2.1 draft p.22).</p></fieldset>
+      <fieldset class="attack-group"><legend>${strikesEngine ? "Ranged (Firefight, 2.2 p.233)" : "Ranged (Firefight, 2.1 draft p.29)"}</legend><div class="attack-fields">
       <label>Distance (m)<input name="distance" type="number" min="0" step="any" value="${measured ?? ""}"></label>
       <label>Firing mode${select("mode", [["shoot", "Shoot"], ["burst", "Burst (+Rate dice)"], ["full", "Full Auto (+Rate×3 dice)"], ["suppress", "Suppression Fire (Rate 15+, Alpha p.10)"]])}</label>
       <label>Shots (Shoot, up to Rate)<input name="shots" type="number" min="1" step="1" value="1"></label>
@@ -598,16 +620,16 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
       <label>Target's cover (ranged only)${select("cover", [["", "None"], ["light", "Light — 2-in-6 per damage instance hits cover"], ["heavy", "Heavy — 4-in-6 per damage instance hits cover"], ["full", "Full — no attack until it is removed"]], defaultCover)}</label>`
         : `<label>Cover (ranged only)${select("cover", [["0", "None"], ["-2", "Light cover (-2)"], ["-4", "Heavy cover (-4)"]])}</label>`}</div>
       ${strikesEngine ? `<p class="hint">Beyond the weapon's range a shot has a 4-in-6 chance of going wide. Reloading takes an Act, or is free outside a KILL THE BUDDHA.</p>` : ""}</fieldset>
-      <fieldset class="attack-group"><legend>Situation (pp.13, 33–35)</legend><div class="attack-fields">
+      <fieldset class="attack-group"><legend>Situation (${strikesEngine ? "2.2 pp.236–238" : "2.1 draft pp.13, 33–36"})</legend><div class="attack-fields">
       <label>Height${strikesEngine ? select("height", [["0", "Level, or below the target"], ["1", "At least 1 m above the target (+1)"]]) : select("height", [["0", "Level"], ["-1", "Steps / gentle slope (-1)"], ["-2", "Spiral steps / steep slope (-2)"], ["-3", "Unclimbable / ladder (-3)"]])}</label>
       <label>Unstable terrain${select("unstable", [["0", "Stable"], ["-1", "Unstable (-1)"], ["-2", "Very unstable (-2)"], ["-3", "Treacherous (-3)"]])}</label></div>
       <div class="attack-options">
       <label class="attack-option"><input type="checkbox" name="impaired"> Impaired senses (-2)</label>
       <label class="attack-option"><input type="checkbox" name="lowLight"> Low light (-2 to anything that needs sight)</label>
       <label class="attack-option"><input type="checkbox" name="mud"> Knee-deep water or mud (-2)</label>
-      <label class="attack-option"><input type="checkbox" name="juggledTarget"> Target is Juggled (+2)</label>
-      <label class="attack-option"><input type="checkbox" name="ambush"> ${strikesEngine ? "Ambush: the target's pool is halved (2.1 p.124)" : "Ambush: Strikes damage one Part (p.36)"}</label>
-      ${actor.type === "npc" ? '<label class="attack-option"><input type="checkbox" name="static"> Gambits: predetermined Openings, Quick → Quick → Solid → Perfect per die (p.17)</label>' : ""}
+      ${strikesEngine ? "" : '<label class="attack-option"><input type="checkbox" name="juggledTarget"> Target is Juggled (+2, 2.1 draft p.35)</label>'}
+      <label class="attack-option"><input type="checkbox" name="ambush"> ${strikesEngine ? "Ambush: the target's pool is halved (2.2 p.238)" : "Ambush: Strikes damage one Part (2.1 draft p.36)"}</label>
+      ${actor.type === "npc" ? '<label class="attack-option"><input type="checkbox" name="static"> Gambits: predetermined Openings, Quick → Quick → Solid → Perfect per die (Alpha p.13)</label>' : ""}
       </div>${strikesEngine ? `<label>Part aimed at (2.2 p.231)${select("part", PART_KEYS.map(key => [key, `${PARTS[key].label} (${signed(aimDice22(key))}d)`]), "torso")}</label>
       <label class="attack-option"><input type="checkbox" name="controlled"> You Control that Part: +2d, whatever the Part</label>`
         : `<label>Ambush / called Part${select("part", [["", "—"], ...PART_KEYS.map(key => [key, PARTS[key].label])])}</label>`}</fieldset>`,
@@ -635,7 +657,7 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
     }
     if (fire.dice) mods.push({label: fire.label, value: fire.dice});
     if (strikesEngine) {
-      if (input.cover === "full") throw new Error("Full Cover: a full-on attack is impossible until the cover is weakened or removed (2.1 p.122).");
+      if (input.cover === "full") throw new Error("Full Cover: a full-on attack is impossible until the cover is weakened or removed (2.2 p.236).");
       if (!Number.isSafeInteger(input.aim) || input.aim < 0) throw new Error("Ticks spent Aiming must be a whole number, 0 or more.");
       const aim = aimBonus21(input.aim, motorics);
       if (aim) mods.push({label: `Aim (${aim} Tick${aim === 1 ? "" : "s"})`, value: aim});
@@ -726,9 +748,9 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
       ${input.ambush ? `<p><strong>Ambush:</strong> each Strike deals ${damage} damage to ${escapeHTML(PARTS[input.part]?.label ?? "the Part named before the Ambush")} immediately.</p>` : ""}
       ${random.length ? `<p><strong>Random hit locations</strong> (every Strike must deal damage, no aiming): ${random.map(escapeHTML).join(", ")}.</p>` : ""}
       <details><summary>Resolving Openings</summary><ul>
-      <li>Each die is an Opening: 1–3 Whiff, 4–5 Quick, 6 Solid. No die rolls a Perfect — Perfects come only from fusing two Solids. Quick Openings resolve first, then Solid, then Perfect (p.10).</li>
-      <li>Counter with an Opening of equal or greater rank; Solid vs Quick or Perfect vs Solid is a Greater Counter (+Quick); Perfect vs Quick is an Overwhelming Counter (+Solid) (pp.26–27).</li>
-      <li>Fuse two equal Openings into the next rank: up to ${fusion.quickToSolid} Quick→Solid, ${fusion.solidToPerfect} Solid→Perfect (p.25). Cultivators may burn 1 Sidhi to upgrade an Opening or turn a Whiff into a Quick (p.26).</li>
+      <li>Each die is an Opening: 1–3 Whiff, 4–5 Quick, 6 Solid. No die rolls a Perfect — Perfects come only from fusing two Solids. Quick Openings resolve first, then Solid, then Perfect (2.1 draft p.23).</li>
+      <li>Counter with an Opening of equal or greater rank; Solid vs Quick or Perfect vs Solid is a Greater Counter (+Quick); Perfect vs Quick is an Overwhelming Counter (+Solid) (2.1 draft pp.26–27).</li>
+      <li>Fuse two equal Openings into the next rank: up to ${fusion.quickToSolid} Quick→Solid, ${fusion.solidToPerfect} Solid→Perfect (2.1 draft p.25). Cultivators may burn 1 Sidhi to upgrade an Opening or turn a Whiff into a Quick (2.1 draft p.26).</li>
       </ul></details>${targetsHTML(targets)}`;
     const message = await post(actor, roll, html, {[SYSTEM]: {ktb: {...counts, weapon: weapon?.name ?? "Empty Hand", damage, pool, randomParts: random, randomKeys,
       targets, attackerToken: source?.document?.uuid ?? "", attacker: actor.uuid ?? "", crushing: profile.crushing, piercing: profile.piercing, visceral: profile.visceral, part: input.part}}});
@@ -748,7 +770,7 @@ async function suppressionFire(actor, weapon, profile, input) {
       <p>Marks a 3 m wide area, up to the weapon's range (${profile.range} m). ${profile.rate} rounds spent.</p>
       <ul class="r21-mods"><li>Everyone inside makes a <strong>Heart + Stillness Check vs Demand 3</strong>.</li>
       <li>Failure: duck into cover or run out of the area and become <strong>Suppressed</strong> (no other action for 3 seconds or until the Cut ends).</li>
-      <li>Success: may run out of the area with Movement left this Cut; otherwise take ${profile.damage} weapon damage to four random Parts.</li><li>Afterwards the suppressor must reload (book p.93).</li></ul>
+      <li>Success: may run out of the area with Movement left this Cut; otherwise take ${profile.damage} weapon damage to four random Parts.</li><li>Afterwards the suppressor must reload (Alpha p.10).</li></ul>
       ${targetsHTML(targets, {respond: false})}</section>`,
     flags: {[SYSTEM]: {suppression21: {weapon: weapon.name, damage: profile.damage, targets}}}});
   return useWeapon(actor, weapon.id, () => perform(), input.ammoId ?? "", Math.max(1, profile.rate));
@@ -757,11 +779,13 @@ async function suppressionFire(actor, weapon, profile, input) {
 /** Rules 2.2 p.235: any damage to the Head forces a Stun Check, DEMAND 3 Heart + Adamance (2.1: Heart + Stillness). Anvil Head adds dice. */
 export async function stunCheck(actor) {
   const system = actor.system, assets = system.r21?.assets ?? system.assets;
-  const input = await DialogV2().prompt({window: {title: "Stun Check"}, content: `<p>Heart + Adamance${assetStars(assets, "anvilHead") ? ` + Anvil Head ${assetStars(assets, "anvilHead")}` : ""}. Demand 3 (p.235). On a failure you are Stunned: your READY is pushed back 3 Ticks, Installed Flame drops, and your defense dice are halved for those Ticks (p.238).</p><label>Demand<input name="demand" type="number" min="1" step="1" value="3"></label>`,
+  const input = await DialogV2().prompt({window: {title: "Stun Check"}, content: `<p>Heart + Adamance${assetStars(assets, "anvilHead") ? ` + Anvil Head ${assetStars(assets, "anvilHead")}` : ""}. Demand 3 (2.2 p.235). On a failure you are Stunned: your READY is pushed back 3 Ticks, Installed Flame drops, and your defense dice are halved for those Ticks (2.2 p.238).</p><label>Demand<input name="demand" type="number" min="1" step="1" value="3"></label>`,
     ok: {label: "Roll", callback: (event, button) => Number(button.form.elements.demand.value)}, rejectClose: false});
   if (!input) return null;
   if (!Number.isSafeInteger(input) || input < 1) throw new Error("Demand must be a positive whole number.");
-  const pool = int(system.cores?.spi) + int(system.skills?.adamance) + assetStars(assets, "anvilHead") + stateFor(actor, "spi").total;
+  // Rules 2.2 p.256 Salt-Grit (Sardines): +1d on Head-hit Stun Checks, through stateFor's "stun" kind.
+  const stunState = stateFor(actor, "spi", {kind: "stun"});
+  const pool = int(system.cores?.spi) + int(system.skills?.adamance) + assetStars(assets, "anvilHead") + stunState.total;
   const {roll, results} = await evaluate(pool);
   const strikes = results.filter(value => value >= 4).length, success = strikes >= input;
   const already = !!system.conditions21?.stunned;
@@ -773,7 +797,7 @@ export async function stunCheck(actor) {
     catch (error) { pushed = ` Move their READY back ${STUN_TICKS_22} Ticks by hand (${escapeHTML(error.message)}).`; }
   }
   const outcome = success ? "keeps their head" : already ? "fails, but is already Stunned: it does not stack" : `Stunned: READY pushed back ${STUN_TICKS_22} Ticks`;
-  return post(actor, roll, `<h3>Stun Check</h3><p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${input} — ${outcome}</p>${diceHTML(results)}${!success && !already ? `<p>For those ${STUN_TICKS_22} Ticks: no Acts or voluntary movement, any Magick being cast breaks, all Installed Flame drops, defense dice in a KILL THE BUDDHA are halved (2.2 p.238).${pushed} Clear the Stunned condition when the Ticks are up.</p>` : ""}`);
+  return post(actor, roll, `<h3>Stun Check</h3><p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${input} — ${outcome}</p>${diceHTML(results)}${partsHTML(stunState.parts)}${!success && !already ? `<p>For those ${STUN_TICKS_22} Ticks: no Acts or voluntary movement, any Magick being cast breaks, all Installed Flame drops, defense dice in a KILL THE BUDDHA are halved (2.2 p.238).${pushed} Clear the Stunned condition when the Ticks are up.</p>` : ""}`);
 }
 
 /** p.14: spend 1 Morale; Heart + Adamance vs 2 + Disabled Parts to keep fighting. */
@@ -781,7 +805,7 @@ export async function incapacitationCheck(actor) {
   const system = actor.system, source = actor.toObject().system;
   if (int(source.morale?.value) < 1) throw new Error("No Morale remains to spend on an Incapacitation Check.");
   const disabled = disabledParts(actor), demand = incapacitationDemand(disabled.length);
-  const ok = await DialogV2().confirm({window: {title: "Morale Check · keep fighting?"}, content: `<p>Spend 1 Morale to roll Heart + Adamance against Demand ${demand} (2 + ${disabled.length} Disabled Parts)?</p><p class="hint">Made when a Part is Disabled and the fight goes on (p.120), and at this table after losing Head HP.</p>`, rejectClose: false});
+  const ok = await DialogV2().confirm({window: {title: "Morale Check · keep fighting?"}, content: `<p>Spend 1 Morale to roll Heart + Adamance against Demand ${demand} (2 + ${disabled.length} Disabled Parts)?</p><p class="hint">Made when a Part is Disabled and the fight goes on (2.2 p.234), and at this table after losing Head HP.</p>`, rejectClose: false});
   if (!ok) return null;
   await actor.update({"system.morale.value": int(source.morale.value) - 1});
   const pool = int(system.cores?.spi) + int(system.skills?.adamance) + stateFor(actor, "spi").total;
@@ -807,7 +831,7 @@ export async function damagePart(actor, partKey, {part: defaultPart = "", amount
       <label>Damage type (2.1)<select name="dtype"><option value="">— (use the boxes below)</option>${DAMAGE_TYPE_KEYS.map(key => `<option value="${key}">${DAMAGE_TYPES_21[key].label} — ${escapeHTML(DAMAGE_TYPES_21[key].text)}</option>`).join("")}</select></label>
       <label><input type="checkbox" name="crushing" ${crushing ? "checked" : ""}> CRUSHING / Bludgeon Perfect: 2 Soak per damage</label>
       <label><input type="checkbox" name="ignoreSoak" ${ignoreSoak ? "checked" : ""}> Ignores Soak (e.g. Dagger Perfect Opening)</label>
-      <label><input type="checkbox" name="visceral" ${visceral ? "checked" : ""}> VISCERAL: +1 damage if the Part has no Soak (2.1 p.194)</label>`,
+      <label><input type="checkbox" name="visceral" ${visceral ? "checked" : ""}> VISCERAL: +1 damage if the Part has no Soak (2.2 p.328)</label>`,
     ok: {label: "Apply", callback: (event, button) => ({part: button.form.elements.part.value, amount: Number(button.form.elements.amount.value), dtype: button.form.elements.dtype?.value ?? "", crushing: button.form.elements.crushing.checked, ignoreSoak: button.form.elements.ignoreSoak.checked, visceral: button.form.elements.visceral?.checked ?? false})},
     rejectClose: false});
   if (!input) return null;
@@ -881,15 +905,15 @@ export const isDeath21 = (part, result) => (part === "head" && (result.newlyDisa
 
 export function damageConsequences(part, result) {
   const notes = [];
-  if (part === "head" && result.hpLoss > 0) notes.push("Head damage: make a Stun Check (Demand 3 Heart + Adamance, p.235) and a Morale Check.");
+  if (part === "head" && result.hpLoss > 0) notes.push("Head damage: make a Stun Check (Demand 3 Heart + Adamance, 2.2 p.235) and a Morale Check.");
   if (result.newlyDisabled) {
-    notes.push("A Part is Disabled: most beings stop fighting; spend 1 Morale for an Incapacitation Check to continue (p.31).");
+    notes.push("A Part is Disabled: most beings stop fighting; spend 1 Morale for an Incapacitation Check to continue (2.2 p.234).");
     if (part === "torso") notes.push("Torso Disabled: Winded, -1 to all Checks (2.2 p.235).");
     if (part === "head") notes.push("Head Disabled: death. Killing a living, sentient being costs the killer 1 Morale (2.2 p.236).");
     if (part === "rarm" || part === "larm") notes.push("Arm Disabled: drop the weapon in that hand.");
     if (part === "rleg" || part === "lleg") notes.push("Leg Disabled: Movement halved; both legs Disabled means crawling.");
   }
-  if (result.newlyCleaved) notes.push(part === "torso" || part === "head" ? "Cleaved: death. Killing a living, sentient being costs the killer 1 Morale (2.2 p.236)." : "Cleaved off: staunch the blood flow (Mind + Succor and Triage) or bleed to death in an hour; reattaching needs thaumaturgical healing or a wrought limb (p.32; Alpha pp.10, 17).");
+  if (result.newlyCleaved) notes.push(part === "torso" || part === "head" ? "Cleaved: death. Killing a living, sentient being costs the killer 1 Morale (2.2 p.236)." : "Cleaved off: staunch the blood flow (Mind + Succor and Triage) or bleed to death in an hour; reattaching needs thaumaturgical healing or a wrought limb (2.2 pp.234–235).");
   return notes;
 }
 

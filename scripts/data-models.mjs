@@ -1,9 +1,11 @@
-import {RARITIES} from "./rarity.mjs?v=0.3.13";
-import {CONDITIONS} from "./conditions.mjs?v=0.3.13";
-import { MODIFIER_CHOICES } from "./modifiers.mjs?v=0.3.13";
-import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.3.13";
-import { LICENSE_CHOICES, RANKS, licenseIdentity } from "./licenses.mjs?v=0.3.13";
-import { CORE_KEYS, CULTIVATION_KEYS_21, PART_KEYS, CONDITIONS_21, ASSETS_21, PROFILES, GRIPS, WEAPON_MODS_21, SIDHI_REALMS, ARMOR_MOD_KEYS, AFFINITY_KEYS, GRADE_KEYS, CLOSED_MERIDIAN_KEYS_22 } from "./rules21.mjs?v=0.3.13";
+import {RARITIES} from "./rarity.mjs?v=0.3.22";
+import {CONDITIONS} from "./conditions.mjs?v=0.3.22";
+import { MODIFIER_CHOICES } from "./modifiers.mjs?v=0.3.22";
+import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.3.22";
+import { LICENSE_CHOICES, RANKS, licenseIdentity } from "./licenses.mjs?v=0.3.22";
+import { MEAL_STATUS_KEYS_22, HYGIENE_USES_22 } from "./survival22.mjs?v=0.3.22";
+import { BASKET_KEYS_22, DISTRICT_KEYS_22, RENTAL_KEYS_22 } from "./economy22.mjs?v=0.3.22";
+import { CORE_KEYS, CULTIVATION_KEYS_21, PART_KEYS, CONDITIONS_21, ASSETS_21, PROFILES, GRIPS, WEAPON_MODS_21, SIDHI_REALMS, ARMOR_MOD_KEYS, AFFINITY_KEYS, GRADE_KEYS, CLOSED_MERIDIAN_KEYS_22 } from "./rules21.mjs?v=0.3.22";
 const { NumberField, StringField, SchemaField, BooleanField, ArrayField, ObjectField, HTMLField } = foundry.data.fields;
 const integer = (initial = 0, extra = {}) => new NumberField({ required: true, nullable: false, integer: true, min: 0, initial, ...extra });
 const text = () => new StringField({ required: true, nullable: false, initial: "" });
@@ -25,7 +27,18 @@ const actor21Fields = () => ({
   casting:new SchemaField({itemId:text(),charges:integer(0),castTick:integer(0),startTick:integer(0)}),
   tempFlame:integer(0), tempInstalled:integer(0), flashes:integer(0), meridians22:new SchemaField(Object.fromEntries(CLOSED_MERIDIAN_KEYS_22.map(key=>[key,new BooleanField({initial:false})]))),
   sidhiRealm:new StringField({required:true,nullable:false,initial:"desire",choices:Object.keys(SIDHI_REALMS)}),
-  disposition21:new StringField({required:true,nullable:false,initial:"neutral",choices:["violent","hostile","neutral","friendly","enthusiastic"]})
+  disposition21:new StringField({required:true,nullable:false,initial:"neutral",choices:["violent","hostile","neutral","friendly","enthusiastic"]}),
+  // Rules 2.2 pp.256-258 Food and Eating; pp.219, 246 skipped Basket food; p.260 Hygiene. `until` is in world-time seconds (0: not timed).
+  meal22:new SchemaField({status:new StringField({required:true,nullable:false,initial:"",blank:true,choices:MEAL_STATUS_KEYS_22}),buffs:new ArrayField(new StringField({required:true,nullable:false,blank:false}),{initial:[]}),
+    used:new ArrayField(new StringField({required:true,nullable:false,blank:false}),{initial:[]}),until:new NumberField({required:true,nullable:false,min:0,initial:0}),startedAt:new NumberField({required:true,nullable:false,min:0,initial:0}),
+    hours:integer(0),fullBelly:integer(0),hungry:new BooleanField({initial:false}),properMeals:integer(0),ruined:new BooleanField({initial:false})}),
+  hygiene22:new SchemaField({clothing:new BooleanField({initial:true}),grooming:new BooleanField({initial:true}),freshness:new BooleanField({initial:true}),covered:new BooleanField({initial:false})}),
+  // Rules 2.2 pp.219-221, 246-250: the Work Week, Basket, housing, Notices and Settlement Days (economy22.mjs).
+  econ22:new SchemaField({housing:new StringField({required:true,nullable:false,initial:"",blank:true,choices:["","custom","squat",...RENTAL_KEYS_22]}),
+    district:new StringField({required:true,nullable:false,initial:"ring",choices:DISTRICT_KEYS_22}),rent:integer(0),roommates:integer(0),sideHolding:new BooleanField({initial:false}),
+    day:integer(1),moon:integer(1),notices:integer(0),debt:integer(0),
+    skipped:new SchemaField(Object.fromEntries(BASKET_KEYS_22.map(key=>[key,new BooleanField({initial:false})]))),fuelMorale:new BooleanField({initial:false}),clothingWeeks:integer(0)}),
+  endure22:new SchemaField({labor:integer(0),awake:integer(0),drinks:integer(0),ignoreFatigue:new BooleanField({initial:false})})
 });
 const armor21Fields = () => new SchemaField({coverage:new SchemaField(Object.fromEntries(PART_KEYS.map(key=>[key,integer(0)]))),morale:signedInt(),weight:kilograms(),mod:new StringField({required:true,nullable:false,initial:"",blank:true,choices:["",...ARMOR_MOD_KEYS]})});
 const weapon21Fields = () => new SchemaField({profile:new StringField({required:true,nullable:false,initial:"",blank:true,choices:["",...Object.keys(PROFILES)]}),grip:new StringField({required:true,nullable:false,initial:"",blank:true,choices:["",...Object.keys(GRIPS)]}),damage:integer(2),damageBonus:integer(0),range:integer(0),rate:integer(1),capacity:integer(0),ferocious:integer(0),shield:integer(0),reach:integer(0),affinity:new StringField({required:true,nullable:false,initial:"",blank:true,choices:["",...AFFINITY_KEYS]}),grade:new StringField({required:true,nullable:false,initial:"",blank:true,choices:["",...GRADE_KEYS]}),morph:text(),mods:new SchemaField(Object.fromEntries(Object.keys(WEAPON_MODS_21).map(key=>[key,new BooleanField({initial:false})]))),weight:kilograms()});
@@ -86,7 +99,7 @@ export class SwordsEquipmentData extends SwordsItemData {
 }
 
 export class SwordsGearData extends SwordsEquipmentData {
-  static defineSchema(){return {...super.defineSchema(),consumable:new SchemaField({enabled:new BooleanField({initial:false}),apCost:integer(1),health:integer(),burntArdor:integer(),allHealth:new BooleanField({initial:false}),allBurntArdor:new BooleanField({initial:false}),morale:integer(),tempFlame:integer(),flashReset:new BooleanField({initial:false})})};}
+  static defineSchema(){return {...super.defineSchema(),consumable:new SchemaField({enabled:new BooleanField({initial:false}),apCost:integer(1),health:integer(),burntArdor:integer(),allHealth:new BooleanField({initial:false}),allBurntArdor:new BooleanField({initial:false}),morale:integer(),tempFlame:integer(),flashReset:new BooleanField({initial:false}),hygiene:new StringField({required:true,nullable:false,initial:"",blank:true,choices:["",...Object.keys(HYGIENE_USES_22)]})})};}
 }
 
 export class SwordsFashionData extends SwordsEquipmentData {
@@ -131,7 +144,7 @@ export class SwordsLicenseData extends SwordsItemData {
     };
   }
 }
-import { UPGRADE_CHOICES, weaponDetails } from "./weapons.mjs?v=0.3.13";
+import { UPGRADE_CHOICES, weaponDetails } from "./weapons.mjs?v=0.3.22";
 
 export class SwordsAmmoData extends SwordsEquipmentData {
   static defineSchema() {return {...super.defineSchema(),ammoType:new StringField({required:true,nullable:false,initial:"bullet",choices:Object.keys(AMMO_CHOICES)})};}

@@ -2,7 +2,7 @@
 // `...21` identifiers keep the 2.1 name while the rules and the labels shown to people are 2.2.
 // GM-selected rules version. From 0.2.50 new worlds start on 2.1; 2.0.3 stays selectable and its sheets and data are unchanged.
 // A world that already has characters and never chose a version was running 2.0.3 by default: it is kept on 2.0.3 (pinExistingWorld20).
-import {RULES_SETTING, RULES_CHOICES} from "./rules21.mjs?v=0.3.13";
+import {RULES_SETTING, RULES_CHOICES} from "./rules21.mjs?v=0.3.22";
 
 const SYSTEM = "10kswordsfoundry";
 
