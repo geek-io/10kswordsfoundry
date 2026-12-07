@@ -21,4 +21,4 @@ export function activatePanel(sheet,panel) {
  }
 }
 export function sheetPanel(event,target){activatePanel(this,target.dataset.panel);}
-export async function openCompendium(){const {openLibrary}=await import('./browser.mjs?v=0.3.22');return openLibrary();}
+export async function openCompendium(){const {openLibrary}=await import('./browser.mjs?v=0.3.23');return openLibrary();}

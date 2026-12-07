@@ -13,6 +13,14 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.3.23
+
+**Sheet layout** (Rules 2.2 character sheet; no rules change).
+
+- New **Downtime** tab, after Identity, with **Projects & Crafting**, **Hygiene** and **Week & Settlement**.
+- **Hygiene** has its own panel there (the Clothing / Grooming / Freshness boxes, Covered, Got dirty, Wash & change). **Food** stays on the Overview, with the Meal Buffs, Hungry and Ruined meal.
+- **Job License Boards** moved to the **Identity** tab, under Class. Job & Wage and Barang stay on the Overview.
+
 # v 0.3.22
 
 **Glean and Conviction** (Rules 2.2 pp.299–303). On the sheet: Identity → **Attachments**.

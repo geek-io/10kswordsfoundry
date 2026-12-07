@@ -1,26 +1,26 @@
 // Rules 2.1 character sheet context and actions. Used only when the GM selects the 2.1 ruleset.
 import {CORES, CULTIVATIONS_21, ASSETS_21, PARTS, PART_KEYS, CONDITIONS_21, ATTACHMENT_STRENGTHS, MAX_STARS,
-  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.22";
-import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.22";
-import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.23";
+import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.23";
+import {escapeHTML} from "./resolution.mjs?v=0.3.23";
 const SYSTEM_ID = "10kswordsfoundry";
-import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.22";
-import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.22";
-import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.22";
-import {glean22} from "./glean22.mjs?v=0.3.22";
-import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.22";
-import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.22";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.22";
-import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.22";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.22";
-import {namedRating21} from "./rules21.mjs?v=0.3.22";
-import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.22";
-import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.22";
-import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.22";
-import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.22";
-import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.22";
-import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.22";
-import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.22";
+import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.23";
+import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.23";
+import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.23";
+import {glean22} from "./glean22.mjs?v=0.3.23";
+import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.23";
+import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.23";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.23";
+import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.23";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.23";
+import {namedRating21} from "./rules21.mjs?v=0.3.23";
+import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.23";
+import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.23";
+import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.23";
+import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.23";
+import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.23";
+import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.23";
+import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.23";
 
 export const ACTOR_TEMPLATE_21 = "systems/10kswordsfoundry/templates/actor-21.hbs";
 const int = value => Math.trunc(Number(value) || 0);

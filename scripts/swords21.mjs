@@ -2,10 +2,10 @@
 // (File name swords21.mjs retained to avoid an esmodule rename across the deploy; the concept is "Ticks".)
 // Foundry's Combat tracker carries the scene: one engine round is one Tick (1 second); a combatant's initiative is the
 // Tick on which it is next READY, lowest first. Under 2.0.3 every class and hook here leaves the engine untouched.
-import {usesRules21} from "./rules-version.mjs?v=0.3.22";
-import {escapeHTML} from "./resolution.mjs?v=0.3.22";
-import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, QUICK_RECOVERY_22, recovery22, flashCost22} from "./rules21.mjs?v=0.3.22";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.22";
+import {usesRules21} from "./rules-version.mjs?v=0.3.23";
+import {escapeHTML} from "./resolution.mjs?v=0.3.23";
+import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, QUICK_RECOVERY_22, recovery22, flashCost22} from "./rules21.mjs?v=0.3.23";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.23";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -191,7 +191,7 @@ export async function flurryFromTracker21(combatant) {
   if (!combatant.isOwner) throw new Error("A GM or this combatant's owner must Flurry.");
   const next = int(flags(combatant).flurry?.count) + 1;
   await noteFlurry21(actor);
-  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.22");
+  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.23");
   return killTheBuddha(actor, {source: combatant.token?.object ?? undefined, flurry: next});
 }
 

@@ -1,15 +1,15 @@
 // Cultivator Discovery tool (Rules 2.2 p.56): the starting Sidhi and the Sutras in one window, opened from the Actors tab.
 // Nothing is written to the world while a draft is being worked on. "Save to chat" puts the draft on a whispered chat
 // card; the player who saved it and any GM can reopen it from there, and a GM turns the finished draft into an Actor.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21, companions22} from "./rules21.mjs?v=0.3.22";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21, companions22} from "./rules21.mjs?v=0.3.23";
 import {CLASSES_21, CLASS_KEYS_21, STEPS_21, SUTRA_KEYS_21, stars21, rollLabel21, classFromRoll21, subtypeFromRoll21, startingMacca21,
   nameSyllable21, nameFromSyllables21, emptyDraft21, normalizeDraft21, corePool21, cultivationPool21, assetBudget21, supplyBudget21, discoveryCheck21, actorSystem21,
   discoveryCard21, canOpenDiscovery21, carryCheck21, coreChoices21, cultivationChoices21, AJNA_FORMS_21, SIDHI_COLORS_21, shuffle21, randomCores21, randomCultivations21,
   FIRST_STEP_21, SIDHI_STAGES_21, MAX_START_XP_21, xpBudget21, finalCores21, finalSkills21, sectStars21, nextStarCost21, sectStarsFor21, freeLicenses21, MAX_EXTRA_SECTS_21,
-  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.22";
-import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.22";
-import {usesRules21} from "./rules-version.mjs?v=0.3.22";
-import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.23";
+import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.23";
+import {usesRules21} from "./rules-version.mjs?v=0.3.23";
+import {escapeHTML} from "./resolution.mjs?v=0.3.23";
 
 const SYSTEM = "10kswordsfoundry";
 const FLAG = "discovery21";
