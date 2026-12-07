@@ -1,11 +1,11 @@
 // Rules 2.2 Food and Eating, Cooking and Foraging (pp.256-258), skipped Basket food (pp.219, 246) and Hygiene (p.260): sheet workflows.
 // The rules themselves are in survival22.mjs.
 import {FOOD_22, FOOD_KEYS_22, FOOD_CATEGORIES_22, FOOD_CATEGORY_KEYS_22, MEAL_STATUS_22, COOKING_22, FORAGE_22, HUNGRY_22, HYGIENE_USES_22,
-  eatMeal22, endMeal22, combinePortions22, portion22, cookedStatus22, cookingBonus22, mealHours22, ingredientData22, cookedMealData22, foodByRoll22, useHygiene22, dirty22} from "./survival22.mjs?v=0.3.22";
-import {PARTS, PART_KEYS, CORES, gainTempFlame22, entersFlow} from "./rules21.mjs?v=0.3.22";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.22";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.22";
-import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+  eatMeal22, endMeal22, combinePortions22, portion22, cookedStatus22, cookingBonus22, mealHours22, ingredientData22, cookedMealData22, foodByRoll22, useHygiene22, dirty22} from "./survival22.mjs?v=0.3.23";
+import {PARTS, PART_KEYS, CORES, gainTempFlame22, entersFlow} from "./rules21.mjs?v=0.3.23";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.23";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.23";
+import {escapeHTML} from "./resolution.mjs?v=0.3.23";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);

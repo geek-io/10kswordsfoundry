@@ -1,8 +1,8 @@
 // Rules 2.2 pp.342–343 Crafting: a Project to make or refit a Weapon or Armor piece. Cost = half the base item's price
 // (rounded up) + Material + fitted Mods − salvage; the work is the most demanding row of "Do the Work".
-import {WEAPON_MODS_21, ARMOR_MODS_21, GRADES_21, spendFlame21} from "./rules21.mjs?v=0.3.22";
-import {newProject22, addProject22} from "./project22.mjs?v=0.3.22";
-import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+import {WEAPON_MODS_21, ARMOR_MODS_21, GRADES_21, spendFlame21} from "./rules21.mjs?v=0.3.23";
+import {newProject22, addProject22} from "./project22.mjs?v=0.3.23";
+import {escapeHTML} from "./resolution.mjs?v=0.3.23";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";

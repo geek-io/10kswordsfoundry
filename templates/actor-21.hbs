@@ -9,7 +9,7 @@
     <span class="rules-badge rules-badge-21" title="The GM selects the ruleset in Game Settings → Rules version">Version 2.2</span>
   </div>
 </header>
-<nav class="swords-nav" aria-label="Character sections"><button type="button" data-action="sheetPanel" data-panel="overview">Overview</button><button type="button" data-action="sheetPanel" data-panel="combat">Combat &amp; Gear</button><button type="button" data-action="sheetPanel" data-panel="identity">Identity</button><button type="button" data-action="sheetPanel" data-panel="notes">Notes</button><button type="button" data-action="sheetPanel" data-panel="effects">Effects</button></nav>
+<nav class="swords-nav" aria-label="Character sections"><button type="button" data-action="sheetPanel" data-panel="overview">Overview</button><button type="button" data-action="sheetPanel" data-panel="combat">Combat &amp; Gear</button><button type="button" data-action="sheetPanel" data-panel="identity">Identity</button><button type="button" data-action="sheetPanel" data-panel="downtime">Downtime</button><button type="button" data-action="sheetPanel" data-panel="notes">Notes</button><button type="button" data-action="sheetPanel" data-panel="effects">Effects</button></nav>
 {{#if canLinkWanderer}}<section data-panel="overview"><button type="button" data-action="linkWanderer">Sync with sidebar</button></section>{{/if}}
 
 <fieldset data-panel="overview" class="r21-cores" {{#unless editable}}disabled{{/unless}}><legend>Cores</legend>
@@ -34,27 +34,17 @@
   <p class="hint">At the start of every Tick anyone may Step (half Basic Move) or Manipulate; then READY beings Act (2.2 p.24). While Casting, Basic Move is halved (2.2 p.281). In a Flurry, each Continuation may move up to Basic Move (2.2 p.231).</p>
 </fieldset>
 
-<fieldset data-panel="overview" class="r22-survival" {{#unless editable}}disabled{{/unless}}><legend>Food &amp; Hygiene</legend>
+<fieldset data-panel="overview" class="r22-survival" {{#unless editable}}disabled{{/unless}}><legend>Food</legend>
   <div class="action-controls"><button type="button" data-action="eat22">Eat</button><button type="button" data-action="cook22" data-tooltip="30 minutes, DEMAND 2 (3 harsh) MND or WIT + Manual Labor (2.2 p.258)">Cook</button><button type="button" data-action="forage22" data-tooltip="10 minutes, DEMAND 2 WIT + Primeval Mind (2.2 p.256)">Forage</button>{{#if survival22.status}}<button type="button" data-action="endMeal22">End meal</button>{{else}}{{#if survival22.expired}}<button type="button" data-action="endMeal22">Clear ended meal</button>{{/if}}{{/if}}</div>
   <div class="r21-stats">
     <span><strong>{{#if survival22.status}}{{survival22.status}}: +{{survival22.hp}} Max HP to all Parts{{else}}Not fed{{/if}}</strong><small>{{#if survival22.status}}{{#if survival22.timeLeft}}{{survival22.timeLeft}} left (world time){{else}}{{#if survival22.untimed}}{{survival22.hours}} hours; untimed: press End meal when it is over{{/if}}{{/if}}. Meal Buffs end with it. Another meal does not extend the hours, may raise Fed to Well-Fed, and adds only one of its Meal Buffs.{{else}}{{#if survival22.expired}}The meal's hours are up.{{else}}A Full Meal (Carb, Protein, Vegetable, Side) is Well-Fed, +3 HP to all Parts; up to 3/4 of one is Fed, +1. Lasts 1 + PHYS hours, doubled with a Carb.{{/if}}{{/if}} (2.2 pp.256, 258)</small></span>
-    <span><strong>Hygiene: {{survival22.hygiene.label}}{{#if survival22.hygiene.penalty}} ({{survival22.hygiene.penalty}}d on Social Checks){{/if}}</strong><small>Missing one of Clothing, Grooming, Freshness: Musty −1d; two: Dirty −3d; all three: Unhygienic −5d on all Social Checks (2.2 p.260).{{#each survival22.hygiene.notes}} {{this}}.{{/each}}</small></span>
   </div>
   {{#if survival22.buffs.length}}<ul class="inventory r22-buffs">{{#each survival22.buffs}}<li><span><strong>{{buff}}</strong> <small>{{name}}{{#if count}} · {{count}}{{/if}}{{#if used}} · used{{/if}}</small><small>{{text}}</small><small><em>{{auto}}</em></small></span>{{#if spendable}}<button type="button" data-action="spendBuff22" data-key="{{key}}">Use</button>{{/if}}</li>{{/each}}</ul>{{/if}}
   <div class="grid">
-    {{#each survival22.hygiene.parts}}<label data-tooltip="{{text}}{{#if always}} — always satisfied by worn gear{{/if}}"><input type="checkbox" name="system.hygiene22.{{key}}" {{checked ok}}> {{label}}{{#if always}} (worn gear){{/if}}</label>{{/each}}
-    <label data-tooltip="Knockoff AWW Zip-Hoodie: downgrades Dirty to Musty for 1 Scene (2.2 p.315)"><input type="checkbox" name="system.hygiene22.covered" {{checked survival22.hygiene.covered}}> Covered (Zip-Hoodie, this Scene)</label>
     <label data-tooltip="Basket food skipped (2.2 pp.219, 246): natural wound healing time doubles; −1d on all physical Checks until you eat two proper meals in a Day."><input type="checkbox" name="system.meal22.hungry" {{checked survival22.hungry}}> Hungry (skipped Basket food){{#if survival22.hungry}} · {{survival22.properMeals}}/2 proper meals{{/if}}</label>
     <label data-tooltip="A burnt or ruined batch, or spoiled food: −1d on the next Check until you eat something proper (2.2 p.258)."><input type="checkbox" name="system.meal22.ruined" {{checked survival22.ruined}}> Ruined meal (−1d)</label>
   </div>
-  <div class="action-controls"><button type="button" data-action="hygiene22" data-what="dirty" data-tooltip="Rolling in mud, caked in blood: Clothing and Freshness are lost (2.2 p.260)">Got dirty</button><button type="button" data-action="hygiene22" data-what="wash" data-tooltip="Clean clothes, a shower with soap, hair and teeth brushed">Wash &amp; change</button></div>
 </fieldset>
-
-<section data-panel="overview" class="r22-projects"><h2>Projects &amp; Crafting</h2>
-  <div class="action-controls"><button type="button" data-action="craft22" {{#unless editable}}disabled{{/unless}} data-tooltip="Make or refit a Weapon or Armor piece: Material, Mods, Grade (2.2 pp.342–343)">Craft…</button><button type="button" data-action="newProject22" {{#unless editable}}disabled{{/unless}} data-tooltip="Any Extended Check: Demand, Duration, Goal, Limit (2.2 p.26)">New Project…</button></div>
-  <ul class="inventory">{{#each projects22}}<li><span><strong>{{name}}</strong><small>{{progress}} / {{goal}} Successes · {{statusLabel}} · Demand {{demand}} · {{duration}} per Check{{#if skillLabel}} · {{coreLabel}} + {{skillLabel}}{{/if}}</small>{{#if notes}}<small>{{notes}}</small>{{/if}}</span>{{#if active}}<button type="button" data-action="rollProject22" data-id="{{id}}" {{#unless ../editable}}disabled{{/unless}}>Roll Check</button>{{/if}}<button type="button" data-action="removeProject22" data-id="{{id}}" {{#unless ../editable}}disabled{{/unless}}>Remove</button></li>{{else}}<li>No Projects.</li>{{/each}}</ul>
-  <p class="hint">A Project is an Extended Check: each Check is made after its Duration against the Demand; Successes (plus excess Strikes) count toward the Goal, and the Limit caps the Checks. A finished craft refits the item, or adds the new one (2.2 pp.26, 342–343).</p>
-</section>
 
 <fieldset data-panel="overview" class="r22-endurance" {{#unless editable}}disabled{{/unless}}><legend>Fatigue &amp; Endurance</legend>{{#with endurance22}}
   <div class="action-controls"><button type="button" data-action="labor22" data-tooltip="Hours of manual labor past PHYS + Adamance or Manual Labor (whichever is higher) are Fatigue Levels (2.2 p.260)">Labor…</button><button type="button" data-action="rest22" data-tooltip="8 hours with no strenuous activity clears Fatigue (2.2 p.260)">Rest 8 hours</button><button type="button" data-action="clearFatigue22" data-tooltip="Medicine, or a Barista's Thunder Brew (2.2 p.111)">Clear 1 Level</button><button type="button" data-action="stayAwake22" data-tooltip="After 24 hours awake: Demand 1 PHYS + Adamance, +1 per further 24 hours (2.2 p.260)">Stay awake</button><button type="button" data-action="drink22" data-tooltip="PHYS + Adamance strong drinks before Drunk, −2 (2.2 p.261)">Have a drink</button><button type="button" data-action="bender22" data-tooltip="Demand 3 (4) PHYS + Adamance or a −1 hangover until the Day ends (2.2 p.260)">After the bender</button></div>
@@ -92,7 +82,7 @@
 </section>
 
 <section data-panel="overview" class="r22-jobs"><h2>Job &amp; Wage</h2>
-  <p class="hint">A Job comes with its Barang. The ingested Barang is the Job you are working: Start Week (below) pays its Weekly Shift; Collect wage pays single Days into Carried Mag. A Basic Job has one Yantra (License 5 XP; the Yantra is 0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal); an Advanced Job has the License Board below (2.2 pp.105–114).</p>
+  <p class="hint">A Job comes with its Barang. The ingested Barang is the Job you are working: Start Week (Downtime tab) pays its Weekly Shift; Collect wage pays single Days into Carried Mag. A Basic Job has one Yantra (License 5 XP; the Yantra is 0♄ State, 10♄ Registered or Unregistered, 35♄ Illegal); an Advanced Job has the License Board below (2.2 pp.105–114).</p>
   <ul class="inventory">{{#each jobs22.rows}}<li class="r22-job"><span><strong>{{job}}</strong>
       <small>{{#if basic}}Basic Job{{#if codeText}} ({{codeText}}){{/if}}{{else}}Advanced Job{{/if}}{{#if status}} · {{status}}{{/if}} · {{#if wage}}{{wageText}}{{else}}no wage printed{{/if}} · {{#if basic}}OJT {{/if}}{{cultivation}} {{rating}} · {{barang}}{{#if ingested}} · <strong>Working</strong>{{else}} · not ingested{{/if}}</small>
       {{#if work}}{{#unless basic}}<small>{{work}}</small>{{/unless}}{{/if}}
@@ -103,44 +93,6 @@
     {{#if itemId}}<button type="button" data-action="editItem" data-item-id="{{itemId}}">Open Yantra</button>{{/if}}
     {{#if canRevoke}}<button type="button" data-action="revokeBasic22" data-job="{{job}}" data-tooltip="GM correction; no XP is returned">✕</button>{{/if}}
   </li>{{else}}<li>No Job yet. Drag a Barang in above.</li>{{/each}}</ul>
-</section>
-
-<fieldset data-panel="overview" class="r22-economy" {{#unless editable}}disabled{{/unless}}><legend>Week &amp; Settlement</legend>{{#with economy22}}
-  <p class="hint"><strong>{{calendar.label}}</strong>. A Week is 5 Shift Days and a 48-hour weekend; four Weeks and the Settlement Days (29–30) make a Moon (2.2 p.246). Start Week pays the Basket and works the Shift; Settlement Days pays Rent, Cultivation Dues and Fixed Bills.</p>
-  <div class="grid">
-    <label>Housing<select name="system.econ22.housing"><option value="" {{#unless e.housing}}selected{{/unless}}>— choose —</option>{{#each groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}<optgroup label="Other"><option value="squat" {{#if home.squat}}selected{{/if}}>{{squatLabel}} (0♄)</option><option value="custom" {{#if custom}}selected{{/if}}>Custom housing</option></optgroup></select></label>
-    {{#if needsDistrict}}<label>District (Basket)<select name="system.econ22.district">{{#each districts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
-    {{#if custom}}<label>Rent per Moon<input type="number" min="0" step="1" name="system.econ22.rent" value="{{e.rent}}"></label>{{/if}}
-    <label data-tooltip="Roommates split the Rent evenly (2.2 p.220)">Roommates<input type="number" min="0" step="1" name="system.econ22.roommates" value="{{e.roommates}}"></label>
-    <label data-tooltip="0 good standing · 1–2 Probation: Wage one Tier lower, supervisor's Firm leverage · 3 Fired &amp; Delisted (2.2 p.248)">Notices<input type="number" min="0" max="3" step="1" name="system.econ22.notices" value="{{e.notices}}"></label>
-    {{#if hasDebt}}<label data-tooltip="Debt pays 1/10 of the principal each Settlement (2.2 p.248)">Debt principal<input type="number" min="0" step="1" name="system.econ22.debt" value="{{e.debt}}"></label>{{/if}}
-    <label>Moon<input type="number" min="1" step="1" name="system.econ22.moon" value="{{e.moon}}"></label>
-    <label>Day<input type="number" min="1" max="30" step="1" name="system.econ22.day" value="{{e.day}}"></label>
-  </div>
-  <div class="grid"><label data-tooltip="Semiproletarians shave −1♄/day (−7♄/week) off the Basket with a small side-holding or tool (2.2 p.220)"><input type="checkbox" name="system.econ22.sideHolding" {{checked e.sideHolding}}> Side-holding (Semiproletarian, −7♄/Week)</label></div>
-  <div class="r21-stats">
-    <span><strong>{{home.name}}</strong><small>{{home.districtLabel}}{{#if home.rent}} · Rent {{home.rent}}♄/Moon{{#if home.roommates}}, your share {{home.share}}♄{{/if}}{{/if}}{{#if home.capacity}} · capacity {{home.capacity}}{{/if}}{{#if home.virulence}} · Virulence {{home.virulence}}d{{/if}}{{#if home.text}}<br>{{home.text}}{{/if}}</small>{{#if home.overCapacity}}<small class="r21-warning">Over capacity: the place falls apart and resting stops helping (2.2 p.248).</small>{{/if}}</span>
-    <span><strong>Weekly Basket {{basket.total}}♄</strong><small>{{#each basket.rows}}{{#if available}}{{label}} {{cost}}♄{{#unless @last}} · {{/unless}}{{/if}}{{/each}} (2.2 p.219)</small></span>
-    <span><strong>{{#if job}}{{job.job}}: {{pay.total}}♄ a Week{{else}}No Job worked{{/if}}</strong><small>{{state.label}}{{#if job}} · {{pay.daily}}♄/day × 5{{/if}} · Cultivation Dues {{dues}}♄/Moon</small></span>
-  </div>
-  {{#if skipped.length}}<ul class="r21-mods">{{#each skipped}}<li><strong>Skipped {{label}}:</strong> {{text}}</li>{{/each}}</ul>{{/if}}
-  <div class="action-controls"><button type="button" data-action="startWeek22" data-tooltip="Pay the Basket, choose a Shift Stance, collect the Wage; the Rupture d6 goes to the GM (2.2 p.246)">Start Week</button><button type="button" data-action="settlement22" data-tooltip="Rent, Cultivation Dues, Debt, Kin, Reincarnation Insurance and Capital, then a new Moon (2.2 pp.247–248)">Settlement Days</button></div>
-{{/with}}</fieldset>
-
-<section data-panel="overview" class="r22-boards" data-boards22><h2>Job License Boards</h2>
-  <p class="hint">Each Advanced Job is a 9-tile Board, the structure of its Barang. The ★ Opening License opens it; after that you may only take a License orthogonally next to one you already hold. A License costs {{boards22.xp}} XP (half with its Yantra Manual) and is yours for life; the Macca on a tile buys the Yantra or Gear itself (2.2 pp.106, 115, 198). A Board appears for every Barang on the sheet and is hidden again when that Barang is removed; Licenses already taken are kept.</p>
-  {{#each boards22.boards}}<div class="r22-board">
-    <h3>{{job}} <small>{{cultivation}} {{ratingStars}}{{#if status}} · {{status}}{{/if}} · {{count}}/9 Licensed · 2.2 p.{{page}}</small>{{#if removable}}<button type="button" data-action="removeBoard22" data-job="{{job}}" {{#unless ../editable}}disabled{{/unless}}>Hide</button>{{/if}}</h3>
-    {{#if wage}}<p class="hint">Shift &amp; Wage: {{wage}}.</p>{{/if}}
-    {{#unless barang}}<p class="capacity-warning">{{#if hasBarang}}The {{job}} Barang is not ingested{{else}}No {{job}} Barang on the sheet{{/if}}: a License can only be learned while its Barang is ingested (2.2 p.106).</p>{{/unless}}
-    <ol class="r22-board-grid">{{#each tiles}}<li class="r22-tile {{state}}{{#if start}} start{{/if}}{{#if weak}} weak{{/if}}">
-      <strong>{{#if start}}★ {{/if}}{{name}}</strong>
-      <small>{{pos}} · {{kind}} · {{stars}} · {{priceText}}</small><small>{{meridianLabel}}</small>
-      {{#if licensed}}<small class="r22-tile-state">Licensed{{#if itemId}} · on the sheet{{/if}}</small>{{/if}}
-      <span class="r22-tile-actions">{{#if canTake}}<button type="button" data-action="takeLicense22" data-job="{{../job}}" data-pos="{{pos}}" {{#unless ../../editable}}disabled{{/unless}}>{{#if available}}Take License{{else}}GM: grant{{/if}}</button>{{/if}}{{#if canGet}}<button type="button" data-action="getLicensed22" data-job="{{../job}}" data-pos="{{pos}}" {{#unless ../../editable}}disabled{{/unless}}>Get {{kind}}</button>{{/if}}{{#if itemId}}<button type="button" data-action="editItem" data-item-id="{{itemId}}">Open</button>{{/if}}{{#if canRevoke}}<button type="button" data-action="revokeLicense22" data-job="{{../job}}" data-pos="{{pos}}" data-tooltip="GM correction; no XP is returned">✕</button>{{/if}}</span>
-    </li>{{/each}}</ol>
-  </div>{{else}}<p>No Board yet. Drag a Barang in above, or add a Board here.</p>{{/each}}
-  {{#if boards22.choices.length}}<div class="r22-board-add"><select data-board-choice>{{#each boards22.choices}}<option value="{{this}}">{{this}}</option>{{/each}}</select><button type="button" data-action="addBoard22" {{#unless editable}}disabled{{/unless}}>Show Board</button></div>{{/if}}
 </section>
 
 <section data-panel="combat" class="r21-ktb"><h2>KILL THE BUDDHA</h2>
@@ -208,6 +160,22 @@
 
 </fieldset>
 
+<section data-panel="identity" class="r22-boards" data-boards22><h2>Job License Boards</h2>
+  <p class="hint">Each Advanced Job is a 9-tile Board, the structure of its Barang. The ★ Opening License opens it; after that you may only take a License orthogonally next to one you already hold. A License costs {{boards22.xp}} XP (half with its Yantra Manual) and is yours for life; the Macca on a tile buys the Yantra or Gear itself (2.2 pp.106, 115, 198). A Board appears for every Barang on the sheet and is hidden again when that Barang is removed; Licenses already taken are kept.</p>
+  {{#each boards22.boards}}<div class="r22-board">
+    <h3>{{job}} <small>{{cultivation}} {{ratingStars}}{{#if status}} · {{status}}{{/if}} · {{count}}/9 Licensed · 2.2 p.{{page}}</small>{{#if removable}}<button type="button" data-action="removeBoard22" data-job="{{job}}" {{#unless ../editable}}disabled{{/unless}}>Hide</button>{{/if}}</h3>
+    {{#if wage}}<p class="hint">Shift &amp; Wage: {{wage}}.</p>{{/if}}
+    {{#unless barang}}<p class="capacity-warning">{{#if hasBarang}}The {{job}} Barang is not ingested{{else}}No {{job}} Barang on the sheet{{/if}}: a License can only be learned while its Barang is ingested (2.2 p.106).</p>{{/unless}}
+    <ol class="r22-board-grid">{{#each tiles}}<li class="r22-tile {{state}}{{#if start}} start{{/if}}{{#if weak}} weak{{/if}}">
+      <strong>{{#if start}}★ {{/if}}{{name}}</strong>
+      <small>{{pos}} · {{kind}} · {{stars}} · {{priceText}}</small><small>{{meridianLabel}}</small>
+      {{#if licensed}}<small class="r22-tile-state">Licensed{{#if itemId}} · on the sheet{{/if}}</small>{{/if}}
+      <span class="r22-tile-actions">{{#if canTake}}<button type="button" data-action="takeLicense22" data-job="{{../job}}" data-pos="{{pos}}" {{#unless ../../editable}}disabled{{/unless}}>{{#if available}}Take License{{else}}GM: grant{{/if}}</button>{{/if}}{{#if canGet}}<button type="button" data-action="getLicensed22" data-job="{{../job}}" data-pos="{{pos}}" {{#unless ../../editable}}disabled{{/unless}}>Get {{kind}}</button>{{/if}}{{#if itemId}}<button type="button" data-action="editItem" data-item-id="{{itemId}}">Open</button>{{/if}}{{#if canRevoke}}<button type="button" data-action="revokeLicense22" data-job="{{../job}}" data-pos="{{pos}}" data-tooltip="GM correction; no XP is returned">✕</button>{{/if}}</span>
+    </li>{{/each}}</ol>
+  </div>{{else}}<p>No Board yet. Drag a Barang into the Barang list on the Overview, or add a Board here.</p>{{/each}}
+  {{#if boards22.choices.length}}<div class="r22-board-add"><select data-board-choice>{{#each boards22.choices}}<option value="{{this}}">{{this}}</option>{{/each}}</select><button type="button" data-action="addBoard22" {{#unless editable}}disabled{{/unless}}>Show Board</button></div>{{/if}}
+</section>
+
 <fieldset data-panel="identity" {{#unless editable}}disabled{{/unless}}><legend>Culture &amp; Alignment</legend><div class="grid"><label>Culture<input name="system.culture" value="{{system.culture}}"></label><label>Alignment<input name="system.alignment" value="{{system.alignment}}"></label></div></fieldset>
 
 <section data-panel="identity"><h2>Attachments</h2><p class="hint">Short, punchy statements. Held 1 · Firm 2 · Heart 3 (2.2 p.298). Social Defense: +2/+4/+6 when one opposes the influence (2.2 p.306).</p>
@@ -248,6 +216,45 @@
 {{#each abilityGroups}}<section data-panel="combat"><h2>{{label}}</h2><button type="button" data-action="addNew" data-item-type="{{type}}">Add New</button><button type="button" data-action="autoSort" data-item-type="{{type}}">Auto-sort</button><ul class="inventory">{{#each items}}<li data-item-id="{{id}}" data-rarity="{{system.rarity}}"><span><strong>{{name}}</strong></span><button type="button" data-action="editItem" data-item-id="{{id}}">Edit</button><button type="button" data-action="removeEquipment" data-item-id="{{id}}" {{#unless ../../editable}}disabled{{/unless}}>Remove</button></li>{{else}}<li>No abilities yet.</li>{{/each}}</ul></section>{{/each}}
 <section data-panel="combat"><h2>Salvage</h2><button type="button" data-action="addNew" data-item-type="salvage">Add New</button><button type="button" data-action="autoSort" data-item-type="salvage">Auto-sort</button><ul class="inventory">{{#each salvageItems}}<li data-item-id="{{id}}"><span>{{name}} × {{system.quantity}}</span><button type="button" data-action="editItem" data-item-id="{{id}}">Edit</button><button type="button" data-action="removeEquipment" data-item-id="{{id}}">Remove</button></li>{{/each}}</ul></section>
 {{#each inventoryGroups}}<section data-panel="combat"><h2>{{label}}</h2><div class="section-tools"><button type="button" data-action="addNew" data-item-type="{{type}}">Add New</button><button type="button" data-action="autoSort" data-item-type="{{type}}">Auto-sort</button></div><ul class="inventory">{{#each items}}<li data-item-id="{{id}}" data-rarity="{{system.rarity}}"><span>{{name}} {{#if system.quantity}}× {{system.quantity}}{{/if}}</span><button type="button" data-action="editItem" data-item-id="{{id}}">Edit</button>{{#if canConsume}}<button type="button" data-action="useConsumable21" data-item-id="{{id}}">Use</button>{{/if}}{{#if equippable}}<button type="button" data-action="toggleEquipment" data-item-id="{{id}}">{{#if system.equipped}}Unequip{{else}}Equip{{/if}}</button>{{/if}}<button type="button" data-action="removeEquipment" data-item-id="{{id}}">Remove</button></li>{{else}}<li>No items yet.</li>{{/each}}</ul></section>{{/each}}
+
+<section data-panel="downtime" class="r22-projects"><h2>Projects &amp; Crafting</h2>
+  <div class="action-controls"><button type="button" data-action="craft22" {{#unless editable}}disabled{{/unless}} data-tooltip="Make or refit a Weapon or Armor piece: Material, Mods, Grade (2.2 pp.342–343)">Craft…</button><button type="button" data-action="newProject22" {{#unless editable}}disabled{{/unless}} data-tooltip="Any Extended Check: Demand, Duration, Goal, Limit (2.2 p.26)">New Project…</button></div>
+  <ul class="inventory">{{#each projects22}}<li><span><strong>{{name}}</strong><small>{{progress}} / {{goal}} Successes · {{statusLabel}} · Demand {{demand}} · {{duration}} per Check{{#if skillLabel}} · {{coreLabel}} + {{skillLabel}}{{/if}}</small>{{#if notes}}<small>{{notes}}</small>{{/if}}</span>{{#if active}}<button type="button" data-action="rollProject22" data-id="{{id}}" {{#unless ../editable}}disabled{{/unless}}>Roll Check</button>{{/if}}<button type="button" data-action="removeProject22" data-id="{{id}}" {{#unless ../editable}}disabled{{/unless}}>Remove</button></li>{{else}}<li>No Projects.</li>{{/each}}</ul>
+  <p class="hint">A Project is an Extended Check: each Check is made after its Duration against the Demand; Successes (plus excess Strikes) count toward the Goal, and the Limit caps the Checks. A finished craft refits the item, or adds the new one (2.2 pp.26, 342–343).</p>
+</section>
+
+<fieldset data-panel="downtime" class="r22-hygiene" {{#unless editable}}disabled{{/unless}}><legend>Hygiene</legend>
+  <div class="r21-stats">
+    <span><strong>Hygiene: {{survival22.hygiene.label}}{{#if survival22.hygiene.penalty}} ({{survival22.hygiene.penalty}}d on Social Checks){{/if}}</strong><small>Missing one of Clothing, Grooming, Freshness: Musty −1d; two: Dirty −3d; all three: Unhygienic −5d on all Social Checks (2.2 p.260).{{#each survival22.hygiene.notes}} {{this}}.{{/each}}</small></span>
+  </div>
+  <div class="grid">
+    {{#each survival22.hygiene.parts}}<label data-tooltip="{{text}}{{#if always}} — always satisfied by worn gear{{/if}}"><input type="checkbox" name="system.hygiene22.{{key}}" {{checked ok}}> {{label}}{{#if always}} (worn gear){{/if}}</label>{{/each}}
+    <label data-tooltip="Knockoff AWW Zip-Hoodie: downgrades Dirty to Musty for 1 Scene (2.2 p.315)"><input type="checkbox" name="system.hygiene22.covered" {{checked survival22.hygiene.covered}}> Covered (Zip-Hoodie, this Scene)</label>
+  </div>
+  <div class="action-controls"><button type="button" data-action="hygiene22" data-what="dirty" data-tooltip="Rolling in mud, caked in blood: Clothing and Freshness are lost (2.2 p.260)">Got dirty</button><button type="button" data-action="hygiene22" data-what="wash" data-tooltip="Clean clothes, a shower with soap, hair and teeth brushed">Wash &amp; change</button></div>
+</fieldset>
+
+<fieldset data-panel="downtime" class="r22-economy" {{#unless editable}}disabled{{/unless}}><legend>Week &amp; Settlement</legend>{{#with economy22}}
+  <p class="hint"><strong>{{calendar.label}}</strong>. A Week is 5 Shift Days and a 48-hour weekend; four Weeks and the Settlement Days (29–30) make a Moon (2.2 p.246). Start Week pays the Basket and works the Shift; Settlement Days pays Rent, Cultivation Dues and Fixed Bills.</p>
+  <div class="grid">
+    <label>Housing<select name="system.econ22.housing"><option value="" {{#unless e.housing}}selected{{/unless}}>— choose —</option>{{#each groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}<optgroup label="Other"><option value="squat" {{#if home.squat}}selected{{/if}}>{{squatLabel}} (0♄)</option><option value="custom" {{#if custom}}selected{{/if}}>Custom housing</option></optgroup></select></label>
+    {{#if needsDistrict}}<label>District (Basket)<select name="system.econ22.district">{{#each districts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+    {{#if custom}}<label>Rent per Moon<input type="number" min="0" step="1" name="system.econ22.rent" value="{{e.rent}}"></label>{{/if}}
+    <label data-tooltip="Roommates split the Rent evenly (2.2 p.220)">Roommates<input type="number" min="0" step="1" name="system.econ22.roommates" value="{{e.roommates}}"></label>
+    <label data-tooltip="0 good standing · 1–2 Probation: Wage one Tier lower, supervisor's Firm leverage · 3 Fired &amp; Delisted (2.2 p.248)">Notices<input type="number" min="0" max="3" step="1" name="system.econ22.notices" value="{{e.notices}}"></label>
+    {{#if hasDebt}}<label data-tooltip="Debt pays 1/10 of the principal each Settlement (2.2 p.248)">Debt principal<input type="number" min="0" step="1" name="system.econ22.debt" value="{{e.debt}}"></label>{{/if}}
+    <label>Moon<input type="number" min="1" step="1" name="system.econ22.moon" value="{{e.moon}}"></label>
+    <label>Day<input type="number" min="1" max="30" step="1" name="system.econ22.day" value="{{e.day}}"></label>
+  </div>
+  <div class="grid"><label data-tooltip="Semiproletarians shave −1♄/day (−7♄/week) off the Basket with a small side-holding or tool (2.2 p.220)"><input type="checkbox" name="system.econ22.sideHolding" {{checked e.sideHolding}}> Side-holding (Semiproletarian, −7♄/Week)</label></div>
+  <div class="r21-stats">
+    <span><strong>{{home.name}}</strong><small>{{home.districtLabel}}{{#if home.rent}} · Rent {{home.rent}}♄/Moon{{#if home.roommates}}, your share {{home.share}}♄{{/if}}{{/if}}{{#if home.capacity}} · capacity {{home.capacity}}{{/if}}{{#if home.virulence}} · Virulence {{home.virulence}}d{{/if}}{{#if home.text}}<br>{{home.text}}{{/if}}</small>{{#if home.overCapacity}}<small class="r21-warning">Over capacity: the place falls apart and resting stops helping (2.2 p.248).</small>{{/if}}</span>
+    <span><strong>Weekly Basket {{basket.total}}♄</strong><small>{{#each basket.rows}}{{#if available}}{{label}} {{cost}}♄{{#unless @last}} · {{/unless}}{{/if}}{{/each}} (2.2 p.219)</small></span>
+    <span><strong>{{#if job}}{{job.job}}: {{pay.total}}♄ a Week{{else}}No Job worked{{/if}}</strong><small>{{state.label}}{{#if job}} · {{pay.daily}}♄/day × 5{{/if}} · Cultivation Dues {{dues}}♄/Moon</small></span>
+  </div>
+  {{#if skipped.length}}<ul class="r21-mods">{{#each skipped}}<li><strong>Skipped {{label}}:</strong> {{text}}</li>{{/each}}</ul>{{/if}}
+  <div class="action-controls"><button type="button" data-action="startWeek22" data-tooltip="Pay the Basket, choose a Shift Stance, collect the Wage; the Rupture d6 goes to the GM (2.2 p.246)">Start Week</button><button type="button" data-action="settlement22" data-tooltip="Rent, Cultivation Dues, Debt, Kin, Reincarnation Insurance and Capital, then a new Moon (2.2 pp.247–248)">Settlement Days</button></div>
+{{/with}}</fieldset>
 
 <section data-panel="notes"><h2>Notes</h2>{{#if editable}}<prose-mirror name="system.notes" value="{{notesEditor}}" data-document-uuid="{{actor.uuid}}">{{{notesHTML}}}</prose-mirror>{{else}}<div class="rich-content">{{{notesHTML}}}</div>{{/if}}</section>
 <section data-panel="effects"><h2>Active Effects</h2>{{#if editable}}<button type="button" data-action="createEffect">Add Effect</button>{{/if}}<ul class="inventory">{{#each effects}}<li><span>{{name}} · {{status}}<small class="effect-source">Source: {{source}}</small>{{#if changes}}<small class="effect-changes">{{changes}}</small>{{/if}}{{#if suppressed}}<small class="effect-source">Activate or equip the source item to apply this effect.</small>{{/if}}</span><button type="button" data-action="editEffect" data-effect-id="{{id}}" data-effect-item-id="{{itemId}}">Edit</button>{{#if ../editable}}<button type="button" data-action="toggleEffect" data-effect-id="{{id}}" data-effect-item-id="{{itemId}}">{{#if disabled}}Enable{{else}}Disable{{/if}}</button><button type="button" data-action="removeEffect" data-effect-id="{{id}}" data-effect-item-id="{{itemId}}">Remove</button>{{/if}}</li>{{/each}}</ul></section>

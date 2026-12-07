@@ -1,5 +1,5 @@
-import {parseWorldBeings as parseWorldBeings20} from './worldbeing-import.mjs?v=0.3.22';
-import {parseWorldBeings21,isWorldBeing21} from './worldbeing-import21.mjs?v=0.3.22';
+import {parseWorldBeings as parseWorldBeings20} from './worldbeing-import.mjs?v=0.3.23';
+import {parseWorldBeings21,isWorldBeing21} from './worldbeing-import21.mjs?v=0.3.23';
 // Index first; only fetch full compendium documents actually used by this preview.
 export async function previewWorldBeings(texts,{rules21=false,versions='all'}={}){
  // Rules 2.2 worlds read the 2.2 Bestiary layout (and the 2.1 one before it); a 2.0.3 block pasted there is refused with a reason rather than half-read.

@@ -1,8 +1,8 @@
 // Rules 2.2 Fatigue and Endurance (pp.260–261): Fatigue Levels from labor, the collapse at a 0-dice pool, rest, staying awake,
 // holding breath, drinking and the bender. Pure rules first; the sheet actions follow.
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating, applyDamage21, damageConsequences, headChecksHTML21} from "./roll21.mjs?v=0.3.22";
-import {assetStars, allAssets21} from "./rules21.mjs?v=0.3.22";
-import {escapeHTML} from "./resolution.mjs?v=0.3.22";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating, applyDamage21, damageConsequences, headChecksHTML21} from "./roll21.mjs?v=0.3.23";
+import {assetStars, allAssets21} from "./rules21.mjs?v=0.3.23";
+import {escapeHTML} from "./resolution.mjs?v=0.3.23";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";
