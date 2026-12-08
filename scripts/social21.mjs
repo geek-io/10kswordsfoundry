@@ -1,12 +1,12 @@
 // Rules 2.1 CHANGE GOD'S MIND workflow (pp.39–52): the initiator rolls, the target's owner (or the GM) defends,
 // and a convinced target may spend Morale on Persistence.
 import {PURPOSES21, APPROACHES21, DISPOSITIONS21, MOB_SIZES21, STRENGTH_LABEL, influenceModifiers21, socialDefense21, attachmentRoles21,
-  influenceSucceeds21, mobDefense21, writtenDemand21, persistence21, dispositionFromRoll21, convictionStep22} from "./social-rules21.mjs?v=0.3.23";
-import {projects22, newProject22} from "./project22.mjs?v=0.3.23";
-import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.23";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.23";
-import {collectTargets} from "./targeting21.mjs?v=0.3.23";
-import {escapeHTML} from "./resolution.mjs?v=0.3.23";
+  influenceSucceeds21, mobDefense21, writtenDemand21, persistence21, dispositionFromRoll21, convictionStep22} from "./social-rules21.mjs?v=0.3.24";
+import {projects22, newProject22} from "./project22.mjs?v=0.3.24";
+import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.24";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.24";
+import {collectTargets} from "./targeting21.mjs?v=0.3.24";
+import {escapeHTML} from "./resolution.mjs?v=0.3.24";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);

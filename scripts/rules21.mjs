@@ -2,7 +2,7 @@
 // for deterministic testing. Older page references use the manuscript's PDF page numbers; "Alpha p." marks the 2.1 Alpha.
 // The 2.0.3 rules never import this module.
 
-import {mealActive22, activeBuffs22, mealHp22, hygieneTier22, HUNGRY_22, RUINED_22} from "./survival22.mjs?v=0.3.23";
+import {mealActive22, activeBuffs22, mealHp22, hygieneTier22, HUNGRY_22, RUINED_22} from "./survival22.mjs?v=0.3.24";
 
 export const RULES_SETTING = "rulesVersion";
 export const RULES_CHOICES = Object.freeze({"2.1": "2.2 — current rulebook (default)", "2.0": "2.0.3 — earlier rulebook"});

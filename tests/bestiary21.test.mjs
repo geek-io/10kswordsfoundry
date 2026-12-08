@@ -8,7 +8,7 @@ const SYSTEM = "10kswordsfoundry";
 const manifest = JSON.parse(readFileSync("system.json", "utf8"));
 // Adventure World Beings (0.3.13) share the pack in folders of their own; tests/shrine22.test.mjs covers them.
 const pack21 = JSON.parse(readFileSync("data/bestiary-21.json", "utf8"));
-const actors = pack21.actors.filter(actor => !actor.flags["10kswordsfoundry"].adventure22), folders = pack21.folders.filter(folder => actors.some(actor => actor.folder === folder._id));
+const actors = pack21.actors.filter(actor => !actor.flags["10kswordsfoundry"].adventure22 && !actor.flags["10kswordsfoundry"].template22), folders = pack21.folders.filter(folder => actors.some(actor => actor.folder === folder._id));
 const yantras = JSON.parse(readFileSync("data/sects-21.json", "utf8")).items;
 const byName = Object.fromEntries(actors.map(actor => [actor.name, actor]));
 const soak = actor => Object.fromEntries(Object.entries(actor.system.parts).map(([key, part]) => [key, part.soakBase]));
@@ -84,20 +84,11 @@ test("armor and weapons follow their Sidhi gates, and Soak lands on the printed 
   assert.ok(names(byName["River Goddess"], "trait").some(name => /^Domain: /.test(name)));
 });
 
-test("World Being reference Items are what Rules 2.2 prints", () => {
+test("World Being reference Items are the rules text; tables and the Template live elsewhere (0.3.24)", () => {
   const pack = JSON.parse(readFileSync("data/worldbeings-21.json", "utf8")), folder = id => pack.folders.find(f => f._id === id).name;
-  assert.deepEqual(pack.folders.map(f => f.name).toSorted(), ["Discovery Tables", "Random Encounters", "Running World Beings", "Templates"]);
+  assert.deepEqual(pack.folders.map(f => f.name), ["Running World Beings"]);
   assert.deepEqual(pack.items.map(item => [folder(item.folder), item.name, item.system.source]).toSorted(), [
-    ["Discovery Tables", "Inhabitants (d66)", "Rules 2.2, pp.360–361"], ["Discovery Tables", "Material (2d6)", "Rules 2.2, p.364"],
-    ["Random Encounters", "Beast Encounter (d6)", "Rules 2.2, p.379"], ["Random Encounters", "Folk Encounter (2d6)", "Rules 2.2, p.372"],
-    ["Random Encounters", "Intra-Int Encounter (d6)", "Rules 2.2, p.386"], ["Random Encounters", "Random Encounter (d6)", "Rules 2.2, p.371"],
-    ["Running World Beings", "Gambits (predetermined READY Ticks)", "Rules 2.2, p.243"], ["Running World Beings", "Running Larger Fights", "Rules 2.2, p.370"],
-    ["Templates", "Instant Basic World Being (Sidhi 0 / Sidhi 1)", "Rules 2.2, p.110"]].toSorted());
-  assert.equal(new Set(pack.items.map(item => item._id)).size, pack.items.length);
+    ["Running World Beings", "Gambits (predetermined READY Ticks)", "Rules 2.2, p.243"], ["Running World Beings", "Running Larger Fights", "Rules 2.2, p.370"]]);
   for (const item of pack.items) { assert.match(item.system.tags, /^2\.2, World Being/, item.name); assert.doesNotMatch(item.system.description, /\bATK\b|free Actions|Health:/, item.name); }
-  const text = name => pack.items.find(item => item.name === name).system.description;
-  assert.match(text("Instant Basic World Being (Sidhi 0 / Sidhi 1)"), /Parts HP 7 \/ 9 · Flame 1 \/ 2 · Morale 4 \/ 6 · Speed 4/);
-  assert.match(text("Material (2d6)"), /grants \+1 HP healed/);
-  assert.match(text("Folk Encounter (2d6)"), /<td>7<\/td><td>Bandit<\/td>/);
-  assert.match(text("Gambits (predetermined READY Ticks)"), /\[9\. 13\. 17\. 21\. 25\. 29\.\.\.\]/);
 });
+

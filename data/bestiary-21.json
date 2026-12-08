@@ -17,6 +17,15 @@
    "sorting": "m",
    "sort": 100000,
    "color": null
+  },
+  {
+   "_id": "3953f638ce281030",
+   "name": "Templates",
+   "folder": null,
+   "type": "Actor",
+   "sorting": "m",
+   "sort": -100000,
+   "color": null
   }
  ],
  "actors": [
@@ -24123,6 +24132,242 @@
      "adventure22": {
       "name": "Shrine of the Black Bodhisattva",
       "page": 20
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "2fd3126be8c1a2eb",
+   "name": "Instant Basic World Being (Sidhi 0)",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "3953f638ce281030",
+   "sort": 0,
+   "system": {
+    "sidhi": 0,
+    "cores": {
+     "phy": 2,
+     "mot": 2,
+     "mnd": 2,
+     "wit": 2,
+     "voc": 2,
+     "spi": 2
+    },
+    "skills": {
+     "adamance": 2,
+     "aestheticGlossolalia": 2,
+     "beastShrine": 2,
+     "bleedingHeart": 2,
+     "chronicle": 2,
+     "concreteAnalysis": 2,
+     "cultOfPersonality": 2,
+     "cyberneticHaruspex": 2,
+     "dialectics": 2,
+     "espionage": 2,
+     "handEye": 2,
+     "machinePhysics": 2,
+     "mandateOfHeaven": 2,
+     "manualLabor": 2,
+     "materialGnosis": 2,
+     "mechanizedSeance": 2,
+     "organizing": 2,
+     "pavementSutra": 2,
+     "peripheralOracle": 2,
+     "plutomancy": 2,
+     "primevalMind": 2,
+     "pulitika": 2,
+     "shadowPraxis": 2,
+     "spitInTheFace": 2,
+     "stillness": 2,
+     "succorTriage": 2,
+     "susurration": 2,
+     "thewsSinews": 2,
+     "weaponOfCritique": 2,
+     "wheelCommunion": 2
+    },
+    "esoteric": [],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 1,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moraleBonus": -1,
+    "morale": {
+     "value": 4
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Instant Basic World Being</strong> ✦ template · Sidhi 0</p><p><em>Use below as an instant basic world being template, and add a Basic Job to it with a d66.</em></p><p><strong>Printed (Sidhi 0 / Sidhi 1):</strong> Parts HP 7 / 9 · Flame 1 / 2 · Morale 4 / 6 · Speed 4 · Move 2m / 3m · Dash 4m / 6m · Step 1m.</p><p><strong>Pools:</strong> 4d / 6d general Checks; 5d / 7d for the Job's OJT Cultivation and Job Weapon.</p><p><strong>Loadout:</strong> Common Work Tool or Sidearm (2–3 dmg; State/Guard WBs wear Soak 1–2 vest/coat) + the Job's Yantra internalized and active.</p><p><strong>Rules 2.2, p.110.</strong> Every Core and Cultivation is 2, so any Check rolls 4d. To finish it: drag in a Basic Job's Barang and Yantra (2.2 Barang and 2.2 Job Yantras, folder \"Basic Jobs\"), raise the Job's Cultivation by one for the 5d pool, and add a work tool or sidearm and a vest or coat from the market compendiums.</p>"
+   },
+   "items": [],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Instant Basic World Being (Sidhi 0)",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "template22": {
+      "page": 110,
+      "sidhi": 0
+     },
+     "rules21": {
+      "pack": "bestiary-21"
+     }
+    }
+   }
+  },
+  {
+   "_id": "5bf9507600ce7b6b",
+   "name": "Instant Basic World Being (Sidhi 1)",
+   "type": "npc",
+   "img": "icons/svg/mystery-man.svg",
+   "folder": "3953f638ce281030",
+   "sort": 1000,
+   "system": {
+    "sidhi": 1,
+    "cores": {
+     "phy": 3,
+     "mot": 3,
+     "mnd": 3,
+     "wit": 3,
+     "voc": 3,
+     "spi": 3
+    },
+    "skills": {
+     "adamance": 3,
+     "aestheticGlossolalia": 3,
+     "beastShrine": 3,
+     "bleedingHeart": 3,
+     "chronicle": 3,
+     "concreteAnalysis": 3,
+     "cultOfPersonality": 3,
+     "cyberneticHaruspex": 3,
+     "dialectics": 3,
+     "espionage": 3,
+     "handEye": 3,
+     "machinePhysics": 3,
+     "mandateOfHeaven": 3,
+     "manualLabor": 3,
+     "materialGnosis": 3,
+     "mechanizedSeance": 3,
+     "organizing": 3,
+     "pavementSutra": 3,
+     "peripheralOracle": 3,
+     "plutomancy": 3,
+     "primevalMind": 3,
+     "pulitika": 3,
+     "shadowPraxis": 3,
+     "spitInTheFace": 3,
+     "stillness": 3,
+     "succorTriage": 3,
+     "susurration": 3,
+     "thewsSinews": 3,
+     "weaponOfCritique": 3,
+     "wheelCommunion": 3
+    },
+    "esoteric": [],
+    "parts": {
+     "rleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "lleg": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "rarm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "larm": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "torso": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     },
+     "head": {
+      "damage": 0,
+      "hpBonus": 0,
+      "soakBase": 0,
+      "soakLost": 0
+     }
+    },
+    "ardor": {
+     "max": 2,
+     "burnt": 0,
+     "installed": 0
+    },
+    "moraleBonus": -1,
+    "morale": {
+     "value": 6
+    },
+    "moveBonus": 0,
+    "notes": "<p><strong>Instant Basic World Being</strong> ✦ template · Sidhi 1</p><p><em>Use below as an instant basic world being template, and add a Basic Job to it with a d66.</em></p><p><strong>Printed (Sidhi 0 / Sidhi 1):</strong> Parts HP 7 / 9 · Flame 1 / 2 · Morale 4 / 6 · Speed 4 · Move 2m / 3m · Dash 4m / 6m · Step 1m.</p><p><strong>Pools:</strong> 4d / 6d general Checks; 5d / 7d for the Job's OJT Cultivation and Job Weapon.</p><p><strong>Loadout:</strong> Common Work Tool or Sidearm (2–3 dmg; State/Guard WBs wear Soak 1–2 vest/coat) + the Job's Yantra internalized and active.</p><p><strong>Rules 2.2, p.110.</strong> Every Core and Cultivation is 3, so any Check rolls 6d. To finish it: drag in a Basic Job's Barang and Yantra (2.2 Barang and 2.2 Job Yantras, folder \"Basic Jobs\"), raise the Job's Cultivation by one for the 7d pool, and add a work tool or sidearm and a vest or coat from the market compendiums.</p>"
+   },
+   "items": [],
+   "effects": [],
+   "prototypeToken": {
+    "name": "Instant Basic World Being (Sidhi 1)",
+    "actorLink": false
+   },
+   "flags": {
+    "10kswordsfoundry": {
+     "template22": {
+      "page": 110,
+      "sidhi": 1
      },
      "rules21": {
       "pack": "bestiary-21"

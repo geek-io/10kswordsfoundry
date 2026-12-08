@@ -1,4 +1,4 @@
-import { AFFINITIES, modifierProfile } from "./modifiers.mjs?v=0.3.23";
+import { AFFINITIES, modifierProfile } from "./modifiers.mjs?v=0.3.24";
 export function attackCultivation(system) {
   return AFFINITIES[system.affinity?.trim().toLowerCase()] ?? (system.weaponType === "ranged" ? "grc" : "vio");
 }

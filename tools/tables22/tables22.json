@@ -1,0 +1,1622 @@
+{
+ "tables": [
+  {
+   "key": "locale",
+   "name": "Locale (d66)",
+   "folder": "The Akashic World Fabricator",
+   "page": "pp.356–357",
+   "formula": "1d6*10+1d6",
+   "intro": "Listen. Here, in this silence. Numenwire threading through to create the shrine known as the quantum computer—this is how you fabricate a corpse. Use the following for you own use. Find a Locale, identify its Contradictions, find an Anomaly, its Inhabitants, and any materiel from it.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      11,
+      11
+     ],
+     "name": "The corpse of a dead god",
+     "text": "Divine flowers erupt from it. The blood is ripe for Numen or for Cultivation. Refiningh here attracts the attention of other, stranger entities."
+    },
+    {
+     "range": [
+      12,
+      12
+     ],
+     "name": "An old hospital vacant and abandoned",
+     "text": "Shades of the dead still linger here. Demon nurses and doctors abound. There's probably a ghost king roaming about."
+    },
+    {
+     "range": [
+      13,
+      13
+     ],
+     "name": "An old nuclear bunker for capitalists and the bourgeoisie",
+     "text": "Which includes the bureaucrats, of course. Filled to the brim with traps, probably. Unless they got killed in their own traps."
+    },
+    {
+     "range": [
+      14,
+      14
+     ],
+     "name": "A semi-feudal village",
+     "text": "Scornfully exploited by a landowner, who makes the people within work the fields for meager pay and for the capacity to live in their land."
+    },
+    {
+     "range": [
+      15,
+      15
+     ],
+     "name": "Temple Landed Estate",
+     "text": "Once belonging to an ancient monastery or monk, granted by the state. In a state of disarray."
+    },
+    {
+     "range": [
+      16,
+      16
+     ],
+     "name": "Urban Spot",
+     "text": "A district or a block that has been reduced to rubble and rebuilt multiple times."
+    },
+    {
+     "range": [
+      21,
+      21
+     ],
+     "name": "Wilderness",
+     "text": "The wilds untamed, seized by the humans that would have it be theirs."
+    },
+    {
+     "range": [
+      22,
+      22
+     ],
+     "name": "Fallen starship",
+     "text": "A starship that fell out of orbit and was never re-scavenged. The technology within is enough to kickstart a village. Ancient magicks and technick manuals abound here."
+    },
+    {
+     "range": [
+      23,
+      23
+     ],
+     "name": "Factory",
+     "text": "An old condemned factory, ready for destruction. There are people that live within, shelter from the rain and from the heat. The capitalists around them want to tear it down and create a shopping mall."
+    },
+    {
+     "range": [
+      24,
+      24
+     ],
+     "name": "Forsaken City",
+     "text": "A city abandoned for whatever reason. Belonged to an older civilization with access to greater thaumaturgicals that the current inhabitants benefit from but do not understand."
+    },
+    {
+     "range": [
+      25,
+      25
+     ],
+     "name": "Underground Pass",
+     "text": "An underground pass belonging to an old concrete city. Littered with broken autocars and skyships, the various chambers and rooms and rushing water systems allow a society to burgeon."
+    },
+    {
+     "range": [
+      26,
+      26
+     ],
+     "name": "Ancient Battleground",
+     "text": "Ghosts and shades haunt a settlement built over an ancient site of bloodshed. Various sites are turned into charnel grounds, where dancing skeleton gods keep the grounds and the meditators within safe."
+    },
+    {
+     "range": [
+      31,
+      31
+     ],
+     "name": "Urban Sprawl",
+     "text": "A city or part of a larger city filled with markets and high-rise buildings and vertical urban construction. Filled to the brim with the dregs of society—those that have been forced to proletarianize in the face of burgeoning Capital."
+    },
+    {
+     "range": [
+      32,
+      32
+     ],
+     "name": "An old dragon's eyrie",
+     "text": "high up in the clouds. With access to stranger technicks and thaumaturgicals than others."
+    },
+    {
+     "range": [
+      33,
+      33
+     ],
+     "name": "A loong's village",
+     "text": "protected by that serpent god of storm and fortune, who is also known as the thunder. Who is also the lightning. The loong that serves as the village's foundations grants loong spirit stones to those that want it."
+    },
+    {
+     "range": [
+      34,
+      34
+     ],
+     "name": "The body of an ancient war machine",
+     "text": "A giant human sized war machine hollowed out. Its pipe arteries and its wiring-ventricles turned into a thriving or abandoned settlement."
+    },
+    {
+     "range": [
+      35,
+      35
+     ],
+     "name": "An ancient mountain temple",
+     "text": "Once a thriving temple for monks of the followers of thundering dragons and grinning buddhas—now either abandoned or squatted in by refugees or those turned disenfranchised in the cities. Common to find people from the Mendicant Sect here."
+    },
+    {
+     "range": [
+      36,
+      36
+     ],
+     "name": "City Slums",
+     "text": "A vibrant slum with those at the end of the line. Have potential for movement if directed. Many Mendicants, Fangshi, or Ultramystics can be found here."
+    },
+    {
+     "range": [
+      41,
+      41
+     ],
+     "name": "Night Market",
+     "text": "A vibrant market of sizzling hot oil food stands and red-light services. Travel through at your own peril. Many esoteric items can be purchaed here."
+    },
+    {
+     "range": [
+      42,
+      42
+     ],
+     "name": "Ghost Market",
+     "text": "During the No Moon where the Moon is Black, some night markets are turned into Ghost Markets, and these sites of capital touch the subtle dimension of ghosts. Esoteric exchanges happen here—who knew the dead could be so profitable?"
+    },
+    {
+     "range": [
+      43,
+      43
+     ],
+     "name": "Riverside",
+     "text": "A village upon muddy banks and broken grass. Stilt houses and riverboats mix with autocars and raptor-mounts. Often trading centers, especially in the countrysides."
+    },
+    {
+     "range": [
+      44,
+      44
+     ],
+     "name": "Shoreside",
+     "text": "A village or city that most likely has been usurped by bourgeois elements to handle intercontinental shipping routes and trades. Easy to be proletarianized here: shipping centers always need jobs."
+    },
+    {
+     "range": [
+      45,
+      45
+     ],
+     "name": "Cloud Palace",
+     "text": "A palace upon cloud-sidhi, maintained by a Digital Devil and ancient Sidhi extracted from the heart of a deva, one of the 33 upon the Higher Heaven."
+    },
+    {
+     "range": [
+      46,
+      46
+     ],
+     "name": "Abandoned University",
+     "text": "An old university dedicated to researching and experimenting on the Astralines—entities that come from other dimensions or the far stars. The experiments have gone wild."
+    },
+    {
+     "range": [
+      51,
+      51
+     ],
+     "name": "Forsaken Warehouse Complex",
+     "text": "A dockside complex turned into a settlement. Various old shipping containers still contain produce and product within."
+    },
+    {
+     "range": [
+      52,
+      52
+     ],
+     "name": "Old Mountain Hermitage",
+     "text": "An hermitage belonging to an immortal who has since ascended above the heavens. While a treasure trove for Cultivation, it is also infested with out of control occult experiments and esoteric anomalies."
+    },
+    {
+     "range": [
+      53,
+      53
+     ],
+     "name": "Piece of the Sky",
+     "text": "A shard of orbital heaven. That is to say, a section of one of the heavens fragmented and fell to the earth. Brimming with orbital heaven technologies. Digital shades flicker here and there, echoes of society above the firmament."
+    },
+    {
+     "range": [
+      54,
+      54
+     ],
+     "name": "Meteorfall Site",
+     "text": "A site where a meteor had fallen, and child deities crawled out. They intermixed with local villages, turning the meteor site into a settlement based around the upholding of these semideities as chiefs and royalty."
+    },
+    {
+     "range": [
+      55,
+      55
+     ],
+     "name": "God Machine Corpse",
+     "text": "The corpse of a constructed god—wirings and magnaline pipes ripped out, hollowed out, turned into squats and apartment complexes."
+    },
+    {
+     "range": [
+      56,
+      56
+     ],
+     "name": "Black Mangrove Swamp",
+     "text": "A mangrove swamp infested in dark swarthy inky Black Nectar. Things bubble out of its tar-like bogs. People still manage to live nearby—they have no choice, under Capitalism."
+    },
+    {
+     "range": [
+      61,
+      61
+     ],
+     "name": "Invaded Cathedral",
+     "text": "An ancient cathedral to Goddess, of Death and Rebirth and Sacrifice. Black obsidian stone intermixed with crimson bas-reliefs and accoutrement and lining and design. Probably turned into a fortress against peasantry and workers, fortified by Love Clerics who summon Love Angels."
+    },
+    {
+     "range": [
+      62,
+      62
+     ],
+     "name": "Bombardment Site",
+     "text": "A border site between two warring nations—specifically a little state trying to attain true independence and a Ressen-Nalenjese state—where bombs and magicks are launched to weaken it. Many are stuck here—many try to leave, but should they try, the colonial war machine finds them and puts them down, forcing them to survive within the rubble."
+    },
+    {
+     "range": [
+      63,
+      63
+     ],
+     "name": "Forgotten High School",
+     "text": "A high school condemned after a number of suicides eerily happening one after another. Shades and specters still haunt this place, choking it and killing the living to absorb their Inner Sidhi."
+    },
+    {
+     "range": [
+      64,
+      64
+     ],
+     "name": "Amatsunese Hildemej Research Site",
+     "text": "A factory for hildemej R&D, it is filled to the brim with cutting-edge thaumaturgicals that extrude harmful poisonous Sidhi on top of a high rate of CO2 and burning up the local water supply."
+    },
+    {
+     "range": [
+      65,
+      65
+     ],
+     "name": "Cult Site",
+     "text": "An eerily peaceful village that in truth is situated atop a potent occult site—a charnel ground of gods and angels. A cult that worships the dead things underneath rules the town."
+    },
+    {
+     "range": [
+      66,
+      66
+     ],
+     "name": "A Dialectic Fusion",
+     "text": "Roll twice and fuse the two settlements together. The world is stranger than you think."
+    }
+   ]
+  },
+  {
+   "key": "contradiction",
+   "name": "Dominant Contradiction (2d6)",
+   "folder": "The Akashic World Fabricator",
+   "page": "p.362",
+   "formula": "2d6",
+   "intro": "This is the primary struggle or conflict occurring within the Locale. Interpret them however you'd want, but every place has its own secrets and its own violence.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "",
+     "text": "Struggle against two things at the same time (roll again and combine the two results)"
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "",
+     "text": "Survival against the world or the weather."
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "",
+     "text": "Survival against a supernatural force out of the people's control."
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "Struggle against haywire machines or pollution."
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "Struggle against an invading expanding hegemonic force."
+    },
+    {
+     "range": [
+      7,
+      7
+     ],
+     "name": "",
+     "text": "Class struggle between the workers and the capitalists."
+    },
+    {
+     "range": [
+      8,
+      8
+     ],
+     "name": "",
+     "text": "Class struggle between slaves and slave-owners."
+    },
+    {
+     "range": [
+      9,
+      9
+     ],
+     "name": "",
+     "text": "Class struggle between the peasants and the landowners."
+    },
+    {
+     "range": [
+      10,
+      10
+     ],
+     "name": "",
+     "text": "Class struggle between developing nations and the force of empire."
+    },
+    {
+     "range": [
+      11,
+      11
+     ],
+     "name": "",
+     "text": "Struggle against aliens and spirits. Or gods against demons. Or angels against divine beasts."
+    },
+    {
+     "range": [
+      12,
+      12
+     ],
+     "name": "",
+     "text": "Struggle against Immortals."
+    }
+   ]
+  },
+  {
+   "key": "anomaly",
+   "name": "Esoteric Anomaly (d66)",
+   "folder": "The Akashic World Fabricator",
+   "page": "pp.358–359",
+   "formula": "1d6*10+1d6",
+   "intro": "This is the esoteric or occult bizarreness that plagues the locale. Almost every location in The Trichiliocosm has something wrong with it. A symptom of entropy's pull in the Heat Death of the Universe.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      11,
+      11
+     ],
+     "name": "Nothing",
+     "text": "Nothing anomalous here. Which might be even more anomalous than before."
+    },
+    {
+     "range": [
+      12,
+      12
+     ],
+     "name": "Sand",
+     "text": "Sand everywhere. White sand. Catches on fire easily, like sand bleached by the light of the Blasted Sun. Did you know that the Blasted Sun is a weapon wielded by Immortals to scour the planet?"
+    },
+    {
+     "range": [
+      13,
+      13
+     ],
+     "name": "Evernight",
+     "text": "The locale is in a state of always-night. Even at noontime, it is only ever as bright as a full moon. This is not even in a tidally-locked state—there is a mystic nightness that blankets the area."
+    },
+    {
+     "range": [
+      14,
+      14
+     ],
+     "name": "Sidhi Strong",
+     "text": "Sidhi is thick and almost miasmic here, manifesting as a blinding fog that no one can see through. Magicite frequently manifests here, but so do spirits. Once a month, 1x Cultivation Pill can be refined here from the Sidhi growing here."
+    },
+    {
+     "range": [
+      15,
+      15
+     ],
+     "name": "Living Dead",
+     "text": "The charnel grounds and mausoleums of this village are not blessed or perhaps they're too blessed. Every night the Dead live again, wearing alabaster skin, perfectly made."
+    },
+    {
+     "range": [
+      16,
+      16
+     ],
+     "name": "Lostwood",
+     "text": "It's incredibly easy to get lost in this area. A twist of wires, or a skein of branches and trees, or a labyrinth of brick and mortar."
+    },
+    {
+     "range": [
+      21,
+      21
+     ],
+     "name": "God-touched",
+     "text": "This area has been the living space of a god or gods before—powerful entities of spirit that arose from both Consciousness and a twist of spacetime. The god's traits infuse the land."
+    },
+    {
+     "range": [
+      22,
+      22
+     ],
+     "name": "Necrotic",
+     "text": "This area has been touched by death or one of the hells. Dark thanatic sidhi bursts forth and infuses the land, causing flowers to be boneflowers, rivers to run ruby, and grass to be the color of charred pyrewood."
+    },
+    {
+     "range": [
+      23,
+      23
+     ],
+     "name": "Enlarged",
+     "text": "A number of people or animals within the vicinity are noticeably larger than others outside of the locale. Some weird twist of the esoteric seeping and affecting their DNA."
+    },
+    {
+     "range": [
+      24,
+      24
+     ],
+     "name": "Manikins",
+     "text": "The inhabitants or the people of this place look strangely fabricated or constructed. Like robots or machines or even paper dolls that have been magicked to life."
+    },
+    {
+     "range": [
+      25,
+      25
+     ],
+     "name": "Magicite Vein",
+     "text": "The place is nearby a Magicite vein. The particular nature of the Magicite vein colors the rest of the surrounding place—a Magicite vein particularly attuned to the element of water might influence the locale around it and have it be inundated or always flooded. Once a month, 1x Cultivation Pill can be refined here from the Sidhi growing here."
+    },
+    {
+     "range": [
+      26,
+      26
+     ],
+     "name": "Shades",
+     "text": "Every border-time—that is to say, Dawn and Dusk—shades appear behind people or within mirrors. They're actually always there, just too subtle during other times. Most are benign, some are murderous, jealous or needing of the living essence."
+    },
+    {
+     "range": [
+      31,
+      31
+     ],
+     "name": "Fairy Town",
+     "text": "The place is home to fairies or some other strange creature that subtly influences the movement of the locale. They might have fairies for leaders or chiefs."
+    },
+    {
+     "range": [
+      32,
+      32
+     ],
+     "name": "Lifespring",
+     "text": "A healing spirit resides nearby, and has infested a nearby source of water or spring. Bathing within it quickens the healing process: +1 HP per Rest within."
+    },
+    {
+     "range": [
+      33,
+      33
+     ],
+     "name": "Dragon Problem",
+     "text": "The place has a dragon problem—every other day or so a dragon attacks the locale. This dragon is of common stock: the venomous beast that breathes fire and is like a giant lizard with great wings. Not like the loong that are worshipped."
+    },
+    {
+     "range": [
+      34,
+      34
+     ],
+     "name": "Moon Haunted",
+     "text": "The moon shows up larger here for some strange reason. People speak of the moon in hushed, reverent tones, as one would speak about Godddess. At nights, the moon looks as if it's closer to the world, and it's looking at you. The people within are delirious at night, dancing and committing violence in a dionysian fury."
+    },
+    {
+     "range": [
+      35,
+      35
+     ],
+     "name": "Sun Blasted",
+     "text": "The sun is a weapon. This particular locale has been subject to a sunbleach—a ray of powerful sunfire that bleaches the entire region, turning it completely white and singing dirt into a desert. Various sun-shades and solar ghosts arise from this, from those that died to the sunbleach."
+    },
+    {
+     "range": [
+      36,
+      36
+     ],
+     "name": "Haunted By A Digital Devil",
+     "text": "The locale has been gripped by a Digital Devil. Machine intelligences—the thinking part of \"thinking machine\"—that have attained Self-Sorcery. Otherwise known as those that have successfully developed their own Consciousness. They coordinate the devil engines and the machine protocols of the locale."
+    },
+    {
+     "range": [
+      41,
+      41
+     ],
+     "name": "Goblin Infestation",
+     "text": "Goblins from distant dimensions travel by here on roving medievalstyle warbands, complete with banners and drums, as they seize the local areas' Sidhi and wield it for their own, perverted alien Cultivation."
+    },
+    {
+     "range": [
+      42,
+      42
+     ],
+     "name": "Heavenly Signal",
+     "text": "Some sort of machine here transmits and receives transmissions and missives from a Heaven or some other Planet or Star. Many of the locales worship it. The transmissions sing songs of subservience and self-sacrifice."
+    },
+    {
+     "range": [
+      43,
+      43
+     ],
+     "name": "Fabricator",
+     "text": "The locale has a Fabricator—a 3D-Printing machine that harnesses Numen or Numenweave or Numensilk as liquid raw material that is converted into material. The inhabitants within have probably been able to make use of it."
+    },
+    {
+     "range": [
+      44,
+      44
+     ],
+     "name": "Sleeping God",
+     "text": "There is a god sleeping underneath the entire locale. It can be prodded or awoken. The entire location might be built on this god's sleeping body."
+    },
+    {
+     "range": [
+      45,
+      45
+     ],
+     "name": "Overgrowth",
+     "text": "The locale is infused with life-giving Sidhi that makes the trees and plants and insects and animals all giant, like dinosaurs. This turns the locale into a very dangerous place, as it is magically enlargened."
+    },
+    {
+     "range": [
+      46,
+      46
+     ],
+     "name": "Experiment Field",
+     "text": "Various cultivator and wizard experiments have been performed in this area. Everyone is fucked up in one way or another, stemming from the effects of these thaumaturgical experiments."
+    },
+    {
+     "range": [
+      51,
+      51
+     ],
+     "name": "Portal To Hell",
+     "text": "There's a tear in spacetime here that opens a wormhole into a separate Hellworld. Demons crawl out of it and strike at the locale. Potentially incredibly dangerous."
+    },
+    {
+     "range": [
+      52,
+      52
+     ],
+     "name": "The Faceless",
+     "text": "All inhabitants born in this area have no face. But they can speak and they can feel. Even the animals that are born here have no faces. But they can breathe."
+    },
+    {
+     "range": [
+      53,
+      53
+     ],
+     "name": "Mirror Dimension",
+     "text": "This place is ripped outside of normal reality and is somewhere between one of the parallel mirror-worlds. Anything that happens here does not reflect outside of it. One hour here is a day outside."
+    },
+    {
+     "range": [
+      54,
+      54
+     ],
+     "name": "Spirit Society",
+     "text": "A thriving spirit society resides here, in this place. At night, the spirits come out and play, while in the morning they sleep in their spirit-shrines and abodes. The mortal inhabitants here have likely acclimated, but many spirits are xenophobic, resentful of newcomers."
+    },
+    {
+     "range": [
+      55,
+      55
+     ],
+     "name": "Junkyard",
+     "text": "Every now and again, a tear in spacetime vomits forth some piece of junk or technology. Often this is useless, but sometimes it is something very very useful. And can be traded or refined into XP."
+    },
+    {
+     "range": [
+      56,
+      56
+     ],
+     "name": "Black Nectar",
+     "text": "This area has been infested with Black Nectar, the corrosive substance and machine-blood of Capital. Too similar to oil, all those infested by it are either corroded or controlled by Capitalmancers who can manipulate others through Black Nectar infiltrating into their bloodstream."
+    },
+    {
+     "range": [
+      61,
+      61
+     ],
+     "name": "Unidentified Object",
+     "text": "A strange object sits in the center or in the margins of a locale. Getting near it induces nausea and blindness for some strange reason. Every now and again, in a pattern that cannot be understood, a UFO flies nearby."
+    },
+    {
+     "range": [
+      62,
+      62
+     ],
+     "name": "Divine Beast Nest",
+     "text": "A powerful Sidhi Core has turned a nearby forest into a breeding ground for Divine Beasts—due to their proximity to the powerful Cultivation of the Sidhi Core, the necessary time for an animal to Cultivate into becoming a Divine Beast has been cut by half. This has become a particular good spot for farming Cultivation by Cultivators, but Divine Beasts are intelligent and dangerous."
+    },
+    {
+     "range": [
+      63,
+      63
+     ],
+     "name": "Dragon Eyrie",
+     "text": "An eyrie for dragons—large, lumbering scaled beasts like terrible lizards that can breath fire and fly upon grand wings, and have venomous fangs and wicked sharp claws. A common beast to hunt for cultivators to harvest their insides. Different from loong, the thunder serpent gods that rule the weather, grant fortune, and represent the lightning of heaven."
+    },
+    {
+     "range": [
+      64,
+      64
+     ],
+     "name": "Tribulation Site",
+     "text": "The locale is a common site for Tribulation due to its proximity to heaven or its symbolic resonance with a buddha or bodhisattva. Once a month, 1x Cultivation Pill can be refined here from the Sidhi growing here."
+    },
+    {
+     "range": [
+      65,
+      65
+     ],
+     "name": "Ancient Tomb",
+     "text": "There is an ancient tomb here or perhaps the locale is situated within an ancient tomb. Tombs in Hingsajagra are sacred things—especially in Shen and in Selorong. Powerful people setup a booby-trapped complex for their tombs to assure that any graverobbers (a disgrace to heaven) will be dissuaded or killed when attempting to retrieve the many treasures that kings and gods are buried with."
+    },
+    {
+     "range": [
+      66,
+      66
+     ],
+     "name": "Dialectics",
+     "text": "Roll twice instead and fuse those two answers together. If this is rolled again, roll thrice instead and fuse those three together."
+    }
+   ]
+  },
+  {
+   "key": "inhabitants",
+   "name": "Inhabitants (d66)",
+   "folder": "The Akashic World Fabricator",
+   "page": "pp.360–361",
+   "formula": "1d6*10+1d6",
+   "intro": "The kind of entities and people one can find in a particular locale.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      11,
+      11
+     ],
+     "name": "Adventuring Party",
+     "text": "Cobbled together. People from the imperial countries—Ressen-Nalenji, Soreh, and Amatsu. Looking for their shot at fortune."
+    },
+    {
+     "range": [
+      12,
+      12
+     ],
+     "name": "Cultists",
+     "text": "Those following a local god, deity, devil, machine mind, immortal, alien, or something stranger. Will give their life up for their local god. Will try to convert you into their Cult first. Surprisingly well-adjusted without the cowls."
+    },
+    {
+     "range": [
+      13,
+      13
+     ],
+     "name": "Angels",
+     "text": "Entities bound to serve a god, a deity, or an immortal up in heaven. Forced to do their dirty work. Usually has a large hierarchy; the angels of each god or immortal are constructed differently."
+    },
+    {
+     "range": [
+      14,
+      14
+     ],
+     "name": "Elementals",
+     "text": "Spirits that manifest through one of the many elements of the Trichiliocosm. Fire, water, earth, air, lightning, ice, quintessence, space, time, and mind."
+    },
+    {
+     "range": [
+      15,
+      15
+     ],
+     "name": "Demons",
+     "text": "Malevolent spirits blessed with the ability to scour and possess, to physically maim and endanger. Often loves spreading torment and pain to others. Despite this, they do possess sentience and can reason; they are just predisposed to be seized by wrathful feelings."
+    },
+    {
+     "range": [
+      16,
+      16
+     ],
+     "name": "Gods",
+     "text": "More powerful entities that can grant favors and power. Possessed with far greater physical prowess and natural Sidhi control."
+    },
+    {
+     "range": [
+      21,
+      21
+     ],
+     "name": "Divine Beasts",
+     "text": "Animals that have lived for so long due to some twist of Sidhi or Esoteric Anomaly (usually 100 years) that they have begun to cultivate their own Cultivation Womb and have learned how to speak and talk. Greater Divine Beasts are common hunting targets for Cultivators for Divine Beast Cores, which are great items for Cultivation."
+    },
+    {
+     "range": [
+      22,
+      22
+     ],
+     "name": "Witches",
+     "text": "The ability to wield the natural world into an instrument of will is the precursor to Cultivation. These witches are Cultivators of dangerous arts—specifically of the dark science, engaging in occult ritual and theory to change the world."
+    },
+    {
+     "range": [
+      23,
+      23
+     ],
+     "name": "Martial Artists",
+     "text": "Not yet supernatural, these are just people that have an appreciation, love, or lifelong experience in practicing the sweet science of martial combat."
+    },
+    {
+     "range": [
+      24,
+      24
+     ],
+     "name": "Supernatural Martial Artists",
+     "text": "Martial Artists with knowledge of Esoteric Technicks. Commonly knowing Technicks and Magicks that already exist within the Sects."
+    },
+    {
+     "range": [
+      25,
+      25
+     ],
+     "name": "Sorcerers",
+     "text": "More powerful Magick Cultivators that practice deeper and more dangerous sorceries. Vast rituals that require large stores of Sidhi to perform and cast. Often heralded by various ritual instruments, chantries, and loci made to be used for ritual purposes."
+    },
+    {
+     "range": [
+      26,
+      26
+     ],
+     "name": "Alchemists",
+     "text": "The practitioners of the natural sciences. Heralded by cauldrons and furnaces. Alchemists transmute the finer and subtler essences of nature."
+    },
+    {
+     "range": [
+      31,
+      31
+     ],
+     "name": "Chemists",
+     "text": "As opposed to the alchemists' more inframaterial practices, chemists deal strictly with the harder sciences and the physical sciences rather than the dark and akashic sciences. Of course, all physical sciences eventually lead into Sidhi, so even Chemists are particularly well-learned about the intricacies of the Esoteric."
+    },
+    {
+     "range": [
+      32,
+      32
+     ],
+     "name": "Medical Professionals",
+     "text": "Nurses, doctors, and other medics that help suture and heal."
+    },
+    {
+     "range": [
+      33,
+      33
+     ],
+     "name": "Devils",
+     "text": "Sentient beings that live as superhuman antitribe against the Deities that mostly live in Orbital Heaven. They are similar in power to the Deities, just with less access to Cultivation due to their forced subterranean living."
+    },
+    {
+     "range": [
+      34,
+      34
+     ],
+     "name": "Fishfolk",
+     "text": "Fishmen and fishwomen. Said to have been some sort of experiment by some South Sea God. Many can live normal lives, but just as many are easily susceptible to the South Sea God's Call."
+    },
+    {
+     "range": [
+      35,
+      35
+     ],
+     "name": "Beastfolk",
+     "text": "Humanoid animals. Unlike Divine Beasts (who can look like Beastfolk), the majority of Beastfolk are ancient experiments by old Immortals. One of these Immortals is Mentra, the Mad Moon Mystic and the Immortal of Sorcery. As varied as they are unique."
+    },
+    {
+     "range": [
+      36,
+      36
+     ],
+     "name": "Spirits",
+     "text": "Esoteric aggregations. This is the most catch-all term for them, meaning this entry can include gods, demons, angels, ghosts, and so on."
+    },
+    {
+     "range": [
+      41,
+      41
+     ],
+     "name": "Ghosts",
+     "text": "Psychic echoes of the dead. Haunting the living and the places they used to go to. Predisposed to violence due to their confusion and their need to be heard."
+    },
+    {
+     "range": [
+      42,
+      42
+     ],
+     "name": "Wizards",
+     "text": "It is rare to find a group of wizards. In truth, many wizards are just immortals in another name, or cultivators. Wizards in the northwest do tend to have a more Magick bent than in Shen or Selorong, but otherwise wizard is a moniker for accomplished magick cultivators."
+    },
+    {
+     "range": [
+      43,
+      43
+     ],
+     "name": "Goblins",
+     "text": "Spirits of mischief and mayhem. Wield weapons and love fighting—death to them is fine as long as it’s from something “fun”."
+    },
+    {
+     "range": [
+      44,
+      44
+     ],
+     "name": "Fair Folk",
+     "text": "Fairies, elves, sidhe, and other strange creatures of the night. Most common in the Northwest Utter Islands."
+    },
+    {
+     "range": [
+      45,
+      45
+     ],
+     "name": "Bidaree",
+     "text": "Celestial avian spirit singers of the many heavens. Similar to angels, but are not beholden to a single god, immortal, or pantheon. They tend to the banquet halls of the heavens equally. Possessed of immense beauty."
+    },
+    {
+     "range": [
+      46,
+      46
+     ],
+     "name": "Yakka",
+     "text": "Earth guardians that were once ogres with long tusks and bulging eyes; they have since become powerful protectors of the Great Law and the Enlightenment Code, dedicated to the Buddhas."
+    },
+    {
+     "range": [
+      51,
+      51
+     ],
+     "name": "Dakini",
+     "text": "Skydancers who are often in voluptuous womanly form, they are manifestations of violent Enlightenment. Many of those with sufficient Wisdom can see their true nature—those that do not give in to lust."
+    },
+    {
+     "range": [
+      52,
+      52
+     ],
+     "name": "Monks",
+     "text": "Ascetics who commit to a religious life. Most probably have some level of Cultivation. Most common in the mountains."
+    },
+    {
+     "range": [
+      53,
+      53
+     ],
+     "name": "Raxaxa",
+     "text": "Malevolent giants that feast upon the bodies and blood of gods. They are insatiable human eaters, cannibals, and shapeshifters. Eolomists believe they are the bodies of humans possessed by demons."
+    },
+    {
+     "range": [
+      54,
+      54
+     ],
+     "name": "Asura",
+     "text": "Wrathful god-fiends that ally with the Devils time and time again to strike down those in heaven. The gods want nothing but a chance at eternal life and immortality."
+    },
+    {
+     "range": [
+      55,
+      55
+     ],
+     "name": "Cultivators",
+     "text": "Would-be Cultivators that also want a shot at transcension. They travel down a similar path and thus want similar things."
+    },
+    {
+     "range": [
+      56,
+      56
+     ],
+     "name": "Item Spirits",
+     "text": "Spirits that arise from items that have existed for long times. Sometimes known as tsukumogami. These items develop consciousnesses and eventually the ability for locomotion through Will."
+    },
+    {
+     "range": [
+      61,
+      61
+     ],
+     "name": "Manikins",
+     "text": "Robots or machines or even paper dolls that have been magicked to life. Do not have a Soul yet—moved to motion by some inextricable force of magick or esoterica."
+    },
+    {
+     "range": [
+      62,
+      62
+     ],
+     "name": "Yenjanists",
+     "text": "Followers of Yenja. Committed to the tenets of Yenja, but might be a tad bit too zealous."
+    },
+    {
+     "range": [
+      63,
+      63
+     ],
+     "name": "Eolomists",
+     "text": "Followers of Eolo. Committed to the tenets of Eolo, but might be a tad bit too zealous."
+    },
+    {
+     "range": [
+      64,
+      64
+     ],
+     "name": "Siddha",
+     "text": "Those that have great magical accomplishment. A kind of Cultivator that follows the Infinite Code or the Revolutionary Law or the Enlightenment Logic."
+    },
+    {
+     "range": [
+      65,
+      65
+     ],
+     "name": "Immortals",
+     "text": "Beings that have transcended into at least the Third Realm—the Formless Realm. They are so called Immortals because they will live for long periods of time, not because they are impervious to wound and damage. These Immortals possess great wells of power and technick and magick that they have cultivated over years. Perhaps even centuries. Many others call these wizards and mahasiddha."
+    },
+    {
+     "range": [
+      66,
+      66
+     ],
+     "name": "Dialectics",
+     "text": "Roll twice and fuse the two together. Perhaps they live together in harmony or in a tense contradictory conflict."
+    }
+   ]
+  },
+  {
+   "key": "material",
+   "name": "Material (2d6)",
+   "folder": "The Akashic World Fabricator",
+   "page": "p.364",
+   "formula": "2d6",
+   "intro": "What materials or resources can be found in a particular place. You can roll this up to two, three, even four times to populate a place with multiple things.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "Raw Resources or Services",
+     "text": "Wood, stone, ore, iron. Or even a Place of Power, Hotsprings, Lifesprings (which, when rested in, grants +1 HP healed) and so on."
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "Food",
+     "text": "Either natural or fabricated. From cup noodles to premium steak."
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "Medical Kits or Medicine",
+     "text": "Can be used to quicken healing or heal +1 Level during a Rest."
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "Miscellany",
+     "text": "Cigarettes, washing boards, toys, electronic devices, earphones, and so on. Something you'd find in a convenience store."
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "Repair Kits",
+     "text": "Kits for repairing and maintaining weapons, items, and armor."
+    },
+    {
+     "range": [
+      7,
+      7
+     ],
+     "name": "Ammo",
+     "text": "Ammunition for weapons."
+    },
+    {
+     "range": [
+      8,
+      8
+     ],
+     "name": "Cultivation Seed",
+     "text": "A pill infused with Cultivation Sidhi. Grants 1 XP when consumed."
+    },
+    {
+     "range": [
+      9,
+      9
+     ],
+     "name": "Magicite",
+     "text": "Perhaps a vein of un-graded Magicite. Can be graded to ensure exchange value."
+    },
+    {
+     "range": [
+      10,
+      10
+     ],
+     "name": "Manual",
+     "text": "A manuscript or manual for learning how to perform a Magick or Technick."
+    },
+    {
+     "range": [
+      11,
+      11
+     ],
+     "name": "Panoply",
+     "text": "A weapon or armor."
+    },
+    {
+     "range": [
+      12,
+      12
+     ],
+     "name": "Spiritual Treasures",
+     "text": "Some sort of weapon, fashion, elixir, or pill."
+    }
+   ]
+  },
+  {
+   "key": "reward",
+   "name": "Reward (d6)",
+   "folder": "The Akashic World Fabricator",
+   "page": "p.366",
+   "formula": "1d6",
+   "intro": "Rewards in 10K SWORDS Dungeons are either treasures or revelations. About the world. About reality.",
+   "note": "The book numbers the six Rewards without naming a die; a d6 is assumed.",
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "A Manual",
+     "text": "A manuscript that can teach someone willing to undergo the refinement. Teaches a Technick or Magick."
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "The Unrefined Sidhi-Core of a Saint",
+     "text": "pulsing heart of pure Compassion Sidhi that can jump-start a commune's cultivation or instantly heal a city's worth of spiritual sickness. Pulses in time with the listener's own heart."
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "A Ledger",
+     "text": "A detailed record of debts, blackmail, and secret ownership. Can probably topple a local oligarch."
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "A Living Memory-Shard of a Martyr",
+     "text": "A perfect recording of a revolutionary's final speech, which permanently raises the SPI of all listeners by 1 (once per person)."
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "Large Hoards of Magicite",
+     "text": "Enough Magicite for half of the next Sidhi Level of each person in the Party. The Magicite is arranged in a mandala that, when touched, imparts a brief, blinding vision of the civilization that refined it."
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "An Esoteric Antinomian Truth",
+     "text": "A single, incontrovertible fact that breaks the ideology of the world. (e.g., \"The Five Immortals are all dead and their hearts are in jars, and the jars are here,\" or \"Magicite is the excrement of the Machine God,\" or \"The God is still dreaming, and we are its dream,\" or \"Sidhi is the exhaust of a dead civilization's machinery.\") The truth is a weapon that wants to be used."
+    }
+   ]
+  },
+  {
+   "key": "enc-class",
+   "name": "Random Encounter · Classification (d6)",
+   "folder": "Random Encounters",
+   "page": "p.371",
+   "formula": "1d6",
+   "intro": "Roll d6 for Classification, then d6 for Genus. Each Classification will have appropriate roll numbers for their Genera.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      1,
+      2
+     ],
+     "name": "",
+     "text": "FOLK (Genera: Homo Ascendens, Rong Sapiens, Aves Geniti, Titanes Saxi)"
+    },
+    {
+     "range": [
+      3,
+      4
+     ],
+     "name": "",
+     "text": "BEAST (Genera: Dragon, Tiger, Bear, Lion, Crocodile, etc.)"
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "INTRA-INT (Genera: Goblin, Ghost, Numina, Demon, Soul, etc.)"
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "BEYOND HEAVEN (Genera: Angels, Gods, Akashic Leviathans)"
+    }
+   ]
+  },
+  {
+   "key": "enc-doing",
+   "name": "What Is It Doing? (d6)",
+   "folder": "Random Encounters",
+   "page": "p.371",
+   "formula": "1d6",
+   "intro": "",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "",
+     "text": "Eating something it shouldn't be."
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "",
+     "text": "Waiting for something."
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "",
+     "text": "Negotiating with something."
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "",
+     "text": "Fleeing something worse."
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "Guarding something."
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "Performing a rite."
+    }
+   ]
+  },
+  {
+   "key": "enc-wants",
+   "name": "What Does It Want? (d6)",
+   "folder": "Random Encounters",
+   "page": "p.371",
+   "formula": "1d6",
+   "intro": "",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "",
+     "text": "To be fed."
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "",
+     "text": "One of its Attachments."
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "",
+     "text": "To be left alone."
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "",
+     "text": "To be seen."
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "To be forgiven."
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "To be obeyed."
+    }
+   ]
+  },
+  {
+   "key": "enc-folk",
+   "name": "Folk Encounter (2d6)",
+   "folder": "Random Encounters",
+   "page": "p.372",
+   "formula": "2d6",
+   "intro": "The most common kind of world beings: sapient creatures, all of roughly the same intelligence and consciousness, that of human level.",
+   "note": "The Bestiary entry for 9 is the War Sorcerer.",
+   "rows": [
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "",
+     "text": "Aristocrat"
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "",
+     "text": "Capitalist"
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "",
+     "text": "Soldier"
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "Courtier"
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "Guard"
+    },
+    {
+     "range": [
+      7,
+      7
+     ],
+     "name": "",
+     "text": "Bandit"
+    },
+    {
+     "range": [
+      8,
+      8
+     ],
+     "name": "",
+     "text": "Assassin"
+    },
+    {
+     "range": [
+      9,
+      9
+     ],
+     "name": "",
+     "text": "Sorcerer"
+    },
+    {
+     "range": [
+      10,
+      10
+     ],
+     "name": "",
+     "text": "Healer"
+    },
+    {
+     "range": [
+      11,
+      11
+     ],
+     "name": "",
+     "text": "Revolutionary"
+    },
+    {
+     "range": [
+      12,
+      12
+     ],
+     "name": "",
+     "text": "Orbital"
+    }
+   ]
+  },
+  {
+   "key": "enc-beast",
+   "name": "Beast Encounter (d6)",
+   "folder": "Random Encounters",
+   "page": "p.379",
+   "formula": "1d6",
+   "intro": "Animals and great beasts. But mundane—magical beasts are Souls.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      1,
+      3
+     ],
+     "name": "",
+     "text": "A Mundane Beast."
+    },
+    {
+     "range": [
+      4,
+      6
+     ],
+     "name": "",
+     "text": "A Dragon."
+    }
+   ]
+  },
+  {
+   "key": "enc-mundane",
+   "name": "Mundane Beasts (d6)",
+   "folder": "Random Encounters",
+   "page": "p.379",
+   "formula": "1d6",
+   "intro": "Normal animals, perhaps slightly stronger due to ambient Cultivation. Maybe in the future they will become Beast Souls.",
+   "note": "The Bestiary entry for 2 is the Warhound.",
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "",
+     "text": "Glasswing"
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "",
+     "text": "Hound"
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "",
+     "text": "Grave-Crow"
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "",
+     "text": "Stone Lion"
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "Devil Tiger"
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "White Elephant"
+    }
+   ]
+  },
+  {
+   "key": "enc-dragon",
+   "name": "Dragons (d6)",
+   "folder": "Random Encounters",
+   "page": "p.379",
+   "formula": "1d6",
+   "intro": "A Dragon at Sidhi 0 is Larval; each Sidhi Stage after that is a new shape.",
+   "note": "The Bestiary entry for 3 is the Fury Glatisant.",
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "",
+     "text": "Cinder Drake"
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "",
+     "text": "Fulgur Wyvern"
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "",
+     "text": "Stone Glatisant"
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "",
+     "text": "Serpentine"
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "Divine Dragon"
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "Dragon God"
+    }
+   ]
+  },
+  {
+   "key": "enc-intra",
+   "name": "Intra-Int Encounter (d6)",
+   "folder": "Random Encounters",
+   "page": "p.386",
+   "formula": "1d6",
+   "intro": "Intramaterial Intelligences. The five kinds are here. Roll d6 to find out what kind.",
+   "note": "",
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "",
+     "text": "Soul"
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "",
+     "text": "Goblin"
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "",
+     "text": "Ghost"
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "",
+     "text": "Numina"
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "",
+     "text": "Demon"
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "",
+     "text": "Reroll and have two"
+    }
+   ]
+  }
+ ]
+}

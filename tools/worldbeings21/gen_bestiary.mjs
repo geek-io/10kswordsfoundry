@@ -62,9 +62,9 @@ for (let n = first; n <= last; n++) {
     report.push(`p.${n} ${actor.name}: ${items.length} items; ${warnings.length} notes${full ? '\n' + warnings.map(line => `    - ${line}`).join('\n') : ''}`);
   }
 }
-// Adventure World Beings (tools/adventures22) live in their own folders of the same pack and are kept.
+// Adventure World Beings (tools/adventures22) and the p.110 Template Actors (tools/worldbeings22/template22.mjs) live in their own folders of the same pack and are kept.
 const kept = (() => { try { return JSON.parse(readFileSync('data/bestiary-21.json', 'utf8')); } catch { return {folders: [], actors: []}; } })();
-const extra = kept.actors.filter(actor => actor.flags?.['10kswordsfoundry']?.adventure22), extraFolders = kept.folders.filter(f => extra.some(actor => actor.folder === f._id));
+const extra = kept.actors.filter(actor => actor.flags?.['10kswordsfoundry']?.adventure22 || actor.flags?.['10kswordsfoundry']?.template22), extraFolders = kept.folders.filter(f => extra.some(actor => actor.folder === f._id));
 writeFileSync('data/bestiary-21.json', JSON.stringify({folders: [folder, ...extraFolders], actors: [...actors, ...extra]}, null, 1) + '\n');
 console.log(report.join('\n'));
 console.log(`${actors.length} World Beings from pp.${first}-${last}.`);

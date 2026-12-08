@@ -1,11 +1,11 @@
 // Rules 2.2 GLEAN (p.299): learning another's Attachments. Interaction is an opposed WIT + Spit In The Face Of God Check against the
 // target's WIT + Stillness, Shadow Praxis, Espionage or Spit In The Face Of God; Observation, Rumors and Investigation are worked
 // out by the table; a Rhetoric premise (p.303) is MND + Dialectics against Demand 2–3. Violence goes through Threatening.
-import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.23";
-import {STRENGTH_LABEL, DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.23";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.23";
-import {collectTargets} from "./targeting21.mjs?v=0.3.23";
-import {escapeHTML} from "./resolution.mjs?v=0.3.23";
+import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.24";
+import {STRENGTH_LABEL, DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.24";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.24";
+import {collectTargets} from "./targeting21.mjs?v=0.3.24";
+import {escapeHTML} from "./resolution.mjs?v=0.3.24";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);

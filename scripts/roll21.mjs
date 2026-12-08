@@ -4,17 +4,17 @@ import {CORES, CULTIVATIONS_21, PARTS, PART_KEYS, ATTACHMENT_STRENGTHS, checkFor
   applyPartDamage, partState, targetReach, openingRank, sectCultivationNames21, withoutPenalties, entersFlow, canSuppress, spendFlame21,
   DAMAGE_TYPES_21, DAMAGE_TYPE_KEYS, damageOptions21, ARMOR_MODS_21, MANEUVERS_21, MANEUVER_KEYS, maneuverOutcome21, ticksSpeed21, flurryReadyDelay21,
   COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, aimDice22, ktbDamage22, ktbLanding22, blockNeedsSpecial22,
-  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.23";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.23";
-import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.23";
-import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.23";
-import {escapeHTML} from "./resolution.mjs?v=0.3.23";
-import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.23";
-import {occupiedSlots} from "./slots.mjs?v=0.3.23";
-import {useWeapon} from "./equipment.mjs?v=0.3.23";
-import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.23";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.23";
-import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.23";
+  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.24";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.24";
+import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.24";
+import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.24";
+import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.24";
+import {occupiedSlots} from "./slots.mjs?v=0.3.24";
+import {useWeapon} from "./equipment.mjs?v=0.3.24";
+import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.24";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.24";
+import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.24";
 
 const SYSTEM = "10kswordsfoundry";
 /** Which KILL THE BUDDHA engine the world uses: "openings" (default, the Quick/Solid/Perfect exchange) or "strikes" (the 2.1 Block/Dodge rewrite). */
