@@ -1,12 +1,12 @@
 // Rules 2.1 CHANGE GOD'S MIND workflow (pp.39–52): the initiator rolls, the target's owner (or the GM) defends,
 // and a convinced target may spend Morale on Persistence.
 import {PURPOSES21, APPROACHES21, DISPOSITIONS21, MOB_SIZES21, STRENGTH_LABEL, influenceModifiers21, socialDefense21, attachmentRoles21,
-  influenceSucceeds21, mobDefense21, writtenDemand21, persistence21, dispositionFromRoll21, convictionStep22} from "./social-rules21.mjs?v=0.3.24";
-import {projects22, newProject22} from "./project22.mjs?v=0.3.24";
-import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.24";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.24";
-import {collectTargets} from "./targeting21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+  influenceSucceeds21, mobDefense21, writtenDemand21, persistence21, dispositionFromRoll21, convictionStep22} from "./social-rules21.mjs?v=0.3.25";
+import {projects22, newProject22} from "./project22.mjs?v=0.3.25";
+import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.25";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.25";
+import {collectTargets} from "./targeting21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -168,7 +168,7 @@ export async function persist21(message) {
   let invoked = 0;
   if (purpose.kind === "act") {
     const attachments = (defender.toObject().system.attachments ?? []).map((entry, index) => [index, `${entry.text || "(blank)"} · ${STRENGTH_LABEL[int(entry.strength)] ?? "Held"}`]);
-    const choice = await DialogV2().prompt({window: {title: "Persistence"},
+    const choice = await DialogV2().prompt({classes: ["swords-fit-dialog"], window: {title: "Persistence"},
       content: `<p>Invoke an Attachment you have not used in this exchange, at least ${STRENGTH_LABEL[Math.max(1, int(data.leverage))]}.</p><label>Attachment<select name="pick">${options([["", "—"], ...attachments])}</select></label><label>…or its strength<select name="strength">${strengthOptions(0)}</select></label>`,
       ok: {label: "Persist", callback: (event, button) => ({pick: button.form.elements.pick.value, strength: Number(button.form.elements.strength.value)})}, rejectClose: false});
     if (!choice) return null;

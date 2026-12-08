@@ -1,8 +1,8 @@
 // Rules 2.2 pp.198–201: refining Magicite, Pills, Cores, treasures and places of power into XP; spent XP becoming Foundation; and the
 // Self-Negation Tribulation that ascends a Sidhi Stage. Pure rules first; the sheet actions follow.
-import {SIDHI_STAGES_21} from "./discovery-rules21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
-import {gainPerversion22} from "./perversion22.mjs?v=0.3.24";
+import {SIDHI_STAGES_21} from "./discovery-rules21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
+import {gainPerversion22} from "./perversion22.mjs?v=0.3.25";
 
 const int = value => Math.trunc(Number(value) || 0);
 
@@ -76,7 +76,7 @@ export async function refine22(actor) {
   const source = actor.toObject().system, fuelSkipped = !!source.econ22?.skipped?.fuel;
   const groups = [...new Set(Object.values(REFINE_SOURCES_22).map(row => row.group))].map(group => `<optgroup label="${group}">${REFINE_KEYS_22.filter(key => REFINE_SOURCES_22[key].group === group)
     .map(key => { const row = REFINE_SOURCES_22[key]; return `<option value="${key}">${escapeHTML(row.label)}${row.xp ? ` — ${row.xp} XP` : ""}${row.price ? ` (${money(row.price)})` : ""}</option>`; }).join("")}</optgroup>`).join("");
-  const input = await Dialog().prompt({window: {title: `Refine · ${actor.name}`}, position: {width: 520},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Refine · ${actor.name}`}, position: {width: 520},
     content: `<label>What<select name="key">${groups}</select></label>
       <label>How many<input type="number" name="count" min="1" step="1" value="1"></label>
       <label>XP (Other only)<input type="number" name="xp" min="0" step="1" value="0"></label>
@@ -104,7 +104,7 @@ export async function ascend22(actor) {
   const source = actor.toObject().system, a = ascension22(source);
   if (!a.next) throw new Error("Sidhi 6 is the last Stage of the Desire Realm.");
   if (!a.ready) throw new Error(`Sidhi ${a.next.stage} needs ${a.next.foundation} Foundation; you have ${a.foundation} (${a.short} short).`);
-  const from = await Dialog().prompt({window: {title: `Self-Negation · ${actor.name}`},
+  const from = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Self-Negation · ${actor.name}`},
     content: `<p>Foundation ${a.foundation} has reached the Ascension Threshold of <strong>Sidhi ${a.next.stage}, ${escapeHTML(a.next.name)}</strong> (${a.next.foundation}).</p>
       <p>The Tribulation: <strong>${a.months} month${a.months === 1 ? "" : "s"}</strong> alone in a remote place to meditate or self-criticize, refining <strong>${money(a.cost)}</strong> (2.2 p.199).</p>
       <label>Pay from<select name="from"><option value="savings">Savings (${money(source.savings)})</option><option value="mag">Carried Mag (${money(source.mag)})</option></select></label>

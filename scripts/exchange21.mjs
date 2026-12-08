@@ -1,8 +1,8 @@
 // Rules 2.1 KILL THE BUDDHA exchange card: everyone's Openings in one chat card, resolved tier by tier (pp.23–28).
 // The active GM writes the card; players' actions reach the GM through the system socket.
-import {newExchange21, applyOperation21, landing21, RANK, RANK_LABEL, TIERS} from "./exchange-state21.mjs?v=0.3.24";
-import {damagePart} from "./roll21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {newExchange21, applyOperation21, landing21, RANK, RANK_LABEL, TIERS} from "./exchange-state21.mjs?v=0.3.25";
+import {damagePart} from "./roll21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const SOCKET = `system.${SYSTEM}`;
@@ -97,7 +97,7 @@ export async function joinExchangeFor21(sourceMessageId, rolled) {
 }
 
 async function prompt(title, content, read) {
-  return foundry.applications.api.DialogV2.prompt({window: {title}, content, ok: {label: title, callback: (event, buttonEl) => read(buttonEl.form.elements)}, rejectClose: false});
+  return foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title}, content, ok: {label: title, callback: (event, buttonEl) => read(buttonEl.form.elements)}, rejectClose: false});
 }
 const options = entries => entries.map(([value, label]) => `<option value="${escapeHTML(value)}">${escapeHTML(label)}</option>`).join("");
 

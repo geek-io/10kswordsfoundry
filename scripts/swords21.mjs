@@ -2,10 +2,10 @@
 // (File name swords21.mjs retained to avoid an esmodule rename across the deploy; the concept is "Ticks".)
 // Foundry's Combat tracker carries the scene: one engine round is one Tick (1 second); a combatant's initiative is the
 // Tick on which it is next READY, lowest first. Under 2.0.3 every class and hook here leaves the engine untouched.
-import {usesRules21} from "./rules-version.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
-import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, QUICK_RECOVERY_22, recovery22, flashCost22} from "./rules21.mjs?v=0.3.24";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.24";
+import {usesRules21} from "./rules-version.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
+import {spendFlame21, flurryReadyDelay21, ticksSpeed21, readyDice21, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, QUICK_RECOVERY_22, recovery22, flashCost22} from "./rules21.mjs?v=0.3.25";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -191,7 +191,7 @@ export async function flurryFromTracker21(combatant) {
   if (!combatant.isOwner) throw new Error("A GM or this combatant's owner must Flurry.");
   const next = int(flags(combatant).flurry?.count) + 1;
   await noteFlurry21(actor);
-  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.24");
+  const {killTheBuddha} = await import("./roll21.mjs?v=0.3.25");
   return killTheBuddha(actor, {source: combatant.token?.object ?? undefined, flurry: next});
 }
 
@@ -248,7 +248,7 @@ export async function stunPush21(actor) {
 
 async function setGambit(combatant) {
   const current = (flags(combatant).gambit ?? []).join(", ");
-  const text = await foundry.applications.api.DialogV2.prompt({window: {title: `${combatant.name}: Gambit READY Ticks`},
+  const text = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `${combatant.name}: Gambit READY Ticks`},
     content: `<label>READY Ticks<input name="ticks" value="${escapeHTML(current)}" placeholder="9, 13, 17, 21, 25, 29"></label>
       <p class="hint">A WB on a Gambit has its READY Ticks plotted out, rolls no Recovery and cannot Flurry nor Flash. Have quick WBs move at 7, and slower ones at 9 (2.2 p.243). Leave empty to use Speed and Recovery again.</p>`,
     ok: {label: "Set Gambit", callback: (event, button) => button.form.elements.ticks.value}, rejectClose: false});
@@ -259,7 +259,7 @@ async function setGambit(combatant) {
 }
 
 async function askTrigger(combatant) {
-  return foundry.applications.api.DialogV2.prompt({window: {title: `${combatant.name}: Hold`},
+  return foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `${combatant.name}: Hold`},
     content: `<label>I act when…<input name="trigger" placeholder="I KILL THE BUDDHA when she attacks"></label>
       <p class="hint">A Held Act fires when its trigger happens and expires when you are READY again (2.2 p.24). The trigger can be left empty.</p>`,
     ok: {label: "Hold", callback: (event, button) => button.form.elements.trigger.value}, rejectClose: false});

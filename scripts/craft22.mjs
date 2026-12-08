@@ -1,8 +1,8 @@
 // Rules 2.2 pp.342–343 Crafting: a Project to make or refit a Weapon or Armor piece. Cost = half the base item's price
 // (rounded up) + Material + fitted Mods − salvage; the work is the most demanding row of "Do the Work".
-import {WEAPON_MODS_21, ARMOR_MODS_21, GRADES_21, spendFlame21} from "./rules21.mjs?v=0.3.24";
-import {newProject22, addProject22} from "./project22.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {WEAPON_MODS_21, ARMOR_MODS_21, GRADES_21, spendFlame21} from "./rules21.mjs?v=0.3.25";
+import {newProject22, addProject22} from "./project22.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";
@@ -103,7 +103,7 @@ export async function craft22(actor) {
   const modBoxes = (kind, mods) => Object.keys(mods).map(key => { const tier = MOD_TIERS_22[modTier22(kind, key)];
     const label = kind === "armor" ? ARMOR_MODS_21[key].label : String(WEAPON_MODS_21[key]).split(" — ")[0];
     return `<label class="attack-option" data-kind="${kind}"><input type="checkbox" name="${kind}-${key}"> ${escapeHTML(label)} <small>${tier ? `${tier.label}${tier.cost === null ? "" : `, ${money(tier.cost)}`}` : "not on the table"}</small></label>`; }).join("");
-  const input = await Dialog().prompt({window: {title: `Craft · ${actor.name}`}, position: {width: 640},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Craft · ${actor.name}`}, position: {width: 640},
     content: `<label>Item<select name="item">${items.map(item => `<option value="${item.id}">${escapeHTML(item.name)} (${item.type === "armor" ? "Armor" : "Weapon"}, ${money(item.system.magCost)})</option>`).join("")}</select></label>
       <label><input type="radio" name="mode" value="refit" checked> Refit this item (pay only for the Mods and Material)</label>
       <label><input type="radio" name="mode" value="make"> Make a new one on its pattern (half its price + the rest)</label>
@@ -132,7 +132,7 @@ export async function craft22(actor) {
   if (plan.blocked.length) throw new Error(plan.blocked.join(" "));
   if (refit && !mods.length && !input.grade && !input.affinity && input.material === "base") throw new Error("Choose something to change.");
   const name = refit ? `Refit ${item.name}` : `Craft ${input.newName || item.name}`;
-  const ok = await Dialog().confirm({window: {title: name},
+  const ok = await Dialog().confirm({classes: ["swords-fit-dialog"], window: {title: name},
     content: `<ul class="r21-mods">${plan.parts.map(part => `<li>${escapeHTML(part.label)}: ${money(part.cost)}</li>`).join("")}</ul><p><strong>Crafting Cost ${money(plan.cost)}</strong>, paid now from ${input.from === "savings" ? "Savings" : "Carried"}.</p>
       <p>The work: <strong>${escapeHTML(plan.work.label)}</strong> — a Project of ${plan.work.duration} per Check, Goal ${plan.work.goal}, Limit ${plan.work.limit}, Demand ${plan.work.demand}.${plan.burn ? ` Burn ${"✹".repeat(plan.burn)}.` : ""}</p>
       ${plan.needs.length ? `<p class="hint">Requirements: ${plan.needs.map(escapeHTML).join("; ")}.</p>` : ""}`, rejectClose: false});

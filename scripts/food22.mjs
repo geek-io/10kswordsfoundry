@@ -1,11 +1,11 @@
 // Rules 2.2 Food and Eating, Cooking and Foraging (pp.256-258), skipped Basket food (pp.219, 246) and Hygiene (p.260): sheet workflows.
 // The rules themselves are in survival22.mjs.
 import {FOOD_22, FOOD_KEYS_22, FOOD_CATEGORIES_22, FOOD_CATEGORY_KEYS_22, MEAL_STATUS_22, COOKING_22, FORAGE_22, HUNGRY_22, HYGIENE_USES_22,
-  eatMeal22, endMeal22, combinePortions22, portion22, cookedStatus22, cookingBonus22, mealHours22, ingredientData22, cookedMealData22, foodByRoll22, useHygiene22, dirty22} from "./survival22.mjs?v=0.3.24";
-import {PARTS, PART_KEYS, CORES, gainTempFlame22, entersFlow} from "./rules21.mjs?v=0.3.24";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.24";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+  eatMeal22, endMeal22, combinePortions22, portion22, cookedStatus22, cookingBonus22, mealHours22, ingredientData22, cookedMealData22, foodByRoll22, useHygiene22, dirty22} from "./survival22.mjs?v=0.3.25";
+import {PARTS, PART_KEYS, CORES, gainTempFlame22, entersFlow} from "./rules21.mjs?v=0.3.25";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.25";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -40,10 +40,10 @@ export async function eat22(actor, {itemId = ""} = {}) {
   const portions = [...chosen.map(item => portion22(foodFlag(item), {now: t})), ...input.spot.map(key => portion22({key})), ...(input.quick ? [portion22({ration: true})] : [])];
   if (!portions.filter(Boolean).length) throw new Error("Choose something to eat.");
   const meal = combinePortions22(portions);
-  if (meal.spoiled && !await Dialog().confirm({window: {title: "Spoiled food"}, content: "<p>A cooked meal here is past its 8 hours (2.2 p.258). Eat it anyway? It counts as a ruined meal: −1d on your next Check until you eat something proper.</p>", rejectClose: false})) return null;
+  if (meal.spoiled && !await Dialog().confirm({classes: ["swords-fit-dialog"], window: {title: "Spoiled food"}, content: "<p>A cooked meal here is past its 8 hours (2.2 p.258). Eat it anyway? It counts as a ruined meal: −1d on your next Check until you eat something proper.</p>", rejectClose: false})) return null;
   let keep = "";
   if (running && meal.status && meal.buffs.length > 1) {
-    keep = await Dialog().prompt({window: {title: "One Meal Buff"}, content: `<p>Already ${escapeHTML(MEAL_STATUS_22[actor.system.r21.meal.status].label)}: the new meal confers only one of its Meal Buffs (2.2 p.256).</p><label>Keep<select name="keep">${meal.buffs.map(key => `<option value="${key}">${escapeHTML(FOOD_22[key].buff)} (${escapeHTML(FOOD_22[key].name)})</option>`).join("")}</select></label>`,
+    keep = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: "One Meal Buff"}, content: `<p>Already ${escapeHTML(MEAL_STATUS_22[actor.system.r21.meal.status].label)}: the new meal confers only one of its Meal Buffs (2.2 p.256).</p><label>Keep<select name="keep">${meal.buffs.map(key => `<option value="${key}">${escapeHTML(FOOD_22[key].buff)} (${escapeHTML(FOOD_22[key].name)})</option>`).join("")}</select></label>`,
       ok: {label: "Keep", callback: (event, button) => button.form.elements.keep.value}, rejectClose: false});
     if (!keep) return null;
   }
@@ -107,7 +107,7 @@ export async function spendBuff22(actor, key) {
   if (key === "kinilaw") {
     const parts = actor.system.r21?.parts ?? {}, list = PART_KEYS.filter(k => parts[k]?.disabled && !parts[k]?.cleaved);
     if (!list.length) throw new Error("No Disabled (and not Cleaved) Part to keep at 1 HP.");
-    const part = list.length === 1 ? list[0] : await Dialog().prompt({window: {title: "Fire in the Belly"}, content: `<label>Keep at 1 HP<select name="part">${list.map(k => `<option value="${k}">${PARTS[k].label}</option>`).join("")}</select></label>`,
+    const part = list.length === 1 ? list[0] : await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: "Fire in the Belly"}, content: `<label>Keep at 1 HP<select name="part">${list.map(k => `<option value="${k}">${PARTS[k].label}</option>`).join("")}</select></label>`,
       ok: {label: "Keep", callback: (event, button) => button.form.elements.part.value}, rejectClose: false});
     if (!part) return null;
     changes[`system.parts.${part}.damage`] = Math.max(0, int(parts[part].max) - 1);
@@ -162,7 +162,7 @@ export async function cook22(actor) {
 
 /** Foraging (p.256): a 10-minute DEMAND 2 WIT + PRIMEVAL MIND Check. What is found is the table's call; the tables are d6. */
 export async function forage22(actor) {
-  const input = await Dialog().prompt({window: {title: `Forage · ${actor.name}`},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Forage · ${actor.name}`},
     content: `<p class="hint">Ten minutes in the wilds. Lunar colonies, orbital stations and alien planets may be harder (2.2 p.256).</p><label>Demand<input name="demand" type="number" min="1" step="1" value="${FORAGE_22.demand}"></label><label>Bonus / penalty dice<input name="adjustment" type="number" step="1" value="0"></label>`,
     ok: {label: "Forage", callback: (event, button) => ({demand: Number(button.form.elements.demand.value), adjustment: Number(button.form.elements.adjustment.value)})}, rejectClose: false});
   if (!input) return null;
@@ -173,7 +173,7 @@ export async function forage22(actor) {
   const strikes = results.filter(value => value >= 4).length, success = strikes >= input.demand;
   const message = await post21(actor, roll, `<h3>Foraging · WIT + Primeval Mind</h3><p class="r21-result ${success ? "success" : "failure"}"><strong>${strikes} Strikes</strong> vs Demand ${input.demand} — ${success ? "food found" : "nothing edible"}</p>${diceHTML21(results)}<p>Pool ${pool}. ${formula}</p>${partsHTML21(state.parts)}<p class="hint">Rules 2.2 p.256.</p>`);
   if (!success) return message;
-  const found = await Dialog().prompt({window: {title: "What was found"}, content: `<p class="hint">The book leaves what is found to the table. Pick it, or roll the d6 table of a category.</p>
+  const found = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: "What was found"}, content: `<p class="hint">The book leaves what is found to the table. Pick it, or roll the d6 table of a category.</p>
       <label>Ingredient<select name="key"><option value="">— roll instead —</option>${FOOD_CATEGORY_KEYS_22.map(cat => `<optgroup label="${FOOD_CATEGORIES_22[cat].plural}">${FOOD_KEYS_22.filter(key => FOOD_22[key].cat === cat).map(key => `<option value="${key}">${FOOD_22[key].d6}. ${escapeHTML(FOOD_22[key].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <label>Or roll d6 on<select name="cat">${FOOD_CATEGORY_KEYS_22.map(cat => `<option value="${cat}">${FOOD_CATEGORIES_22[cat].plural}</option>`).join("")}</select></label>`,
     ok: {label: "Add to inventory", callback: (event, button) => ({key: button.form.elements.key.value, cat: button.form.elements.cat.value})}, rejectClose: false});

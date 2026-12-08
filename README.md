@@ -13,6 +13,12 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.3.25
+
+**Fix: tall dialogs fit the window** (Rules 2.2).
+
+- **Start Week** ran past the top and bottom of the window and could not be scrolled. Every Rules 2.2 dialog (Start Week, Settlement Days, Craft, Refine, the Check dialog, Licenses and the rest) now stays inside the window: the content scrolls and the buttons stay in view at the bottom.
+
 # v 0.3.24
 
 **Rollable tables, a Template you can drop on a scene, and a fix** (Rules 2.2).

@@ -47,6 +47,12 @@
 
 /* DialogV2 puts its footer beside dialog-content inside dialog-form. Only the
    content scrolls, leaving the Roll button reachable at small window heights. */
+/* 0.3.25: every Rules 2.2 dialog stays inside the window; its content scrolls and its buttons stay in view. */
+.application.swords-fit-dialog { max-height:calc(100dvh - 24px); max-width:calc(100vw - 24px); }
+.application.swords-fit-dialog .window-content { min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+.application.swords-fit-dialog .dialog-form { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+.application.swords-fit-dialog .dialog-content { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding-right:8px; }
+.application.swords-fit-dialog .form-footer { flex:0 0 auto; }
 .application.swords-attack-dialog { max-height:calc(100dvh - 24px); max-width:calc(100vw - 24px); }
 .application.swords-attack-dialog .window-content { min-height:0; overflow:hidden; display:flex; flex-direction:column; }
 .application.swords-attack-dialog .dialog-form { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; }

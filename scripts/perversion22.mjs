@@ -1,7 +1,7 @@
 // Rules 2.2 Perversions (pp.199, 206, 209): one for each Sidhi Stage, rolled on a d66 or chosen; the 36 entries are the
 // "Perversions (d66)" folder of the 2.2 Cultivator Discovery compendium (options-21).
-import {option21} from "./options21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {option21} from "./options21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";
@@ -47,7 +47,7 @@ export async function gainPerversion22(actor, {reason = ""} = {}) {
   const held = (actor.items?.contents ?? []).filter(isPerversion22).map(perversionCode22);
   const free = rows.filter(row => !held.includes(row.code));
   if (!free.length) throw new Error("Every Perversion on the table is already on this character.");
-  const input = await Dialog().prompt({window: {title: `Perversion · ${actor.name}`}, position: {width: 560},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Perversion · ${actor.name}`}, position: {width: 560},
     content: `${reason ? `<p>${escapeHTML(reason)}</p>` : ""}<p>Roll a d66 when you rise in Sidhi Stage, or choose (2.2 p.209). A result you already have is rolled again.</p>
       <label><input type="radio" name="how" value="roll" checked> Roll a d66</label>
       <label><input type="radio" name="how" value="choose"> Choose<select name="pick">${free.map(row => `<option value="${row.id}">${row.code[0]}.${row.code[1]} — ${escapeHTML(row.text.slice(0, 90))}${row.text.length > 90 ? "…" : ""}</option>`).join("")}</select></label>`,
