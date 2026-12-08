@@ -1,8 +1,8 @@
-import {queueEquipment} from './equipment.mjs?v=0.3.23';
-import {checkFormula,summarizeCheck} from './rules.mjs?v=0.3.23';
-import {healthSutra} from './health.mjs?v=0.3.23';
-import {inSamadhi,enterSamadhi,sixesHTML} from './roll-support.mjs?v=0.3.23';
-import {escapeHTML} from './resolution.mjs?v=0.3.23';
+import {queueEquipment} from './equipment.mjs?v=0.3.24';
+import {checkFormula,summarizeCheck} from './rules.mjs?v=0.3.24';
+import {healthSutra} from './health.mjs?v=0.3.24';
+import {inSamadhi,enterSamadhi,sixesHTML} from './roll-support.mjs?v=0.3.24';
+import {escapeHTML} from './resolution.mjs?v=0.3.24';
 export function inflictedConditions(attack,resolved){
  if(!resolved||resolved.strikes<1)return [];
  const keys=new Set(attack.profile.keys??[]),out=[];

@@ -1,6 +1,6 @@
-import {queueEquipment,reconcileCosts} from './equipment.mjs?v=0.3.23';
-import {assertAction} from './conditions.mjs?v=0.3.23';
-import {escapeHTML} from './resolution.mjs?v=0.3.23';
+import {queueEquipment,reconcileCosts} from './equipment.mjs?v=0.3.24';
+import {assertAction} from './conditions.mjs?v=0.3.24';
+import {escapeHTML} from './resolution.mjs?v=0.3.24';
 export function recoveryUse(source,itemId,{maximumHealth,inCombat=false}={}){
  const next=structuredClone(source),item=next.items.find(i=>i._id===itemId);
  const c=item?.system.consumable;

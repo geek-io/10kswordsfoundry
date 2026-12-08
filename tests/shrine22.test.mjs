@@ -13,7 +13,7 @@ const hp = actor => 5 + actor.system.cores.phy + actor.system.sidhi + actor.syst
 
 test("nine World Beings in their own folder of the Bestiary pack, with the adventure's numbers", () => {
   const folder = bestiary.folders.find(entry => entry.name === NAME);
-  assert.ok(folder); assert.equal(bestiary.folders.length, 2);
+  assert.ok(folder); assert.equal(bestiary.folders.length, 3);
   assert.deepEqual(beings.map(actor => actor.name), ["Wandering Dead", "Senzen, the Forsaken Daughter", "Pseudognostic", "Armor Ghost", "Sage of Corpses", "Twinlord Giant Demon", "Capital Knight", "Fray Xozanji", "Xozanji, Actuarian of the Moon Immortal"]);
   for (const actor of beings) { assert.equal(actor.type, "npc"); assert.equal(actor.folder, folder._id); assert.match(actor.system.notes, /Shrine of the Black Bodhisattva 2\.2, p\.\d+/); }
   assert.equal(new Set(bestiary.actors.map(actor => actor._id)).size, bestiary.actors.length);

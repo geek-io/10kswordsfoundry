@@ -18,7 +18,7 @@ const {CORES} = await import("../scripts/rules21.mjs");
 test("the eight 2.0.3 compendia are recognised by their label, and only those", () => {
   const legacy = packs.filter(isLegacyPack20).map(pack => pack.collection.split(".")[1]).toSorted();
   assert.deepEqual(legacy, ["grimoire-traits", "jobs", "non-sect-items", "sect-equipment", "sect-licenses", "sect-magicks", "sect-technicks", "worldbeing-traits"]);
-  assert.equal(packs.length - legacy.length, 13, "the twelve 2.1 item compendia and the Bestiary stay");
+  assert.equal(packs.length - legacy.length, 14, "the twelve 2.2 item compendia, the Bestiary and the Intercessor tables stay");
   assert.equal(isLegacyPack20({metadata: {label: "My Homebrew · Rules 2.0.3", packageName: "world"}}), false, "a world's own pack is never hidden");
   assert.equal(isLegacyPack20(null), false);
 });

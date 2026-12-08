@@ -1,8 +1,8 @@
 // Rules 2.2 p.26 Projects (Extended Checks): Demand per Check, a Duration between Checks, a Goal of Successes (excess Strikes
 // count as extra Successes) and a Limit of Checks. Stored on the actor as flags.10kswordsfoundry.projects22.
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.23";
-import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.23";
-import {escapeHTML} from "./resolution.mjs?v=0.3.23";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.24";
+import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.24";
+import {escapeHTML} from "./resolution.mjs?v=0.3.24";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";

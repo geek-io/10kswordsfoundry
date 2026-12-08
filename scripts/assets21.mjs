@@ -1,8 +1,8 @@
 // Rules 2.1 Assets and Barang as Items (2026-11 test run). Assets: 2.1 rulebook pp.211–218 (earlier: Alpha pp.44–48); Barang: Alpha pp.50–51 and the playtest Sects.
-import {ASSETS_21, CULTIVATIONS_21, advancementCost, sectCultivationNames21} from "./rules21.mjs?v=0.3.23";
-import {BASIC_JOBS_22, OJT_CAP_22, ojtRating22} from "./licenses22.mjs?v=0.3.23";
-import {escapeHTML} from "./resolution.mjs?v=0.3.23";
-import {spendXp22} from "./refine22.mjs?v=0.3.23";
+import {ASSETS_21, CULTIVATIONS_21, advancementCost, sectCultivationNames21} from "./rules21.mjs?v=0.3.24";
+import {BASIC_JOBS_22, OJT_CAP_22, ojtRating22} from "./licenses22.mjs?v=0.3.24";
+import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {spendXp22} from "./refine22.mjs?v=0.3.24";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);

@@ -1,12 +1,12 @@
 // Rules 2.2 economy on the sheet: Start Week (Basket, Shift Stance, Rupture) and Settlement Days (Rent, Cultivation Dues,
 // Fixed Bills, Capital Extraction). The rules are in economy22.mjs.
 import {WEEK_22, BASKET_ITEMS_22, BASKET_KEYS_22, STANCES_22, AGITATE_GAINS_22, OVERTIME_22, AGITATE_22, EXTRACTION_22, RENTALS_22, DISTRICTS_22, RENTAL_KEYS_22, DISTRICT_KEYS_22, SQUAT_22,
-  econ22, housing22, basket22, weekPay22, noticeState22, healOverDays22, nextWeekDay22, calendar22, rupture22, cultivationDues22, capitalYield22, debtPayment22, kinDues22, insurance22} from "./economy22.mjs?v=0.3.23";
-import {jobInfo22} from "./licenses22.mjs?v=0.3.23";
-import {PART_KEYS, recoverFlame21, allAssets21, assetStars} from "./rules21.mjs?v=0.3.23";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.23";
-import {dirty22} from "./survival22.mjs?v=0.3.23";
-import {escapeHTML} from "./resolution.mjs?v=0.3.23";
+  econ22, housing22, basket22, weekPay22, noticeState22, healOverDays22, nextWeekDay22, calendar22, rupture22, cultivationDues22, capitalYield22, debtPayment22, kinDues22, insurance22} from "./economy22.mjs?v=0.3.24";
+import {jobInfo22} from "./licenses22.mjs?v=0.3.24";
+import {PART_KEYS, recoverFlame21, allAssets21, assetStars} from "./rules21.mjs?v=0.3.24";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.24";
+import {dirty22} from "./survival22.mjs?v=0.3.24";
+import {escapeHTML} from "./resolution.mjs?v=0.3.24";
 
 const int = value => Math.trunc(Number(value) || 0);
 const Dialog = () => foundry.applications.api.DialogV2;

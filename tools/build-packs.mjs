@@ -18,6 +18,7 @@ for(const name of wanted) assert.ok(all.includes(name),`Unknown pack: ${name}`);
 const names=wanted.length?wanted:all;
 for(const pack of names) {
 if(manifest.packs.find(p=>p.name===pack).type==='Actor'){await buildActors(pack);continue;}
+if(manifest.packs.find(p=>p.name===pack).type==='RollTable'){await buildTables(pack);continue;}
 const source=JSON.parse(await readFile(`data/${pack}.json`,'utf8'));
 await mkdir(packRoot,{recursive:true});
 const database=new ClassicLevel(resolve(packRoot,pack),{keyEncoding:'utf8',valueEncoding:'json'});
@@ -68,6 +69,29 @@ assert.equal((await items.keys().all()).length,itemCount);
 assert.equal((await itemEffects.keys().all()).length,effectCount);
 assert.equal((await folders.keys().all()).length,source.folders.length);
 await database.close();console.log(`${pack}: built and read back ${source.actors.length} actors (${itemCount} items, ${effectCount} item effects) in ${source.folders.length} compendium folders.`);
+}
+
+// RollTable packs (the 2.2 Intercessor tables): data/<pack>.json holds {folders, tables}; each table's results are embedded,
+// stored as tables / tables.results (tableId.resultId).
+async function buildTables(pack){
+const source=JSON.parse(await readFile(`data/${pack}.json`,'utf8'));
+await mkdir(packRoot,{recursive:true});
+const database=new ClassicLevel(resolve(packRoot,pack),{keyEncoding:'utf8',valueEncoding:'json'});
+await database.open();await database.clear();
+const sub=name=>database.sublevel(name,{valueEncoding:'json'});
+const tables=sub('tables'),results=sub('tables.results'),folders=sub('folders');
+const stats={coreVersion:'14.364',systemId:'10kswordsfoundry',systemVersion:manifest.version,createdTime:0,modifiedTime:0,lastModifiedBy:null};
+for(const folder of source.folders)await folders.put(folder._id,folder);
+let resultCount=0;
+for(const table of source.tables){
+ assert.match(table._id,/^[a-z0-9]{16}$/);assert.ok(source.folders.some(f=>f._id===table.folder),table.name);assert.ok(table.name&&table.formula&&table.results.length);
+ for(const result of table.results){assert.match(result._id,/^[a-z0-9]{16}$/);assert.ok(result.range[1]>=result.range[0]);await results.put(`${table._id}.${result._id}`,{...result,_stats:stats});resultCount++;}
+ await tables.put(table._id,{...table,results:table.results.map(result=>result._id),ownership:{default:0},_stats:stats});
+}
+assert.equal((await tables.keys().all()).length,source.tables.length);
+assert.equal((await results.keys().all()).length,resultCount);
+assert.equal((await folders.keys().all()).length,source.folders.length);
+await database.close();console.log(`${pack}: built and read back ${source.tables.length} tables (${resultCount} results) in ${source.folders.length} compendium folders.`);
 }
 
 // Fail the build if Foundry cannot reconstruct the embedded records.

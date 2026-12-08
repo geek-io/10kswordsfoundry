@@ -1,11 +1,11 @@
-import {RARITIES} from "./rarity.mjs?v=0.3.23";
-import {CONDITIONS} from "./conditions.mjs?v=0.3.23";
-import { MODIFIER_CHOICES } from "./modifiers.mjs?v=0.3.23";
-import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.3.23";
-import { LICENSE_CHOICES, RANKS, licenseIdentity } from "./licenses.mjs?v=0.3.23";
-import { MEAL_STATUS_KEYS_22, HYGIENE_USES_22 } from "./survival22.mjs?v=0.3.23";
-import { BASKET_KEYS_22, DISTRICT_KEYS_22, RENTAL_KEYS_22 } from "./economy22.mjs?v=0.3.23";
-import { CORE_KEYS, CULTIVATION_KEYS_21, PART_KEYS, CONDITIONS_21, ASSETS_21, PROFILES, GRIPS, WEAPON_MODS_21, SIDHI_REALMS, ARMOR_MOD_KEYS, AFFINITY_KEYS, GRADE_KEYS, CLOSED_MERIDIAN_KEYS_22 } from "./rules21.mjs?v=0.3.23";
+import {RARITIES} from "./rarity.mjs?v=0.3.24";
+import {CONDITIONS} from "./conditions.mjs?v=0.3.24";
+import { MODIFIER_CHOICES } from "./modifiers.mjs?v=0.3.24";
+import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.3.24";
+import { LICENSE_CHOICES, RANKS, licenseIdentity } from "./licenses.mjs?v=0.3.24";
+import { MEAL_STATUS_KEYS_22, HYGIENE_USES_22 } from "./survival22.mjs?v=0.3.24";
+import { BASKET_KEYS_22, DISTRICT_KEYS_22, RENTAL_KEYS_22 } from "./economy22.mjs?v=0.3.24";
+import { CORE_KEYS, CULTIVATION_KEYS_21, PART_KEYS, CONDITIONS_21, ASSETS_21, PROFILES, GRIPS, WEAPON_MODS_21, SIDHI_REALMS, ARMOR_MOD_KEYS, AFFINITY_KEYS, GRADE_KEYS, CLOSED_MERIDIAN_KEYS_22 } from "./rules21.mjs?v=0.3.24";
 const { NumberField, StringField, SchemaField, BooleanField, ArrayField, ObjectField, HTMLField } = foundry.data.fields;
 const integer = (initial = 0, extra = {}) => new NumberField({ required: true, nullable: false, integer: true, min: 0, initial, ...extra });
 const text = () => new StringField({ required: true, nullable: false, initial: "" });
@@ -144,7 +144,7 @@ export class SwordsLicenseData extends SwordsItemData {
     };
   }
 }
-import { UPGRADE_CHOICES, weaponDetails } from "./weapons.mjs?v=0.3.23";
+import { UPGRADE_CHOICES, weaponDetails } from "./weapons.mjs?v=0.3.24";
 
 export class SwordsAmmoData extends SwordsEquipmentData {
   static defineSchema() {return {...super.defineSchema(),ammoType:new StringField({required:true,nullable:false,initial:"bullet",choices:Object.keys(AMMO_CHOICES)})};}

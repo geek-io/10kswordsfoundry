@@ -36,7 +36,22 @@ for(const name of manifestPacks.filter(pack=>pack.type==='Actor').map(pack=>pack
   }
  }finally{await database.close();}
 }
-for(const name of manifestPacks.filter(pack=>pack.type!=='Actor').map(pack=>pack.name).filter(name=>!only.length||only.includes(name))){
+// RollTable packs: each table's results through the same reader.
+let tableResults=0;
+for(const name of manifestPacks.filter(pack=>pack.type==='RollTable').map(pack=>pack.name).filter(name=>!only.length||only.includes(name))){
+ const source=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
+ const database=new ClassicLevel(resolve(packRoot,name),{keyEncoding:'utf8',valueEncoding:'json'});
+ await database.open();
+ try{
+  const tables=database.sublevel('tables',{valueEncoding:'json'}),results=database.sublevel('tables.results',{valueEncoding:'json'});
+  for(const table of source.tables){
+   const stored=await tables.get(table._id);
+   const loaded=JSON.parse(JSON.stringify(await expand.call({name:'results',model:{documentName:'TableResult',expandEmbedded:async record=>record}},stored,table._id,'tables',{sublevels:{'tables.results':results}})));
+   assert.deepEqual(loaded.map(({_stats,...result})=>result),table.results,table.name);tableResults+=loaded.length;
+  }
+ }finally{await database.close();}
+}
+for(const name of manifestPacks.filter(pack=>pack.type==='Item').map(pack=>pack.name).filter(name=>!only.length||only.includes(name))){
  const source=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
  const database=new ClassicLevel(resolve(packRoot,name),{keyEncoding:'utf8',valueEncoding:'json'});
  await database.open();
@@ -52,5 +67,5 @@ for(const name of manifestPacks.filter(pack=>pack.type!=='Actor').map(pack=>pack
 }
 assert.equal(warnings.length,0,warnings.join('\n'));
 if(!only.length||only.includes('grimoire-traits'))assert.ok(count>=44);
-console.log(`Foundry server embedded reader loaded ${count} complete effects from ${packRoot}.`);
+console.log(`Foundry server embedded reader loaded ${count} complete effects${tableResults?` and ${tableResults} table results`:''} from ${packRoot}.`);
 

@@ -13,6 +13,18 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.3.24
+
+**Rollable tables, a Template you can drop on a scene, and a fix** (Rules 2.2).
+
+- **New compendium "2.2 Intercessor Tables"** (Rollable Tables). The tables that were Items are now tables you can roll:
+  - *The Akashic World Fabricator* (pp.356–366): **Locale** (d66), **Dominant Contradiction** (2d6), **Esoteric Anomaly** (d66), **Inhabitants** (d66), **Material** (2d6), **Reward** (d6). Locale, Dominant Contradiction, Esoteric Anomaly and Reward are new to the system.
+  - *Random Encounters* (pp.371–386): Classification, What Is It Doing?, What Does It Want?, Folk (2d6), Beast, Mundane Beasts, Dragons, Intra-Int.
+  - The d66 tables roll `1d6*10+1d6`.
+- **Instant Basic World Being** (p.110) is now two Actors in **2.2 World Beings · Bestiary → Templates**: Sidhi 0 (Parts HP 7, Flame 1, Morale 4, Move 2) and Sidhi 1 (HP 9, Flame 2, Morale 6, Move 3). Every Core and Cultivation is 2 (or 3), so any Check rolls 4d (or 6d). Drag in a Basic Job's Barang and Yantra, a tool or sidearm, and it is ready.
+- **2.2 World Beings** (Items) keeps only the rules text: Gambits and Running Larger Fights.
+- **Fix:** paying XP to raise an Esoteric Cultivation no longer blanks the names of the Esoteric Cultivations. Names already lost have to be typed in again.
+
 # v 0.3.23
 
 **Sheet layout** (Rules 2.2 character sheet; no rules change).
