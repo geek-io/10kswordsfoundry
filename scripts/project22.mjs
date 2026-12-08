@@ -1,8 +1,8 @@
 // Rules 2.2 p.26 Projects (Extended Checks): Demand per Check, a Duration between Checks, a Goal of Successes (excess Strikes
 // count as extra Successes) and a Limit of Checks. Stored on the actor as flags.10kswordsfoundry.projects22.
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.24";
-import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.25";
+import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";
@@ -42,7 +42,7 @@ export function projectContext22(actor) {
 /** New Project… (any Extended Check). */
 export async function newProjectDialog22(actor, preset = {}) {
   const p = newProject22(preset);
-  const input = await Dialog().prompt({window: {title: `New Project · ${actor.name}`}, position: {width: 480},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `New Project · ${actor.name}`}, position: {width: 480},
     content: `<label>Name<input name="name" value="${escapeHTML(p.name)}"></label>
       <label>Core<select name="core">${coreOptions(p.core)}</select></label><label>Cultivation<select name="skill">${skillOptions(p.skill, actor.system)}</select></label>
       <label>Demand (each Check)<input type="number" name="demand" min="1" value="${p.demand}"></label>
@@ -69,7 +69,7 @@ export async function rollProject22(actor, id, {onDone = null} = {}) {
   const list = projects22(actor), index = list.findIndex(p => p.id === id), project = list[index];
   if (!project) throw new Error("That Project is gone.");
   if (project.status !== "active") throw new Error(`${project.name} is finished.`);
-  const input = await Dialog().prompt({window: {title: `${project.name} · Check ${project.checks + 1}`},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `${project.name} · Check ${project.checks + 1}`},
     content: `<p>Demand ${project.demand}, after ${escapeHTML(project.duration)} of work. ${project.progress} of ${project.goal} Successes; Check ${project.checks + 1} of ${project.limit}.</p>
       <label>Core<select name="core">${coreOptions(project.core)}</select></label><label>Cultivation<select name="skill">${skillOptions(project.skill, actor.system)}</select></label>
       <label>Bonus / penalty dice (tools, a workshop, help)<input type="number" name="bonus" value="0"></label>`,

@@ -1,14 +1,14 @@
 // Rules 2.1 Technick activation: License and weapon checks, burning (✹) or installing (❂) Flame, areas and targets.
 // The 2.1 manuscript has no separate Technick chapter; costs and Licenses follow the Sect entries (NEEDS, LICENSE) and pp.100–101.
-import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.24";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
-import {saveChanges} from "./save-changes.mjs?v=0.3.24";
-import {occupiedSlots} from "./slots.mjs?v=0.3.24";
-import {installationChanges} from "./ability-state.mjs?v=0.3.24";
-import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.24";
-import {collectTargets} from "./targeting21.mjs?v=0.3.24";
-import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.24";
+import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.25";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
+import {saveChanges} from "./save-changes.mjs?v=0.3.25";
+import {occupiedSlots} from "./slots.mjs?v=0.3.25";
+import {installationChanges} from "./ability-state.mjs?v=0.3.25";
+import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.25";
+import {collectTargets} from "./targeting21.mjs?v=0.3.25";
+import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);

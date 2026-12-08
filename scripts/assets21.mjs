@@ -1,8 +1,8 @@
 // Rules 2.1 Assets and Barang as Items (2026-11 test run). Assets: 2.1 rulebook pp.211–218 (earlier: Alpha pp.44–48); Barang: Alpha pp.50–51 and the playtest Sects.
-import {ASSETS_21, CULTIVATIONS_21, advancementCost, sectCultivationNames21} from "./rules21.mjs?v=0.3.24";
-import {BASIC_JOBS_22, OJT_CAP_22, ojtRating22} from "./licenses22.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
-import {spendXp22} from "./refine22.mjs?v=0.3.24";
+import {ASSETS_21, CULTIVATIONS_21, advancementCost, sectCultivationNames21} from "./rules21.mjs?v=0.3.25";
+import {BASIC_JOBS_22, OJT_CAP_22, ojtRating22} from "./licenses22.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
+import {spendXp22} from "./refine22.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -53,7 +53,7 @@ export async function raiseAsset21(actor, item) {
   if (stars >= max) throw new Error(`${item.name} cannot go above ${max} Stars.`);
   const {next, xp} = advancementCost("asset", stars), have = int(actor.toObject().system.xp);
   if (have < xp) throw new Error(`${item.name} ${"✦".repeat(next)} costs ${xp} XP; you have ${have}.`);
-  const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Sidhi Progression"},
+  const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Sidhi Progression"},
     content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(item.name)} to ${"✦".repeat(next)}?</p><p class="hint">Gaining an Asset must make sense in the fiction and costs 4 × the new Asset rating in XP (2.2 p.198).</p>`, rejectClose: false});
   if (!ok) return null;
   await actor.update(spendXp22(actor.toObject().system, xp));
@@ -69,7 +69,7 @@ export async function ingestBarang21(actor, item) {
   const line = !offer.grant ? (offer.kind === "ojt" && !offer.done && offer.capped ? `<p class="hint">${escapeHTML(offer.name)} is already at ${stars(offer.current)}: On-the-Job Training cannot take a Cultivation above ${stars(OJT_CAP_22)} (2.2 p.110).</p>` : "")
     : offer.kind === "ojt" ? `<label><input type="checkbox" name="grant" checked> On-the-Job Training: ${escapeHTML(offer.name)} ${stars(offer.current)} → ${stars(offer.next)} (2.2 p.110)</label>`
       : `<label><input type="checkbox" name="grant" checked> First time ingesting: add ${escapeHTML(offer.name)} at ✦ to Esoteric Cultivations (2.2 p.107)</label>`;
-  const input = await foundry.applications.api.DialogV2.prompt({window: {title: `Ingest ${item.name}`},
+  const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Ingest ${item.name}`},
     content: `<p>Ingest <strong>${escapeHTML(item.name)}</strong>${item.system.sect ? ` (${escapeHTML(item.system.sect)})` : ""}?</p>
       ${others.length ? `<p class="hint">This ejects ${others.map(entry => escapeHTML(entry.name)).join(", ")}. Magicks and Technicks already Cultivated stay with you (2.2 p.108).</p>` : ""}
       ${line}`,
@@ -86,7 +86,7 @@ export async function ingestBarang21(actor, item) {
 /** Ejects a Barang. The Cultivator keeps every Magick, Technick and License already Cultivated (RK p.52). */
 export async function ejectBarang21(actor, item) {
   if (item?.type !== "barang" || !item.system.ingested) throw new Error("That Barang is not ingested.");
-  const ok = await foundry.applications.api.DialogV2.confirm({window: {title: `Eject ${item.name}`},
+  const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: `Eject ${item.name}`},
     content: `<p>Eject ${escapeHTML(item.name)}? It burrows out or is vomited up and becomes inert. What you have Cultivated stays with you (2.2 p.108).</p>`, rejectClose: false});
   if (!ok) return null;
   return actor.updateEmbeddedDocuments("Item", [{_id: item.id, "system.ingested": false}]);

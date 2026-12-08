@@ -1,8 +1,8 @@
 // Rules 2.1 chat card actions: a targeted defender responds with KILL THE BUDDHA, or damage is applied to a target's Part.
-import {killTheBuddha, damagePart, resolveDefenseStrikes21, resolveManeuver21, spendStrikes21, stunCheck, incapacitationCheck, countermagick22} from "./roll21.mjs?v=0.3.24";
-import {PARTS} from "./rules21.mjs?v=0.3.24";
-import {joinExchangeFor21} from "./exchange21.mjs?v=0.3.24";
-import {noteFlurry21} from "./swords21.mjs?v=0.3.24";
+import {killTheBuddha, damagePart, resolveDefenseStrikes21, resolveManeuver21, spendStrikes21, stunCheck, incapacitationCheck, countermagick22} from "./roll21.mjs?v=0.3.25";
+import {PARTS} from "./rules21.mjs?v=0.3.25";
+import {joinExchangeFor21} from "./exchange21.mjs?v=0.3.25";
+import {noteFlurry21} from "./swords21.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const resolveUuid = uuid => uuid ? globalThis.fromUuid?.(uuid) ?? null : null;

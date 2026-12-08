@@ -1,12 +1,12 @@
 // Rules 2.2 economy on the sheet: Start Week (Basket, Shift Stance, Rupture) and Settlement Days (Rent, Cultivation Dues,
 // Fixed Bills, Capital Extraction). The rules are in economy22.mjs.
 import {WEEK_22, BASKET_ITEMS_22, BASKET_KEYS_22, STANCES_22, AGITATE_GAINS_22, OVERTIME_22, AGITATE_22, EXTRACTION_22, RENTALS_22, DISTRICTS_22, RENTAL_KEYS_22, DISTRICT_KEYS_22, SQUAT_22,
-  econ22, housing22, basket22, weekPay22, noticeState22, healOverDays22, nextWeekDay22, calendar22, rupture22, cultivationDues22, capitalYield22, debtPayment22, kinDues22, insurance22} from "./economy22.mjs?v=0.3.24";
-import {jobInfo22} from "./licenses22.mjs?v=0.3.24";
-import {PART_KEYS, recoverFlame21, allAssets21, assetStars} from "./rules21.mjs?v=0.3.24";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.24";
-import {dirty22} from "./survival22.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+  econ22, housing22, basket22, weekPay22, noticeState22, healOverDays22, nextWeekDay22, calendar22, rupture22, cultivationDues22, capitalYield22, debtPayment22, kinDues22, insurance22} from "./economy22.mjs?v=0.3.25";
+import {jobInfo22} from "./licenses22.mjs?v=0.3.25";
+import {PART_KEYS, recoverFlame21, allAssets21, assetStars} from "./rules21.mjs?v=0.3.25";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating} from "./roll21.mjs?v=0.3.25";
+import {dirty22} from "./survival22.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const int = value => Math.trunc(Number(value) || 0);
 const Dialog = () => foundry.applications.api.DialogV2;
@@ -60,7 +60,7 @@ export async function startWeek22(actor) {
       ${e.notices ? `<label class="attack-option"><input type="checkbox" name="clear"> Overtime clears 1 Notice instead of +50% Wage</label>` : ""}
       <label>Agitate, on a success<select name="gain">${Object.entries(AGITATE_GAINS_22).map(([key, label]) => `<option value="${key}">${escapeHTML(label)}</option>`).join("")}</select></label>
       <label class="attack-option"><input type="checkbox" name="shift"> Agitate exploits a Material Shift (+4d)</label>`;
-  const input = await Dialog().prompt({window: {title: `Start Week · ${actor.name}`}, position: {width: 560},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Start Week · ${actor.name}`}, position: {width: 560},
     content: `<p class="hint">${escapeHTML(calendar22(source.econ22).label)} · ${escapeHTML(home.name)} (${escapeHTML(home.districtLabel)}). Carried ${money(mag)} · Savings ${money(savings)}. Rules 2.2 p.246.</p>
       <fieldset><legend>1 — Pay the Basket (${money(basket.total)} for 7 Days)</legend>${rows}<p class="hint">Untick an item to skip it; hover for what skipping costs.${home.squat ? " A Squat has no Utilities to buy." : ""}</p>
       <label>Pay from<select name="from"><option value="mag">Carried Mag</option><option value="savings">Savings</option></select></label></fieldset>
@@ -155,7 +155,7 @@ export async function startWeek22(actor) {
 /** Settlement Days (pp.247-248): Rent, Cultivation Dues, Fixed Bills and Capital, then a new Moon. */
 export async function settlement22(actor) {
   const source = actor.toObject().system, e = econ22(source.econ22), home = housing22(source.econ22), mag = int(source.mag), savings = int(source.savings);
-  if (e.day < 29 && !await Dialog().confirm({window: {title: "Settlement Days"}, content: `<p>It is Day ${e.day}. Close the Moon now?</p>`, rejectClose: false})) return null;
+  if (e.day < 29 && !await Dialog().confirm({classes: ["swords-fit-dialog"], window: {title: "Settlement Days"}, content: `<p>It is Day ${e.day}. Close the Moon now?</p>`, rejectClose: false})) return null;
   const assets = allAssets21(source, actor.items?.contents ?? []), job = workingJob22(actor), fired = noticeState22(e.notices).fired;
   const dues = cultivationDues22(fired ? (job ? {...job, status: "Unregistered"} : null) : job);
   const bills = [];
@@ -168,7 +168,7 @@ export async function settlement22(actor) {
   if (kin) bills.push({key: "kin", label: `Kin dues (${kin} Stars × 10♄)`, cost: kinDues22(kin), unpaid: "Lose 1 Star of Kin."});
   if (insurance) bills.push({key: "insurance", label: `Reincarnation Insurance (${insurance} Stars × 500♄)`, cost: insurance22(insurance), unpaid: "The policy lapses."});
   const capital = assets.filter(asset => asset.key === "capital" && int(asset.stars) > 0);
-  const input = await Dialog().prompt({window: {title: `Settlement Days · ${actor.name}`}, position: {width: 560},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Settlement Days · ${actor.name}`}, position: {width: 560},
     content: `<p class="hint">Days 29–30 of Moon ${e.moon}. Carried ${money(mag)} · Savings ${money(savings)}. Rules 2.2 pp.247–248.</p>
       <fieldset><legend>Bills</legend>${bills.length ? bills.map(bill => `<label class="attack-option" data-tooltip="${escapeHTML(`Unpaid: ${bill.unpaid}`)}"><input type="checkbox" name="p-${bill.key}" ${bill.cost > 0 ? "checked" : "checked disabled"}> ${escapeHTML(bill.label)} — ${money(bill.cost)}</label>`).join("") : "<p>No bills this Moon.</p>"}
       ${debtStars && !e.debt ? `<p class="hint">You hold Debt: enter its principal under Week &amp; Settlement to have the 1/10 payment billed.</p>` : ""}

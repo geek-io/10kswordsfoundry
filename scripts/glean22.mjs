@@ -1,11 +1,11 @@
 // Rules 2.2 GLEAN (p.299): learning another's Attachments. Interaction is an opposed WIT + Spit In The Face Of God Check against the
 // target's WIT + Stillness, Shadow Praxis, Espionage or Spit In The Face Of God; Observation, Rumors and Investigation are worked
 // out by the table; a Rhetoric premise (p.303) is MND + Dialectics against Demand 2–3. Violence goes through Threatening.
-import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.24";
-import {STRENGTH_LABEL, DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.24";
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.24";
-import {collectTargets} from "./targeting21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {CORES, CULTIVATIONS_21} from "./rules21.mjs?v=0.3.25";
+import {STRENGTH_LABEL, DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.25";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, blockedByState21, skillRating} from "./roll21.mjs?v=0.3.25";
+import {collectTargets} from "./targeting21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
@@ -83,7 +83,7 @@ export async function resistGlean22(message) {
   if (!defender) throw new Error("Select the target's token, or target one before Gleaning.");
   if (!defender.isOwner && !game.user.isGM) throw new Error(`Only ${defender.name}'s owner or a GM can resist.`);
   const best = GLEAN_DEFENSES_22.reduce((top, key) => skillRating(defender.system, key).value > skillRating(defender.system, top).value ? key : top, GLEAN_DEFENSES_22[0]);
-  const input = await Dialog().prompt({window: {title: `${defender.name}: resist Glean`},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `${defender.name}: resist Glean`},
     content: `<p>${escapeHTML(data.initiatorName)} tries to get to know ${escapeHTML(defender.name)} (${data.strikes} Strikes).</p>
       <label>WIT +<select name="skill">${GLEAN_DEFENSES_22.map(key => `<option value="${key}" ${key === best ? "selected" : ""}>${escapeHTML(CULTIVATIONS_21[key].label)} (${skillRating(defender.system, key).value})</option>`).join("")}</select></label>
       <label>Bonus / penalty dice<input type="number" name="adjustment" value="0"></label>`,
@@ -105,7 +105,7 @@ export async function revealGlean22(message) {
   if (!defender) throw new Error(`${data.defenderName} is no longer available.`);
   if (!defender.isOwner && !game.user.isGM) throw new Error(`Only ${data.defenderName}'s owner or a GM can choose what is revealed.`);
   const source = defender.toObject().system, attachments = source.attachments ?? [];
-  const pick = await Dialog().prompt({window: {title: `What ${data.initiatorName} learns`},
+  const pick = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `What ${data.initiatorName} learns`},
     content: `<label>Reveal<select name="pick">${attachments.map((entry, index) => `<option value="a${index}">Attachment: ${escapeHTML(entry.text || "(blank)")} · ${STRENGTH_LABEL[int(entry.strength)] ?? "Held"}</option>`).join("")}
       <option value="d">Disposition: ${escapeHTML(DISPOSITIONS21[source.disposition21]?.label ?? "Neutral")}</option><option value="o">Something else (write it)</option></select></label>
       <label>Something else<input name="other"></label>`,

@@ -1,15 +1,15 @@
 // Cultivator Discovery tool (Rules 2.2 p.56): the starting Sidhi and the Sutras in one window, opened from the Actors tab.
 // Nothing is written to the world while a draft is being worked on. "Save to chat" puts the draft on a whispered chat
 // card; the player who saved it and any GM can reopen it from there, and a GM turns the finished draft into an Actor.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21, companions22} from "./rules21.mjs?v=0.3.24";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21, companions22} from "./rules21.mjs?v=0.3.25";
 import {CLASSES_21, CLASS_KEYS_21, STEPS_21, SUTRA_KEYS_21, stars21, rollLabel21, classFromRoll21, subtypeFromRoll21, startingMacca21,
   nameSyllable21, nameFromSyllables21, emptyDraft21, normalizeDraft21, corePool21, cultivationPool21, assetBudget21, supplyBudget21, discoveryCheck21, actorSystem21,
   discoveryCard21, canOpenDiscovery21, carryCheck21, coreChoices21, cultivationChoices21, AJNA_FORMS_21, SIDHI_COLORS_21, shuffle21, randomCores21, randomCultivations21,
   FIRST_STEP_21, SIDHI_STAGES_21, MAX_START_XP_21, xpBudget21, finalCores21, finalSkills21, sectStars21, nextStarCost21, sectStarsFor21, freeLicenses21, MAX_EXTRA_SECTS_21,
-  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.24";
-import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.24";
-import {usesRules21} from "./rules-version.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.25";
+import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.25";
+import {usesRules21} from "./rules-version.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 const FLAG = "discovery21";
@@ -317,7 +317,7 @@ export class Discovery21 extends HandlebarsApp {
 
   async close(options = {}) {
     if (this.dirty && !this.locked && !options.discard) {
-      const leave = await foundry.applications.api.DialogV2.confirm({window: {title: "Cultivator Discovery"}, content: "<p>This Discovery has changes that are not saved to chat. Close and lose them?</p>", rejectClose: false});
+      const leave = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Cultivator Discovery"}, content: "<p>This Discovery has changes that are not saved to chat. Close and lose them?</p>", rejectClose: false});
       if (!leave) return this;
     }
     clearTimeout(this._searchTimer);
@@ -454,7 +454,7 @@ export class Discovery21 extends HandlebarsApp {
   static async rollEverything(event, target) {
     if (this.locked) return;
     const xp = target?.dataset?.xp === "1";
-    const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Pure chaos"},
+    const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Pure chaos"},
       content: `<p>Roll <strong>everything</strong> at random: Class, Cores, Cultivations, Assets, Macca and Supply, Name, Culture, Alignment, Job, Licenses, Sidhi color and Ajna?</p><p>${xp ? "The XP left is then <strong>spent at random</strong> on Core, Cultivation and Sect Stars and extra Licenses." : "<strong>No XP is spent</strong>; XP purchases made so far are cleared."}</p><p class="hint">This replaces what is in those steps now. The starting Sidhi, Attachments, the Sect story and your notes are kept; nothing is saved until you press Save to chat.</p>`, rejectClose: false});
     if (!ok) return;
     const lines = [];
@@ -641,7 +641,7 @@ export class Discovery21 extends HandlebarsApp {
     const check = discoveryCheck21(draft);
     const players = game.users.filter(user => !user.isGM);
     const problems = [...changed, ...missing.map(name => `${name} is no longer in the compendium and will be left out.`), ...SUTRA_KEYS_21.flatMap(key => check.issues[key].map(text => `${STEPS_21[key]}: ${text}`))];
-    const input = await foundry.applications.api.DialogV2.prompt({window: {title: "Create character"},
+    const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: "Create character"},
       content: `<p>Create <strong>${escapeHTML(draft.name || "Unnamed Cultivator")}</strong> in the Actors tab?</p>
         <label>Owner <select name="owner"><option value="">No player owner</option>${players.map(user => `<option value="${user.id}" ${user.id === this.ownerId ? "selected" : ""}>${escapeHTML(user.name)}</option>`).join("")}</select></label>
         ${problems.length ? `<p><strong>Not complete yet:</strong></p><ul>${problems.map(text => `<li>${escapeHTML(text)}</li>`).join("")}</ul><p class="hint">Creating it now is the GM's call; the character can still be finished on its sheet.</p>` : `<p class="hint">All the Sutras are performed.</p>`}`,

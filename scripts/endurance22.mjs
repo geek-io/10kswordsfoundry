@@ -1,8 +1,8 @@
 // Rules 2.2 Fatigue and Endurance (pp.260–261): Fatigue Levels from labor, the collapse at a 0-dice pool, rest, staying awake,
 // holding breath, drinking and the bender. Pure rules first; the sheet actions follow.
-import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating, applyDamage21, damageConsequences, headChecksHTML21} from "./roll21.mjs?v=0.3.24";
-import {assetStars, allAssets21} from "./rules21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+import {evaluate21, diceHTML21, partsHTML21, post21, stateFor21, skillRating, applyDamage21, damageConsequences, headChecksHTML21} from "./roll21.mjs?v=0.3.25";
+import {assetStars, allAssets21} from "./rules21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";
@@ -67,7 +67,7 @@ export function enduranceContext22(actor) {
 /** Log hours of manual labor (p.260). */
 export async function labor22(actor) {
   const source = actor.toObject().system, e = endure22(source.endure22), threshold = laborThreshold22(numbers(actor));
-  const hours = await Dialog().prompt({window: {title: `Labor · ${actor.name}`},
+  const hours = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Labor · ${actor.name}`},
     content: `<p>Hours of manual labor since the last rest: <strong>${e.labor}</strong>. Allowance: <strong>${threshold}</strong> (PHYS + Adamance or Manual Labor, whichever is higher). Each hour past it is a Fatigue Level, −1 to all Checks, up to ${FATIGUE_22.max} (2.2 p.260).</p>
       <label>Hours worked<input type="number" name="hours" min="1" step="1" value="1"></label>`,
     ok: {label: "Log labor", callback: (event, button) => int(button.form.elements.hours.value)}, rejectClose: false});
@@ -82,7 +82,7 @@ export async function labor22(actor) {
 export async function rest22(actor) {
   const source = actor.toObject().system, sleepless = sleeplessStars(actor), partial = source.econ22?.housing === "bintang" && !sleepless;
   const fatigue = restFatigue22(source.fatigue, {partial}), c = source.conditions21 ?? {};
-  const ok = await Dialog().confirm({window: {title: `Rest 8 hours · ${actor.name}`},
+  const ok = await Dialog().confirm({classes: ["swords-fit-dialog"], window: {title: `Rest 8 hours · ${actor.name}`},
     content: `<p>Eight hours of rest with no strenuous activity: Fatigue ${clampFatigue22(source.fatigue)} → <strong>${fatigue}</strong>.${partial ? " The Bintang Sign-Loft's ads and mantras let sleep heal only 1 Level (2.2 p.249)." : ""}</p><p class="hint">Also resets hours of labor and hours awake, and clears a hangover, the drink count and Drunk.</p>`, rejectClose: false});
   if (!ok) return null;
   await actor.update({"system.fatigue": fatigue, "system.endure22.labor": 0, "system.endure22.awake": 0, "system.endure22.drinks": 0, "system.endure22.ignoreFatigue": false,
@@ -111,7 +111,7 @@ async function endureCheck(actor, {demand, bonus = 0, bonusLabel = "", title}) {
 /** Staying Awake (p.260), with Sleepless Soul (p.101) and the Spritz-Zero Soda (p.316). */
 export async function stayAwake22(actor) {
   const source = actor.toObject().system, e = endure22(source.endure22), sleepless = sleeplessStars(actor);
-  const input = await Dialog().prompt({window: {title: `Stay awake · ${actor.name}`},
+  const input = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `Stay awake · ${actor.name}`},
     content: `<label>Hours awake<input type="number" name="awake" min="24" step="1" value="${Math.max(24, e.awake)}"></label>
       <label class="attack-option"><input type="checkbox" name="soda"> Spritz-Zero Soda: +1d to resist Sleep (2.2 p.316)</label>
       <p class="hint">After 24 hours awake: Demand 1 PHYS + Adamance, +1 per further 24 hours (2.2 p.260).${sleepless ? ` Sleepless Soul adds +${sleepless} dice (2.2 p.101).` : ""}</p>`,
@@ -134,7 +134,7 @@ export async function drink22(actor) {
 
 /** The morning after a bender (p.260): Demand 3 (4) PHYS + Adamance, or a −1 hangover until the Day ends. */
 export async function bender22(actor) {
-  const hard = await Dialog().prompt({window: {title: `After the bender · ${actor.name}`},
+  const hard = await Dialog().prompt({classes: ["swords-fit-dialog"], window: {title: `After the bender · ${actor.name}`},
     content: `<label class="attack-option"><input type="checkbox" name="hard"> A particularly long or hardcore bender (Demand 4)</label><p class="hint">Failure: a hangover, −1 to all Checks until the Day ends (2.2 p.260).</p>`,
     ok: {label: "Roll", callback: (event, button) => button.form.elements.hard.checked}, rejectClose: false});
   if (hard === null || hard === undefined) return null;

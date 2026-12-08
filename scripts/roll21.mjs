@@ -4,17 +4,17 @@ import {CORES, CULTIVATIONS_21, PARTS, PART_KEYS, ATTACHMENT_STRENGTHS, checkFor
   applyPartDamage, partState, targetReach, openingRank, sectCultivationNames21, withoutPenalties, entersFlow, canSuppress, spendFlame21,
   DAMAGE_TYPES_21, DAMAGE_TYPE_KEYS, damageOptions21, ARMOR_MODS_21, MANEUVERS_21, MANEUVER_KEYS, maneuverOutcome21, ticksSpeed21, flurryReadyDelay21,
   COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, aimDice22, ktbDamage22, ktbLanding22, blockNeedsSpecial22,
-  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.24";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.24";
-import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.24";
-import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
-import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.24";
-import {occupiedSlots} from "./slots.mjs?v=0.3.24";
-import {useWeapon} from "./equipment.mjs?v=0.3.24";
-import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.24";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.24";
-import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.24";
+  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.25";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.25";
+import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.25";
+import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
+import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.25";
+import {occupiedSlots} from "./slots.mjs?v=0.3.25";
+import {useWeapon} from "./equipment.mjs?v=0.3.25";
+import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.25";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.25";
+import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.25";
 
 const SYSTEM = "10kswordsfoundry";
 /** Which KILL THE BUDDHA engine the world uses: "openings" (default, the Quick/Solid/Perfect exchange) or "strikes" (the 2.1 Block/Dodge rewrite). */
@@ -110,7 +110,7 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
   if (block && !data.undodgeable) {
     const heldNow = (defender.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
     const reachNow = weaponProfile21((heldNow.find(item => !weaponProfile21(item.system).ranged) ?? heldNow[0] ?? null)?.system ?? null, {cores: system.cores}).range;
-    if (blockNeedsSpecial22({ranged: !!data.ranged, distance: data.distance, reach: reachNow}) && !await DialogV2().confirm({window: {title: `Block a shot from ${data.distance} m?`},
+    if (blockNeedsSpecial22({ranged: !!data.ranged, distance: data.distance, reach: reachNow}) && !await DialogV2().confirm({classes: ["swords-fit-dialog"], window: {title: `Block a shot from ${data.distance} m?`},
       content: `<p>This is a ranged attack from ${escapeHTML(String(data.distance))} m. Outside melee reach it is defended with <strong>Dodge</strong>; Block only in melee, at Point-Blank (2 m), or with a Yantra or item that says so (2.2 p.231).</p><p>Block anyway?</p>`, rejectClose: false})) return null;
   }
   // 2.1 book p.117: Block is the defender's own WEAPON CHECK; Dodge is Motorics + Thews And Sinews.
@@ -315,7 +315,7 @@ async function post(actor, roll, html, flags = {}) {
 export async function rollCheck21(actor, {core = "phy", skill = ""} = {}) {
   blockedByState(actor);
   const system = actor.system, fullBelly = int(system.r21?.meal?.buffs?.includes("coconutRice") ? system.r21.meal.fullBelly : 0);
-  const input = await DialogV2().prompt({
+  const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], 
     window: {title: "Check · Core + Cultivation"},
     content: `<label>Core<select name="core">${coreOptions(core)}</select></label>
       <label>Cultivation<select name="skill">${skillOptions(system, skill)}</select></label>
@@ -400,7 +400,7 @@ async function declareCast22(actor, magick, {sheet = null} = {}) {
   const other = previous.active ? actor.items?.get?.(previous.itemId)?.name ?? "another Magick" : "";
   const tick = castTickNow22(actor), tracked = tick !== null;
   const time = profile.ritual ? `Ritual: ${escapeHTML(profile.ritual)}` : `Cast Time ${profile.castTime} Tick${profile.castTime === 1 ? "" : "s"}${tracked ? ` → Cast Tick ${castTick22(tick, profile.castTime)}` : ""}`;
-  const input = await DialogV2().prompt({
+  const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], 
     window: {title: `${magick.name}: Begin casting`},
     content: `<p><strong>${time}</strong> · ${flameWords(profile)} when it resolves · ${castCheckWords(profile)}.</p>
       ${profile.mantra || profile.mudra ? `<p>${profile.mantra ? `Mantra: ${escapeHTML(profile.mantra)}` : ""}${profile.mantra && profile.mudra ? " · " : ""}${profile.mudra ? `Mudra: ${escapeHTML(profile.mudra)}` : ""}</p>` : ""}
@@ -433,7 +433,7 @@ async function resolveCast22(actor, magick, {sheet = null} = {}) {
   const tick = castTickNow22(actor);
   if (!castReady22(state, tick)) throw new Error(`${magick.name} resolves on Tick ${state.castTick}; it is Tick ${tick}. Break concentration to drop it.`);
   const defaultSkill = resolveSkill(system, r21.skill);
-  const input = await DialogV2().prompt({
+  const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], 
     window: {title: `${magick.name}: Resolve`},
     content: `<p><strong>${castCheckWords(profile)}</strong> · ${flameWords(profile)}${profile.line ? ` · printed Check: ${escapeHTML(profile.line)}` : ""}.</p>
       <label><input type="checkbox" name="opposed" ${profile.opposed ? "checked" : ""}> Opposed: a target resists${profile.versus ? ` with ${escapeHTML(profile.versus)}` : ""} <span class="hint">unticked: Unopposed, DEMAND ${profile.demand}</span></label>
@@ -496,7 +496,7 @@ async function resolveCast22(actor, magick, {sheet = null} = {}) {
   if (opposed) headline = `<strong>${strikes} Strikes</strong> against the target's ${escapeHTML(versus)}`;
   else if (check.success) headline = `<strong>${strikes} Strikes</strong> vs DEMAND ${check.demand} — the Magick casts`;
   else {
-    const push = await DialogV2().confirm({window: {title: `${magick.name}: ${strikes} Strikes vs DEMAND ${check.demand}`},
+    const push = await DialogV2().confirm({classes: ["swords-fit-dialog"], window: {title: `${magick.name}: ${strikes} Strikes vs DEMAND ${check.demand}`},
       content: `<p>The Casting Check failed by ${check.short}. Burn <strong>+${PUSH_FLAME_22} Flame</strong> on top of the normal cost (${flameWords(castCost22(profile, {push: true}))}) and cast anyway?</p><p class="hint">No: it fizzles safely and no Flame is spent (2.2 p.281).</p>`,
       yes: {label: `Burn +${PUSH_FLAME_22} and cast`}, no: {label: "Fizzle"}, rejectClose: false});
     if (push && await afford(castCost22(profile, {push: true}))) { outcome = "pushed"; cost = castCost22(profile, {push: true}); headline = `<strong>${strikes} Strikes</strong> vs DEMAND ${check.demand} — failed, cast anyway for +${PUSH_FLAME_22} Flame`; }
@@ -531,7 +531,7 @@ async function resolveCast22(actor, magick, {sheet = null} = {}) {
 export async function countermagick22(actor, {name = "", caster = "", skill = ""} = {}) {
   blockedByState(actor);
   const system = actor.system, defaultSkill = resolveSkill(system, skill);
-  const input = await DialogV2().prompt({
+  const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], 
     window: {title: `Countermagick${name ? `: ${name}` : ""}`},
     content: `<p>Opposed <strong>MND + Cultivation</strong> on the Cast Tick. Win and the Magick unravels; the caster burns the required Flame anyway (2.2 p.282).</p>
       <label>Cultivation<select name="skill">${skillOptions(system, defaultSkill)}</select></label>
@@ -779,7 +779,7 @@ async function suppressionFire(actor, weapon, profile, input) {
 /** Rules 2.2 p.235: any damage to the Head forces a Stun Check, DEMAND 3 Heart + Adamance (2.1: Heart + Stillness). Anvil Head adds dice. */
 export async function stunCheck(actor) {
   const system = actor.system, assets = system.r21?.assets ?? system.assets;
-  const input = await DialogV2().prompt({window: {title: "Stun Check"}, content: `<p>Heart + Adamance${assetStars(assets, "anvilHead") ? ` + Anvil Head ${assetStars(assets, "anvilHead")}` : ""}. Demand 3 (2.2 p.235). On a failure you are Stunned: your READY is pushed back 3 Ticks, Installed Flame drops, and your defense dice are halved for those Ticks (2.2 p.238).</p><label>Demand<input name="demand" type="number" min="1" step="1" value="3"></label>`,
+  const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], window: {title: "Stun Check"}, content: `<p>Heart + Adamance${assetStars(assets, "anvilHead") ? ` + Anvil Head ${assetStars(assets, "anvilHead")}` : ""}. Demand 3 (2.2 p.235). On a failure you are Stunned: your READY is pushed back 3 Ticks, Installed Flame drops, and your defense dice are halved for those Ticks (2.2 p.238).</p><label>Demand<input name="demand" type="number" min="1" step="1" value="3"></label>`,
     ok: {label: "Roll", callback: (event, button) => Number(button.form.elements.demand.value)}, rejectClose: false});
   if (!input) return null;
   if (!Number.isSafeInteger(input) || input < 1) throw new Error("Demand must be a positive whole number.");
@@ -805,7 +805,7 @@ export async function incapacitationCheck(actor) {
   const system = actor.system, source = actor.toObject().system;
   if (int(source.morale?.value) < 1) throw new Error("No Morale remains to spend on an Incapacitation Check.");
   const disabled = disabledParts(actor), demand = incapacitationDemand(disabled.length);
-  const ok = await DialogV2().confirm({window: {title: "Morale Check · keep fighting?"}, content: `<p>Spend 1 Morale to roll Heart + Adamance against Demand ${demand} (2 + ${disabled.length} Disabled Parts)?</p><p class="hint">Made when a Part is Disabled and the fight goes on (2.2 p.234), and at this table after losing Head HP.</p>`, rejectClose: false});
+  const ok = await DialogV2().confirm({classes: ["swords-fit-dialog"], window: {title: "Morale Check · keep fighting?"}, content: `<p>Spend 1 Morale to roll Heart + Adamance against Demand ${demand} (2 + ${disabled.length} Disabled Parts)?</p><p class="hint">Made when a Part is Disabled and the fight goes on (2.2 p.234), and at this table after losing Head HP.</p>`, rejectClose: false});
   if (!ok) return null;
   await actor.update({"system.morale.value": int(source.morale.value) - 1});
   const pool = int(system.cores?.spi) + int(system.skills?.adamance) + stateFor(actor, "spi").total;
@@ -825,7 +825,7 @@ export async function randomPart(actor) {
 export async function damagePart(actor, partKey, {part: defaultPart = "", amount = 2, crushing = false, ignoreSoak = false, visceral = false, hint = ""} = {}) {
   const parts = actor.system.r21?.parts ?? {};
   const selected = PARTS[partKey] ? partKey : defaultPart;
-  const input = await DialogV2().prompt({window: {title: `Apply damage · ${actor.name ?? "Target"}`},
+  const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], window: {title: `Apply damage · ${actor.name ?? "Target"}`},
     content: `${hint ? `<p class="hint">${escapeHTML(hint)}</p>` : ""}<label>Part<select name="part">${PART_KEYS.map(key => `<option value="${key}" ${key === selected ? "selected" : ""}>${PARTS[key].label} (HP ${parts[key]?.hp ?? "?"}, Soak ${parts[key]?.soak ?? 0})</option>`).join("")}</select></label>
       <label>Damage<input name="amount" type="number" min="1" step="1" value="${Math.max(1, int(amount) || 2)}"></label>
       <label>Damage type (2.1)<select name="dtype"><option value="">— (use the boxes below)</option>${DAMAGE_TYPE_KEYS.map(key => `<option value="${key}">${DAMAGE_TYPES_21[key].label} — ${escapeHTML(DAMAGE_TYPES_21[key].text)}</option>`).join("")}</select></label>
@@ -870,7 +870,7 @@ export async function spendStrikes21(loser, data) {
   if (strikes < 1) throw new Error("No Strikes were won on this card.");
   const total = ktbDamage22(base, strikes), landing = ktbLanding22(data.part, !!data.defenderWon), parts = loser.system.r21?.parts ?? {};
   const where = [["random", "A random Part (rolls d6)"], ...PART_KEYS.map(key => [key, PARTS[key].label])];
-  const input = await DialogV2().prompt({window: {title: `Land the hit · ${data.attackerName || "Winner"} → ${loser.name ?? "Target"}`},
+  const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], window: {title: `Land the hit · ${data.attackerName || "Winner"} → ${loser.name ?? "Target"}`},
     content: `<p><strong>${strikes} Net Strike${strikes === 1 ? "" : "s"}</strong>: ${base} (${escapeHTML(data.damageText ?? "weapon damage")})${strikes > 1 ? ` + ${strikes - 1} for the Net Strikes after the first` : ""} = <strong>${total} damage</strong> (2.2 p.231).</p>
       <label>Lands on<select name="part">${where.map(([value, label]) => `<option value="${value}" ${value === landing ? "selected" : ""}>${escapeHTML(label)}</option>`).join("")}</select></label>
       <p class="hint">${data.defenderWon ? "The Defender won: the damage goes to a Random Part." : PARTS[data.part] ? `The Attacker aimed at the ${escapeHTML(PARTS[data.part].label)}.` : "No Part was named on the attack: a random Part is rolled."}</p>

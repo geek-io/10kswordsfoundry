@@ -1,26 +1,26 @@
 // Rules 2.1 character sheet context and actions. Used only when the GM selects the 2.1 ruleset.
 import {CORES, CULTIVATIONS_21, ASSETS_21, PARTS, PART_KEYS, CONDITIONS_21, ATTACHMENT_STRENGTHS, MAX_STARS,
-  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.24";
-import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.24";
-import {escapeHTML} from "./resolution.mjs?v=0.3.24";
+  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.25";
+import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.25";
+import {escapeHTML} from "./resolution.mjs?v=0.3.25";
 const SYSTEM_ID = "10kswordsfoundry";
-import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.24";
-import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.24";
-import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.24";
-import {glean22} from "./glean22.mjs?v=0.3.24";
-import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.24";
-import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.24";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.24";
-import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.24";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.24";
-import {namedRating21} from "./rules21.mjs?v=0.3.24";
-import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.24";
-import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.24";
-import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.24";
-import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.24";
-import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.24";
-import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.24";
-import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.24";
+import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.25";
+import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.25";
+import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.25";
+import {glean22} from "./glean22.mjs?v=0.3.25";
+import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.25";
+import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.25";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.25";
+import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.25";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.25";
+import {namedRating21} from "./rules21.mjs?v=0.3.25";
+import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.25";
+import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.25";
+import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.25";
+import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.25";
+import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.25";
+import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.25";
+import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.25";
 
 export const ACTOR_TEMPLATE_21 = "systems/10kswordsfoundry/templates/actor-21.hbs";
 const int = value => Math.trunc(Number(value) || 0);
@@ -204,13 +204,13 @@ async function useConsumable21(actor, item) {
   const plan = consumableUse22(consumable);
   let mode = plan.either ? "recover" : "";
   if (int(consumable.health) || plan.either) {
-    const input = await foundry.applications.api.DialogV2.prompt({window: {title: `Use ${item.name}`},
+    const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Use ${item.name}`},
       content: `${int(consumable.health) ? `<label>Heal which Part?<select name="part">${PART_KEYS.map(key => `<option value="${key}" ${key === wounded[0] ? "selected" : ""}>${PARTS[key].label} (damage ${int(source.parts?.[key]?.damage)})</option>`).join("")}</select></label>` : ""}
         ${plan.either ? `<label class="attack-option"><input type="radio" name="mode" value="recover" checked> Recover ${plan.recover} burnt Flame</label><label class="attack-option"><input type="radio" name="mode" value="temp"> Gain ${plan.temp} Temp Flame (held: ${Math.max(0, int(source.tempFlame))} of ${TEMP_FLAME_MAX_22})</label>` : ""}`,
       ok: {label: "Use", callback: (event, button) => ({part: button.form.elements.part?.value ?? "", mode: button.form.elements.mode?.value ?? ""})}, rejectClose: false});
     if (!input) return null;
     part = input.part; mode = input.mode || mode;
-  } else if (!await foundry.applications.api.DialogV2.confirm({window: {title: `Use ${item.name}`}, content: `<p>Use one ${escapeHTML(item.name)}?</p>`, rejectClose: false})) return null;
+  } else if (!await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: `Use ${item.name}`}, content: `<p>Use one ${escapeHTML(item.name)}?</p>`, rejectClose: false})) return null;
   const used = consumableUse22(consumable, mode);
   const changes = consumableRecovery21(source, {health: consumable.health, morale: consumable.morale, burntArdor: used.recover}, part);
   let overflow = 0;
@@ -268,7 +268,7 @@ export async function morphWeapon21(actor, item) {
   if (!options.length) throw new Error(`${item.name} has no MORPH Profile set.`);
   let key = options[0];
   if (options.length > 1) {
-    key = await foundry.applications.api.DialogV2.prompt({window: {title: `Morph ${item.name}`},
+    key = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Morph ${item.name}`},
       content: `<label>Morph into<select name="profile">${options.map(option => `<option value="${option}">${escapeHTML(PROFILES[option].label)}</option>`).join("")}</select></label><p class="hint">MORPH takes an Act (2.2 p.328).</p>`,
       ok: {label: "Morph", callback: (event, button) => button.form.elements.profile.value}, rejectClose: false});
     if (!key) return null;
@@ -298,7 +298,7 @@ export const ACTIONS_21 = {
       if (item?.type !== "barang") return null;
       const job = item.system.sect, info = jobInfo22(job), other = actor.items.some(entry => entry.type === "barang" && entry.id !== item.id && entry.system.sect === job);
       const held = info && !other ? jobItems22(actor, job) : [], rows = recorded22(actor), noted = !other && !!rows.find(row => row.job === job)?.owned.length;
-      const input = await foundry.applications.api.DialogV2.prompt({window: {title: `Remove ${item.name}`},
+      const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Remove ${item.name}`},
         content: `<p>Remove <strong>${escapeHTML(item.name)}</strong>${info ? ` (${escapeHTML(job)})` : ""} from the sheet?${info && !other ? ` Its ${info.kind === "basic" ? "Job & Wage row" : "License Board"} is hidden with it.` : ""}</p>
           ${held.length || noted ? `<label class="attack-option"><input type="checkbox" name="strip"> Also remove what was learned from it: ${held.length ? `${held.length} ${escapeHTML(job)} Yantra${held.length === 1 ? "" : "s"} or Gear (${held.map(entry => escapeHTML(entry.name)).join(", ")})` : "no items"}${noted ? " and the recorded Licenses" : ""}</label>
           <p class="hint">By the book they stay: what a Cultivator has cultivated is ingrained and is kept after the Barang is ejected (2.2 p.108). Leave the box clear to keep them; put the Barang back and the ${info.kind === "basic" ? "row" : "Board"} returns with its Licenses. No XP or Macca is returned either way.</p>` : ""}`,
@@ -312,7 +312,7 @@ export const ACTIONS_21 = {
   addEsoteric22() {
     return guard(this, async () => {
       const list = this.document.toObject().system.esoteric ?? [], norm = value => String(value ?? "").trim().toLowerCase();
-      const input = await foundry.applications.api.DialogV2.prompt({window: {title: "Add Esoteric Cultivation"},
+      const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: "Add Esoteric Cultivation"},
         content: `<label>Cultivation name <input type="text" name="name" placeholder="Demon Body" autofocus></label><p class="hint">The name cannot be changed afterwards; remove the row and add it again to correct it. Ingesting a Job's Barang adds its Cultivation for you.</p>`,
         ok: {label: "Add", callback: (event, button) => ({name: String(button.form.elements.name.value ?? "").trim()})}, rejectClose: false});
       if (!input) return null;
@@ -346,7 +346,7 @@ export const ACTIONS_21 = {
   },
   repairSoak21() {
     return guard(this, async () => {
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Repair armor"}, content: "<p>Restore all lost Soak? Repairing needs an expert with a relevant Cultivation at 2 Stars or more (2.2 p.336).</p>", rejectClose: false});
+      const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Repair armor"}, content: "<p>Restore all lost Soak? Repairing needs an expert with a relevant Cultivation at 2 Stars or more (2.2 p.336).</p>", rejectClose: false});
       if (ok) return this.document.update(Object.fromEntries(PART_KEYS.map(key => [`system.parts.${key}.soakLost`, 0])));
       return null;
     });
@@ -378,7 +378,7 @@ export const ACTIONS_21 = {
       if (!table[key]) return null;
       const {next, xp} = advancementCost(kind === "core" ? "core" : "cultivation", source[group][key]);
       if (source.xp < xp) throw new Error(`${table[key].label} ${next} costs ${xp} XP; you have ${source.xp}.`);
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Sidhi Progression"},
+      const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Sidhi Progression"},
         content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(table[key].label)} to ${next}?</p><p class="hint">${kind === "core" ? "A new Core star costs 5 × the new rating." : "A new Cultivation star costs 3 × the new rating and must make sense in the fiction; otherwise it takes that many weeks of training."} (2.2 p.198)</p>`,
         rejectClose: false});
       if (!ok) return null;
@@ -390,7 +390,7 @@ export const ACTIONS_21 = {
       const key = target.dataset.meridian, source = this.document.toObject().system;
       if (!CLOSED_MERIDIAN_KEYS_22.includes(key) || source.meridians22?.[key]) return null;
       if (int(source.xp) < OPEN_MERIDIAN_XP_22) throw new Error(`Opening the ${MERIDIANS_22[key].label} Meridian costs ${OPEN_MERIDIAN_XP_22} XP; you have ${int(source.xp)}.`);
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Open a Meridian"},
+      const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Open a Meridian"},
         content: `<p>Spend <strong>${OPEN_MERIDIAN_XP_22} XP</strong> to open the <strong>${escapeHTML(MERIDIANS_22[key].label)}</strong> Meridian?</p><p class="hint">${escapeHTML(MERIDIANS_22[key].text)}. Soul Surgery: a 1-day clinic or acupuncture session at a Refinery, 1,000♄ (2.2 p.198). The Macca is not taken off the sheet.</p>`, rejectClose: false});
       if (!ok) return null;
       return this.document.update({[`system.meridians22.${key}`]: true, ...spendXp22(source, OPEN_MERIDIAN_XP_22)});
@@ -400,7 +400,7 @@ export const ACTIONS_21 = {
     return guard(this, async () => {
       const key = target.dataset.meridian;
       if (!CLOSED_MERIDIAN_KEYS_22.includes(key)) return null;
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Close a Meridian"}, content: `<p>Mark the <strong>${escapeHTML(MERIDIANS_22[key].label)}</strong> Meridian as closed again? This is for corrections: no XP is returned.</p>`, rejectClose: false});
+      const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Close a Meridian"}, content: `<p>Mark the <strong>${escapeHTML(MERIDIANS_22[key].label)}</strong> Meridian as closed again? This is for corrections: no XP is returned.</p>`, rejectClose: false});
       return ok ? this.document.update({[`system.meridians22.${key}`]: false}) : null;
     });
   },
@@ -409,7 +409,7 @@ export const ACTIONS_21 = {
       const item = this.document.items.get(target.dataset.itemId);
       if (!item) return null;
       const current = item.flags?.[SYSTEM_ID]?.meridian22 ?? "", open = new Set(meridianLayout22(this.document.toObject().system, []).open);
-      const chosen = await foundry.applications.api.DialogV2.prompt({window: {title: `Meridian · ${item.name}`},
+      const chosen = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Meridian · ${item.name}`},
         content: `<label>Slot ${escapeHTML(item.name)} into<select name="meridian"><option value="">— no Meridian chosen</option>${Object.entries(MERIDIANS_22).map(([key, meridian]) => `<option value="${key}" ${key === current ? "selected" : ""}>${escapeHTML(meridian.label)}${open.has(key) ? "" : " (closed)"} — ${escapeHTML(meridian.text)}</option>`).join("")}</select></label>
           <p class="hint">A Yantra's entry names its Meridian. Swapping Yantras costs 0 XP and takes a day (500♄ if someone does it for you; 2.2 p.198).</p>`,
         ok: {label: "Slot", callback: (event, button) => button.form.elements.meridian.value}, rejectClose: false});
@@ -456,7 +456,7 @@ export const ACTIONS_21 = {
       const block = licenseBlock22(job, owned, pos, {xp: Infinity, barang});
       if (block && !isGM) throw new Error(block);
       const rating = namedRating21(actor.system, board.cultivation) ?? 0, mag = int(source.mag), kind = tile.kind === "Gear" ? "Gear" : "Yantra";
-      const input = await foundry.applications.api.DialogV2.prompt({window: {title: `License · ${tile.name}`},
+      const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `License · ${tile.name}`},
         content: `<p><strong>${escapeHTML(tile.name)}</strong> · ${escapeHTML(tile.kind)} · ${STAR_22(tile.stars)} · ${escapeHTML(job)} License Board ${pos}</p>
           ${block ? `<p class="capacity-warning">${escapeHTML(block)} As GM you may grant it anyway.</p>` : ""}
           ${rating < tile.stars ? `<p class="capacity-warning">${escapeHTML(board.cultivation)} is ${STAR_22(rating) || "not learned"}; this ${kind} is ${STAR_22(tile.stars)}. You can hold the License, but the sheet will not let you activate it until the Cultivation is there.</p>` : ""}
@@ -487,7 +487,7 @@ export const ACTIONS_21 = {
       if (!info?.wage) throw new Error("That Job prints no daily wage.");
       if (!actor.items.some(item => item.type === "barang" && item.system.ingested && item.system.sect === info.job)) throw new Error(`Ingest the ${info.job} Barang to work this Job.`);
       const mag = int(actor.toObject().system.mag);
-      const input = await foundry.applications.api.DialogV2.prompt({window: {title: `Wage · ${info.job}`},
+      const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Wage · ${info.job}`},
         content: `<p><strong>${escapeHTML(info.job)}</strong>${info.status ? ` · ${escapeHTML(info.status)}` : ""} · ${escapeHTML(info.wageText)}</p>
           <label>Days worked <input type="number" name="days" min="1" step="1" value="1" autofocus></label>
           <p class="hint">Weekly Shift Pay is the daily wage × ${WEEK_SHIFT_DAYS_22}: ${info.wage * WEEK_SHIFT_DAYS_22}♄ (2.2 p.221).${info.extra ? ` The "+ ${escapeHTML(info.extra)}" is not counted here; add it by hand.` : ""}${info.bench ? ` Bench pay is ${info.bench}♄ a day when not on a contract; this pays the full ${info.wage}♄.` : ""} The pay goes to Carried Mag (${mag.toLocaleString("en-US")}♄).</p>`,
@@ -507,7 +507,7 @@ export const ACTIONS_21 = {
       const source = actor.toObject().system, mag = int(source.mag);
       const barang = actor.items.some(item => item.type === "barang" && item.system.ingested && item.system.sect === info.job);
       if (!barang && !isGM) throw new Error(`Ingest the ${info.job} Barang first: a License can only be learned while its Barang is ingested (2.2 p.106).`);
-      const input = await foundry.applications.api.DialogV2.prompt({window: {title: `License · ${info.yantra}`},
+      const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `License · ${info.yantra}`},
         content: `<p><strong>${escapeHTML(info.yantra)}</strong> (${info.cost}) · the ${escapeHTML(info.job)} Yantra · ${escapeHTML(info.status)} Job</p>
           ${barang ? "" : `<p class="capacity-warning">The ${escapeHTML(info.job)} Barang is not ingested. As GM you may grant it anyway.</p>`}
           <p>A Basic Yantra's License costs <strong>${BASIC_LICENSE_XP_22} XP</strong> and the Yantra takes 1 opened Meridian of your choice (2.2 p.110). You have ${int(source.xp)} XP.</p>
@@ -534,7 +534,7 @@ export const ACTIONS_21 = {
     return guard(this, async () => {
       const actor = this.document, info = jobInfo22(target.dataset.job), mag = int(actor.toObject().system.mag);
       if (info?.kind !== "basic" || !basicHeld22(actor, info.job) || basicYantra22(actor, info.job)) return null;
-      const input = await foundry.applications.api.DialogV2.prompt({window: {title: `Get · ${info.yantra}`},
+      const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Get · ${info.yantra}`},
         content: `<p>Put <strong>${escapeHTML(info.yantra)}</strong> on the sheet.</p><label class="attack-option"><input type="checkbox" name="pay" ${mag >= info.price ? "checked" : ""}> Pay ${info.price}♄ from Carried Mag (${mag.toLocaleString("en-US")}♄)</label><p class="hint">Clear the box if it was given, issued or already paid for.</p>`,
         ok: {label: "Get Yantra", callback: (event, button) => ({pay: button.form.elements.pay.checked})}, rejectClose: false});
       if (!input) return null;
@@ -561,7 +561,7 @@ export const ACTIONS_21 = {
       const actor = this.document, mag = int(actor.toObject().system.mag), kind = tile.kind === "Gear" ? "Gear" : "Yantra";
       if (!held22(actor, job).includes(pos)) throw new Error(`${tile.name} is not Licensed yet.`);
       if (tileItem22(actor, tile)) return null;
-      const input = await foundry.applications.api.DialogV2.prompt({window: {title: `Get · ${tile.name}`},
+      const input = await foundry.applications.api.DialogV2.prompt({classes: ["swords-fit-dialog"], window: {title: `Get · ${tile.name}`},
         content: `<p>Put <strong>${escapeHTML(tile.name)}</strong> on the sheet.</p><label class="attack-option"><input type="checkbox" name="pay" ${mag >= tile.price ? "checked" : ""}> Pay ${int(tile.price).toLocaleString("en-US")}♄ from Carried Mag (${mag.toLocaleString("en-US")}♄)</label><p class="hint">Clear the box if it was given, issued or already paid for.</p>`,
         ok: {label: `Get ${kind}`, callback: (event, button) => ({pay: button.form.elements.pay.checked})}, rejectClose: false});
       if (!input) return null;
@@ -577,7 +577,7 @@ export const ACTIONS_21 = {
       if (!game.user?.isGM) return null;
       const job = target.dataset.job, pos = target.dataset.pos, rows = recorded22(this.document), row = rows.find(entry => entry.job === job);
       if (!row?.owned.includes(pos)) return null;
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Remove a License"}, content: `<p>Remove the recorded License for tile ${escapeHTML(pos)} on the ${escapeHTML(job)} Board? This is a correction: no XP is returned, and a Yantra or Gear of that name still on the sheet keeps the tile Licensed until it is removed.</p>`, rejectClose: false});
+      const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Remove a License"}, content: `<p>Remove the recorded License for tile ${escapeHTML(pos)} on the ${escapeHTML(job)} Board? This is a correction: no XP is returned, and a Yantra or Gear of that name still on the sheet keeps the tile Licensed until it is removed.</p>`, rejectClose: false});
       if (!ok) return null;
       row.owned = row.owned.filter(entry => entry !== pos);
       return this.document.update({[`flags.${SYSTEM_ID}.licenses22`]: rows});
@@ -593,7 +593,7 @@ export const ACTIONS_21 = {
   rollProject22(event, target) { if (projects22(this.document).find(p => p.id === target.dataset.id)?.kind === "conviction") return guard(this, () => changeGodsMind21(this.document, {projectId: target.dataset.id})); return guard(this, () => rollProject22(this.document, target.dataset.id, {onDone: (actor, project) => project.kind === "craft" ? finishCraft22(actor, project) : null})); },
   removeProject22(event, target) {
     return guard(this, async () => {
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Remove Project"}, content: "<p>Remove this Project from the sheet? Nothing paid is returned.</p>", rejectClose: false});
+      const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Remove Project"}, content: "<p>Remove this Project from the sheet? Nothing paid is returned.</p>", rejectClose: false});
       return ok ? removeProject22(this.document, target.dataset.id) : null;
     });
   },
@@ -640,7 +640,7 @@ export const ACTIONS_21 = {
       const {next, xp} = advancementCost("cultivation", int(entry.value));
       const label = entry.name || "Esoteric Cultivation";
       if (int(source.xp) < xp) throw new Error(`${label} ${next} costs ${xp} XP; you have ${int(source.xp)}.`);
-      const ok = await foundry.applications.api.DialogV2.confirm({window: {title: "Sidhi Progression"},
+      const ok = await foundry.applications.api.DialogV2.confirm({classes: ["swords-fit-dialog"], window: {title: "Sidhi Progression"},
         content: `<p>Spend <strong>${xp} XP</strong> to raise ${escapeHTML(label)} to ${next}?</p><p class="hint">A new Cultivation star costs 3 × the new rating and must make sense in the fiction; otherwise it takes that many weeks of training. (2.2 p.198)</p>`,
         rejectClose: false});
       if (!ok) return null;
