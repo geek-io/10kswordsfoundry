@@ -1,26 +1,26 @@
 // Rules 2.1 character sheet context and actions. Used only when the GM selects the 2.1 ruleset.
 import {CORES, CULTIVATIONS_21, ASSETS_21, PARTS, PART_KEYS, CONDITIONS_21, ATTACHMENT_STRENGTHS, MAX_STARS,
-  derive21, advancementCost, healingDays, weaponProfile21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.25";
-import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.25";
-import {escapeHTML} from "./resolution.mjs?v=0.3.25";
+  derive21, advancementCost, healingDays, weaponProfile21, bestWeaponCore21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.26";
+import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.26";
+import {escapeHTML} from "./resolution.mjs?v=0.3.26";
 const SYSTEM_ID = "10kswordsfoundry";
-import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.25";
-import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.25";
-import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.25";
-import {glean22} from "./glean22.mjs?v=0.3.25";
-import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.25";
-import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.25";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.25";
-import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.25";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.25";
-import {namedRating21} from "./rules21.mjs?v=0.3.25";
-import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.25";
-import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.25";
-import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.25";
-import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.25";
-import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.25";
-import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.25";
-import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.25";
+import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.26";
+import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.26";
+import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.26";
+import {glean22} from "./glean22.mjs?v=0.3.26";
+import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.26";
+import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.26";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.26";
+import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.26";
+import {deviationCheck21} from "./scorch21.mjs?v=0.3.26";
+import {namedRating21} from "./rules21.mjs?v=0.3.26";
+import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.26";
+import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.26";
+import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.26";
+import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.26";
+import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.26";
+import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.26";
+import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.26";
 
 export const ACTOR_TEMPLATE_21 = "systems/10kswordsfoundry/templates/actor-21.hbs";
 const int = value => Math.trunc(Number(value) || 0);
@@ -144,9 +144,12 @@ export function prepareActor21(document, context) {
     flash22: {used: Math.max(0, int(source.flashes)), cost: flashCost22(source.flashes)},
     tempFlame22: {value: Math.max(0, int(source.tempFlame)), installed: Math.max(0, int(source.tempInstalled)), max: TEMP_FLAME_MAX_22, over: int(source.tempFlame) > TEMP_FLAME_MAX_22},
     weaponRows21: (document.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped).map(item => {
-      const profile = weaponProfile21(item.system, {cores: document.system?.cores});
+      // A weapon rolled with more than one Core (a Sword: Physique or Motorics) deals that Core's damage: show each figure.
+      const cores = document.system?.cores, profile = weaponProfile21(item.system, {cores, core: bestWeaponCore21(item.system, cores)});
+      const byCore = profile.coreChoices.map(core => ({core, damage: weaponProfile21(item.system, {cores, core}).damage}));
+      const damage = new Set(byCore.map(row => row.damage)).size > 1 ? byCore.map(row => `${CORES[row.core].abbr} ${row.damage}`).join(" / ") : `${profile.damage} (${profile.damageText})`;
       const ammo = profile.ranged ? ammoSummary21(document, item) : null;
-      return {id: item.id, name: item.name, profile: profile.label, damage: `${profile.damage} (${profile.damageText})`, range: profile.range, ranged: profile.ranged, rate: profile.rate,
+      return {id: item.id, name: item.name, profile: profile.label, damage, range: profile.range, ranged: profile.ranged, rate: profile.rate,
         ammo: ammo ? `${ammo.count} ${ammo.label}` : null, ammoOut: ammo ? ammo.count <= 0 : false, morph: profile.morph.length > 0};
     }),
     magickRows21: magicks.map(item => { const profile = castProfile22(item), installed = !!item.system.equipped && int(item.system.paidArdor) > 0, mine = item.id === source.casting?.itemId;

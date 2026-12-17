@@ -1,7 +1,7 @@
 // Rules 2.2 Perversions (pp.199, 206, 209): one for each Sidhi Stage, rolled on a d66 or chosen; the 36 entries are the
 // "Perversions (d66)" folder of the 2.2 Cultivator Discovery compendium (options-21).
-import {option21} from "./options21.mjs?v=0.3.25";
-import {escapeHTML} from "./resolution.mjs?v=0.3.25";
+import {option21} from "./options21.mjs?v=0.3.26";
+import {escapeHTML} from "./resolution.mjs?v=0.3.26";
 
 const int = value => Math.trunc(Number(value) || 0);
 const SYSTEM = "10kswordsfoundry";

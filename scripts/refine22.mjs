@@ -1,8 +1,8 @@
 // Rules 2.2 pp.198–201: refining Magicite, Pills, Cores, treasures and places of power into XP; spent XP becoming Foundation; and the
 // Self-Negation Tribulation that ascends a Sidhi Stage. Pure rules first; the sheet actions follow.
-import {SIDHI_STAGES_21} from "./discovery-rules21.mjs?v=0.3.25";
-import {escapeHTML} from "./resolution.mjs?v=0.3.25";
-import {gainPerversion22} from "./perversion22.mjs?v=0.3.25";
+import {SIDHI_STAGES_21} from "./discovery-rules21.mjs?v=0.3.26";
+import {escapeHTML} from "./resolution.mjs?v=0.3.26";
+import {gainPerversion22} from "./perversion22.mjs?v=0.3.26";
 
 const int = value => Math.trunc(Number(value) || 0);
 

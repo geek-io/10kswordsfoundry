@@ -4,17 +4,17 @@ import {CORES, CULTIVATIONS_21, PARTS, PART_KEYS, ATTACHMENT_STRENGTHS, checkFor
   applyPartDamage, partState, targetReach, openingRank, sectCultivationNames21, withoutPenalties, entersFlow, canSuppress, spendFlame21,
   DAMAGE_TYPES_21, DAMAGE_TYPE_KEYS, damageOptions21, ARMOR_MODS_21, MANEUVERS_21, MANEUVER_KEYS, maneuverOutcome21, ticksSpeed21, flurryReadyDelay21,
   COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, aimDice22, ktbDamage22, ktbLanding22, blockNeedsSpecial22,
-  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.25";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.25";
-import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.25";
-import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.25";
-import {escapeHTML} from "./resolution.mjs?v=0.3.25";
-import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.25";
-import {occupiedSlots} from "./slots.mjs?v=0.3.25";
-import {useWeapon} from "./equipment.mjs?v=0.3.25";
-import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.25";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.25";
-import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.25";
+  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, weaponCores21, bestWeaponCore21, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.26";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.26";
+import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.26";
+import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.26";
+import {escapeHTML} from "./resolution.mjs?v=0.3.26";
+import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.26";
+import {occupiedSlots} from "./slots.mjs?v=0.3.26";
+import {useWeapon} from "./equipment.mjs?v=0.3.26";
+import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.26";
+import {ammoSummary21} from "./ammunition.mjs?v=0.3.26";
+import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.26";
 
 const SYSTEM = "10kswordsfoundry";
 /** Which KILL THE BUDDHA engine the world uses: "openings" (default, the Quick/Solid/Perfect exchange) or "strikes" (the 2.1 Block/Dodge rewrite). */
@@ -116,8 +116,21 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
   // 2.1 book p.117: Block is the defender's own WEAPON CHECK; Dodge is Motorics + Thews And Sinews.
   const held = (defender.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
   const defWeapon = held.find(item => !weaponProfile21(item.system).ranged) ?? held[0] ?? null;
-  const defProfile = weaponProfile21(defWeapon?.system ?? null, {cores: system.cores});
-  const core = block ? defProfile.core : "mot", skill = block ? defProfile.skill : "thewsSinews";
+  // A Sword Blocks with Physique or Motorics (2.2 p.326) and a weapon with an Affinity may use that Core (p.329); the damage of a
+  // winning Block follows the Core rolled. When those Cores differ the defender picks, the highest first.
+  const blockCores = weaponCores21(defWeapon?.system ?? null);
+  let blockCore = bestWeaponCore21(defWeapon?.system ?? null, system.cores);
+  if (block && new Set(blockCores.map(key => int(system.cores?.[key]))).size > 1) {
+    const rows = blockCores.map(key => ({key, value: int(system.cores?.[key]), damage: weaponProfile21(defWeapon?.system ?? null, {cores: system.cores, core: key}).damage}));
+    const picked = await DialogV2().prompt({classes: ["swords-fit-dialog"], window: {title: `Block · ${defWeapon?.name ?? "Empty Hand"}`},
+      content: `<label>Block with<select name="core">${rows.map(row => `<option value="${row.key}" ${row.key === blockCore ? "selected" : ""}>${CORES[row.key].label} ${row.value} — ${row.damage} damage if you win</option>`).join("")}</select></label>
+        <p class="hint">This weapon is rolled with ${rows.map(row => CORES[row.key].label).join(" or ")}; its damage uses the Core rolled.</p>`,
+      ok: {label: "Block", callback: (event, button) => button.form.elements.core.value}, rejectClose: false});
+    if (!picked) return null;
+    if (blockCores.includes(picked)) blockCore = picked;
+  }
+  const defProfile = weaponProfile21(defWeapon?.system ?? null, {cores: system.cores, core: block ? blockCore : null});
+  const core = block ? blockCore : "mot", skill = block ? defProfile.skill : "thewsSinews";
   const label = block ? `Block · ${defWeapon?.name ?? "Empty Hand"}` : "Dodge";
   const rating = skillRating(system, skill), state = stateFor(defender, core, {ktb: true});
   const weaponBonus = block ? int(defProfile.bonus) : 0;
@@ -232,7 +245,8 @@ export async function findOpening21(actor, {maneuver: chosenManeuver = "", weapo
     const profile = weaponProfile21(weapon?.system ?? null, {cores: system.cores});
     if (spec.range === "melee" && profile.ranged) throw new Error(`${spec.label} is a melee maneuver; ${profile.label} is a ranged weapon.`);
     if (spec.range === "ranged" && !profile.ranged) throw new Error(`${spec.label} is a ranged maneuver; equip a ranged weapon.`);
-    atkCore = profile.core; atkSkill = profile.skill; atkLabel = `${escapeHTML(weapon?.name ?? "Empty Hand")} · ${profile.label}`;
+    // The WEAPON pool: a Sword (Physique or Motorics) or a weapon with an Affinity rolls its highest Core.
+    atkCore = bestWeaponCore21(weapon?.system ?? null, system.cores); atkSkill = profile.skill; atkLabel = `${escapeHTML(weapon?.name ?? "Empty Hand")} · ${profile.label}${profile.coreChoices.length > 1 ? ` · ${CORES[atkCore].abbr}` : ""}`;
     if (profile.bonus) mods.push({label: "Weapon modifiers", value: profile.bonus});
     if (spec.auto) { const n = Math.max(0, Math.min(3, int(input.autoAmmo))); if (n) mods.push({label: `[AUTO] extra Ammo (${n})`, value: n}); ammoShots = n; }
   } else {
@@ -587,6 +601,16 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
   const weapons = (actor.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
   const chosen = weapons.find(weapon => weapon.id === weaponId) ?? null;
   const preview = weaponProfile21(chosen?.system ?? null, {cores: system.cores});
+  // The Core and Cultivation offered follow the weapon: its highest Core (a Sword: Physique or Motorics), and they follow it again when the weapon is changed.
+  const previewCore = bestWeaponCore21(chosen?.system ?? null, system.cores);
+  const followWeapon = (event, dialog) => {
+    const form = (dialog?.element ?? dialog)?.querySelector?.("form") ?? null, picker = form?.elements?.weaponId;
+    picker?.addEventListener("change", () => {
+      const option = picker.selectedOptions?.[0];
+      if (option?.dataset.core && form.elements.core) form.elements.core.value = option.dataset.core;
+      if (option?.dataset.skill && form.elements.skill) form.elements.skill.value = option.dataset.skill;
+    });
+  };
   const ammo = (actor.items?.contents ?? []).filter(item => item.type === "ammunition").map(item => `<option value="${item.id}">${escapeHTML(item.name)} (${item.system.quantity})</option>`).join("");
   const source = chosenSource ?? actingToken(actor);
   const aimed = collectTargets(actor, {source, tokens: chosenTargets});
@@ -601,12 +625,13 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
   const defaultCover = carried.includes("heavy") ? "heavy" : carried.includes("light") ? "light" : "";
   const input = await DialogV2().prompt({
     classes: ["swords-attack-dialog"], position: {width: 620, height: 700}, window: {title: "KILL THE BUDDHA", resizable: true},
+    render: followWeapon,
     content: `<fieldset class="attack-group"><legend>Weapon &amp; pool</legend><div class="attack-fields">
-      <label>Weapon<select name="weaponId"><option value="">Empty Hand (PHYS damage)</option>${weapons.map(weapon => {
+      <label>Weapon<select name="weaponId"><option value="" data-core="phy" data-skill="beastShrine">Empty Hand (PHYS damage)</option>${weapons.map(weapon => {
         const wp = weaponProfile21(weapon.system); const wa = wp.ranged ? ammoSummary21(actor, weapon) : null;
-        return `<option value="${weapon.id}" ${weapon.id === chosen?.id ? "selected" : ""}>${escapeHTML(weapon.name)} · ${wp.label}${wa ? ` · ⦾ ${wa.count} ${escapeHTML(wa.label)}` : ""}</option>`;
+        return `<option value="${weapon.id}" data-core="${bestWeaponCore21(weapon.system, system.cores)}" data-skill="${wp.skill}" ${weapon.id === chosen?.id ? "selected" : ""}>${escapeHTML(weapon.name)} · ${wp.label}${wa ? ` · ⦾ ${wa.count} ${escapeHTML(wa.label)}` : ""}</option>`;
       }).join("")}</select></label>
-      <label>Core<select name="core">${coreOptions(preview.core)}</select></label>
+      <label>Core (a Sword: Physique or Motorics; damage uses the Core rolled)<select name="core">${coreOptions(previewCore)}</select></label>
       <label>Cultivation<select name="skill">${skillOptions(system, preview.skill)}</select></label>
       <label>Bonus / penalty dice<input name="adjustment" type="number" step="1" value="0"></label></div>
       ${aimedHTML}<p class="hint">Physique + Beast Shrine to strike or parry; Motorics + Beast Shrine to move or dodge; Motorics + Hand-Eye Coordination to shoot (2.1 draft p.22).</p></fieldset>
