@@ -13,6 +13,17 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
 
+# v 0.3.26
+
+**Fix: Physique or Motorics on weapons that take either** (Rules 2.2).
+
+- A **Sword** is rolled with Physique or Motorics and deals that Core's damage, but several places only ever used Physique. Now:
+  - **Block** with a Sword asks which Core to roll when the two differ, with the higher one picked first. If the Block wins, its damage uses that Core.
+  - **KILL THE BUDDHA** opens on the weapon's higher Core, and the Core and Cultivation follow the weapon when you change it in the dialog. You can still pick any Core.
+  - **Onslaught and Volley** roll the weapon's higher Core.
+  - The **Combat tab** shows both figures for such a weapon ("PHYS 3 / MOT 6").
+- A weapon with an **Affinity** (RAZOR, MIGHTY and the rest) gets the same choice for its Affinity Core.
+
 # v 0.3.25
 
 **Fix: tall dialogs fit the window** (Rules 2.2).

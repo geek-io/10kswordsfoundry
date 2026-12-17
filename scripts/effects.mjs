@@ -1,5 +1,5 @@
-import { EQUIPMENT_TYPES } from "./equipment.mjs?v=0.3.25";
-import { CORES, CULTIVATIONS_21, PARTS } from "./rules21.mjs?v=0.3.25";
+import { EQUIPMENT_TYPES } from "./equipment.mjs?v=0.3.26";
+import { CORES, CULTIVATIONS_21, PARTS } from "./rules21.mjs?v=0.3.26";
 export function equipmentEffectSuppressed(item) {
   if(item.type==='trait')return item.system.active===false;
   return EQUIPMENT_TYPES.includes(item.type) && !item.system.equipped;

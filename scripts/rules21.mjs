@@ -2,7 +2,7 @@
 // for deterministic testing. Older page references use the manuscript's PDF page numbers; "Alpha p." marks the 2.1 Alpha.
 // The 2.0.3 rules never import this module.
 
-import {mealActive22, activeBuffs22, mealHp22, hygieneTier22, HUNGRY_22, RUINED_22} from "./survival22.mjs?v=0.3.25";
+import {mealActive22, activeBuffs22, mealHp22, hygieneTier22, HUNGRY_22, RUINED_22} from "./survival22.mjs?v=0.3.26";
 
 export const RULES_SETTING = "rulesVersion";
 export const RULES_CHOICES = Object.freeze({"2.1": "2.2 — current rulebook (default)", "2.0": "2.0.3 — earlier rulebook"});
@@ -574,6 +574,18 @@ export function morphOptions21(r21 = {}) {
   return [...new Set(keys)].filter(key => key !== r21?.profile);
 }
 
+/** The Cores a weapon's Check may be rolled with: the Profile's Core, its other Core (a Sword: Physique or Motorics, 2.2 p.326)
+ *  and the Core of its Affinity (p.329). The damage follows the Core rolled, so the wielder has to be able to pick. */
+export function weaponCores21(weapon) {
+  const r21 = weapon?.r21 ?? {}, fallback = weapon?.weaponType === "ranged" ? "handgun" : "sword";
+  const base = PROFILES[PROFILES[r21.profile] ? r21.profile : (weapon ? fallback : "empty")];
+  return [...new Set([base.core, base.altCore, AFFINITIES_21[r21.affinity]?.core].filter(Boolean))];
+}
+/** The Core to offer first: the highest of the weapon's Cores (the Profile's own Core on a tie). */
+export function bestWeaponCore21(weapon, cores = {}) {
+  return weaponCores21(weapon).reduce((best, core) => int(cores?.[core]) > int(cores?.[best]) ? core : best);
+}
+
 /** Profile and modifiers for a weapon's 2.1 data; unconfigured weapons fall back to their 2.0 melee/ranged type.
  *  Pass the wielder's Cores (and the Core rolled, for Swords) to get the book's damage: Core + Profile bonus (book p.170). */
 export function weaponProfile21(weapon, {cores = null, core = null} = {}) {
@@ -628,7 +640,7 @@ export function weaponProfile21(weapon, {cores = null, core = null} = {}) {
   if (reach) notes.push(`REACH ${reach}: +${reach} m.`);
   const morph = morphOptions21({...r21, profile: key});
   if (morph.length) notes.push(`MORPH: as an Action, becomes a ${morph.map(option => PROFILES[option].label).join(" / ")}.`);
-  return {key, spd: int(base.spd) + spdMod, label: base.label, core: base.core, altCore: base.altCore ?? null, skill: base.skill, range, ranged: base.ranged,
+  return {key, spd: int(base.spd) + spdMod, label: base.label, core: base.core, altCore: base.altCore ?? null, coreChoices: weaponCores21(weapon), dmgCore, skill: base.skill, range, ranged: base.ranged,
     bonus, damage, damageText, rate: Math.max(1, int(r21.rate) || 1), auto: !!mods.auto, crushing, piercing: !!mods.piercing, precise: !!mods.precise,
     ferocious, cover, unblockable: !!(mods.unblockable || mods.almighty), undodgeable: !!mods.undodgeable, visceral: !!mods.visceral, affinity: affinity ? r21.affinity : "", affinityCore: affinity?.core ?? null,
     grade: grade ? r21.grade : "", morph, notes: notes.filter(Boolean)};

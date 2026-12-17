@@ -30,4 +30,4 @@ export function injuryChanges(actor,source,next) {
  }
  return patch;
 }
-import {inSamadhi} from "./roll-support.mjs?v=0.3.25";
+import {inSamadhi} from "./roll-support.mjs?v=0.3.26";
