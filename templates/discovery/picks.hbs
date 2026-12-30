@@ -1,0 +1,1 @@
+<span class="picks" role="radiogroup" aria-label="{{name}}" data-tooltip="{{tip}}">{{#each options}}<label><input type="radio" id="{{@root.uid}}-{{../field}}-{{value}}" name="{{@root.uid}}-{{../field}}" data-field="{{../field}}" {{#if ../number}}data-number{{/if}} value="{{value}}" {{#if selected}}checked{{/if}}>{{label}}</label>{{/each}}</span>

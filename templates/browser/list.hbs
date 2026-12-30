@@ -1,0 +1,7 @@
+<section class="list" aria-label="What was found">
+  <p class="count" aria-live="polite">{{count}}</p>
+  {{#if failures}}<p class="alarm">Could not read {{failures}}. <button type="button" data-action="retry" data-tooltip="Read every compendium again">Try again</button></p>{{/if}}
+  <ol class="hits">{{#each rows}}<li><button type="button" class="hit {{#if on}}on{{/if}}" draggable="true" data-action="choose" data-uuid="{{uuid}}" data-type="{{type}}" aria-pressed="{{on}}" data-tooltip="Read it beside the list. Drag it onto a sheet or the sidebar; double-click opens it"><i class="stall-mark tenk" data-job="{{job}}" aria-hidden="true">{{#if picture}}<img src="{{picture}}" alt="" loading="lazy">{{else}}{{letter}}{{/if}}</i><span><strong>{{name}}</strong><small>{{#if one}}{{one}}{{#if line}} · {{/if}}{{/if}}{{line}}</small>{{#if note}}<small class="near">{{note}}</small>{{/if}}</span></button></li>{{/each}}
+    {{#if empty}}<li class="none">{{#if elsewhere}}Nothing on this shelf, but {{elsewhere}} elsewhere. <button type="button" data-action="everywhere" data-tooltip="Look on every shelf with the same words">Look everywhere</button>{{else if any}}Nobody here sells that. <button type="button" data-action="clear" data-tooltip="Take off every filter and the search words">Clear filters</button>{{else}}The stalls are empty: no compendium of these rules can be read.{{/if}}</li>{{/if}}
+    {{#if more}}<li class="more"><button type="button" data-action="more" data-tooltip="Show the next entries">{{more}} more</button></li>{{/if}}</ol>
+</section>

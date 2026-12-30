@@ -13,15 +13,16 @@ const begin=code.indexOf('fields.EmbeddedCollectionField.prototype.expandEmbedde
 const end=code.indexOf(',fields.EmbeddedCollectionField.prototype._dbWrite',begin);
 const warnings=[];
 const expand=vm.runInNewContext(`(${code.slice(begin,end)})`,{global:{logger:{warn:m=>warnings.push(m)}},LevelDatabase:{formatKey:(...parts)=>parts.join('.')}});
-const packRoot=process.env.PACK_ROOT??process.argv[2]??'packs';
+const base=process.env.PACK_BASE??'.';
+const packRoot=process.env.PACK_ROOT??process.argv[2]??join(base,'packs');
 const only=(process.env.PACK_NAMES??'').split(',').filter(Boolean);
 let count=0;
-const manifestPacks=JSON.parse(await readFile('system.json','utf8')).packs;
+const manifestPacks=JSON.parse(await readFile(join(base,base==='.'?'system.json':'module.json'),'utf8')).packs;
 // Actor packs: rebuild each actor through the server's own embedded-collection reader, two levels deep (Items, then their Effects).
 const effectModel={documentName:'ActiveEffect',expandEmbedded:async record=>record};
 const itemModel={documentName:'Item',expandEmbedded:async(record,{idPrefix,sublevelName,ldb})=>{record.effects=await expand.call({name:'effects',model:effectModel},record,`${idPrefix}.${record._id}`,sublevelName,ldb);return record;}};
 for(const name of manifestPacks.filter(pack=>pack.type==='Actor').map(pack=>pack.name).filter(name=>!only.length||only.includes(name))){
- const source=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
+ const source=JSON.parse(await readFile(join(base,`data/${name}.json`),'utf8'));
  const database=new ClassicLevel(resolve(packRoot,name),{keyEncoding:'utf8',valueEncoding:'json'});
  await database.open();
  try{
@@ -39,7 +40,7 @@ for(const name of manifestPacks.filter(pack=>pack.type==='Actor').map(pack=>pack
 // RollTable packs: each table's results through the same reader.
 let tableResults=0;
 for(const name of manifestPacks.filter(pack=>pack.type==='RollTable').map(pack=>pack.name).filter(name=>!only.length||only.includes(name))){
- const source=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
+ const source=JSON.parse(await readFile(join(base,`data/${name}.json`),'utf8'));
  const database=new ClassicLevel(resolve(packRoot,name),{keyEncoding:'utf8',valueEncoding:'json'});
  await database.open();
  try{
@@ -52,7 +53,7 @@ for(const name of manifestPacks.filter(pack=>pack.type==='RollTable').map(pack=>
  }finally{await database.close();}
 }
 for(const name of manifestPacks.filter(pack=>pack.type==='Item').map(pack=>pack.name).filter(name=>!only.length||only.includes(name))){
- const source=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
+ const source=JSON.parse(await readFile(join(base,`data/${name}.json`),'utf8'));
  const database=new ClassicLevel(resolve(packRoot,name),{keyEncoding:'utf8',valueEncoding:'json'});
  await database.open();
  try{

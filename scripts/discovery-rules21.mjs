@@ -7,9 +7,9 @@
 // and cultivate it (p.108). The book prints no price for that Barang, so the tool charges what p.198 does print: the Job Cultivation's
 // Stars past the ✦ that ingesting gives (3 × the new rating) and 10 XP for each License.
 // Nothing here touches Foundry, so the creation tool, the chat card and the tests all read the same rules.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.3.26";
-import {escapeHTML} from "./resolution.mjs?v=0.3.26";
-import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.3.26";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, carryLimit, encumbrance21, flameMaximum21} from "./rules21.mjs?v=0.4.0";
+import {escapeHTML} from "./resolution.mjs?v=0.4.0";
+import {JOB_BOARDS_22, BASIC_JOBS_22, adjacentTiles22, ojtRating22, jobInfo22} from "./licenses22.mjs?v=0.4.0";
 
 const int = value => Math.trunc(Number(value) || 0);
 const text = value => String(value ?? "").trim();
@@ -32,8 +32,9 @@ export const CLASSES_21 = Object.freeze({
 });
 export const CLASS_KEYS_21 = Object.freeze(Object.keys(CLASSES_21));
 export const DEFAULT_CLASS_21 = "proletariat";
-export const STEPS_21 = Object.freeze({start: "1 · Starting Sidhi", class: "2 · Class", cores: "3 · Cores", cultivations: "4 · Cultivations", assets: "5 · Assets", supply: "6 · Supply",
-  identity: "7 · Identity", sect: "8 · Job & Wage", sidhi: "9 · Sidhi", review: "10 · Review"});
+/** The Sutras by the book's own numbers; the agreed start comes before them (0). */
+export const STEPS_21 = Object.freeze({start: "0 · Starting Sidhi", class: "1 · Class", cores: "2 · Cores", cultivations: "3 · Cultivations", assets: "4 · Assets", supply: "5 · Supply",
+  identity: "6 · Identity", sect: "7 · Job & Wage", sidhi: "8 · Sidhi", review: "Review"});
 export const FIRST_STEP_21 = "start";
 export const SUTRA_KEYS_21 = Object.freeze(Object.keys(STEPS_21).filter(key => key !== "review"));
 export const MIN_ATTACHMENTS_21 = 3, MAX_EXTRA_SECTS_21 = 2;
@@ -406,7 +407,7 @@ export function discoveryCheck21(input) {
     if (draft.sect && firstSect < free) issues.sect.push(free === 1 ? "Take the Job's first License, the ★ tile of its Board." : `Choose ${free} Licenses from the Job's Board (${firstSect} chosen).`);
     else if (draft.licenses.length > free && !xp.start) issues.sect.push(`This start gives ${free} License${free === 1 ? "" : "s"} (${draft.licenses.length} chosen); more cost 10 XP each.`);
   } else if (draft.sect) issues.sect.push(`${info.label} starts with a Basic Job. An Advanced Job at the start needs Sutra 9, or one bought as another Job with XP.`);
-  if (draft.extraSects.length && !xp.start) issues.sect.push("Another Advanced Job is bought with XP, and this start has none. Remove it, or agree on XP in step 1.");
+  if (draft.extraSects.length && !xp.start) issues.sect.push("Another Advanced Job is bought with XP, and this start has none. Remove it, or agree on XP under Starting Sidhi.");
   for (const extra of draft.extraSects) {
     if (extra.sect === draft.sect) issues.sect.push(`${extra.sect} is already the starting Advanced Job.`);
     else notes.sect.push(`${extra.sect}: another Barang can be ingested and cultivated without losing what was learned (2.2 p.108); it is created carried, since the sheet keeps one Barang ingested. Ingesting it gives ${extra.cultivation} ✦ (2.2 p.107)${extra.stars > 1 ? `; ${stars21(extra.stars)} costs ${steps(1, extra.stars - 1, 3)} XP` : ""}, and each License costs 10 XP (2.2 p.198). The Barang itself has no printed price.`);

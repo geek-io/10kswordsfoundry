@@ -2,7 +2,7 @@
   "id": "10kswordsfoundry",
   "title": "10,000 Swords Against Heaven",
   "description": "A Foundry VTT v14 game system for 10,000 Swords Against Heaven, using the 2.2 rulebook by default, with the earlier 2.0.3 ruleset still selectable.",
-  "version": "0.3.26",
+  "version": "0.4.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367",
@@ -14,12 +14,20 @@
     }
   ],
   "esmodules": [
-    "scripts/entry-0.3.26.mjs"
+    "scripts/entry-0.4.0.mjs"
   ],
   "styles": [
     "styles/system.css",
     "styles/polish.css",
-    "styles/rules21.css"
+    "styles/rules21.css",
+    "styles/ink-tokens.css",
+    "styles/ink-jobs.css",
+    "styles/ink.css",
+    "styles/ink-item.css",
+    "styles/ink-skin.css",
+    "styles/ink-browser.css",
+    "styles/ink-discovery.css",
+    "styles/ink-being.css"
   ],
   "languages": [
     {
@@ -132,94 +140,6 @@
     "units": "m"
   },
   "packs": [
-    {
-      "name": "non-sect-items",
-      "label": "Non-Sect Items · Rules 2.0.3",
-      "path": "packs/non-sect-items",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "grimoire-traits",
-      "label": "Grimoire Traits · Rules 2.0.3",
-      "path": "packs/grimoire-traits",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "sect-licenses",
-      "label": "Sect Licenses · Rules 2.0.3",
-      "path": "packs/sect-licenses",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "sect-technicks",
-      "label": "Sect Technicks · Rules 2.0.3",
-      "path": "packs/sect-technicks",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "sect-magicks",
-      "label": "Sect Magicks · Rules 2.0.3",
-      "path": "packs/sect-magicks",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "worldbeing-traits",
-      "label": "World Being Traits · Rules 2.0.3",
-      "path": "packs/worldbeing-traits",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "sect-equipment",
-      "label": "Sect Fashion & Gear · Rules 2.0.3",
-      "path": "packs/sect-equipment",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "jobs",
-      "label": "Jobs · Rules 2.0.3",
-      "path": "packs/jobs",
-      "type": "Item",
-      "system": "10kswordsfoundry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
     {
       "name": "sects-21",
       "label": "2.2 Job Yantras",
@@ -373,11 +293,154 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "rules21-sects",
+      "label": "2.1 Sects",
+      "path": "packs/rules21-sects",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-sect-gear",
+      "label": "2.1 Sect Gear",
+      "path": "packs/rules21-sect-gear",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-weapons",
+      "label": "2.1 Weapons",
+      "path": "packs/rules21-weapons",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-armor",
+      "label": "2.1 Armor",
+      "path": "packs/rules21-armor",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-consumables",
+      "label": "2.1 Consumables",
+      "path": "packs/rules21-consumables",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-accessories",
+      "label": "2.1 Accessories",
+      "path": "packs/rules21-accessories",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-ammunition",
+      "label": "2.1 Ammunition",
+      "path": "packs/rules21-ammunition",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-assets",
+      "label": "2.1 Assets",
+      "path": "packs/rules21-assets",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-barang",
+      "label": "2.1 Barang",
+      "path": "packs/rules21-barang",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-goods",
+      "label": "2.1 Market Goods",
+      "path": "packs/rules21-goods",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-options",
+      "label": "2.1 Cultivator Discovery",
+      "path": "packs/rules21-options",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-worldbeings",
+      "label": "2.1 World Beings",
+      "path": "packs/rules21-worldbeings",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules21-bestiary",
+      "label": "2.1 World Beings · Bestiary",
+      "path": "packs/rules21-bestiary",
+      "type": "Actor",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "url": "https://github.com/geek-io/10kswordsfoundry",
   "manifest": "https://github.com/geek-io/10kswordsfoundry/releases/latest/download/system.json",
-  "download": "https://github.com/geek-io/10kswordsfoundry/releases/download/v0.3.26/10kswordsfoundry-0.3.26.zip",
+  "download": "https://github.com/geek-io/10kswordsfoundry/releases/download/v0.4.0/10kswordsfoundry-0.4.0.zip",
   "bugs": "https://github.com/geek-io/10kswordsfoundry/issues",
-  "changelog": "https://github.com/geek-io/10kswordsfoundry/releases/tag/v0.3.26"
+  "changelog": "https://github.com/geek-io/10kswordsfoundry/releases/tag/v0.4.0"
 }

@@ -23,7 +23,7 @@ test("book Job text splits into tagline, Cultivations and loadout", () => {
 });
 
 test("Jobs compendium keeps only taglines; Cultivations and grants are unchanged", () => {
-  const jobs=JSON.parse(readFileSync("data/jobs.json","utf8")).items;
+  const jobs=JSON.parse(readFileSync("modules/10kswords-203/data/jobs.json","utf8")).items;
   for(const job of jobs){
     assert.equal(isRawJobText(job.system.description),false,job.name);
     for(const grant of job.system.grants) assert.equal(isRawJobText(grant.system.description),false,`${job.name}: ${grant.name}`);

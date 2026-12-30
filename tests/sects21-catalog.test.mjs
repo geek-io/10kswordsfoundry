@@ -10,7 +10,7 @@ test("2.1 sect compendiums are registered with their labels", () => {
   const packs = Object.fromEntries(manifest.packs.map(pack => [pack.name, pack.label]));
   assert.equal(packs["sects-21"], "2.2 Job Yantras");
   assert.equal(packs["sect-gear-21"], "2.2 Job Gear");
-  for (const name of Object.keys(packs).filter(name => !name.endsWith("-21"))) assert.doesNotMatch(packs[name], /^2\.1/, "2.0.3 packs stay unchanged");
+  for (const name of Object.keys(packs).filter(name => !name.endsWith("-21"))) assert.match(packs[name], /^2\.1 /, "every other compendium is a Rules 2.1 one");
 });
 
 for (const name of ["sects-21", "sect-gear-21"]) {
@@ -22,7 +22,6 @@ for (const name of ["sects-21", "sect-gear-21"]) {
     for (const item of items) {
       assert.ok(folders.some(folder => folder._id === item.folder), item.name);
       // 0.3.4: the Yantras and the Gear on a License Board come from the Rules 2.2 Jobs chapter (pp.116-195).
-      // Sect Gear that 2.2 no longer puts on a Board keeps its 2.1 source and is flagged legacy21.
       const flag = item.flags["10kswordsfoundry"].sect21;
       if (flag.basic) {
         // 0.3.5: the 36 Basic Job Yantras (pp.110-114) have no Board, Cultivation or Star rating.
@@ -30,17 +29,14 @@ for (const name of ["sects-21", "sect-gear-21"]) {
         assert.ok(item.system.description.length > 40, item.name);
         continue;
       }
-      if (flag.rules === "2.2") {
+      {
         assert.match(item.system.source, /^Rules 2\.2, p\.\d{3}$/, item.name);
         const page = Number(item.system.source.slice(-3));
         assert.ok(page >= 117 && page <= 195, item.name);
         // 0.3.10: the Dragonsteel Gauntlet, Helm and Plate are printed on the Greaves card (p.131) and have no tile of their own.
         if (flag.companionOf) assert.ok(items.some(other => other._id === flag.companionOf && other.flags["10kswordsfoundry"].sect21.companions.some(row => row.id === item._id)), item.name);
         else assert.match(flag.board, /^[ABC][123]$/, item.name);
-      } else {
-        assert.equal(name, "sect-gear-21", item.name);
-        assert.match(item.system.source, /^Rules 2\.1 \(2\.1 rulebook\), p\.\d{3}$/);
-        assert.equal(flag.legacy21, true, item.name);
+        assert.equal(flag.legacy21, undefined, `${item.name}: Job Gear 2.2 dropped is gone from 0.3.27`);
       }
       assert.ok(item.system.description.length > 40, item.name);
       assert.ok(item.flags["10kswordsfoundry"].sect21.cultivation, item.name);
@@ -99,7 +95,7 @@ test("Rules 2.2 Jobs (pp.116-195): 149 Yantras across 20 License Boards, with Me
 
 test("2.1 Sect Gear: profiles, grips, mods and Soak use the 2.1 data model", () => {
   const {items} = load("sect-gear-21");
-  assert.equal(items.length, 46, "44 Gear entries + the 2 Metomian weapons summoned by Technicks (0.2.46)");
+  assert.equal(items.length, 34, "31 Board tiles + the 3 other Dragonsteel pieces; 0.3.27 dropped the 12 entries 2.2 does not print");
   for (const item of items.filter(item => item.type === "weapon")) {
     assert.ok(PROFILES[item.system.r21.profile], item.name);
     assert.ok(GRIPS[item.system.r21.grip], item.name);
@@ -109,7 +105,6 @@ test("2.1 Sect Gear: profiles, grips, mods and Soak use the 2.1 data model", () 
   for (const item of items.filter(item => item.type !== "weapon")) assert.deepEqual(Object.keys(item.system.r21.coverage).sort(), [...PART_KEYS].sort());
   const byName = Object.fromEntries(items.map(item => [item.name, item]));
   // Soak is printed as shield glyphs: one glyph = 1 Soak on each covered Part.
-  assert.equal(byName["Golden Chainmail Shirt"].system.r21.coverage.torso, 0, "[SAGE BODY], set by hand");
   assert.deepEqual(PART_KEYS.map(key => byName["Ultramystic Revolt Suit"].system.r21.coverage[key]), PART_KEYS.map(key => ["torso", "rarm", "larm"].includes(key) ? 1 : 0), "2.2 p.187: Torso + Arms");
   assert.equal(byName["Ultramystic Revolt Suit"].system.r21.morale, 1);
   assert.equal(byName["Nezha Huojianqiang"].system.r21.rate, 15);
@@ -118,19 +113,13 @@ test("2.1 Sect Gear: profiles, grips, mods and Soak use the 2.1 data model", () 
   assert.equal(byName["Nezha San Tou Liu Bi"].system.r21.coverage.lleg, 1);
   assert.equal(byName["Zhongkui Dharma Robe"].system.r21.coverage.torso, 1);
   assert.equal(byName["Immanent White Robes"].system.r21.coverage.larm, 1);
-  assert.deepEqual([byName["Interlocking Dragonsteel Helm"].system.r21.coverage.head, byName["Phoenix Feather Cap"].system.r21.coverage.head], [2, 2]);
+  assert.equal(byName["Interlocking Dragonsteel Helm"].system.r21.coverage.head, 2);
   assert.deepEqual([byName["Katalonan Shrine Raiments"].system.ardor, byName["Katalonan Shrine Raiments"].system.r21.morale], [1, 2], "2.2 p.163: +1 Max Flame, +2 Max Morale");
-  assert.deepEqual([byName["Asuri Kalikhadga"].system.r21.ferocious, byName["Houyi Tonggong"].system.r21.ferocious, byName["Atardar's Fang"].system.r21.ferocious], [2, 2, 2]);
+  assert.deepEqual([byName["Asuri Kalikhadga"].system.r21.ferocious, byName["Houyi Tonggong"].system.r21.ferocious], [2, 2]);
   assert.deepEqual([byName["Personal Vajra"].system.r21.reach, byName["Personal Vajra"].system.r21.range, byName["Personal Vajra"].system.r21.mods.almighty, byName["Personal Vajra"].system.r21.mods.focus], [3, 0, true, true]);
-  // 0.2.46: the Chakra Rod and Adamantine Noose Technicks print their weapons' cards (final book p.288).
-  const rod = byName["Metomian Chakra Rod"].system, noose = byName["Metomian Adamantine Noose"].system;
-  assert.deepEqual([rod.r21.profile, rod.r21.grip, rod.r21.mods.focus, rod.r21.weight], ["bludgeon", "haft", true, 1]);
-  assert.deepEqual([noose.r21.profile, noose.r21.grip, noose.r21.reach, noose.r21.weight], ["whip", "hilt", 4, 0.5]);
-  assert.equal(weaponProfile21(noose).range, 7, "REACH 4: Whip 3 m + 4 m");
-  assert.equal(byName["Metomian Chakra Rod"].folder, byName["Personal Vajra"].folder, "Metomian / Weapons");
   // 0.2.35: Affinities, Material Grades, MORPH and VISCERAL are data, not tags (2.1 pp.194-195).
   assert.equal(weaponProfile21(byName["Personal Vajra"].system).range, 4, "REACH 3: Bludgeon 1 m + 3 m");
-  assert.deepEqual([byName["Benzaiten's Drum"].system.r21.affinity, byName["Asuri Kalikhadga"].system.r21.grade, byName["Atardar's Fang"].system.r21.mods.visceral], ["lyrical", "refined", true]);
+  assert.deepEqual([byName["Benzaiten's Drum"].system.r21.affinity, byName["Asuri Kalikhadga"].system.r21.grade], ["lyrical", "refined"]);
   assert.deepEqual(morphOptions21(byName["Nezha Huojianqiang"].system.r21), ["polearm"]);
   assert.deepEqual(morphOptions21(byName["Houyi Tonggong"].system.r21), ["crossbow", "launcher", "handgun", "longgun"]);
   assert.equal(byName["Benzaiten's Drum"].system.r21.range, 12);

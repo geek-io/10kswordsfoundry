@@ -1,20 +1,21 @@
 // Roll workflows (Rules 2.2): Core + Cultivation Checks, KILL THE BUDDHA, Casting Magick and Countermagick, Stun and Incapacitation.
+import {rulesItems} from "./rules-version.mjs?v=0.4.0";
 import {CORES, CULTIVATIONS_21, PARTS, PART_KEYS, ATTACHMENT_STRENGTHS, checkFormula21, openings, fusionOptions, staticOpenings,
   rangePenalty, firingMode, weaponProfile21, stateModifiers, addCharges, assetStars, incapacitationDemand, partFromD6,
   applyPartDamage, partState, targetReach, openingRank, sectCultivationNames21, withoutPenalties, entersFlow, canSuppress, spendFlame21,
   DAMAGE_TYPES_21, DAMAGE_TYPE_KEYS, damageOptions21, ARMOR_MODS_21, MANEUVERS_21, MANEUVER_KEYS, maneuverOutcome21, ticksSpeed21, flurryReadyDelay21,
   COVER_21, coverHits21, aimBonus21, outOfRange21, goesWide21, halvedPool21, visceralBonus21, aimDice22, ktbDamage22, ktbLanding22, blockNeedsSpecial22,
-  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, weaponCores21, bestWeaponCore21, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.3.26";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.26";
-import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.3.26";
-import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.3.26";
-import {escapeHTML} from "./resolution.mjs?v=0.3.26";
-import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.3.26";
-import {occupiedSlots} from "./slots.mjs?v=0.3.26";
-import {useWeapon} from "./equipment.mjs?v=0.3.26";
-import {actingToken, collectTargets} from "./targeting21.mjs?v=0.3.26";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.26";
-import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.3.26";
+  flowFromNet22, SAMADHI_TICKS_22, FLURRY_CONTINUATIONS_22, weaponCores21, bestWeaponCore21, STUN_TICKS_22, allAssets21} from "./rules21.mjs?v=0.4.0";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.4.0";
+import {stunPush21, castTickNow22, castStart22, castEnd22, castBreak22} from "./swords21.mjs?v=0.4.0";
+import {castProfile22, castingState22, castTick22, castReady22, castCheck22, castCost22, counterResult22, CAST_BREAKS_22, PUSH_FLAME_22} from "./casting22.mjs?v=0.4.0";
+import {escapeHTML} from "./resolution.mjs?v=0.4.0";
+import {fatigueCollapse22, fatigueCollapseEffects22} from "./endurance22.mjs?v=0.4.0";
+import {occupiedSlots} from "./slots.mjs?v=0.4.0";
+import {useWeapon} from "./equipment.mjs?v=0.4.0";
+import {actingToken, collectTargets} from "./targeting21.mjs?v=0.4.0";
+import {ammoSummary21} from "./ammunition.mjs?v=0.4.0";
+import {abilityArea, placeAbilityArea} from "./areas.mjs?v=0.4.0";
 
 const SYSTEM = "10kswordsfoundry";
 /** Which KILL THE BUDDHA engine the world uses: "openings" (default, the Quick/Solid/Perfect exchange) or "strikes" (the 2.1 Block/Dodge rewrite). */
@@ -72,7 +73,7 @@ function blockedByState(actor) {
 
 function stateFor(actor, core, {ktb = false, skill = "", social = false, kind = ""} = {}) {
   return stateModifiers(actor.system, {core, ktb, skill, social, kind, disabledTorso: !!actor.system.r21?.parts?.torso?.disabled, encumbrance: actor.system.r21?.movement?.encumbrance,
-    assets: allAssets21(actor.system, actor.items?.contents ?? [])});
+    assets: allAssets21(actor.system, rulesItems(actor))});
 }
 
 async function evaluate(pool) {
@@ -84,7 +85,7 @@ async function evaluate(pool) {
 
 const diceHTML = results => `<div class="r21-dice">${results.toSorted((a, b) => b - a).map(value => `<span class="r21-die r21-die-${value === 6 ? "solid" : value >= 4 ? "quick" : "whiff"}">${value}</span>`).join("")}</div>`;
 /** KILL THE BUDDHA dice coloured by Opening rank: 1–3 Whiff, 4–5 Quick, 6 Solid (Perfects come only from fusing two Solids). */
-const openingDiceHTML = results => `<div class="r21-dice">${results.toSorted((a, b) => b - a).map(value => `<span class="r21-die r21-die-${openingRank(value)}" title="${openingRank(value)[0].toUpperCase()}${openingRank(value).slice(1)}">${value}</span>`).join("")}</div>`;
+const openingDiceHTML = results => `<div class="r21-dice">${results.toSorted((a, b) => b - a).map(value => `<span class="r21-die r21-die-${openingRank(value)}" data-tooltip="${openingRank(value)[0].toUpperCase()}${openingRank(value).slice(1)}">${value}</span>`).join("")}</div>`;
 /** Target rows with chat actions; buttons are wired by chat21.mjs. */
 export function targetsHTML(targets, {respond = true, spend = false} = {}) {
   if (!targets?.length) return "";
@@ -108,13 +109,13 @@ export async function resolveDefenseStrikes21(data, kind, defender, defenderToke
   if (!block && data.undodgeable) throw new Error("This attack is UNDODGEABLE: Block instead.");
   // 2.2 p.231 (revised): a ranged attack from outside melee reach is defended with DODGE; BLOCK only in melee, Point-Blank or by something special.
   if (block && !data.undodgeable) {
-    const heldNow = (defender.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
+    const heldNow = rulesItems(defender).filter(item => item.type === "weapon" && item.system.equipped);
     const reachNow = weaponProfile21((heldNow.find(item => !weaponProfile21(item.system).ranged) ?? heldNow[0] ?? null)?.system ?? null, {cores: system.cores}).range;
     if (blockNeedsSpecial22({ranged: !!data.ranged, distance: data.distance, reach: reachNow}) && !await DialogV2().confirm({classes: ["swords-fit-dialog"], window: {title: `Block a shot from ${data.distance} m?`},
       content: `<p>This is a ranged attack from ${escapeHTML(String(data.distance))} m. Outside melee reach it is defended with <strong>Dodge</strong>; Block only in melee, at Point-Blank (2 m), or with a Yantra or item that says so (2.2 p.231).</p><p>Block anyway?</p>`, rejectClose: false})) return null;
   }
   // 2.1 book p.117: Block is the defender's own WEAPON CHECK; Dodge is Motorics + Thews And Sinews.
-  const held = (defender.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
+  const held = rulesItems(defender).filter(item => item.type === "weapon" && item.system.equipped);
   const defWeapon = held.find(item => !weaponProfile21(item.system).ranged) ?? held[0] ?? null;
   // A Sword Blocks with Physique or Motorics (2.2 p.326) and a weapon with an Affinity may use that Core (p.329); the damage of a
   // winning Block follows the Core rolled. When those Cores differ the defender picks, the highest first.
@@ -212,7 +213,7 @@ const maneuverResistLabel = spec => `${CORES[spec.defCore].abbr} + ${escapeHTML(
 export async function findOpening21(actor, {maneuver: chosenManeuver = "", weaponId = "", targets: chosenTargets, source: chosenSource} = {}) {
   blockedByState(actor);
   const system = actor.system;
-  const weapons = (actor.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
+  const weapons = rulesItems(actor).filter(item => item.type === "weapon" && item.system.equipped);
   const source = chosenSource ?? actingToken(actor);
   const aimed = collectTargets(actor, {source, tokens: chosenTargets});
   const aimedHTML = aimed.length ? `<p class="hint">Targets: ${aimed.map(t => escapeHTML(t.name)).join(", ")}.</p>` : `<p class="hint">No targets. Target tokens (T) first so they can Resist from the chat card.</p>`;
@@ -371,7 +372,7 @@ export async function rollCheck21(actor, {core = "phy", skill = ""} = {}) {
 }
 
 function freeHandsForMagick(actor) {
-  const held = (actor.items?.contents ?? []).filter(item => occupiedSlots(item).some(slot => ["left", "right"].includes(slot)));
+  const held = rulesItems(actor).filter(item => occupiedSlots(item).some(slot => ["left", "right"].includes(slot)));
   const occupied = new Set(held.flatMap(occupiedSlots));
   const free = ["left", "right"].filter(slot => !occupied.has(slot)).length;
   const focus = held.some(item => item.type === "weapon" && (item.system.r21?.mods?.focus || item.system.properties?.focus));
@@ -598,7 +599,7 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
   const system = actor.system;
   // 2.2 p.236: a Juggled combatant keeps its Act; only the Openings engine (2.1 draft p.35) takes its Openings away.
   if (system.conditions21?.juggled && ktbEngine21() !== "strikes") throw new Error("Juggled: you have no Openings in this KILL THE BUDDHA (2.1 draft p.35).");
-  const weapons = (actor.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped);
+  const weapons = rulesItems(actor).filter(item => item.type === "weapon" && item.system.equipped);
   const chosen = weapons.find(weapon => weapon.id === weaponId) ?? null;
   const preview = weaponProfile21(chosen?.system ?? null, {cores: system.cores});
   // The Core and Cultivation offered follow the weapon: its highest Core (a Sword: Physique or Motorics), and they follow it again when the weapon is changed.
@@ -611,7 +612,7 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
       if (option?.dataset.skill && form.elements.skill) form.elements.skill.value = option.dataset.skill;
     });
   };
-  const ammo = (actor.items?.contents ?? []).filter(item => item.type === "ammunition").map(item => `<option value="${item.id}">${escapeHTML(item.name)} (${item.system.quantity})</option>`).join("");
+  const ammo = rulesItems(actor).filter(item => item.type === "ammunition").map(item => `<option value="${item.id}">${escapeHTML(item.name)} (${item.system.quantity})</option>`).join("");
   const source = chosenSource ?? actingToken(actor);
   const aimed = collectTargets(actor, {source, tokens: chosenTargets});
   const measured = aimed.find(target => target.distance !== null)?.distance;
@@ -621,7 +622,7 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
   const strikesEngine = ktbEngine21() === "strikes", motorics = Math.max(0, int(system.cores?.mot));
   const targetTokens = (chosenTargets ?? [...(globalThis.game?.user?.targets ?? [])]).filter(token => token?.actor && token !== source);
   // A lone target behind a Shield, COVER or WALL weapon starts with that cover selected.
-  const carried = targetTokens.length === 1 ? (targetTokens[0].actor.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped).map(item => weaponProfile21(item.system).cover) : [];
+  const carried = targetTokens.length === 1 ? rulesItems(targetTokens[0].actor).filter(item => item.type === "weapon" && item.system.equipped).map(item => weaponProfile21(item.system).cover) : [];
   const defaultCover = carried.includes("heavy") ? "heavy" : carried.includes("light") ? "light" : "";
   const input = await DialogV2().prompt({
     classes: ["swords-attack-dialog"], position: {width: 620, height: 700}, window: {title: "KILL THE BUDDHA", resizable: true},
@@ -634,7 +635,7 @@ export async function killTheBuddha(actor, {weaponId = "", targets: chosenTarget
       <label>Core (a Sword: Physique or Motorics; damage uses the Core rolled)<select name="core">${coreOptions(previewCore)}</select></label>
       <label>Cultivation<select name="skill">${skillOptions(system, preview.skill)}</select></label>
       <label>Bonus / penalty dice<input name="adjustment" type="number" step="1" value="0"></label></div>
-      ${aimedHTML}<p class="hint">Physique + Beast Shrine to strike or parry; Motorics + Beast Shrine to move or dodge; Motorics + Hand-Eye Coordination to shoot (2.1 draft p.22).</p></fieldset>
+      ${aimedHTML}<p class="hint">Physique + Beast Shrine to strike or parry; Motorics + Beast Shrine to move or dodge; Motorics + Hand-Eye Coordination to shoot (2.2 pp.326–327).</p></fieldset>
       <fieldset class="attack-group"><legend>${strikesEngine ? "Ranged (Firefight, 2.2 p.233)" : "Ranged (Firefight, 2.1 draft p.29)"}</legend><div class="attack-fields">
       <label>Distance (m)<input name="distance" type="number" min="0" step="any" value="${measured ?? ""}"></label>
       <label>Firing mode${select("mode", [["shoot", "Shoot"], ["burst", "Burst (+Rate dice)"], ["full", "Full Auto (+Rate×3 dice)"], ["suppress", "Suppression Fire (Rate 15+, Alpha p.10)"]])}</label>
@@ -853,7 +854,7 @@ export async function damagePart(actor, partKey, {part: defaultPart = "", amount
   const input = await DialogV2().prompt({classes: ["swords-fit-dialog"], window: {title: `Apply damage · ${actor.name ?? "Target"}`},
     content: `${hint ? `<p class="hint">${escapeHTML(hint)}</p>` : ""}<label>Part<select name="part">${PART_KEYS.map(key => `<option value="${key}" ${key === selected ? "selected" : ""}>${PARTS[key].label} (HP ${parts[key]?.hp ?? "?"}, Soak ${parts[key]?.soak ?? 0})</option>`).join("")}</select></label>
       <label>Damage<input name="amount" type="number" min="1" step="1" value="${Math.max(1, int(amount) || 2)}"></label>
-      <label>Damage type (2.1)<select name="dtype"><option value="">— (use the boxes below)</option>${DAMAGE_TYPE_KEYS.map(key => `<option value="${key}">${DAMAGE_TYPES_21[key].label} — ${escapeHTML(DAMAGE_TYPES_21[key].text)}</option>`).join("")}</select></label>
+      <label>Damage type<select name="dtype"><option value="">— (use the boxes below)</option>${DAMAGE_TYPE_KEYS.map(key => `<option value="${key}">${DAMAGE_TYPES_21[key].label} — ${escapeHTML(DAMAGE_TYPES_21[key].text)}</option>`).join("")}</select></label>
       <label><input type="checkbox" name="crushing" ${crushing ? "checked" : ""}> CRUSHING / Bludgeon Perfect: 2 Soak per damage</label>
       <label><input type="checkbox" name="ignoreSoak" ${ignoreSoak ? "checked" : ""}> Ignores Soak (e.g. Dagger Perfect Opening)</label>
       <label><input type="checkbox" name="visceral" ${visceral ? "checked" : ""}> VISCERAL: +1 damage if the Part has no Soak (2.2 p.328)</label>`,

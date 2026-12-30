@@ -1,6 +1,6 @@
 // Rules 2.1 Cultivator Discovery options: Classes (2.1 rulebook pp.44-48), Alignments, Cultures, Truths and Perversions (earlier book pp.50-65, 70-71, 312-345).
 // A Class is stored as a Job item flagged class21; it records the Class and its allotments and never touches Cultivations.
-import {escapeHTML} from "./resolution.mjs?v=0.3.26";
+import {escapeHTML} from "./resolution.mjs?v=0.4.0";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Number.isSafeInteger(Number(value)) ? Number(value) : 0;
@@ -22,7 +22,7 @@ export const startingMag21 = (data, d6) => Math.max(0, int(data?.magPerD6)) * Ma
 export async function applyClass21(actor, item) {
   if (!actor.isOwner) throw new Error("You cannot change this character's Class.");
   const info = class21(item);
-  if (!info) throw new Error("Expected a 2.1 Class.");
+  if (!info) throw new Error("Expected a 2.2 Class.");
   const data = item.inCompendium ? game.items.fromCompendium(item, {clearFolder: true}) : item.toObject();
   delete data._id; delete data.folder;
   const old = actor.items.filter(owned => owned.type === "job" && class21(owned)).map(owned => owned.id);

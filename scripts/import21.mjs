@@ -2,7 +2,7 @@
 // Reads the book's own layouts: Sect Technicks / Magicks / Gear (pp.224-303), market cards for weapons, armor,
 // accessories, talismans and goods (pp.186-207), Assets (pp.211-218), plus labelled "Name: ..." records.
 // Everything read is kept in the Description; values the book does not print are left at their defaults.
-import {CORES, CULTIVATIONS_21, PROFILES, WEAPON_MODS_21, AFFINITY_KEYS, GRADE_KEYS, ASSETS_21, PART_KEYS, sectCultivationNames21} from "./rules21.mjs?v=0.3.26";
+import {CORES, CULTIVATIONS_21, PROFILES, WEAPON_MODS_21, AFFINITY_KEYS, GRADE_KEYS, ASSETS_21, PART_KEYS, sectCultivationNames21} from "./rules21.mjs?v=0.4.0";
 
 export const IMPORT_TYPES_21 = Object.freeze({weapon: "Weapon", fashion: "Armor & Clothing", gear: "Gear / Consumable / Talisman", accessory: "Accessory", ammunition: "Ammo", salvage: "Salvage",
   technique: "Technick", magick: "Magick", trait: "Trait", asset: "Asset", barang: "Barang"});
@@ -148,7 +148,7 @@ function abilityItem(block, chosenType) {
       return record;
     }
     warnings.push("No item card (weight, rarity and kind) followed this Gear entry; it was read as plain Gear.");
-    return {item: {name: titleName21(name), type: "gear", system: {description: para(...head, ...paragraphs(rest).map(esc)), tags: ["2.1", "Sect Gear", sect, cultivation].filter(Boolean).join(", ")}, flags: {[SYSTEM]: flags}}, warnings};
+    return {item: {name: titleName21(name), type: "gear", system: {description: para(...head, ...paragraphs(rest).map(esc)), tags: ["2.2", "Sect Gear", sect, cultivation].filter(Boolean).join(", ")}, flags: {[SYSTEM]: flags}}, warnings};
   }
   const type = label === "magick" ? "magick" : "technique";
   const system = {sect, apCost: 0, burnArdor: needs.burn, installArdor: needs.install, tags: [sect, cultivation, "✦".repeat(stars), type === "magick" ? "Magick" : "Technick"].filter(Boolean).join(", ")};
@@ -223,7 +223,7 @@ function cardItem(block, chosenType, {lead = [], sect = ""} = {}) {
   if (profile && headingProfile && headingProfile !== profile && !tagged.profile) warnings.push(`The card says ${PROFILES[profile].label}, but the nearest section heading was ${PROFILES[headingProfile].label}. Check the Profile; on two-column pages the heading may belong to the other column.`);
   const armor = !profile && (/\b(HEAD|TORSO|ARMS?|LEGS?|LIMBS|BODY)\b/.test(kind) || tagged.soak !== undefined);
   const type = profile ? "weapon" : armor ? "fashion" : /ACCESSORY/.test(kind) ? "accessory" : /AMMO|ARROW|BOLT|BULLET|MAGAZINE/.test(kind) ? "ammunition" : /SALVAGE/.test(kind) ? "salvage" : "gear";
-  const system = {rarity: header.rarity, quantity: 1, magCost: header.price ?? 0, source: "Rules 2.1 import"};
+  const system = {rarity: header.rarity, quantity: 1, magCost: header.price ?? 0, source: "Rules 2.2 import"};
   const summary = `<strong>${esc([header.maker && titleName21(header.maker), titleName21(header.rarity), titleName21(kind)].filter(Boolean).join(" "))} · ${header.weight} kg · ${header.price === null ? `Price ${esc(header.priceText || "not printed")}` : `${header.price.toLocaleString("en-US")} ♄`}</strong>${header.d6 ? ` · d6: ${header.d6}` : ""}`;
   if (header.price === null) warnings.push("No price printed; the cost is 0, not a claim that the item is free.");
   const extra = [];
@@ -238,7 +238,7 @@ function cardItem(block, chosenType, {lead = [], sect = ""} = {}) {
     if (tags.length) extra.push(`<strong>Mods:</strong> ${esc(tags.join(" ✦ "))}`);
     if (tagged.material) extra.push(`<strong>Material:</strong> ${esc(titleName21(tagged.material))}`);
     const capacity = rest.join(" ").match(/\b(?:holds|magazine of|capacity of)\s+(\d+)/i); if (capacity) system.r21.capacity = Number(capacity[1]);
-    system.tags = ["2.1", "Weapon", PROFILES[profile].label, ...tags].join(", ");
+    system.tags = ["2.2", "Weapon", PROFILES[profile].label, ...tags].join(", ");
     extra.unshift(`<strong>${esc([system.r21.grip && titleName21(system.r21.grip), PROFILES[profile].label, grade && titleName21(grade)].filter(Boolean).join(" · "))}</strong>`);
   } else {
     const glyphs = tagged.soak === undefined ? null : count(tagged.soak, "⛨") || Number(tagged.soak.match(/\d+/)?.[0] ?? 0);
@@ -257,7 +257,7 @@ function cardItem(block, chosenType, {lead = [], sect = ""} = {}) {
       const heal = text.match(/Heal (\d+) HP/i), flame = text.match(/Recover (\d+) burnt Flame/i), mor = text.match(/Heal (\d+) Morale/i);
       if (heal || flame || mor) system.consumable = {enabled: true, apCost: 0, health: Number(heal?.[1] ?? 0), burntArdor: Number(flame?.[1] ?? 0), morale: Number(mor?.[1] ?? 0), allHealth: false, allBurntArdor: false};
     }
-    system.tags = ["2.1", type === "fashion" ? "Armor" : titleName21(words)].join(", ");
+    system.tags = ["2.2", type === "fashion" ? "Armor" : titleName21(words)].join(", ");
   }
   if (sect) system.tags = `${system.tags}, ${sect}`;
   system.description = para(...lead, summary, ...extra, ...paragraphs(rest).map(esc));
@@ -275,7 +275,7 @@ function assetItem(block) {
   const key = Object.entries(ASSETS_21).find(([, info]) => norm(info.label) === norm(name))?.[0] ?? "custom";
   if (key === "custom") warnings.push("Not one of the 36 printed Assets by name; imported as a custom Asset with no automated effect.");
   const min = range?.[1].length ?? 1, max = range?.[2].length ?? 5;
-  return {item: {name: titleName21(name), type: "asset", system: {key, stars: min, detail: "", tags: `2.1, Asset, [${digits[0]}][${digits[1]}]`, source: "Rules 2.1 import",
+  return {item: {name: titleName21(name), type: "asset", system: {key, stars: min, detail: "", tags: `2.2, Asset, [${digits[0]}][${digits[1]}]`, source: "Rules 2.2 import",
     description: para(`<strong>[${digits[0]}][${digits[1]}] ${esc(titleName21(name))}</strong> · ${"✦".repeat(min)}–${"✦".repeat(max)}`, ...paragraphs(body).map(esc))},
     flags: {[SYSTEM]: {asset21: {code: digits, minStars: min, maxStars: max}}}}, warnings};
 }
@@ -307,10 +307,10 @@ function labelledItem(block, chosenType) {
   }
   if (type === "asset") {
     const key = Object.entries(ASSETS_21).find(([, info]) => norm(info.label) === norm(name))?.[0] ?? "custom";
-    return {item: {name: titleName21(name), type, system: {key, stars: Math.min(5, Math.max(1, count(fields.stars, "✦") || Number(fields.stars) || 1)), detail: "", description: para(...text.map(esc)), tags: "2.1, Asset", source: fields.source ?? "Rules 2.1 import"}}, warnings};
+    return {item: {name: titleName21(name), type, system: {key, stars: Math.min(5, Math.max(1, count(fields.stars, "✦") || Number(fields.stars) || 1)), detail: "", description: para(...text.map(esc)), tags: "2.2, Asset", source: fields.source ?? "Rules 2.2 import"}}, warnings};
   }
-  if (type === "barang") return {item: {name: titleName21(name), type, system: {sect: titleName21(fields.sect ?? ""), cultivation: titleName21(fields.cultivation ?? ""), description: para(...text.map(esc)), tags: "2.1, Barang", source: fields.source ?? "Rules 2.1 import"}}, warnings};
-  if (type === "trait") return {item: {name: titleName21(name), type, system: {description: para(...text.map(esc)), tags: "2.1, Trait", source: fields.source ?? "Rules 2.1 import"}}, warnings};
+  if (type === "barang") return {item: {name: titleName21(name), type, system: {sect: titleName21(fields.sect ?? ""), cultivation: titleName21(fields.cultivation ?? ""), description: para(...text.map(esc)), tags: "2.2, Barang", source: fields.source ?? "Rules 2.2 import"}}, warnings};
+  if (type === "trait") return {item: {name: titleName21(name), type, system: {description: para(...text.map(esc)), tags: "2.2, Trait", source: fields.source ?? "Rules 2.2 import"}}, warnings};
   const rarity = RARITIES.includes(norm(fields.rarity)) ? norm(fields.rarity) : "common";
   const kind = type === "weapon" ? `BASE ${(fields.profile ?? "sword").toUpperCase()}${fields.grade ? ` ${fields.grade.toUpperCase()}` : ""}` : type === "fashion" ? `${(fields.covers ?? "TORSO").toUpperCase()} PIECE` : type.toUpperCase();
   const card = [`${weight} KG ${rarity.toUpperCase()} ${kind} ${fields.price ? `${price}♄` : ""}`.trim(), name.toUpperCase(), fields.grip ? `grip_ ${fields.grip}` : "", fields.soak !== undefined ? `soak_ ${fields.soak}` : "",
@@ -341,8 +341,8 @@ export function textItems21(text, chosenType = "gear") {
         // Leading page furniture (section titles, prose) is not an item: an entry needs an uppercase name and some text under it.
         const named = lines.findIndex(line => upper(line) && line.length <= 60 && !/^\d+$/.test(line));
         if (named < 0 || lines.length - named < 2) continue;
-        records.push({item: {name: titleName21(lines[named]), type: chosenType, system: {description: para(...paragraphs(lines.slice(named + 1)).map(esc)), source: "Rules 2.1 import"}},
-          warnings: ["No 2.1 layout recognised (no Technick / Magick / Gear label, item card, Asset code or Name: line). The first uppercase line became the name; the rest is the Description."]});
+        records.push({item: {name: titleName21(lines[named]), type: chosenType, system: {description: para(...paragraphs(lines.slice(named + 1)).map(esc)), source: "Rules 2.2 import"}},
+          warnings: ["No 2.2 layout recognised (no Technick / Magick / Gear label, item card, Asset code or Name: line). The first uppercase line became the name; the rest is the Description."]});
       }
     } catch (error) { throw new Error(`Could not read the entry starting "${(lines[0] ?? "").slice(0, 40)}": ${error.message}`); }
   }

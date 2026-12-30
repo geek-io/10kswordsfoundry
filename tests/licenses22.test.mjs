@@ -80,9 +80,8 @@ test("0.3.6: removing a Barang hides its Board; the Licenses stay recorded and r
 
 test("0.3.6: Esoteric Cultivation names are text on the sheet, not a field", async () => {
   const {readFileSync} = await import("node:fs");
-  const template = readFileSync(new URL("../templates/actor-21.hbs", import.meta.url), "utf8");
-  assert.match(template, /<input type="hidden" name="system\.esoteric\.\{\{index\}\}\.name"/);
-  assert.doesNotMatch(template, /placeholder="Cultivation name"/);
+  const read = name => readFileSync(new URL(`../templates/sheet/${name}.hbs`, import.meta.url), "utf8"), template = read("self") + read("licenses");
+  assert.match(template, /\{\{#if \.\.\/book21\}\}<input name="system\.esoteric\.\{\{index\}\}\.name"[^>]*>\{\{else\}\}<button[^]*?<input type="hidden" name="system\.esoteric\.\{\{index\}\}\.name"/, "typed only under Rules 2.1");
   assert.match(template, /data-action="addEsoteric22"/);
-  assert.match(template, /data-action="removeBarang22"/);
+  assert.match(template, /data-action="\{\{#if \.\.\/book21\}\}removeEquipment\{\{else\}\}removeBarang22\{\{\/if\}\}"/);
 });

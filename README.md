@@ -1,8 +1,9 @@
 # 10,000 Swords Against Heaven for Foundry VTT
 
-A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use the **2.2 rulebook** (built on the 2.1 implementation, see [what changed and the build plan](docs/rules-2.2-delta-and-plan.md)); the earlier **2.0.3** ruleset stays selectable and unchanged (Configure Settings → System → Rules version).
+A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use the **2.2 rulebook** ([what changed from 2.1](docs/rules-2.2-delta-and-plan.md)). **2.1** can be chosen instead, world by world (Configure Settings → System → Rules version). The retired **2.0.3** rulebook lives on in a separate module (see v 0.3.27).
 
 - System by: Geek IO Dev Team
+- Fonts: [Instrument Serif](https://github.com/Instrument/instrument-serif) ([OFL 1.1](LICENSES/OFL-Instrument-Serif.txt)), [IBM Plex Mono](https://github.com/IBM/plex) ([OFL 1.1](LICENSES/OFL-IBM-Plex-Mono.txt)) and [Inter](https://github.com/rsms/inter) ([OFL 1.1](assets/fonts/Inter-OFL.txt))
 
 ![This Is 1 Sword Against Heaven](assets/character-logo.png)  
 
@@ -12,6 +13,174 @@ A Foundry VTT v14 game system for *10,000 Swords Against Heaven*. New worlds use
 
 All my work is always free, but a little bit of help is always appreciated!  
 <a href="https://patreon.com/geekioshow"><img src="assets/Patreon-Logo.png" alt="All my work is always free, but a little bit of help is always appreciated" width="240"></a>
+
+# v 0.4.0
+
+**A new look, new sheets, a new Compendium Browser and new creators.** Black cards pinned over a riot, in your Job's colour. This release gathers everything since 0.3.26; the sections below it have the details.
+
+**For players**
+- **Character sheet**, rebuilt for Rules 2.2 and 2.1. It wears the colours of the Barang you have ingested, follows dark and light mode, and explains every number and button when you point at it. Technicks and Magicks unfold their full text on the sheet.
+- **Item sheets, chat cards and dialogs** match it. Items open on the figures that matter in play.
+- **The Black Market** is the new Compendium Browser: shelves, the full text beside the list, one press to add something to your character, and a tick box for what you can have right now.
+- **Cultivator Discovery** is rebuilt around cards and a License Board that looks like the Board, and shows your character filling in as you go.
+
+**For GMs**
+- **World Being creator:** start from anyone in the Bestiary or from nobody, type the figures you want, and give it Items, a Basic Job, an Advanced Job (at any Sidhi) and Traits of its own.
+- **Rules 2.2 or 2.1, world by world:** Configure Settings → System → **Rules version**. Each world lists only the compendiums of the rulebook it plays.
+- The 2.2 compendiums hold only what the 2.2 rulebook has, with corrected Cultures, Job Barang, pills and elixirs.
+
+**Before you update**
+- **Back up your worlds.** Characters and Items are kept as they are, and nothing on them is deleted.
+- **Worlds on Rules 2.0.3 now need a module** for their compendiums. Install it with this manifest: `https://github.com/geek-io/10kswordsfoundry/releases/latest/download/module.json`. The 2.0.3 sheets look and play as before.
+
+# v 0.3.35
+
+**World Beings can work an Advanced Job at any Sidhi, 0 included.** On the last page of the World Being creator:
+
+- Pick an **Advanced Job** (a **Sect** under Rules 2.1). It brings its Barang and its Cultivation, at the Stars you choose, and under Rules 2.2 the ★ License of its Board.
+- Take any other License from the Board shown below it. The Board's order binds Cultivators, not the GM.
+- A Basic Job can go beside it.
+
+Also: the creator's Item search now always looks through the rules texts, not only after the Compendium Browser was opened.
+
+# v 0.3.34
+
+**A World Being creator for GMs**, under Rules 2.2 and 2.1. Open it with **World Being** at the top of the Actors tab.
+
+- **Start from anyone.** Pick a World Being from the Bestiary or your own world, at any Sidhi it comes in, or begin with nobody. The original is not changed.
+- **Type what a figure should be.** HP, Soak, Flame, Morale and Move are set as totals, for the whole body or one Part.
+- **Give it things.** Search weapons, armor, Technicks, Magicks and more in the window, or drop Items on it. Under Rules 2.2 a Basic Job brings its Barang, its Yantra and one more Star. Write Traits of its own.
+- **When they meet it:** roll what it is doing and what it wants on the book's tables (2.2).
+- **"It, so far"** shows the finished stat block as you go, with the same figures its sheet will show.
+- **Create** at any moment. The window keeps everything, so you can change a little and make another.
+
+It replaces the Importer's by-hand World Being form, which worked out HP and Flame wrongly under Rules 2.2. Pasting stat blocks works as before.
+
+# v 0.3.33
+
+**Cultivator Discovery is rebuilt**, under Rules 2.2 and 2.1. The rules, dice and prices are the same as before; everything around them is new.
+
+- **The Sutras are numbered as in the book.** The rail shows what is still open in each. Go back and forth as you like.
+- **Choose from cards** instead of lists: your start, your Class, and your Job or Sect in its own colours.
+- **The License Board looks like the Board**, three by three, with the tiles you can learn now marked.
+- **"You, so far"** shows your character filling in beside every step. Click a line to go to where it is settled.
+- **Save to chat** stays in view on every page.
+- **Let the dice choose** rolls one Sutra. **Pure chaos** still rolls them all.
+- The window takes the colours of your Job.
+
+Discoveries already saved to chat open in the new window.
+
+# v 0.3.32
+
+**The Compendium Browser is now the Black Market**, under Rules 2.2 and 2.1.
+
+- **Shelves** for weapons, armor, Technicks, Magicks, Barang, goods, Assets and Origins, each with its number of entries. The GM also gets World Beings and Tables.
+- **Read it beside the list.** Click an entry for its figures, tags and full text. Double-click opens its sheet.
+- **Add it with one press.** Open the browser from your character's sheet, or select your token, and use **Add to** your character. Nothing is paid by itself. Dragging still works.
+- **What can I have now?** Tick the box with your character's name to see only the Licenses within reach and the things you can afford. Any other entry says what is missing.
+- **Filter** by Job colour, Stars and kind. The search reads names, tags and rules text, and shows where it found your words.
+- **Find** buttons on the character sheet open the right shelf: Technicks, Magicks, Barang and Assets.
+- **For the GM:** bring a World Being into the world, or roll on a table, straight from the browser.
+- The arrow keys walk through the list.
+
+# v 0.3.31
+
+**Items, chat cards and dialogs join the new look**, under Rules 2.2 and 2.1.
+
+**Item sheets**
+- They open on what you came to read: the figures that matter in play, the tags, what it does, and the full text. **Details** holds every value to change, **Effects** the Active Effects.
+- A weapon on your character shows its damage in your hands. In a compendium it shows the formula.
+- An Item from an Advanced Job wears that Job's colours.
+- Click the picture to change it.
+
+**Chat cards and dialogs**
+- Cards wear the colours of whoever made them. Strikes and dice are easier to read at a glance, and success and failure are marked.
+- Dialogs match the sheet you opened them from. Point at a field to see what it is for.
+
+**Fixed**
+- Long notes and descriptions could be cut off at the bottom of the sheet.
+- The text of 2.2 bows, crossbows and longguns still printed 2.1 ranges. It now matches the rules: 50, 30 and 100 m. Rolls already used the right ones.
+- The Asuri Kalikhadga's tag now says FEROCIOUS 2, as printed.
+- Two labels in the attack and damage dialogs named the wrong rulebook.
+
+Items already on your characters keep their old text. Drag them in again from the compendium to get the corrected one.
+
+# v 0.3.30
+
+- **Importer** and **Cultivator Discovery** now sit above the search bar in the sidebar, under the Create buttons. The Compendium Browser button moved with them.
+- Point at any of the three to see what it does.
+- Fixed: compendiums of the rulebook your world does not play could show up in the Compendium tab again. They now stay hidden, also while you search. The same goes for Items from Rules 2.0.3.
+
+# v 0.3.29
+
+**A new character sheet.** Black cards pinned over a riot, in your Job's colour. Characters and World Beings get it, under Rules 2.2 and 2.1.
+
+**The look**
+- The sheet takes the colours of the Barang you have ingested. Each of the 20 Advanced Jobs has its own set; without one, the sheet is crimson.
+- It follows Foundry's dark and light modes, and rearranges itself when the window is narrow.
+
+**Where things are now**
+- **Self:** Cores, Flame, Morale, Move, Body, the weapons in your hands and your Cultivations. The ones you have trained come first; the rest are folded away.
+- **Violence:** Strikes, every Part of the Body, Flame, Conditions, Morale, Technicks and Magicks.
+- **Gear:** everything you wear and carry, in a tab of its own.
+- **Licenses:** Barang, Job & Wage and the License Boards, in a tab of their own.
+- **Identity:** Class, XP and money, Attachments, Assets and Perversions.
+- **Downtime** (2.2 only): Projects, food, rest, hygiene and the Work Week. Food and Fatigue moved here.
+- **Notes:** your notes, with Active Effects below them.
+
+**Easier to read and use**
+- Technicks and Magicks are cards. **Read it** unfolds the full text on the sheet.
+- Point at any number or button and it tells you what it means and what it does. The **?** buttons explain the rules behind a card.
+- Only the parts that changed are redrawn, so your place on the page, unfolded text and the field you were typing in stay put.
+- Players who may only look at a character can still change tabs and read everything.
+
+**Fixed**
+- Dropping gear on a well-equipped character could be refused without a word, because a Carry limit from Rules 2.0.3 was still counting. Only the kilogram limit applies now.
+
+Nothing on your characters is changed. Item sheets, chat cards and dialogs get the new look in the next versions.
+
+# v 0.3.28
+
+**Rules 2.1 is back as a choice.** Each world now plays 2.2 or 2.1. The GM picks under Configure Settings → System → **Rules version**, and the world reloads.
+
+**In a 2.1 world**
+- The 2.1 character sheet, rolls, KILL THE BUDDHA, Ticks tracker, Flame and Scorch, Magick Charges, social rules and Cultivator Discovery all play as they did before 2.2.
+- The thirteen **2.1 compendiums** are back: Sects, Sect Gear, Weapons, Armor, Consumables, Accessories, Ammunition, Assets, Barang, Market Goods, Cultivator Discovery, World Beings and the Bestiary. The Truths and everything else 2.2 dropped are in them.
+- The importer reads the 2.1 layouts.
+
+**Nothing changes for 2.2 worlds.** They stay on 2.2, and only the 2.2 compendiums are listed there. A 2.1 world lists only the 2.1 ones.
+
+**Switching a world**
+- Characters and items are shared, and nothing is converted or deleted. Part HP and Speed follow the chosen rulebook at once.
+- Maximum Flame is a stored number: press the button beside Flame on each character after switching.
+- What only 2.2 has (Meridians, Temp Flame, License Boards, meals, the Work Week) is kept but not shown under 2.1.
+
+**Fixes that 2.1 worlds get as well**
+- Weapons that take Physique or Motorics let you pick, and the damage follows.
+- Releasing a Technick no longer takes it off the sheet.
+- Paying XP for an Esoteric Cultivation keeps its name.
+- Sleepless Soul counts as an Asset item.
+- Tall dialogs scroll, and the sheet stays where you were after a button press.
+
+**Rules 2.0.3** is retired. It is offered only when its module is turned on, or in a world that already plays it.
+
+# v 0.3.27
+
+**Only 2.2 in a 2.2 world.** The first step toward 0.4.0: leftover 2.1 entries are gone, and the 2.0.3 rulebook has moved out of the way.
+
+**Fixed**
+- **Cultures** now have their 2.2 d66 numbers and text (pp.80–92). The 2.2 rulebook renumbered them, so rolling a Culture in Cultivator Discovery could give the wrong one.
+- The 20 **Job Barang** have their 2.2 text: what each Cultivation is rolled for, its weapons, Shift & Wage and Job status.
+- **Fangshi pills and elixirs** follow pp.137–138: the Fulfilness Pill is now **Filling**, the **Chakra Elixir** heals 1 Burnt Flame or gives 2 Temp Flame, and **Raxaxa Brew** is new.
+- One syllable in the **Names** table.
+
+**Removed from the 2.2 compendiums**
+- 46 entries the 2.2 rulebook does not have: the 25 Truths, 12 old Job Gear pieces, the "Heed Us, O Mighty Fury" gear, the Tower Shield, and the Thunderbolt and Inferno Elixirs. Copies already on your characters stay.
+
+**Rules 2.0.3**
+- Its eight compendiums are now a separate module, **10,000 Swords Against Heaven · Rules 2.0.3 Compendiums**. Only worlds that play 2.0.3 need it. Install it with this manifest: `https://github.com/geek-io/10kswordsfoundry/releases/latest/download/module.json`
+- In a 2.2 world, items from the 2.0.3 rulebook are hidden and have no effect, on sheets, in lists and in imports. Nothing is deleted: switch the world to 2.0.3 and they are back.
+- Changing the Rules version now asks to reload the world.
 
 # v 0.3.26
 

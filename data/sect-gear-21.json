@@ -163,15 +163,6 @@
    "color": null
   },
   {
-   "_id": "35540b7895a615f9",
-   "name": "Weapons",
-   "folder": "5eb11ff4c51cb809",
-   "type": "Item",
-   "sorting": "m",
-   "sort": 0,
-   "color": null
-  },
-  {
    "_id": "f782f9e28346a113",
    "name": "Armor & Fashion",
    "folder": "5eb11ff4c51cb809",
@@ -208,39 +199,12 @@
    "color": null
   },
   {
-   "_id": "2cdbddf4b4021082",
-   "name": "Weapons",
-   "folder": "a674a3eb7b931225",
-   "type": "Item",
-   "sorting": "m",
-   "sort": 0,
-   "color": null
-  },
-  {
    "_id": "47ec15c20d228b24",
    "name": "Armor & Fashion",
    "folder": "a674a3eb7b931225",
    "type": "Item",
    "sorting": "m",
    "sort": 100000,
-   "color": null
-  },
-  {
-   "_id": "6f6783ccd318fb04",
-   "name": "Mendicant",
-   "folder": null,
-   "type": "Item",
-   "sorting": "m",
-   "sort": 900000,
-   "color": null
-  },
-  {
-   "_id": "e46bf8ad6a7afca7",
-   "name": "Armor & Fashion",
-   "folder": "6f6783ccd318fb04",
-   "type": "Item",
-   "sorting": "m",
-   "sort": 0,
    "color": null
   },
   {
@@ -280,24 +244,6 @@
    "color": null
   },
   {
-   "_id": "ee000c4aadd8a863",
-   "name": "Sword Dialectician",
-   "folder": null,
-   "type": "Item",
-   "sorting": "m",
-   "sort": 1100000,
-   "color": null
-  },
-  {
-   "_id": "60bfbae9890c678e",
-   "name": "Weapons",
-   "folder": "ee000c4aadd8a863",
-   "type": "Item",
-   "sorting": "m",
-   "sort": 0,
-   "color": null
-  },
-  {
    "_id": "cacbe73ffacc04eb",
    "name": "Techgnostic",
    "folder": null,
@@ -322,15 +268,6 @@
    "type": "Item",
    "sorting": "m",
    "sort": 1300000,
-   "color": null
-  },
-  {
-   "_id": "b602f8c1af2d9a2b",
-   "name": "Weapons",
-   "folder": "47dba8fdec9f1d16",
-   "type": "Item",
-   "sorting": "m",
-   "sort": 0,
    "color": null
   },
   {
@@ -492,7 +429,7 @@
     "slots": 1,
     "magCost": 5000,
     "equipped": false,
-    "tags": "Asuri, Demon Body, Prestige, Weapon, GREAT, FEROCIOUS 3, CRUSHING",
+    "tags": "Asuri, Demon Body, Prestige, Weapon, GREAT, FEROCIOUS 2, CRUSHING",
     "gearSlot": "carry",
     "weaponType": "melee",
     "range": 1,
@@ -553,7 +490,7 @@
       "license": "Demon Body ✦✦✦✦",
       "printedMods": [
        "GREAT",
-       "FEROCIOUS 3",
+       "FEROCIOUS 2",
        "CRUSHING"
       ],
       "stars": 4,
@@ -607,7 +544,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.230. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.122. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -1447,169 +1384,6 @@
    }
   },
   {
-   "_id": "cef0c1c4a2ef3a3b",
-   "name": "Immanent Celestine Needles",
-   "type": "weapon",
-   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
-   "system": {
-    "description": "<p><em>Purefire or Cleanfire is the physical manifestation of overwhelming Compassion Sidhi. It is fire without smoke, and is said to be the Fire of the Buddhas. This fire can be configured according to the Will of the caster. It can heal or it can take away.</em></p><p><strong>License:</strong> White Sorcery ✦✦✦ — The Cultivator is now licensed to wield the CELESTINE NEEDLES.</p><p><strong>Prestige Dagger · 1 kg · Price N/A · Hilt / Dagger · Celestine</strong></p><p><strong>Mods:</strong> FOCUS ✦ RITUAL ✦ CONCEALABLE</p><p>The needles can be used for acupoint healing. The wielder can burn ✹ to convert the damage dealt HP healed on that part, to a maximum of [wielder's HRT]. These daggers can be thrown up to 15m away and always return by spiritsilk strands. A set of 108 needles forged from Celestine, a kind of silk-like gold that, when woven together, becomes a flexible steel-like mesh and can take on shapes. Celestine Needles are attached to the wielder’s Cultivation Womb, so they can be manipulated from afar.</p><p><em>Catalog note: Thrown up to 15m.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.254",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Immanent, White Sorcery, Prestige, Weapon, FOCUS, RITUAL, CONCEALABLE",
-    "gearSlot": "carry",
-    "weaponType": "melee",
-    "range": 1,
-    "damageType": "cut",
-    "r21": {
-     "profile": "dagger",
-     "grip": "hilt",
-     "damage": 2,
-     "damageBonus": 0,
-     "range": 0,
-     "rate": 1,
-     "capacity": 0,
-     "reach": 0,
-     "affinity": "",
-     "grade": "",
-     "morph": "",
-     "ferocious": 0,
-     "shield": 0,
-     "mods": {
-      "auto": false,
-      "crushing": false,
-      "great": false,
-      "colossal": false,
-      "doublehand": false,
-      "focus": true,
-      "blaze": false,
-      "artifact": false,
-      "smashing": false,
-      "piercing": false,
-      "lacerating": false,
-      "precise": false,
-      "shock": false,
-      "worn": false,
-      "concealable": true,
-      "holy": false,
-      "noetic": false,
-      "ritual": true,
-      "almighty": false,
-      "thundering": false,
-      "toxic": false,
-      "cover": false,
-      "wall": false,
-      "unblockable": false,
-      "undodgeable": false,
-      "visceral": false
-     },
-     "weight": 1
-    }
-   },
-   "folder": "35540b7895a615f9",
-   "sort": 0,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 254,
-      "cultivation": "White Sorcery",
-      "license": "White Sorcery ✦✦✦",
-      "printedMods": [
-       "FOCUS",
-       "RITUAL",
-       "CONCEALABLE"
-      ],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
-   "_id": "b567ebf6494cb31a",
-   "name": "Immanent Rod of Bekanze",
-   "type": "weapon",
-   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
-   "system": {
-    "description": "<p><em>Immanents are the opposite of Eskatonians— while Eschatonians move with dignity and grim determination to Equilibrium through Entropy and thus the Heat Death of the Universe, Immanents focus on the movement of the Cosmic Spirit to its internal sublation and ultimation, which includes the triumph of the Universe’s Heat Death.</em></p><p><strong>License:</strong> White Sorcery ✦✦✦✦ — The Cultivator is now licensed to wield the ROD OF BEKANZE.</p><p><strong>Prestige Refined Bludgeon · 2 kg · Price N/A · Haft / Bludgeon · Celestine</strong></p><p><strong>Mods:</strong> FOCUS ✦ RITUAL</p><p>The wielder is imbued with Absolute Spirit: she gains +1 outgoing magick damage and +2 to outgoing magick healing. Holy Ghost The Rod can fire bolts of holy lightning made from the expression of the immanent mind of the world: deals [WHITE SORCERY] damage, and range of 15m. The Rod turns the Immanent into a lightning rod for the World Spirit, channeling this infinite productive force to keep her allies moving in the flow of the Spirit of Nature. Bekanze is an immanent Angel Buddha Equal To Heaven who manifests in all Medicine and Healing.</p><p><em>Catalog note: Holy Ghost bolts ([WHITE SORCERY] damage, 15m) are resolved at the table; the item keeps its bludgeon profile.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.255",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Immanent, White Sorcery, Prestige, Weapon, FOCUS, RITUAL",
-    "gearSlot": "carry",
-    "weaponType": "melee",
-    "range": 1,
-    "damageType": "impact",
-    "r21": {
-     "profile": "bludgeon",
-     "grip": "haft",
-     "damage": 2,
-     "damageBonus": 0,
-     "range": 0,
-     "rate": 1,
-     "capacity": 0,
-     "reach": 0,
-     "affinity": "",
-     "grade": "refined",
-     "morph": "",
-     "ferocious": 0,
-     "shield": 0,
-     "mods": {
-      "auto": false,
-      "crushing": false,
-      "great": false,
-      "colossal": false,
-      "doublehand": false,
-      "focus": true,
-      "blaze": false,
-      "artifact": false,
-      "smashing": false,
-      "piercing": false,
-      "lacerating": false,
-      "precise": false,
-      "shock": false,
-      "worn": false,
-      "concealable": false,
-      "holy": false,
-      "noetic": false,
-      "ritual": true,
-      "almighty": false,
-      "thundering": false,
-      "toxic": false,
-      "cover": false,
-      "wall": false,
-      "unblockable": false,
-      "undodgeable": false,
-      "visceral": false
-     },
-     "weight": 2
-    }
-   },
-   "folder": "35540b7895a615f9",
-   "sort": 1000,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 255,
-      "cultivation": "White Sorcery",
-      "license": "White Sorcery ✦✦✦✦",
-      "printedMods": [
-       "FOCUS",
-       "RITUAL"
-      ],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
    "_id": "4109ff100742c1d2",
    "name": "Immanent White Robes",
    "type": "fashion",
@@ -1766,133 +1540,6 @@
       "price": 2000,
       "timing": "Passive",
       "samadhi": "Manifested INTRA-INTs gain +2 Max HP and +1 Soak while within 15m of her, and friendly Numina add +2d to her Casting Checks."
-     }
-    }
-   }
-  },
-  {
-   "_id": "4e4c33964f75cf44",
-   "name": "Katalonan San Miguel",
-   "type": "weapon",
-   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
-   "system": {
-    "description": "<p><em>To be initiated, a Katalonan rep tasks you to spend a week in the area of divinity you find most powerful. Protect whatever divinity lives within from malevolent manifestations of its karma. Then, be possessed by the divinity for a day. Afterwards, defeat the Divinity-Possessed Heart Demon. Failure means the Divinity gains your body as a vessel. Success means the Covenant is established.</em></p><p><strong>License:</strong> Divine Communion ✦✦✦ — The Cultivator gains the License to wield the SAN MIGUEL.</p><p><strong>Katalonan Prestige Sword · 5 kg · Price N/A · Hilt / Sword · Numicite</strong></p><p><strong>Mods:</strong> GREAT ✦ HOLY ✦ FOCUS</p><p>Can be used as a Focus for casting Magicks. KILL THE BUDDHA with this weapon is made with DIVINE COMMUNION and can go up to 25m range, shooting beams of light. Can also dissipate into Sidhi when not in use by installing ❂. Named after the great Archangel and Warrior Aspect of IMPINITO, the God Before God, who slew the treacherous Luxbel after it tried to introduce the Trinity. Its weapon scathes both Dark and Light.</p><p><em>Catalog note: KILL THE BUDDHA with DIVINE COMMUNION and the 25m light beams are resolved at the table.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.262",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Katalonan, Divine Communion, Prestige, Weapon, GREAT, HOLY, FOCUS",
-    "gearSlot": "carry",
-    "weaponType": "melee",
-    "range": 1,
-    "damageType": "cut",
-    "r21": {
-     "profile": "sword",
-     "grip": "hilt",
-     "damage": 2,
-     "damageBonus": 0,
-     "range": 0,
-     "rate": 1,
-     "capacity": 0,
-     "reach": 0,
-     "affinity": "",
-     "grade": "",
-     "morph": "",
-     "ferocious": 0,
-     "shield": 0,
-     "mods": {
-      "auto": false,
-      "crushing": false,
-      "great": true,
-      "colossal": false,
-      "doublehand": false,
-      "focus": true,
-      "blaze": false,
-      "artifact": false,
-      "smashing": false,
-      "piercing": false,
-      "lacerating": false,
-      "precise": false,
-      "shock": false,
-      "worn": false,
-      "concealable": false,
-      "holy": true,
-      "noetic": false,
-      "ritual": false,
-      "almighty": false,
-      "thundering": false,
-      "toxic": false,
-      "cover": false,
-      "wall": false,
-      "unblockable": false,
-      "undodgeable": false,
-      "visceral": false
-     },
-     "weight": 5
-    }
-   },
-   "folder": "2cdbddf4b4021082",
-   "sort": 1000,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 262,
-      "cultivation": "Divine Communion",
-      "license": "Divine Communion ✦✦✦",
-      "printedMods": [
-       "GREAT",
-       "HOLY",
-       "FOCUS"
-      ],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
-   "_id": "870378107cf2deb6",
-   "name": "Mendicant Begging Garb",
-   "type": "fashion",
-   "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
-   "system": {
-    "description": "<p><em>We operate schools and temples for teaching subversive Enlightened Code sutras and revolutionary politics. We will sharpen minds until it is atomic, until it is superposition, until it is Emptiness.</em></p><p><strong>License:</strong> Vajra Fist ✦✦✦ — The Cultivator gains the License to wear the BEGGING GARB.</p><p><strong>Mendicant Prestige Fashion · 0.5 kg · Price N/A</strong></p><p>Vajra Mind Adamance When the wearer would suffer damage, she may roll a d6. On a 6, the damage reduces her Morale instead. Mind of a Buddha The wearer gains +2 max Morale. A simple monksrobe. Nothing special. That’s the point. A thief once stole a beggar’s garb from a Mendicant. That thief became a Buddha, and has begun spreading the Dharma across the near Arm of the Cosmos.</p><p><em>Catalog note: The statblock prints no Soak. +2 max Morale is applied while equipped.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.270",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Mendicant, Vajra Fist, Prestige, Fashion",
-    "gearSlot": "fashion",
-    "r21": {
-     "coverage": {
-      "rleg": 0,
-      "lleg": 0,
-      "rarm": 0,
-      "larm": 0,
-      "torso": 0,
-      "head": 0
-     },
-     "morale": 2,
-     "weight": 0.5
-    },
-    "armor": 0,
-    "ardor": 0
-   },
-   "folder": "e46bf8ad6a7afca7",
-   "sort": 0,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 270,
-      "cultivation": "Vajra Fist",
-      "license": "Vajra Fist ✦✦✦",
-      "printedMods": [],
-      "legacy21": true
      }
     }
    }
@@ -2090,88 +1737,6 @@
    }
   },
   {
-   "_id": "5b9f38a166fb37a2",
-   "name": "Atardar's Fang",
-   "type": "weapon",
-   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
-   "system": {
-    "description": "<p><em>Sword Dialecticians profess that the most accurate analysis of reality is the dialectical one. Of immanent contradictions and eventual sublations. With this meditation in mind, they find that within a Sword’s attack is its own immanent negation, and within an enemy’s victory is in their own defeat.</em></p><p><strong>License:</strong> Sword Dialectics ✦✦✦✦ — The Cultivator now has the License to wield the ATARDAR'S FANG.</p><p><strong>Sword Dialectician Prestige Sword · 2 kg · Price N/A · Hilt / Sword · Devilsteel</strong></p><p><strong>Mods:</strong> VISCERAL ✦ FEROCIOUS 2</p><p>When the wielder enters Samadhi, she can immediately deal weapon damage upon anyone within range of Atardar's Fang for free. Dual Fang Essence [❂] The Atardar's Fangs duplicates into a pair for dual sword purposes: gain +1 to all KILL THE BUDDHAS with this weapon while dual wielding. ATARDAR is the Wrathful Manifestation of the IMPINITU, the Anteprime Sempiternal Bodhisattva of the previous Trichiliocosm, the collected consciousness of that Omniverse’s sentience. ATARDAR is the dharmapala that killed God so that He may be reborn with a chance at becoming a Buddha.</p><p><em>Catalog note: Printed heading ATARDAR'S FANGS; the statblock is ATARDAR'S FANG.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.286",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Sword Dialectician, Sword Dialectics, Prestige, Weapon, VISCERAL, FEROCIOUS 2",
-    "gearSlot": "carry",
-    "weaponType": "melee",
-    "range": 1,
-    "damageType": "cut",
-    "r21": {
-     "profile": "sword",
-     "grip": "hilt",
-     "damage": 2,
-     "damageBonus": 0,
-     "range": 0,
-     "rate": 1,
-     "capacity": 0,
-     "reach": 0,
-     "affinity": "",
-     "grade": "",
-     "morph": "",
-     "ferocious": 2,
-     "shield": 0,
-     "mods": {
-      "auto": false,
-      "crushing": false,
-      "great": false,
-      "colossal": false,
-      "doublehand": false,
-      "focus": false,
-      "blaze": false,
-      "artifact": false,
-      "smashing": false,
-      "piercing": false,
-      "lacerating": false,
-      "precise": false,
-      "shock": false,
-      "worn": false,
-      "concealable": false,
-      "holy": false,
-      "noetic": false,
-      "ritual": false,
-      "almighty": false,
-      "thundering": false,
-      "toxic": false,
-      "cover": false,
-      "wall": false,
-      "unblockable": false,
-      "undodgeable": false,
-      "visceral": true
-     },
-     "weight": 2
-    }
-   },
-   "folder": "60bfbae9890c678e",
-   "sort": 0,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 286,
-      "cultivation": "Sword Dialectics",
-      "license": "Sword Dialectics ✦✦✦✦",
-      "printedMods": [
-       "VISCERAL",
-       "LACERATING",
-       "FEROCIOUS 2"
-      ],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
    "_id": "57c66fab9557a47c",
    "name": "Techgnostic COMP",
    "type": "accessory",
@@ -2217,88 +1782,6 @@
       "price": 500,
       "timing": "Passive / Act",
       "samadhi": "Spending 1 Battery Charge cuts any Techgnostic Magick's Cast Time by 1 Tick (min 1)."
-     }
-    }
-   }
-  },
-  {
-   "_id": "1cd9fc7d911eeae7",
-   "name": "Lance of Revolutionary Will",
-   "type": "weapon",
-   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
-   "system": {
-    "description": "<p><em>Ultramystics uphold an ancient Tradition, handed down from the Shaman of Selorong. Performed during the Full Moon, when Sidhi is volatile, as both the Moon has a larger pull upon human bodies during a full moon, the Deity sealed within the moon can be clearly seen, and the Moon Immortal Mentra, one of the vectors of the Five-Armed Demiurge Array, is weakest.</em></p><p><strong>License:</strong> Immortal Science ✦✦✦ — The Cultivator gains the License to wield the LANCE OF REVOLUTIONARY WILL.</p><p><strong>Prestige Base Polearm · 3 kg · Price N/A · Haft / Polearm · Noosteel</strong></p><p><strong>Mods:</strong> HOLY ✦ NOETIC ✦ BLAZE</p><p>This weapon gains +1 dice to KILL THE BUDDHA Checks per Party member within range, to a maximum of [DIALECTICS]. Can only be wielded by someone Communist, Socialist, or Anarchist. A weapon that is powered by the Class Consciousness of the wielder. Drawing upon the Revolutionary Consciousness, it sends gouts of flame to strike at the enemy. It is said that this was the weapon Kafeng Masangwa wielded against the Invincible Blade Princess. The worker's weapon against the aristocrat's symbol.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.294",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Ultramystic, Immortal Science, Prestige, Weapon, HOLY, NOETIC, BLAZE",
-    "gearSlot": "carry",
-    "weaponType": "melee",
-    "range": 3,
-    "damageType": "cut",
-    "r21": {
-     "profile": "polearm",
-     "grip": "haft",
-     "damage": 2,
-     "damageBonus": 0,
-     "range": 0,
-     "rate": 1,
-     "capacity": 0,
-     "reach": 0,
-     "affinity": "",
-     "grade": "",
-     "morph": "",
-     "ferocious": 0,
-     "shield": 0,
-     "mods": {
-      "auto": false,
-      "crushing": false,
-      "great": false,
-      "colossal": false,
-      "doublehand": false,
-      "focus": false,
-      "blaze": true,
-      "artifact": false,
-      "smashing": false,
-      "piercing": false,
-      "lacerating": false,
-      "precise": false,
-      "shock": false,
-      "worn": false,
-      "concealable": false,
-      "holy": true,
-      "noetic": true,
-      "ritual": false,
-      "almighty": false,
-      "thundering": false,
-      "toxic": false,
-      "cover": false,
-      "wall": false,
-      "unblockable": false,
-      "undodgeable": false,
-      "visceral": false
-     },
-     "weight": 3
-    }
-   },
-   "folder": "b602f8c1af2d9a2b",
-   "sort": 0,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 294,
-      "cultivation": "Immortal Science",
-      "license": "Immortal Science ✦✦✦",
-      "printedMods": [
-       "HOLY",
-       "NOETIC",
-       "BLAZE"
-      ],
-      "legacy21": true
      }
     }
    }
@@ -2356,96 +1839,6 @@
    }
   },
   {
-   "_id": "b2a4ff8a270fd215",
-   "name": "Phoenix Feather Cap",
-   "type": "fashion",
-   "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
-   "system": {
-    "description": "<p><em>\"Did you not know that to strengthen the body is to also strengthen the mind? The Soul comes from Consciousness. And the Consciousness comes from Matter. So therefore strengthen yourself.\" — Seven-Eared and Five-Eyed Macaque</em></p><p><strong>License:</strong> Sage Body ✦✦✦ — Gain the license to wear the PHOENIX FEATHER CAP.</p><p><strong>Wukong Prestige Head Piece · 1 kg · Price N/A</strong></p><p><strong>Soak:</strong> Head 2</p><p>The wearer gains +1 max Flame. +2 to all Checks to resist mental influence and Mental and Magick attacks. Made from heavensilk aureate of high hardness, thaumaturgically bound. The phoenix feathers are plucked from the holy beast Fenghuang. They sprout and move about like twin flames and resemble pheasant feathers.</p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.298",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Wukong, Sage Body, Prestige, Fashion",
-    "gearSlot": "fashion",
-    "r21": {
-     "coverage": {
-      "rleg": 0,
-      "lleg": 0,
-      "rarm": 0,
-      "larm": 0,
-      "torso": 0,
-      "head": 2
-     },
-     "morale": 2,
-     "weight": 1
-    },
-    "armor": 0,
-    "ardor": 1
-   },
-   "folder": "755fe5b4062027a8",
-   "sort": 0,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 298,
-      "cultivation": "Sage Body",
-      "license": "Sage Body ✦✦✦",
-      "printedMods": [],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
-   "_id": "fa2e1d7d652f9058",
-   "name": "Golden Chainmail Shirt",
-   "type": "fashion",
-   "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
-   "system": {
-    "description": "<p><em>Yaohou means Monster or Demon Monkey. It was an insult to the great Bhante, but for us, it is a proof of our capability. Abandon all hesitation: there is no greater monster than you.</em></p><p><strong>License:</strong> Sage Body ✦✦✦✦ — The Cultivator gains the license to wear the GOLDEN CHAINMAIL SHIRT.</p><p><strong>Wukong Prestige Torso · 5 kg · Price N/A</strong></p><p>Mind Monkey Sheds Its Ego When the chainmail loses all Soak, all KILL THE BUDDHAs by the wearer gains +2 for 30 minutes. Victorious Fighting Buddha When the wearer suffers damage, the next instance of damage she deals increases by 1, to a maximum of +3. One of the strongest armors in the vast battlefields of Hingsajagra. Crafted from star-mined aurichalcum, harder than titanium and yet lighter than feathers, this mountain-pattern chainmail can turn away orbital lasers, energetic weapons, and kinetic projectiles alike. No wonder the Qitian Dasheng favored it. The shape of this armor changes according to the tendency of the wearer, but they are always something imposing and impenetrable, like a mountain on the sun.</p><p><em>Catalog note: Torso Soak is printed as [SAGE BODY]: set the Torso Soak on the item to the wearer's Sage Body by hand.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.298",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Wukong, Sage Body, Prestige, Fashion",
-    "gearSlot": "fashion",
-    "r21": {
-     "coverage": {
-      "rleg": 0,
-      "lleg": 0,
-      "rarm": 0,
-      "larm": 0,
-      "torso": 0,
-      "head": 0
-     },
-     "morale": 0,
-     "weight": 5
-    },
-    "armor": 0,
-    "ardor": 0
-   },
-   "folder": "755fe5b4062027a8",
-   "sort": 1000,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 298,
-      "cultivation": "Sage Body",
-      "license": "Sage Body ✦✦✦✦",
-      "printedMods": [],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
    "_id": "830b248ca7604c86",
    "name": "Cloud Walking Boots",
    "type": "fashion",
@@ -2484,7 +1877,7 @@
      "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
      "transfer": true,
      "disabled": false,
-     "description": "<p>Rules 2.1 (2.1 rulebook), p.298. Applies while equipped.</p>",
+     "description": "<p>Rules 2.2, p.191. Applies while equipped.</p>",
      "system": {
       "changes": [
        {
@@ -2607,49 +2000,6 @@
    }
   },
   {
-   "_id": "eeb7e4786c633d76",
-   "name": "Spectral Seal Talisman",
-   "type": "accessory",
-   "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
-   "system": {
-    "description": "<p><em>Crafted by the lowly soil Exorcist Perangsis, in an attempt to bind a Fox Immortal to become his wife. Perangsis has never been seen ever since.</em></p><p><strong>License:</strong> Spirit Binding ✦✦ — The Cultivator gains the License to wield the SPECTRAL SEAL TALISMAN. She gets 3 to begin with upon approval of Licensure.</p><p><strong>Zhongkui Prestige Item · 0.15 kg · Price N/A</strong></p><p>Can be applied onto an INTRA-INT to immediately hold them: they cannot move but can take Actions. This lasts for [7 - entity's Sidhi] minutes. A Fu Talisman with the pictograph for EVIL and BINDING.</p><p><em>Catalog note: The License grants 3 talismans.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.301",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Zhongkui, Spirit Binding, Prestige, Accessory",
-    "gearSlot": "carry",
-    "r21": {
-     "coverage": {
-      "rleg": 0,
-      "lleg": 0,
-      "rarm": 0,
-      "larm": 0,
-      "torso": 0,
-      "head": 0
-     },
-     "morale": 0,
-     "weight": 0.15
-    }
-   },
-   "folder": "fac7b87a903350f3",
-   "sort": 0,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 301,
-      "cultivation": "Spirit Binding",
-      "license": "Spirit Binding ✦✦",
-      "printedMods": [],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
    "_id": "e579b1b46bc42414",
    "name": "Ghost Hand Talisman",
    "type": "accessory",
@@ -2695,49 +2045,6 @@
       "price": 500,
       "timing": "Install [Act]",
       "samadhi": "May burn the Installed ❂ (Reflex) to violently fling the tagged object or foe 6 + Sidhim in any direction—dealing 2 + Sidhi CRUSH on collision, opening an ally's Tag-Team Relay, and consuming the talisman"
-     }
-    }
-   }
-  },
-  {
-   "_id": "e00344bbc4374317",
-   "name": "Peachwood Talisman",
-   "type": "accessory",
-   "img": "systems/10kswordsfoundry/assets/icons/accessory.svg",
-   "system": {
-    "description": "<p><em>\"Peachwood is imbued with an immanent INTRA-INT strength. It might have something to do with the intramaterial lattice that makes up peachwood, or perhaps a million years of Sidhic conditioning...\" — Codex of Archivist Ramarukiah</em></p><p><strong>License:</strong> Spirit Binding ✦✦✦ — Gain license to use the Peachwood Talisman.</p><p><strong>Zhongkui Prestige Item · 0.25 kg · Price N/A</strong></p><p>When a possession attempt succeeds against the holder or the holder is about to die, the talisman shatters first instead and the INTRA-INT possesses nothing.</p><p><em>Catalog note: Printed heading PEACHWOOD BLADE; the statblock is the Peachwood Talisman.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.302",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Zhongkui, Spirit Binding, Prestige, Accessory",
-    "gearSlot": "carry",
-    "r21": {
-     "coverage": {
-      "rleg": 0,
-      "lleg": 0,
-      "rarm": 0,
-      "larm": 0,
-      "torso": 0,
-      "head": 0
-     },
-     "morale": 0,
-     "weight": 0.25
-    }
-   },
-   "folder": "fac7b87a903350f3",
-   "sort": 2000,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 302,
-      "cultivation": "Spirit Binding",
-      "license": "Spirit Binding ✦✦✦",
-      "printedMods": [],
-      "legacy21": true
      }
     }
    }
@@ -3313,166 +2620,6 @@
       "price": 10000,
       "timing": "Passive / Act",
       "samadhi": "While piloted, ignores its Speed penalty (min 3 Ticks) and its heavy fists deal +2 CRUSH and 3m Knockback."
-     }
-    }
-   }
-  },
-  {
-   "_id": "7153a407408938ef",
-   "name": "Metomian Chakra Rod",
-   "type": "weapon",
-   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
-   "system": {
-    "description": "<p><em>A pure black rod of bound Sidhi that eats all ambient light, summoned from the Cultivator's chest by a long cipher of mantra code.</em></p><p><strong>License:</strong> Black Mace ✦✦✦ — granted by the Chakra Rod Technick (✦✦✦, needs ❂), which summons it.</p><p><strong>Prestige Bludgeon · 1 kg · Price N/A · Haft / Bludgeon · Metomian Sidhi</strong></p><p><strong>Mods:</strong> FOCUS</p><p>Can be thrown up to 30m; it flies in a straight line, ignoring gravity and wind, and can impale even without a point. Upon dealing unsoaked damage, the wielder can drain 1 Flame from the target. After draining 3 Flame this way, the rod explodes: 10 blast damage to all within 5m.</p><p><em>Catalog note: The 30m throw and the Flame drain are played from the card text.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.274",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Metomian, Black Mace, Prestige, Weapon, FOCUS",
-    "gearSlot": "carry",
-    "weaponType": "melee",
-    "range": 1,
-    "damageType": "impact",
-    "r21": {
-     "profile": "bludgeon",
-     "grip": "haft",
-     "damage": 2,
-     "damageBonus": 0,
-     "range": 0,
-     "rate": 1,
-     "capacity": 0,
-     "reach": 0,
-     "affinity": "",
-     "grade": "",
-     "morph": "",
-     "ferocious": 0,
-     "shield": 0,
-     "mods": {
-      "auto": false,
-      "crushing": false,
-      "great": false,
-      "colossal": false,
-      "doublehand": false,
-      "focus": true,
-      "blaze": false,
-      "artifact": false,
-      "smashing": false,
-      "piercing": false,
-      "lacerating": false,
-      "precise": false,
-      "shock": false,
-      "worn": false,
-      "concealable": false,
-      "holy": false,
-      "noetic": false,
-      "ritual": false,
-      "almighty": false,
-      "thundering": false,
-      "toxic": false,
-      "cover": false,
-      "wall": false,
-      "unblockable": false,
-      "undodgeable": false,
-      "visceral": false
-     },
-     "weight": 1
-    }
-   },
-   "folder": "d2bd52e40947faea",
-   "sort": 1000,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 274,
-      "cultivation": "Black Mace",
-      "license": "Black Mace ✦✦✦",
-      "printedMods": [
-       "FOCUS"
-      ],
-      "legacy21": true
-     }
-    }
-   }
-  },
-  {
-   "_id": "8f9420e029befdd0",
-   "name": "Metomian Adamantine Noose",
-   "type": "weapon",
-   "img": "systems/10kswordsfoundry/assets/icons/weapon.svg",
-   "system": {
-    "description": "<p><em>The Vajra Noose Metom carried to tame demons and malevolent spirits, summoned from the Cultivator's chest by a long cipher of mantra code.</em></p><p><strong>License:</strong> Black Mace ✦✦✦ — granted by the Adamantine Noose Technick (✦✦✦, needs ❂), which summons it.</p><p><strong>Prestige Whip · 0.5 kg · Price N/A · Hilt / Whip · Metomian Sidhi</strong></p><p><strong>Mods:</strong> REACH 4</p><p>+2 to all attempts to Control, bind or restrain with this. It can wrap around someone and hold them in place as a Control. A Controlled entity can be moved forcibly in any direction at 10m/s, which ends the Control.</p><p><em>Catalog note: The card is printed as \"Prestige Bludgeon\" and titled \"Metomian Chakra Rod\"; its grip, profile and the Technick show it is the Noose, a whip. The printed grip HANDLE is recorded as Hilt, the system's grip for whips. The +2 to Control is played from the card text.</em></p>",
-    "source": "Rules 2.1 (2.1 rulebook), p.274",
-    "rarity": "prestige",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "tags": "Metomian, Black Mace, Prestige, Weapon, REACH 4",
-    "gearSlot": "carry",
-    "weaponType": "melee",
-    "range": 7,
-    "damageType": "cut",
-    "r21": {
-     "profile": "whip",
-     "grip": "hilt",
-     "damage": 2,
-     "damageBonus": 0,
-     "range": 0,
-     "rate": 1,
-     "capacity": 0,
-     "reach": 4,
-     "affinity": "",
-     "grade": "",
-     "morph": "",
-     "ferocious": 0,
-     "shield": 0,
-     "mods": {
-      "auto": false,
-      "crushing": false,
-      "great": false,
-      "colossal": false,
-      "doublehand": false,
-      "focus": false,
-      "blaze": false,
-      "artifact": false,
-      "smashing": false,
-      "piercing": false,
-      "lacerating": false,
-      "precise": false,
-      "shock": false,
-      "worn": false,
-      "concealable": false,
-      "holy": false,
-      "noetic": false,
-      "ritual": false,
-      "almighty": false,
-      "thundering": false,
-      "toxic": false,
-      "cover": false,
-      "wall": false,
-      "unblockable": false,
-      "undodgeable": false,
-      "visceral": false
-     },
-     "weight": 0.5
-    }
-   },
-   "folder": "d2bd52e40947faea",
-   "sort": 2000,
-   "effects": [],
-   "flags": {
-    "10kswordsfoundry": {
-     "sect21": {
-      "sourcePage": 274,
-      "cultivation": "Black Mace",
-      "license": "Black Mace ✦✦✦",
-      "printedMods": [
-       "REACH 4"
-      ],
-      "legacy21": true
      }
     }
    }

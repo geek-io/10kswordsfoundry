@@ -1,0 +1,11 @@
+<section class="found-part" aria-label="The chosen entry">{{#if card}}<article class="found tenk" data-job="{{card.job}}">
+  <header><h2>{{card.name}}</h2><p>{{card.one}}{{#if card.jobName}} · {{card.jobName}}{{/if}}{{#if card.line}} · {{card.line}}{{/if}}</p></header>
+  <p class="acts">{{#if give}}<button type="button" class="go" data-action="give" data-tooltip="The same as dragging it onto {{give}}'s sheet. Nothing is paid by itself">Add to {{give}}</button>{{/if}}{{#if canRoll}}<button type="button" class="go" data-action="roll" data-tooltip="Roll on this table and post the result to chat">Roll</button>{{/if}}{{#if canCopy}}<button type="button" data-action="copy" data-tooltip="Make a copy in this world's sidebar, to change or to put on the map">{{copyLabel}}</button>{{/if}}<button type="button" data-action="open" data-tooltip="Open its own sheet">Open</button></p>
+  {{#if block}}<p class="alarm">{{block}}</p>{{/if}}{{#if noReceiver}}<p class="note">To add it with one press, open this browser from a character's sheet or select a token. You can always drag it.</p>{{/if}}
+  {{#if card.figures.length}}<dl class="item-figures">{{#each card.figures}}<div data-tooltip="{{tip}}"><dt>{{label}}</dt><dd>{{value}}</dd>{{#if small}}<dd class="small">{{small}}</dd>{{/if}}</div>{{/each}}</dl>{{/if}}
+  {{#if card.chips.length}}<p class="item-tags">{{#each card.chips}}<span>{{this}}</span>{{/each}}</p>{{/if}}
+  {{#if card.lines.length}}<ul class="item-lines">{{#each card.lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  <div class="prose">{{{card.html}}}</div>
+  {{#if card.results}}<table><tbody>{{#each card.results}}<tr><th>{{on}}</th><td>{{#if name}}<strong>{{name}}</strong> {{/if}}{{{html}}}</td></tr>{{/each}}</tbody></table>{{/if}}
+  <p class="note">{{card.from}}</p>
+</article>{{else}}<p class="nothing">{{#if gone}}That entry is gone.{{else}}Pick something to read it here.{{/if}}</p>{{/if}}</section>

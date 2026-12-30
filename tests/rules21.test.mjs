@@ -222,7 +222,7 @@ test("indexed form lists become arrays and keep unrendered fields", () => {
 test("the 2.0.3 sheet template is unchanged", () => {
   const strip = text => text.replace(/\r\n/g, "\n");
   assert.ok(!strip(readFileSync("templates/actor.hbs", "utf8")).includes("r21"));
-  assert.ok(strip(readFileSync("templates/actor-21.hbs", "utf8")).includes('data-action="ktb21"'));
+  assert.ok(strip(readFileSync("templates/sheet/violence.hbs", "utf8")).includes('data-action="ktb21"'));
 });
 
 test("the 7 Find-an-Opening maneuvers have valid opposed pools", () => {

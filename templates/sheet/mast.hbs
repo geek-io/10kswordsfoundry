@@ -1,0 +1,15 @@
+<header class="mast">
+  <i class="wheel" aria-hidden="true"></i>
+  <button type="button" class="portrait" data-action="choosePortrait" aria-label="Choose portrait" data-tooltip="Choose another portrait"><img src="{{actor.img}}" alt="Portrait of {{actor.name}}"></button>
+  <div class="who">
+    <input class="name" name="name" value="{{actor.name}}" aria-label="Name" data-tooltip="Name: click to change it" autocomplete="off" spellcheck="false">
+    <p class="line">{{ink.line}}</p>
+    <div class="chips">
+      <span class="chip" data-tooltip="Sidhi Stage {{system.sidhi}}: how far this Cultivator has risen. It raises every Part's HP and maximum Flame.{{#if book21}} It also opens a Meridian.{{/if}} Change it under Identity.">Sidhi {{system.sidhi}}</span>
+      <span class="chip" data-tooltip="{{system.xp}} XP to spend. The “+ XP” buttons on Cores, Cultivations and Assets use it. Change it under Identity.">XP {{system.xp}}</span>
+      <span class="chip" data-tooltip="Macca carried, in the pocket. Savings: {{system.savings}}♄. Change it under Identity.">{{system.mag}}♄</span>
+      {{#if isWorldBeing}}<span class="chip">World Being</span>{{/if}}
+      <span class="chip soft" data-tooltip="The rulebook this world plays. The GM picks it in Configure Settings → System → Rules version.">Rules {{rulesLabel}}</span>
+    </div>
+  </div>
+</header>

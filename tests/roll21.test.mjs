@@ -256,9 +256,7 @@ test("lost Head HP offers Stun and Morale Check buttons, on the card and from th
   await assert.rejects(() => runHeadCheck21(flag, "stun", {resolve, isGM: false}), /A GM or the owner of Test/);
   await assert.rejects(() => runHeadCheck21({actor: "Actor.gone"}, "stun", {resolve, isGM: true}), /no longer available/);
   const {readFileSync} = await import("node:fs");
-  const sheet = readFileSync(new URL("../templates/actor-21.hbs", import.meta.url), "utf8");
-  assert.match(sheet, /data-action="stun21"[^>]*>Stun Check<\/button><button type="button" data-action="incap21"[^>]*>Morale Check \(1 Morale\)/);
+  const sheet = readFileSync(new URL("../templates/sheet/violence.hbs", import.meta.url), "utf8");
+  assert.match(sheet, /data-action="stun21"[^>]*>Stun Check<\/button>\s*<button type="button" data-action="incap21"[^>]*>Morale Check/);
   assert.doesNotMatch(sheet, /anyDisabled/, "the Morale Check button no longer waits for a Disabled Part");
-  assert.doesNotMatch(sheet, /data-panel="inventory"/, "Inventory is folded into the Combat & Gear tab");
-  assert.match(sheet, /data-panel="combat">Combat &amp; Gear<\/button>/); assert.match(sheet, /data-panel="combat"><h2>Gear Slots/);
 });

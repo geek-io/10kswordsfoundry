@@ -1,5 +1,5 @@
 // Optional AA integration: https://github.com/theripper93/autoanimations/blob/main/src/system-support/external.js
-import {usesRules21} from './rules-version.mjs?v=0.3.26';
+import {usesRules21} from './rules-version.mjs?v=0.4.0';
 const SYSTEM='10kswordsfoundry';
 
 // Dice So Nice: 2.1 rolls are spoken by a character, so on other clients DSN can resolve the
@@ -9,8 +9,8 @@ const SYSTEM='10kswordsfoundry';
 // A /r command has no character speaker, so it is never touched. World setting; default on.
 export function registerDiceSoNice21(){
  game.settings.register(SYSTEM,'forcePlayerDice21',{
-  name:'Force player dice (2.1)',
-  hint:'In a 2.1 world, a roll made from a character sheet uses the Dice So Nice appearance of the player assigned to that character — the same dice a /r command shows them — instead of whoever clicked. Turn off to let Dice So Nice choose on its own.',
+  name:'Force player dice',
+  hint:'Under Rules 2.2 and 2.1, a roll made from a character sheet uses the Dice So Nice appearance of the player assigned to that character — the same dice a /r command shows them — instead of whoever clicked. Turn off to let Dice So Nice choose on its own.',
   scope:'world',config:true,type:Boolean,default:true});
  Hooks.on('diceSoNiceRollStart',(messageId,context)=>{
   try{

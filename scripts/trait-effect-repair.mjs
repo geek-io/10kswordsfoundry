@@ -1,3 +1,4 @@
+import {usesRules21,MODULE_203} from "./rules-version.mjs?v=0.4.0";
 // Restore only identified stock Grimoire copies whose embedded effects were lost.
 export function missingTraitEffects(item,catalog){
  if(item.type!=='trait'||(item.effects?.contents??[]).length)return [];
@@ -5,9 +6,10 @@ export function missingTraitEffects(item,catalog){
  return structuredClone(source?.effects??[]);
 }
 export async function repairTraitEffects(){
+ if(usesRules21()||!game.modules?.get(MODULE_203)?.active)return; // 2.0.3 stock data only comes with its module
  if(!game.user.isGM||game.users.activeGM?.id!==game.user.id)return;
  if(game.settings.get('10kswordsfoundry','traitEffectRepairVersion')>=37)return;
- const response=await fetch('systems/10kswordsfoundry/data/grimoire-traits.json');
+ const response=await fetch(`modules/${MODULE_203}/data/grimoire-traits.json`);
  if(!response.ok)throw new Error('Grimoire Trait repair data could not be loaded.');
  const catalog=await response.json();
  const items=[...game.items.contents];

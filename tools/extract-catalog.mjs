@@ -38,5 +38,5 @@ for(const [key,ammo] of Object.entries(AMMO).filter(([key])=>key!=='custom'))add
 for(const [name,cost,form] of [['Siderite Shard',50,'Refined'],['Siderite Fragments',500,'Divine'],['Siderite Core',5000,'Immortal']])add(name,'gear','Crafting',102,{magCost:cost,slots:0,description:`Weapon reinforcement material for ${form} Form. Exchange value ${cost} Mag. Carry cost and rarity are unspecified; review with the Intercessor.`});
 const folders=[...new Set([...Object.values(groups),'Ammunition','Crafting'])].sort().map(name=>({_id:id(name),name,type:'Item',folder:null,sorting:'a',color:null}));
 for(const item of items){item.img=defaultItemIcon(item.type,item.img);item.name=titleCase(item.name);item.system.description=paragraphText(item.system.description);}
-await mkdir('data',{recursive:true});await writeFile('data/non-sect-items.json',JSON.stringify({folders,items},null,2));
+await mkdir('data',{recursive:true});await writeFile('modules/10kswords-203/data/non-sect-items.json',JSON.stringify({folders,items},null,2));
 console.log(items.length+' records');for(const item of items)console.log(item.flags['10kswordsfoundry'].sourcePage,item.name,item.type,item.system.magCost??'?');

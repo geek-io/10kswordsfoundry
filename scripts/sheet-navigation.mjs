@@ -1,4 +1,5 @@
 export function activatePanel(sheet,panel) {
+ if(sheet._showPanel)return sheet._showPanel(panel); // the inked sheet has its tabs marked in its templates
  if(panel==='state')panel='combat';
  // Rules 2.1 folds Inventory into Combat & Gear: a remembered or requested tab that no longer exists falls back to it.
  if(panel==='inventory'&&!sheet.element.querySelector('[data-action="sheetPanel"][data-panel="inventory"]'))panel='combat';
@@ -21,4 +22,5 @@ export function activatePanel(sheet,panel) {
  }
 }
 export function sheetPanel(event,target){activatePanel(this,target.dataset.panel);}
-export async function openCompendium(){const {openLibrary}=await import('./browser.mjs?v=0.3.26');return openLibrary();}
+/** From a sheet: `data-shelf` on the button picks the shelf, and what is found can be added to that character. */
+export async function openCompendium(event,target){const {openLibrary}=await import('./browser.mjs?v=0.4.0');return openLibrary({shelf:target?.dataset?.shelf??'',actor:this?.document?.documentName==='Actor'?this.document:null});}

@@ -195,7 +195,7 @@ for(const type of ['job','trait']){const model=new CONFIG.Item.dataModels[type](
 assert.equal(new allModels.SwordsTraitData({level:15},{strict:true}).level,15);
 // Catalog descriptions are plain text; browser HTML sanitation is outside this model-only harness.
 foundry.utils.cleanHTML??=value=>value;
-const catalog=JSON.parse(await readFile('data/non-sect-items.json','utf8'));
+const catalog=JSON.parse(await readFile('modules/10kswords-203/data/non-sect-items.json','utf8'));
 for(const item of catalog.items){const [result]=validateImport([item]);assert.equal(result.type,item.type);}
 console.log(`All ${catalog.items.length} compendium entries validate against real Foundry models; Trait levels and removed fields verified.`);
 for(const [type,Model] of Object.entries(CONFIG.Item.dataModels)){

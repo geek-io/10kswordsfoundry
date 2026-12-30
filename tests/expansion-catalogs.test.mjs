@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {grantedItems} from '../scripts/job-grants.mjs';
 import {validateJobChoices} from '../scripts/jobs.mjs';
 import {modifierProfile} from '../scripts/modifiers.mjs';
-const load=async name=>JSON.parse(await readFile(`data/${name}.json`,'utf8'));
+const load=async name=>JSON.parse(await readFile(`modules/10kswords-203/data/${name}.json`,'utf8'));
 const [traits,equipment,jobs]=await Promise.all(['worldbeing-traits','sect-equipment','jobs'].map(load));
 test('complete World Being table and Sect equipment retain rules, folder hierarchy and supported item types',()=>{
  assert.equal(traits.items.length,16);assert.equal(equipment.items.length,37);

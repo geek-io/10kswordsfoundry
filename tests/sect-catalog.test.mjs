@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {filterLibrary,searchableItem} from '../scripts/library-service.mjs';
 const counts={'sect-licenses':156,'sect-technicks':74,'sect-magicks':52};
-const packs=Object.fromEntries(await Promise.all(Object.keys(counts).map(async name=>[name,JSON.parse(await readFile(new URL(`../data/${name}.json`,import.meta.url),'utf8'))])));
+const packs=Object.fromEntries(await Promise.all(Object.keys(counts).map(async name=>[name,JSON.parse(await readFile(new URL(`../modules/10kswords-203/data/${name}.json`,import.meta.url),'utf8'))])));
 const all=Object.entries(packs).flatMap(([pack,catalog])=>catalog.items.map(item=>({...item,pack})));
-const uuid=item=>`Compendium.10kswordsfoundry.${item.pack}.Item.${item._id}`;
+const uuid=item=>`Compendium.10kswords-203.${item.pack}.Item.${item._id}`;
 const byUuid=new Map(all.map(item=>[uuid(item),item]));
 const find=name=>all.find(item=>item.name===name&&item.type!=='license');
 

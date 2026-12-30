@@ -1,3 +1,4 @@
+import {usesRules21,MODULE_203} from "./rules-version.mjs?v=0.4.0";
 // Add stock action definitions only to identifiable, otherwise empty copies.
 export function technickActionPatch(item,catalog){
  if(item.type!=='technique'||item.system.specialAttacks?.length)return null;
@@ -11,8 +12,9 @@ export function technickActionPatch(item,catalog){
  return patch;
 }
 export async function repairTechnickActions(){
+ if(usesRules21()||!game.modules?.get(MODULE_203)?.active)return; // 2.0.3 stock data only comes with its module
  if(!game.user.isGM||game.users.activeGM?.id!==game.user.id||game.settings.get('10kswordsfoundry','technickActionsVersion')>=43)return;
- const response=await fetch('systems/10kswordsfoundry/data/sect-technicks.json');
+ const response=await fetch(`modules/${MODULE_203}/data/sect-technicks.json`);
  if(!response.ok)throw Error('Could not load Technick Special Abilities.');
  const catalog=await response.json(),items=[...game.items.contents],actors=[...game.actors.contents];
  for(const scene of game.scenes)for(const token of scene.tokens)if(!token.actorLink&&token.actor)actors.push(token.actor);

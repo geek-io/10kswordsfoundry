@@ -1,15 +1,16 @@
-import {conditionStats,injuryChanges} from "./conditions.mjs?v=0.3.26";
-import { equipmentEffectSuppressed } from "./effects.mjs?v=0.3.26";
-import { modifierProfile } from "./modifiers.mjs?v=0.3.26";
-import {derive21} from './rules21.mjs?v=0.3.26';
-import {resolveEffectValue} from './effect-values.mjs?v=0.3.26';
+import {conditionStats,injuryChanges} from "./conditions.mjs?v=0.4.0";
+import { equipmentEffectSuppressed } from "./effects.mjs?v=0.4.0";
+import { modifierProfile } from "./modifiers.mjs?v=0.4.0";
+import {rulesItems,hiddenItem20} from './rules-version.mjs?v=0.4.0';
+import {derive21} from './ruleset.mjs?v=0.4.0';
+import {resolveEffectValue} from './effect-values.mjs?v=0.4.0';
 export class SwordsActiveEffect extends foundry.documents.ActiveEffect {
   static applyChange(target,change,options={}){
     try{return super.applyChange(target,{...change,value:resolveEffectValue(change.value,change.effect,target)},options);}
     catch(error){console.warn(`10,000 Swords: effect '${change.effect?.name??change.key}' could not apply: ${error.message}`);return {};}
   }
   get isSuppressed() {
-    return super.isSuppressed || (this.transfer && this.parent?.documentName === "Item" && equipmentEffectSuppressed(this.parent));
+    return super.isSuppressed || (this.transfer && this.parent?.documentName === "Item" && (hiddenItem20(this.parent) || equipmentEffectSuppressed(this.parent)));
   }
 }
 export class SwordsActor extends foundry.documents.Actor {
@@ -49,11 +50,11 @@ export class SwordsActor extends foundry.documents.Actor {
     super.prepareDerivedData();
     if(this.system.armor)this.system.armor.value=Math.min(this.system.armor.value,this.system.armor.max);
     this.system.health.value=Math.min(this.system.health.value,this.system.health.max);
-    const penalty=this.items.contents.filter(item=>item.type==='weapon'&&item.system.equipped)
+    const penalty=rulesItems(this).filter(item=>item.type==='weapon'&&item.system.equipped)
       .reduce((sum,item)=>sum+modifierProfile(item.system).movement,0);
     this.system.movement=Math.max(0,this.system.movement+penalty);
     Object.assign(this.system,conditionStats(this.system));
     // Rules 2.1 derived values; computed for every actor but displayed only when 2.1 is selected.
-    try{this.system.r21=derive21(this.system,this.items.contents,{now:globalThis.game?.time?.worldTime??null});}catch(error){console.warn("10,000 Swords | 2.1 derived data failed.",error);}
+    try{this.system.r21=derive21(this.system,rulesItems(this),{now:globalThis.game?.time?.worldTime??null});}catch(error){console.warn("10,000 Swords | 2.1 derived data failed.",error);}
   }
 }

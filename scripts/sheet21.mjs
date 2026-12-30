@@ -1,28 +1,28 @@
 // Rules 2.1 character sheet context and actions. Used only when the GM selects the 2.1 ruleset.
+import {rulesItems} from "./rules-version.mjs?v=0.4.0";
 import {CORES, CULTIVATIONS_21, ASSETS_21, PARTS, PART_KEYS, CONDITIONS_21, ATTACHMENT_STRENGTHS, MAX_STARS,
-  derive21, advancementCost, healingDays, weaponProfile21, bestWeaponCore21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.3.26";
-import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.3.26";
-import {escapeHTML} from "./resolution.mjs?v=0.3.26";
+  derive21, advancementCost, healingDays, weaponProfile21, bestWeaponCore21, qualifiesForLicense21, SIDHI_REALMS, recoverFlame21, consumableUse22, companions22, flashCost22, cleaveDepth, PROFILES, morphOptions21, flameMaximum21, MERIDIANS_22, CLOSED_MERIDIAN_KEYS_22, OPEN_MERIDIAN_XP_22, TIMINGS_22, TEMP_FLAME_MAX_22, meridianLayout22, gainTempFlame22} from "./rules21.mjs?v=0.4.0";
+import {rollCheck21, killTheBuddha, findOpening21, castMagick21, breakCasting22, countermagick22, stunCheck, incapacitationCheck, randomPart, damagePart} from "./roll21.mjs?v=0.4.0";
+import {escapeHTML} from "./resolution.mjs?v=0.4.0";
 const SYSTEM_ID = "10kswordsfoundry";
-import {castProfile22, castingMove22} from "./casting22.mjs?v=0.3.26";
-import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.3.26";
-import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.3.26";
-import {glean22} from "./glean22.mjs?v=0.3.26";
-import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.3.26";
-import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.3.26";
-import {ammoSummary21} from "./ammunition.mjs?v=0.3.26";
-import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.3.26";
-import {deviationCheck21} from "./scorch21.mjs?v=0.3.26";
-import {namedRating21} from "./rules21.mjs?v=0.3.26";
-import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.3.26";
-import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.3.26";
-import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.3.26";
-import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.3.26";
-import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.3.26";
-import {craft22, finishCraft22} from "./craft22.mjs?v=0.3.26";
-import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.3.26";
+import {castProfile22, castingMove22} from "./casting22.mjs?v=0.4.0";
+import {activateTechnick21, releaseTechnick21, technickRows21} from "./technick21.mjs?v=0.4.0";
+import {changeGodsMind21, rollDisposition21, convictionStatus22} from "./social21.mjs?v=0.4.0";
+import {glean22} from "./glean22.mjs?v=0.4.0";
+import {DISPOSITIONS21} from "./social-rules21.mjs?v=0.4.0";
+import {assetRows21, barangRows21, raiseAsset21, ingestBarang21, ejectBarang21} from "./assets21.mjs?v=0.4.0";
+import {ammoSummary21} from "./ammunition.mjs?v=0.4.0";
+import {JOB_BOARDS_22, BASIC_JOBS_22, LICENSE_XP_22, BASIC_LICENSE_XP_22, WEEK_SHIFT_DAYS_22, licenseXp22, boardState22, heldTiles22, licenseBlock22, jobInfo22} from "./licenses22.mjs?v=0.4.0";
+import {deviationCheck21} from "./scorch21.mjs?v=0.4.0";
+import {namedRating21} from "./rules21.mjs?v=0.4.0";
+import {eat22, cook22, forage22, endMealNow22, spendBuff22, useHygieneItem22, hygiene22, survivalContext22} from "./food22.mjs?v=0.4.0";
+import {economyContext22, startWeek22, settlement22} from "./week22.mjs?v=0.4.0";
+import {spendXp22, refine22, ascend22, progressionContext22} from "./refine22.mjs?v=0.4.0";
+import {perversionContext22, gainPerversion22} from "./perversion22.mjs?v=0.4.0";
+import {projectContext22, newProjectDialog22, rollProject22, removeProject22, projects22} from "./project22.mjs?v=0.4.0";
+import {craft22, finishCraft22} from "./craft22.mjs?v=0.4.0";
+import {enduranceContext22, labor22, rest22, clearFatigue22, stayAwake22, drink22, bender22} from "./endurance22.mjs?v=0.4.0";
 
-export const ACTOR_TEMPLATE_21 = "systems/10kswordsfoundry/templates/actor-21.hbs";
 const int = value => Math.trunc(Number(value) || 0);
 const LISTS = {attachments: {text: "", strength: 1}, assets: {key: "custom", name: "", stars: 1, notes: ""}, esoteric: {name: "", value: 1, core: "spi"}};
 
@@ -33,12 +33,12 @@ export function assetChoices() {
 const STAR_22 = count => "✦".repeat(Math.max(0, int(count)));
 const recorded22 = document => { const list = document.flags?.[SYSTEM_ID]?.licenses22; return Array.isArray(list) ? list.filter(row => JOB_BOARDS_22[row?.job] || BASIC_JOBS_22[row?.job]).map(row => ({job: row.job, owned: [...(row.owned ?? [])], ...(row.shown ? {shown: true} : {})})) : []; };
 const tileItem22 = (document, tile) => { const norm = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, ""), names = new Set([norm(tile.name), norm(tile.item ?? tile.name)]);
-  return (document.items?.contents ?? []).find(item => ["technique", "magick", "weapon", "fashion", "gear"].includes(item.type) && names.has(norm(item.name))) ?? null; };
-const held22 = (document, job) => heldTiles22(job, recorded22(document).find(row => row.job === job)?.owned ?? [], (document.items?.contents ?? []).filter(item => item.type !== "barang").map(item => item.name));
+  return rulesItems(document).find(item => ["technique", "magick", "weapon", "fashion", "gear"].includes(item.type) && names.has(norm(item.name))) ?? null; };
+const held22 = (document, job) => heldTiles22(job, recorded22(document).find(row => row.job === job)?.owned ?? [], rulesItems(document).filter(item => item.type !== "barang").map(item => item.name));
 
 /** The Job License Boards shown on a 2.2 sheet: one per ingested Barang, per Board with a recorded License, and any the player added. */
 export function licenseBoards22(document) {
-  const system = document.system, items = document.items?.contents ?? [], rows = recorded22(document);
+  const system = document.system, items = rulesItems(document), rows = recorded22(document);
   const ingested = new Set(items.filter(item => item.type === "barang" && item.system.ingested).map(item => item.system.sect));
   const carried = new Set(items.filter(item => item.type === "barang").map(item => item.system.sect));
   // A Board is shown for a Barang on the sheet, or when someone pressed Show Board. Licenses recorded for a Job whose Barang has left the sheet are kept but not shown.
@@ -56,12 +56,12 @@ export function licenseBoards22(document) {
 }
 
 const basicYantra22 = (document, job) => { const norm = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, ""), name = norm(BASIC_JOBS_22[job]?.yantra);
-  return name ? (document.items?.contents ?? []).find(item => ["technique", "magick"].includes(item.type) && norm(item.name) === name) ?? null : null; };
+  return name ? rulesItems(document).find(item => ["technique", "magick"].includes(item.type) && norm(item.name) === name) ?? null : null; };
 const basicHeld22 = (document, job) => !!recorded22(document).find(row => row.job === job)?.owned.includes("Y") || !!basicYantra22(document, job);
 
 /** Job & Wage rows for a 2.2 sheet: one per Job whose Barang is on the sheet, the ingested one first. */
 export function jobRows22(document) {
-  const items = document.items?.contents ?? [], isGM = !!globalThis.game?.user?.isGM, seen = new Set();
+  const items = rulesItems(document), isGM = !!globalThis.game?.user?.isGM, seen = new Set();
   const rows = items.filter(item => item.type === "barang").toSorted((a, b) => Number(!!b.system.ingested) - Number(!!a.system.ingested)).flatMap(item => {
     const info = jobInfo22(item.system.sect);
     if (!info || seen.has(info.job)) return [];
@@ -85,14 +85,14 @@ export function jobItems22(document, job) {
 /** Builds the 2.1 sheet context on top of the shared (inventory, effects, notes) context. */
 export function prepareActor21(document, context) {
   const system = document.system, source = document.toObject?.().system ?? system;
-  const derived = system.r21 ?? derive21(system, document.items?.contents ?? []);
+  const derived = system.r21 ?? derive21(system, rulesItems(document));
   const cost = (kind, value) => { try { return advancementCost(kind, value).xp; } catch { return null; } };
-  const magicks = (document.items?.contents ?? []).filter(item => item.type === "magick").toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+  const magicks = rulesItems(document).filter(item => item.type === "magick").toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
   const casting = magicks.find(item => item.id === source.casting?.itemId);
-  const abilityCount = (document.items?.contents ?? []).filter(item => ["technique", "magick"].includes(item.type)).length;
+  const abilityCount = rulesItems(document).filter(item => ["technique", "magick"].includes(item.type)).length;
   const flameMax = derived.flameMax ?? flameMaximum21(source.sidhi);
   // Rules 2.2 p.202: Yantras (Technicks and Magicks) slot into named Meridians. The Meridian is kept as an item flag.
-  const yantras = (document.items?.contents ?? []).filter(item => ["technique", "magick"].includes(item.type)).toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+  const yantras = rulesItems(document).filter(item => ["technique", "magick"].includes(item.type)).toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .map(item => ({id: item.id, name: item.name, kind: item.type === "magick" ? "Magick" : "Technick", meridian: MERIDIANS_22[item.flags?.[SYSTEM_ID]?.meridian22] ? item.flags[SYSTEM_ID].meridian22 : ""}));
   const layout = meridianLayout22(source, yantras), meridians = layout.open.length;
   return {
@@ -143,7 +143,7 @@ export function prepareActor21(document, context) {
     projects22: projectContext22(document).map(p => p.kind === "conviction" ? convictionStatus22(p) : p),
     flash22: {used: Math.max(0, int(source.flashes)), cost: flashCost22(source.flashes)},
     tempFlame22: {value: Math.max(0, int(source.tempFlame)), installed: Math.max(0, int(source.tempInstalled)), max: TEMP_FLAME_MAX_22, over: int(source.tempFlame) > TEMP_FLAME_MAX_22},
-    weaponRows21: (document.items?.contents ?? []).filter(item => item.type === "weapon" && item.system.equipped).map(item => {
+    weaponRows21: rulesItems(document).filter(item => item.type === "weapon" && item.system.equipped).map(item => {
       // A weapon rolled with more than one Core (a Sword: Physique or Motorics) deals that Core's damage: show each figure.
       const cores = document.system?.cores, profile = weaponProfile21(item.system, {cores, core: bestWeaponCore21(item.system, cores)});
       const byCore = profile.coreChoices.map(core => ({core, damage: weaponProfile21(item.system, {cores, core}).damage}));

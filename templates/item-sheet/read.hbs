@@ -1,0 +1,8 @@
+<section class="page" data-tab="overview">
+  {{#if ink.figures.length}}<dl class="wide item-figures">{{#each ink.figures}}<div data-tooltip="{{tip}}"><dt>{{label}}</dt><dd>{{value}}</dd>{{#if small}}<dd class="small">{{small}}</dd>{{/if}}</div>{{/each}}</dl>{{/if}}
+  <article class="card wide notes">
+    {{#if ink.chips.length}}<p class="item-tags">{{#each ink.chips}}<span>{{this}}</span>{{/each}}</p>{{/if}}
+    {{#if ink.lines.length}}<ul class="item-lines">{{#each ink.lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+    {{#if editable}}<prose-mirror name="system.description" value="{{descriptionEditor}}" data-document-uuid="{{item.uuid}}" toggled>{{{descriptionHTML}}}</prose-mirror>{{else}}<div class="prose">{{{descriptionHTML}}}</div>{{/if}}
+  </article>
+</section>

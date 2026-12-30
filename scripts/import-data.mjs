@@ -1,10 +1,13 @@
-import {titleCase,paragraphText} from "./import-format.mjs?v=0.3.26";
-import {splitBookText} from './import-boundaries.mjs?v=0.3.26';
-import {bookEntries} from "./book-text.mjs?v=0.3.26";
-import {LICENSE_CHOICES} from './licenses.mjs?v=0.3.26';
-import {MODIFIER_CHOICES} from './modifiers.mjs?v=0.3.26';
-import {isRawJobText,jobParts,jobDescription} from './job-text.mjs?v=0.3.26';
-import {textItems21,IMPORT_TYPES_21} from './import21.mjs?v=0.3.26';
+import {titleCase,paragraphText} from "./import-format.mjs?v=0.4.0";
+import {splitBookText} from './import-boundaries.mjs?v=0.4.0';
+import {bookEntries} from "./book-text.mjs?v=0.4.0";
+import {LICENSE_CHOICES} from './licenses.mjs?v=0.4.0';
+import {MODIFIER_CHOICES} from './modifiers.mjs?v=0.4.0';
+import {isRawJobText,jobParts,jobDescription} from './job-text.mjs?v=0.4.0';
+import {textItems21 as text22,IMPORT_TYPES_21} from './import21.mjs?v=0.4.0';
+import {textItems21 as text21} from './r21/import21.mjs?v=0.4.0';
+import {plays21} from './rules-version.mjs?v=0.4.0';
+const textItems21=(...args)=>(plays21()?text21:text22)(...args);
 export const IMPORT_TYPES={weapon:'Weapon',fashion:'Fashion',gear:'Gear',accessory:'Accessory',ammunition:'Ammo',job:'Job',license:'License',technique:'Technick',magick:'Magick',trait:'Trait',weaponMod:'Weapon Mod',gambit:'World Being Gambit',salvage:'Salvage',asset:'Asset (2.1)',barang:'Barang (2.1)'};
 /** The types the importer offers: the 2.1 list under Rules 2.1, otherwise the 2.0.3 list without the 2.1-only types. */
 export function importTypes(rules21=false){if(rules21)return {...IMPORT_TYPES_21};const {asset,barang,...legacy}=IMPORT_TYPES;return legacy;}

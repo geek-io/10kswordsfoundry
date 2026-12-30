@@ -1,0 +1,22 @@
+/* Written by tools/look/make-look.mjs: a colour set per Advanced Job. Do not edit by hand. */
+.tenk { --job: #b0003a; --onjob: #ffffff; --jobdark: #ff3678; --joblight: #b0003a; --riotdark: #6f0126; --riotlight: #cfa5b1; --pop: #ffc27a; }
+.tenk[data-job="Asuri"] { --job: #1f3390; --onjob: #ffffff; --jobdark: #7285e1; --joblight: #1f3390; --riotdark: #7d111e; --riotlight: #d4abae; --pop: #ff5a4a; }
+.tenk[data-job="Aswang"] { --job: #b0003a; --onjob: #ffffff; --jobdark: #ff3678; --joblight: #b0003a; --riotdark: #6f0126; --riotlight: #cfa5b1; --pop: #ffc27a; }
+.tenk[data-job="Bidadari"] { --job: #17408f; --onjob: #ffffff; --jobdark: #5a8ae5; --joblight: #17408f; --riotdark: #0f397f; --riotlight: #acb9d2; --pop: #ffd98a; }
+.tenk[data-job="Dracontine"] { --job: #9fcdf0; --onjob: #0b0a0c; --jobdark: #9fcdf0; --joblight: #1b6ead; --riotdark: #93131e; --riotlight: #dcacae; --pop: #ffffff; }
+.tenk[data-job="Eskatonian"] { --job: #540cf0; --onjob: #ffffff; --jobdark: #9e74f8; --joblight: #540cf0; --riotdark: #2e0f8b; --riotlight: #b8aad6; --pop: #ffffff; }
+.tenk[data-job="Fangshi"] { --job: #0b7a4b; --onjob: #ffffff; --jobdark: #0e9f62; --joblight: #0b7548; --riotdark: #075033; --riotlight: #aac2b6; --pop: #bff5d4; }
+.tenk[data-job="Houyi"] { --job: #c23c08; --onjob: #ffffff; --jobdark: #f55212; --joblight: #bd3a08; --riotdark: #7b2807; --riotlight: #d3b3a6; --pop: #ffb63d; }
+.tenk:is([data-job="Immanent"], [data-job="Imma"]) { --job: #efece8; --onjob: #0b0a0c; --jobdark: #efece8; --joblight: #766752; --riotdark: #423f41; --riotlight: #bfbcbb; --pop: #ffffff; }
+.tenk[data-job="Jyotisha"] { --job: #fccc84; --onjob: #0b0a0c; --jobdark: #fccc84; --joblight: #975c04; --riotdark: #1d39aa; --riotlight: #b1b9e1; --pop: #ffffff; }
+.tenk[data-job="Katalonan"] { --job: #f7a3b8; --onjob: #0b0a0c; --jobdark: #f7a3b8; --joblight: #d01242; --riotdark: #7d2840; --riotlight: #d4b3bb; --pop: #ffffff; }
+.tenk[data-job="Luciferian"] { --job: #74421f; --onjob: #ffffff; --jobdark: #ca7539; --joblight: #74421f; --riotdark: #442110; --riotlight: #c0b1a9; --pop: #ffb070; }
+.tenk[data-job="Mendicant"] { --job: #fce40c; --onjob: #0b0a0c; --jobdark: #fce40c; --joblight: #736701; --riotdark: #5f5601; --riotlight: #cac4a4; --pop: #ffffff; }
+.tenk[data-job="Metomian"] { --job: #cc1245; --onjob: #ffffff; --jobdark: #f04f7b; --joblight: #cc1245; --riotdark: #540a23; --riotlight: #c5a8b0; --pop: #ff8fb0; }
+.tenk[data-job="Nezha"] { --job: #c81e1e; --onjob: #ffffff; --jobdark: #e76060; --joblight: #c81e1e; --riotdark: #7b0c0c; --riotlight: #d3a9a8; --pop: #ffd91a; }
+.tenk[data-job="Sapphire Star"] { --job: #1547c4; --onjob: #ffffff; --jobdark: #5c85ee; --joblight: #1547c4; --riotdark: #162b6d; --riotlight: #afb5cb; --pop: #ffb63d; }
+.tenk[data-job="Sword Dialectician"] { --job: #9c1f33; --onjob: #ffffff; --jobdark: #df6075; --joblight: #9c1f33; --riotdark: #420f17; --riotlight: #bfaaac; --pop: #e8dcc8; }
+.tenk[data-job="Techgnostic"] { --job: #84f5cc; --onjob: #0b0a0c; --jobdark: #84f5cc; --joblight: #0a764e; --riotdark: #0a5584; --riotlight: #aac4d3; --pop: #ffffff; }
+.tenk:is([data-job="Ultramystic"], [data-job="Ultra Mystic"]) { --job: #9a0c48; --onjob: #ffffff; --jobdark: #f14990; --joblight: #9a0c48; --riotdark: #2e2052; --riotlight: #b8b0c1; --pop: #f5b7ff; }
+.tenk[data-job="Wukong"] { --job: #0a735a; --onjob: #ffffff; --jobdark: #0e9d7b; --joblight: #0a735a; --riotdark: #7d3011; --riotlight: #d4b6aa; --pop: #ffd020; }
+.tenk[data-job="Zhongkui"] { --job: #2b6797; --onjob: #ffffff; --jobdark: #4991cb; --joblight: #2b6797; --riotdark: #193959; --riotlight: #b0b9c4; --pop: #ff6a5a; }

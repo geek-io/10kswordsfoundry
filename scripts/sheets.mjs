@@ -1,39 +1,39 @@
-import {WEAPON_REQUIREMENTS} from './special-abilities.mjs?v=0.3.26';
-import {animationContext,playItemAnimation} from './animations.mjs?v=0.3.26';
-import {useConsumable} from './consumables.mjs?v=0.3.26';
-import {CULTIVATION_DETAILS} from './cultivations.mjs?v=0.3.26';
-import {grantSnapshot} from './job-grants.mjs?v=0.3.26';
-import {defaultItemIcon} from './item-icons.mjs?v=0.3.26';
-import {abilityView,isAbility,isInternalized} from './ability-state.mjs?v=0.3.26';
-import {armorTrack} from './health.mjs?v=0.3.26';
-import {inflictedConditions,resolveOngoing} from './mod-conditions.mjs?v=0.3.26';
-import {useAbility,resourceSymbols,AREA_SHAPES} from "./abilities.mjs?v=0.3.26";
-import {RANKS,licenseIdentity,licenseLabel} from "./licenses.mjs?v=0.3.26";
-import {RARITIES} from "./rarity.mjs?v=0.3.26";
-import {interruptAttack} from "./interrupt.mjs?v=0.3.26";
-import {activatePanel,sheetPanel,openCompendium} from "./sheet-navigation.mjs?v=0.3.26";
-import {resolveDefense,recentAttacks,escapeHTML} from "./resolution.mjs?v=0.3.26";
-import {CONDITIONS,assertAction,restChanges} from "./conditions.mjs?v=0.3.26";
-import { sixesHTML, requireFreeHand, wieldedWeapons, tagBonus, inSamadhi, enterSamadhi } from "./roll-support.mjs?v=0.3.26";
-import { attackCultivation, combatModifiers } from "./combat.mjs?v=0.3.26";
-import { healthSutra } from "./health.mjs?v=0.3.26";
-import { createEffect, editEffect, toggleEffect, removeEffect, effectRows } from "./effects.mjs?v=0.3.26";
-import { editorValue, enriched } from "./rich-text.mjs?v=0.3.26";
-import { slotSummary } from "./slots.mjs?v=0.3.26";
-import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.3.26";
-import { MODIFIER_CHOICES, modifierProfile, AFFINITIES } from "./modifiers.mjs?v=0.3.26";
-import { UPGRADE_CHOICES, weaponDetails, validateWeapon, installMod } from "./weapons.mjs?v=0.3.26";
-import { LICENSE_CHOICES, LICENSE_DENIED, qualifiesForLicense } from "./licenses.mjs?v=0.3.26";
-import { applyJobToActor } from "./jobs.mjs?v=0.3.26";
-import { CULTIVATIONS, checkFormula, summarizeCheck } from "./rules.mjs?v=0.3.26";
+import {WEAPON_REQUIREMENTS} from './special-abilities.mjs?v=0.4.0';
+import {animationContext,playItemAnimation} from './animations.mjs?v=0.4.0';
+import {useConsumable} from './consumables.mjs?v=0.4.0';
+import {CULTIVATION_DETAILS} from './cultivations.mjs?v=0.4.0';
+import {grantSnapshot} from './job-grants.mjs?v=0.4.0';
+import {defaultItemIcon} from './item-icons.mjs?v=0.4.0';
+import {abilityView,isAbility,isInternalized} from './ability-state.mjs?v=0.4.0';
+import {armorTrack} from './health.mjs?v=0.4.0';
+import {inflictedConditions,resolveOngoing} from './mod-conditions.mjs?v=0.4.0';
+import {useAbility,resourceSymbols,AREA_SHAPES} from "./abilities.mjs?v=0.4.0";
+import {RANKS,licenseIdentity,licenseLabel} from "./licenses.mjs?v=0.4.0";
+import {RARITIES} from "./rarity.mjs?v=0.4.0";
+import {interruptAttack} from "./interrupt.mjs?v=0.4.0";
+import {activatePanel,sheetPanel,openCompendium} from "./sheet-navigation.mjs?v=0.4.0";
+import {resolveDefense,recentAttacks,escapeHTML} from "./resolution.mjs?v=0.4.0";
+import {CONDITIONS,assertAction,restChanges} from "./conditions.mjs?v=0.4.0";
+import { sixesHTML, requireFreeHand, wieldedWeapons, tagBonus, inSamadhi, enterSamadhi } from "./roll-support.mjs?v=0.4.0";
+import { attackCultivation, combatModifiers } from "./combat.mjs?v=0.4.0";
+import { healthSutra } from "./health.mjs?v=0.4.0";
+import { createEffect, editEffect, toggleEffect, removeEffect, effectRows } from "./effects.mjs?v=0.4.0";
+import { editorValue, enriched } from "./rich-text.mjs?v=0.4.0";
+import { slotSummary } from "./slots.mjs?v=0.4.0";
+import { AMMO_CHOICES, AMMO_FAMILIES } from "./ammunition.mjs?v=0.4.0";
+import { MODIFIER_CHOICES, modifierProfile, AFFINITIES } from "./modifiers.mjs?v=0.4.0";
+import { UPGRADE_CHOICES, weaponDetails, validateWeapon, installMod } from "./weapons.mjs?v=0.4.0";
+import { LICENSE_CHOICES, LICENSE_DENIED, qualifiesForLicense } from "./licenses.mjs?v=0.4.0";
+import { applyJobToActor } from "./jobs.mjs?v=0.4.0";
+import { CULTIVATIONS, checkFormula, summarizeCheck } from "./rules.mjs?v=0.4.0";
 
-import { boundedResources, resourceLimits } from "./resources.mjs?v=0.3.26";
+import { boundedResources, resourceLimits } from "./resources.mjs?v=0.4.0";
 
-import { preserveAndLinkWanderer } from "./token-linking.mjs?v=0.3.26";
-import { usesRules21 } from "./rules-version.mjs?v=0.3.26";
-import { class21, option21, OPTION_LABELS_21, applyClass21, recordOption21 } from "./options21.mjs?v=0.3.26";
-import { ACTIONS_21, ACTOR_TEMPLATE_21, prepareActor21, normalizeLists21, assetChoices } from "./sheet21.mjs?v=0.3.26";
-import { CORES, PARTS, PROFILES, GRIPS, WEAPON_MODS_21, ARMOR_MODS_21, AFFINITIES_21, GRADES_21, qualifiesForLicense21 } from "./rules21.mjs?v=0.3.26";
+import { preserveAndLinkWanderer } from "./token-linking.mjs?v=0.4.0";
+import { usesRules21, plays21, rulesLabel, rulesItems, hiddenItem20 } from "./rules-version.mjs?v=0.4.0";
+import { class21, option21, OPTION_LABELS_21 } from "./options21.mjs?v=0.4.0";
+import { ACTIONS_21, prepareActor21, normalizeLists21, assetChoices, applyClass21, recordOption21 } from "./ruleset-windows.mjs?v=0.4.0";
+import { rulesNow, qualifiesForLicense21 } from "./ruleset.mjs?v=0.4.0";
 // 2.0.3 keeps its established License check; 2.1 maps the same prerequisites onto Cores.
 const licenseQualified = (system, license) => usesRules21() ? qualifiesForLicense21(system, license) : qualifiesForLicense(system, license);
 
@@ -54,12 +54,6 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
 
   static PARTS = { main: { template: "systems/10kswordsfoundry/templates/actor.hbs" } };
 
-  _configureRenderParts(options) {
-    const parts = super._configureRenderParts(options);
-    if (usesRules21() && parts.main) parts.main = {...parts.main, template: ACTOR_TEMPLATE_21};
-    return parts;
-  }
-
   async _onDropItem(event, item) {
     if (!this.isEditable) return null;
     if (event.target?.closest?.('[data-drop-zone="job"]') && item.type !== "job") {
@@ -68,8 +62,9 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
     }
     if(item.type==='gambit'&&this.document.type!=='npc'){ui.notifications.warn('Gambits can only be added to World Beings.');return null;}
     if (item.parent?.uuid === this.document.uuid) return super._onDropItem(event, item);
+    if (hiddenItem20(item)) { ui.notifications.warn(`${item.name} is from Rules 2.0.3 and cannot be used in a Rules ${rulesLabel()} world.`); return null; }
     if (item.type === "job" && class21(item)) {
-      if (!usesRules21()) { ui.notifications.warn("Classes belong to the 2.1 rules. Switch the Rules version to 2.1 to use them."); return null; }
+      if (!usesRules21()) { ui.notifications.warn("Classes belong to Rules 2.2 and 2.1. Switch the Rules version to use them."); return null; }
       try { return await applyClass21(this.document, item); } catch (error) { ui.notifications.error(error.message); return null; }
     }
     if (item.type === "trait" && option21(item) && usesRules21()) {
@@ -78,7 +73,7 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
       return created;
     }
     if (!["job", "license", ...EQUIPMENT_TYPES].includes(item.type)) return super._onDropItem(event, item);
-    await this.submit();
+    if (this.rendered) await this.submit();
     try {
       if (item.type === "job") return await applyJobToActor(this.document, item.toObject(),{origin:item.parent?.documentName==='Actor'?item.flags?.['10kswordsfoundry']?.jobOrigin??item.uuid:item.uuid});
       if (item.type === "license" && !licenseQualified(this.document.system, item.system)) {
@@ -91,14 +86,14 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
       data.system.equipped = item.type === "license";
       if (EQUIPMENT_TYPES.includes(item.type)) { data.system.paidMeridians = 0; data.system.paidCarry = 0; }
       if(item.type==='weapon') data.system.ammoId='';
-      if (EQUIPMENT_TYPES.includes(item.type)) return addEquipment(this.document,data);
+      if (EQUIPMENT_TYPES.includes(item.type)) return await addEquipment(this.document,data);
       return await foundry.utils.getDocumentClass("Item").create(data, {parent:this.document});
     } catch (error) { ui.notifications.error(error.message); return null; }
   }
 
   async _prepareContext(options) {
 
-    const sorted=this.document.items.contents.toSorted((a,b)=>(a.sort??0)-(b.sort??0));
+    const sorted=rulesItems(this.document).toSorted((a,b)=>(a.sort??0)-(b.sort??0));
     const context = await super._prepareContext(options);
     const source=this.document.toObject?.().system ?? this.document.system;
     const effective=[];
@@ -122,7 +117,7 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
       combatItems:sorted.filter(item=>isAbility(item)||item.type==='weapon'&&item.system.equipped).map(item=>({...abilityView(item),isAbility:isAbility(item),canAttack:item.type==='weapon'})),
       traitItems:sorted.filter(i=>i.type==='trait').toSorted((a,b)=>a.sort-b.sort).map(i=>({id:i.id,name:i.name,system:i.system,option21:OPTION_LABELS_21[option21(i)?.kind]??'',traitEnabled:i.system.active&&(!(i.effects?.contents??[]).length||(i.effects?.contents??[]).some(e=>!e.disabled)),effects:effectRows(i)})),gambitItems:sorted.filter(i=>i.type==='gambit').toSorted((a,b)=>a.sort-b.sort),salvageItems:sorted.filter(i=>i.type==='salvage').toSorted((a,b)=>a.sort-b.sort),
       abilityGroups:['technique','magick'].map(type=>({type,label:type==='magick'?'Magicks':'Technicks',items:sorted.filter(item=>item.type===type).map(abilityView)})),
-      jobItem: this.document.items.find(item => item.type === "job" && !class21(item)) ?? (usesRules21() ? null : this.document.items.find(item => item.type === "job")),
+      jobItem: sorted.find(item => item.type === "job" && !class21(item)) ?? (usesRules21() ? null : this.document.items.find(item => item.type === "job")),
       classItem21: this.document.items.find(item => item.type === "job" && class21(item)) ?? null,
       inventoryGroups:[...Object.entries({weapon:"Weapons",gear:"Gear",accessory:"Accessories",ammunition:"Ammo",weaponMod:"Weapon Mods"})].map(([type,label])=>({type,label,items:sorted.filter(item=>item.type===type).map(item=>({id:item.id,name:item.name,system:item.system,canConsume:item.type==='gear'&&item.system?.consumable?.enabled,equippable:EQUIPMENT_TYPES.includes(item.type)}))})),
       items: sorted.filter(item => !["job", "license", "fashion", "magick", "technique", "trait", "gambit", "salvage"].includes(item.type)).toSorted((a, b) => a.sort - b.sort).map(item => ({id:item.id, name:item.name, system:item.system, isTrait:item.type==='trait', canCast:item.type === "magick" && item.system.equipped, canAttack:item.type === "weapon" && item.system.equipped, canConsume:item.type==='gear'&&item.system?.consumable?.enabled,equippable:EQUIPMENT_TYPES.includes(item.type)})),
@@ -156,7 +151,7 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
 
   _itemContextOptions(){return [{label:'Remove',icon:'fa-solid fa-trash',visible:target=>this.isEditable&&!!this.document.items.get(target.dataset.itemId),onClick:(event,target)=>SwordsActorSheet.removeEquipment.call(this,event,target)}];}
 
-  // Rules 2.2 sheet: a button press re-renders the sheet; keep the reader where they were instead of jumping to the top.
+  // Rules 2.2 and 2.1 sheets: a button press re-renders the sheet; keep the reader where they were instead of jumping to the top.
   _swordsScrollers(){return this.element?[this.element.querySelector('.window-content'),...this.element.querySelectorAll('.swords, form')].filter(Boolean):[];}
   async _preRender(context, options) {
     await super._preRender?.(context, options);
@@ -175,7 +170,7 @@ export class SwordsActorSheet extends HandlebarsApplicationMixin(foundry.applica
 
     for(const row of this.element.querySelectorAll('[data-item-id]')){
       const item=this.document.items.get(row.dataset.itemId);if(!item)continue;
-      if(row.matches('li,.job-entry')){row.draggable=this.isEditable;row.classList.add('draggable');row.dataset.tooltip=await enriched(item.system.description??'',item);row.dataset.tooltipClass='swords-item-tooltip';}
+      if(row.matches('li,.job-entry')){if(this._dressRow){await this._dressRow(row,item);continue;}row.draggable=this.isEditable;row.classList.add('draggable');row.dataset.tooltip=await enriched(item.system.description??'',item);row.dataset.tooltipClass='swords-item-tooltip';}
     }
     this._dragDrop?.bind(this.element);
     this._syncResourceInputs();
@@ -746,10 +741,11 @@ export class SwordsItemSheet extends HandlebarsApplicationMixin(foundry.applicat
   async _prepareContext(options) {
 
     const system = this.document.toObject?.().system ?? this.document.system;
+    const {CORES, PARTS, PROFILES, GRIPS, WEAPON_MODS_21, ARMOR_MODS_21, AFFINITIES_21, GRADES_21} = rulesNow();
     return Object.assign(await super._prepareContext(options), {
       abilityModes:{attack:'Attack',check:'Check',automatic:'Automatic (no roll)'},targetEffectChoices:{'':'None','system.attackBonus':'Attack dice','system.defenseBonus':'Defense dice','system.checkBonus':'All check dice','system.movement':'Movement'},
       weaponRequirements:WEAPON_REQUIREMENTS,hasSpecialAttacks:['fashion','technique','weapon'].includes(this.document.type),specialAttacks:this.document.system.specialAttacks??[],damageChoices:{cut:'Cut',impact:'Impact',burn:'Burn',trauma:'Trauma',ruination:'Ruination'},
-      rules21:usesRules21(), flameWord:usesRules21()?'Flame':'Ardor', profileChoices21:{'':'— choose a Profile',...Object.fromEntries(Object.entries(PROFILES).filter(([key])=>key!=='empty').map(([key,p])=>[key,`${p.label}${p.ranged?` · ${p.range} m`:` · reach ${p.range} m`}`]))}, gripChoices21:{'':'—',...Object.fromEntries(Object.entries(GRIPS).map(([key,g])=>[key,`${g.label} (${g.mods} mods)`]))},
+      rules21:usesRules21(), book21:plays21(), rulesLabel:rulesLabel(), flameWord:usesRules21()?'Flame':'Ardor', profileChoices21:{'':'— choose a Profile',...Object.fromEntries(Object.entries(PROFILES).filter(([key])=>key!=='empty').map(([key,p])=>[key,`${p.label}${p.ranged?` · ${p.range} m`:` · reach ${p.range} m`}`]))}, gripChoices21:{'':'—',...Object.fromEntries(Object.entries(GRIPS).map(([key,g])=>[key,`${g.label} (${g.mods} mods)`]))},
       weaponMods21:Object.entries(WEAPON_MODS_21).map(([key,label])=>({key,label,checked:!!system.r21?.mods?.[key]})),
       affinityChoices21:{'':'— none',...Object.fromEntries(Object.entries(AFFINITIES_21).map(([key,a])=>[key,`${a.label} · ${CORES[a.core]?.label??a.core}`]))}, gradeChoices21:{'':'Base',...Object.fromEntries(Object.entries(GRADES_21).map(([key,g])=>[key,`${g.label} — ${g.text}`]))}, coreChoices21:Object.fromEntries(Object.entries(CORES).map(([key,c])=>[key,c.label])),
       coverage21:Object.entries(PARTS).map(([key,p])=>({key,label:p.label,value:system.r21?.coverage?.[key]??0})), armorMods21:Object.entries(ARMOR_MODS_21).map(([key,mod])=>({key,label:`${mod.label}${mod.fits==="limbs"?" [Arm/Torso/Leg]":""} — ${mod.text}`,selected:system.r21?.mod===key})), hasArmor21:['fashion','accessory','gear','armor','salvage'].includes(this.document.type),
@@ -787,5 +783,5 @@ export class SwordsItemSheet extends HandlebarsApplicationMixin(foundry.applicat
 
 }
 
-import { queueEquipment, changeEquipment, EQUIPMENT_TYPES, attackBonus, useWeapon, addEquipment } from "./equipment.mjs?v=0.3.26";
+import { queueEquipment, changeEquipment, EQUIPMENT_TYPES, attackBonus, useWeapon, addEquipment } from "./equipment.mjs?v=0.4.0";
 

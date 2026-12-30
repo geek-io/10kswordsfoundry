@@ -17,18 +17,18 @@ test("every market item compendium is registered under its 2.2 label", () => {
   assert.deepEqual([labels["goods-21"], labels["assets-21"], labels["options-21"]], ["2.2 Market Goods", "2.2 Assets", "2.2 Cultivator Discovery"]);
 });
 
-test("catalogs hold every item of the 2.2 Gear chapter (pp.315-341, Fuel p.201) and the one-shot, with sources and folders", () => {
+test("catalogs hold every item of the 2.2 Gear chapter (pp.315-341, Fuel p.201), with sources and folders", () => {
   for (const name of Object.keys(packs)) {
     const {folders, items} = load(name);
     for (const item of items) {
       assert.match(item._id, /^[a-z0-9]{16}$/);
       assert.ok(folders.some(folder => folder._id === item.folder), item.name);
       assert.ok(item.system.source && item.system.description, item.name);
-      // Everything but the carried-over one-shot gear and Fangshi concoctions cites the 2.2 page that prints it.
-      if (!/Red Kalpa Manuscript|playtest Sects/.test(item.system.source)) {
+      // From 0.3.27 every entry cites the 2.2 page that prints it (the Fangshi pills and elixirs: pp.137-138).
+      {
         assert.match(item.system.source, /^Rules 2\.2, p\.\d{3}$/, item.name);
         const page = Number(item.system.source.slice(-3));
-        assert.ok(page === 201 || (page >= 320 && page <= 341), `${item.name}: p.${page}`);
+        assert.ok(page === 201 || page === 137 || page === 138 || (page >= 320 && page <= 341), `${item.name}: p.${page}`);
         assert.doesNotMatch(item.system.description, /2\.1 p\.|2\.1 rulebook/, item.name);
       }
     }
@@ -38,7 +38,7 @@ test("catalogs hold every item of the 2.2 Gear chapter (pp.315-341, Fuel p.201) 
     "Clean Necktie", "ELIXIR Potion", "TMNI Stingray Tail", "Demon God Prayer Beads", "Fireshot", "Dart", "Acupoint Needles"]) assert.ok(byName[name], name);
   assert.ok(!byName["Demon God Black Sorcery Beads"], "renamed on the 2.2 card (p.340)");
   assert.equal(load("weapons-21").items.filter(item => item.name.endsWith("(profile)")).length, 13, "twelve Profiles and the Shield");
-  assert.deepEqual(Object.keys(packs).map(name => load(name).items.length), [61, 26, 21, 12, 11], "2.2 adds the Acupoint Needles and six Fuels");
+  assert.deepEqual(Object.keys(packs).map(name => load(name).items.length), [56, 24, 20, 12, 11], "2.2 adds the Acupoint Needles and six Fuels");
   assert.equal(load("goods-21").items.filter(item => !item.flags["10kswordsfoundry"].adventure22 && !item.flags["10kswordsfoundry"].survival22).length, 60, "24 goods + the 36 Common Market Items (adventure treasures and the Food & Cooking folder aside)");
   // Renamed items keep their compendium id, so a re-import updates them in place.
   assert.deepEqual([byName["ELIXIR Potion"]._id, byName["Clean Necktie"]._id].map(id => id.length), [16, 16]);
@@ -100,8 +100,8 @@ test("2.1 consumables heal a Part and burnt Flame; the Fangshi pills and elixirs
   assert.deepEqual(consumableRecovery21({ardor: {burnt: 3}, morale: {value: 1}}, pill, ""), {"system.ardor.burnt": 2}, "Recover 1 burnt Flame (p.186)");
   assert.deepEqual([byName["ELIXIR Soma"].system.consumable.allHealth, byName["ELIXIR Soma"].system.consumable.allBurntArdor, byName["ELIXIR Soma"].system.magCost], [true, true, 3000000]);
   assert.deepEqual(load("consumables-21").items.map(item => item.name), ["ELIXIR Potion", "Gussio Thunderbolt Latte", "ELIXIR Magnesium Pill", "ELIXIR Chakra Pill", "ELIXIR Asura Stim", "ELIXIR Soma",
-    "Healing Pill", "Antidote Pill", "Fulfilness Pill", "Fireball Pill", "Chakra Elixir", "Disguise Elixir", "Thunderbolt Elixir", "Inferno Elixir", "Five Dragons Pill",
-    "Harimau Extra Strong", "MAGI Cigarettes", "Night-Market Bone-Broth & Chili Rice", "Red Eye Ampoule", "Devotion Tonic", "Disposable Magicite Cell"]);
+    "Healing Pill", "Antidote Pill", "Filling", "Fireball Pill", "Chakra Elixir", "Disguise Elixir", "Five Dragons Pill",
+    "Harimau Extra Strong", "MAGI Cigarettes", "Night-Market Bone-Broth & Chili Rice", "Red Eye Ampoule", "Devotion Tonic", "Disposable Magicite Cell", "Raxaxa Brew"]);
 });
 
 test("0.3.10 Fuel (2.2 p.201) gives Temp Flame; the Chakra Pill recovers 1 burnt Flame or gives 2 Temp Flame", () => {

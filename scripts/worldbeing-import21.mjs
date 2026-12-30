@@ -7,8 +7,8 @@
 // Rules 2.2 prints a License as "NAME (Technick · Meridian · ❂ · [3+]) — text" (a Magick adds "Cast N"), gates armor and weapons with
 //   "[0+]", "[3+]", "[0]" or "[3/5]" (the Sidhi versions that carry them) and marks Job Gear "(Gear · 0 Meridians)".
 // Printed numbers are authoritative: Part HP, Soak, Move, Morale and Flame are stored so the sheet shows them.
-import {CORES, PARTS, PART_KEYS, PROFILES, ASSETS_21, BASE_PART_HP, MERIDIANS_22, ticksSpeed21, flameMaximum21} from "./rules21.mjs?v=0.3.26";
-import {rating21, titleName21} from "./import21.mjs?v=0.3.26";
+import {CORES, PARTS, PART_KEYS, PROFILES, ASSETS_21, BASE_PART_HP, MERIDIANS_22, ticksSpeed21, flameMaximum21} from "./rules21.mjs?v=0.4.0";
+import {rating21, titleName21} from "./import21.mjs?v=0.4.0";
 
 const HEADER = /^([A-Z][A-Z0-9 '’,.\-]*?)\s*✦\s*([a-z][a-z \-?]*?)(?:\s+SIDHI\s+(\d+(?:\/\d+)*))?$/;
 const SECTION = /^(ARMORS?|WEAPONS|CORES(?: & CULTIVATIONS)?|CULTIVATIONS|LICENSES|ASSETS|TRAITS|DROPS)(?:\s*\[[^\]]*\])?$/;
@@ -153,7 +153,7 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
     const value = number(m[2], index, total), known = rating21(m[1]);
     if (known?.kind === "skill") skills[known.key] = value;
     else if (known?.kind === "core") warnings.push(`${m[1]} is a Core, not a Cultivation; ignored under CULTIVATIONS.`);
-    else { esoteric.push({name: known?.name ?? titleName21(m[1]), value, core: "spi"}); if (!known) warnings.push(`${titleName21(m[1])}: not a 2.1 Cultivation by that name; added as an Esoteric Cultivation.`); }
+    else { esoteric.push({name: known?.name ?? titleName21(m[1]), value, core: "spi"}); if (!known) warnings.push(`${titleName21(m[1])}: not a 2.2 Cultivation by that name; added as an Esoteric Cultivation.`); }
   }
   // Parts: HP and Soak.
   const derivedHP = BASE_PART_HP + cores.phy + sidhi;
@@ -275,7 +275,7 @@ function oneWorldBeing(blockLines, index, total, sidhiList, worldItems) {
   }
   for (const {entry, m} of named(sections.TRAITS)) {
     if (!m) { warnings.push(`Trait not read: "${entry.slice(0, 50)}".`); continue; }
-    items.push({name: titleName21(m[1].trim()), type: "trait", system: {description: `<p>${esc(m[5])}</p>`, source: "World Being stat block", tags: "2.1, World Being, Trait", level: 1, active: true}});
+    items.push({name: titleName21(m[1].trim()), type: "trait", system: {description: `<p>${esc(m[5])}</p>`, source: "World Being stat block", tags: "2.2, World Being, Trait", level: 1, active: true}});
   }
   const drops = (sections.DROPS ?? []).join(" ").replace(/\s+/g, " ").trim();
   // Printed totals against the sheet's own arithmetic.

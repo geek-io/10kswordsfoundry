@@ -35,15 +35,6 @@
    "sorting": "m",
    "sort": 300000,
    "color": null
-  },
-  {
-   "_id": "938f66b092737b73",
-   "name": "Heed Us, O Mighty Fury (one-shot)",
-   "folder": null,
-   "type": "Item",
-   "sorting": "m",
-   "sort": 400000,
-   "color": null
   }
  ],
  "items": [
@@ -1237,88 +1228,6 @@
    ],
    "folder": "05be9360e5251ac1",
    "sort": 5000,
-   "flags": {
-    "10kswordsfoundry": {
-     "rules21": {
-      "pack": "armor-21"
-     }
-    }
-   }
-  },
-  {
-   "_id": "86f1ccfc9f24d47c",
-   "name": "Baopu Adamant Full Body Suit",
-   "type": "fashion",
-   "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
-   "system": {
-    "description": "<p>Worn by HaeCo Sword and Gun Cultivators.</p><p><strong>ALL PARTS 3 FLESH SOAK 2 DIRE SOAK</strong></p><p><strong>Soak:</strong> Right Leg 3, Left Leg 3, Right Arm 3, Left Arm 3, Torso 3, Head 3</p><p>Weight not printed.</p><p><em>Catalog note: Flesh/Dire Soak is not defined by the 2.1 damage rules; recorded as 3 Soak per Part.</em></p>",
-    "source": "Rules 2.1 (Red Kalpa Manuscript), p.122",
-    "rarity": "common",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "gearSlot": "fashion",
-    "tags": "2.1, Armor",
-    "r21": {
-     "coverage": {
-      "rleg": 3,
-      "lleg": 3,
-      "rarm": 3,
-      "larm": 3,
-      "torso": 3,
-      "head": 3
-     },
-     "morale": 0,
-     "weight": 0.0
-    },
-    "armor": 0,
-    "ardor": 0
-   },
-   "effects": [],
-   "sort": 0,
-   "folder": "938f66b092737b73",
-   "flags": {
-    "10kswordsfoundry": {
-     "rules21": {
-      "pack": "armor-21"
-     }
-    }
-   }
-  },
-  {
-   "_id": "64315db3c2155c16",
-   "name": "TD-E21 Battlemage Raiments",
-   "type": "fashion",
-   "img": "systems/10kswordsfoundry/assets/icons/fashion.svg",
-   "system": {
-    "description": "<p>Worn by the Astrologian.</p><p><strong>TORSO, HEAD, LIMBS: 1 FLESH SOAK 1 DIRE SOAK. While worn, can Counter when Casting Magick in Kill The Buddha. +2 Morale.</strong></p><p><strong>Soak:</strong> Right Leg 1, Left Leg 1, Right Arm 1, Left Arm 1, Torso 1, Head 1</p><p>Weight not printed.</p><p><em>Catalog note: Flesh/Dire Soak is recorded as 1 Soak per Part.</em></p>",
-    "source": "Rules 2.1 (Red Kalpa Manuscript), p.122",
-    "rarity": "common",
-    "quantity": 1,
-    "slots": 1,
-    "magCost": 0,
-    "equipped": false,
-    "gearSlot": "fashion",
-    "tags": "2.1, Armor",
-    "r21": {
-     "coverage": {
-      "rleg": 1,
-      "lleg": 1,
-      "rarm": 1,
-      "larm": 1,
-      "torso": 1,
-      "head": 1
-     },
-     "morale": 2,
-     "weight": 0.0
-    },
-    "armor": 0,
-    "ardor": 0
-   },
-   "effects": [],
-   "sort": 1000,
-   "folder": "938f66b092737b73",
    "flags": {
     "10kswordsfoundry": {
      "rules21": {

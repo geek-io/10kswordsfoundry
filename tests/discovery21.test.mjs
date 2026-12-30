@@ -300,7 +300,7 @@ test("the tool opens on Starting Sidhi and spends XP on Licenses and Stars", asy
   const app = new tool.Discovery21();
   let context = await app._prepareContext();
   assert.equal(app.step, "start"); assert.equal(context.stages.length, 7); assert.equal(context.xp.any, false);
-  assert.deepEqual(Object.values(rules.STEPS_21).map(label => label.split(" · ")[0]), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]);
+  assert.deepEqual(Object.values(rules.STEPS_21).map(label => label.split(" · ")[0]), ["0", "1", "2", "3", "4", "5", "6", "7", "8", "Review"]);
   app.setField("start.sidhi", 2); app.setField("start.mode", "xp");
   assert.deepEqual(app.draft.start, {mode: "xp", sidhi: 2, xp: 150, agreed: false}, "switching to custom XP keeps the Stage's XP");
   app.setField("start.xp", 75); app.setField("start.agreed", true);
@@ -308,7 +308,7 @@ test("the tool opens on Starting Sidhi and spends XP on Licenses and Stars", asy
   assert.deepEqual([context.xp.sidhi, context.xp.start, context.customXp], [1, 75, true]);
   app.draft = {...bourgeois(), start: {mode: "xp", xp: 75, agreed: true}};
   app.step = "sect"; context = await app._prepareContext();
-  assert.deepEqual(context.sect.rows.map(row => row.pos), ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"], "the whole Board, in order");
+  assert.deepEqual(context.sect.rows.map(row => row.pos), ["A1", "B1", "C1", "A2", "B2", "C2", "A3", "B3", "C3"], "the whole Board, in order");
   const state = pos => { const row = context.sect.rows.find(entry => entry.pos === pos); return [row.name, row.chosen, row.locked, row.costsXp, row.weak]; };
   assert.deepEqual(state("B2"), ["Black Red Demon Thews", true, false, false, false]);
   assert.deepEqual(state("A2"), ["Exude Killing Intent", false, false, true, true], "next to the ★: open for 10 XP, above Demon Body ✦");

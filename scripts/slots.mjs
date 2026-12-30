@@ -1,10 +1,10 @@
-import { modifierProfile } from "./modifiers.mjs?v=0.3.26";
-import { usesRules21 } from "./rules-version.mjs?v=0.3.26";
+import { modifierProfile } from "./modifiers.mjs?v=0.4.0";
+import { usesRules21, hiddenItem20 } from "./rules-version.mjs?v=0.4.0";
 // 2.1: armor covers Parts (p.66), so Fashion no longer shares one slot; DOUBLEHAND/GREAT/COLOSSAL need both hands.
 const hands = system => usesRules21() && ["doublehand","great","colossal"].some(key => system?.r21?.mods?.[key]) ? 2 : modifierProfile(system).hands;
 const PHYSICAL=['weapon','fashion','gear','accessory','ammunition','armor','salvage'];
 export function occupiedSlots(item) {
-  if (!item?.system?.equipped || ["magick","technique","license"].includes(item.type)) return [];
+  if (!item?.system?.equipped || ["magick","technique","license"].includes(item.type) || hiddenItem20(item)) return [];
   if (item.type==='fashion') return usesRules21() ? [] : ['fashion'];
   if (item.type==='accessory'||item.type==='ammunition') return [];
   let slot=item.system.gearSlot??'carry';

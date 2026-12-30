@@ -1,4 +1,5 @@
-import {libraryEntries,filterLibrary,clearLibraryCache} from "./library-service.mjs?v=0.3.26";
+import {usesRules21} from "./rules-version.mjs?v=0.4.0";
+import {libraryEntries,filterLibrary,clearLibraryCache} from "./library-service.mjs?v=0.4.0";
 export class SwordsBrowser extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
  static DEFAULT_OPTIONS={id:"swords-library",classes:["swords","swords-library"],window:{title:"Compendium Browser · 10,000 Swords",resizable:true},position:{width:800,height:700},actions:{inspect:SwordsBrowser.inspect,refresh:SwordsBrowser.refresh,more:SwordsBrowser.more}};
  static PARTS={main:{template:"systems/10kswordsfoundry/templates/browser.hbs"}};
@@ -31,4 +32,8 @@ export class SwordsBrowser extends foundry.applications.api.HandlebarsApplicatio
  static async more(){this.limit+=60;await this.render({force:true});}
 }
 let browser;
-export function openLibrary(){browser??=new SwordsBrowser();return browser.render({force:true});}
+/** Rules 2.2 and 2.1 open the inked browser (ink-browser.mjs); Rules 2.0.3 keeps this one. */
+export async function openLibrary(ask){
+ if(usesRules21()){const {InkBrowser}=await import("./ink-browser.mjs?v=0.4.0");return InkBrowser.open(ask);}
+ browser??=new SwordsBrowser();return browser.render({force:true});
+}

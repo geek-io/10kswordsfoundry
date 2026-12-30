@@ -2,16 +2,19 @@
 // Usage: node tools/build-packs.mjs [pack-name ...]
 //   FOUNDRY_APP  Foundry install that provides classic-level (default: Windows install path)
 //   PACK_ROOT    output folder for the compiled packs (default: packs)
-// With no pack names, every pack in system.json is rebuilt.
+//   PACK_BASE    folder with the manifest and data/ to build from (default: this system; modules/10kswords-203 for the Rules 2.0.3 module,
+//                whose packs are written to that folder's packs/ unless PACK_ROOT is set)
+// With no pack names, every pack in the manifest is rebuilt.
 import {createRequire} from 'node:module';
 import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 const app=process.env.FOUNDRY_APP??'C:/Program Files/Foundry Virtual Tabletop/resources/app';
-const packRoot=process.env.PACK_ROOT??'packs';
+const base=process.env.PACK_BASE??'.';
+const packRoot=process.env.PACK_ROOT??join(base,'packs');
 const require=createRequire(join(app,'package.json'));
 const {ClassicLevel}=require('classic-level');
-const manifest=JSON.parse(await readFile('system.json','utf8'));
+const manifest=JSON.parse(await readFile(join(base,base==='.'?'system.json':'module.json'),'utf8'));
 const all=manifest.packs.map(pack=>pack.name);
 const wanted=process.argv.slice(2);
 for(const name of wanted) assert.ok(all.includes(name),`Unknown pack: ${name}`);
@@ -19,7 +22,7 @@ const names=wanted.length?wanted:all;
 for(const pack of names) {
 if(manifest.packs.find(p=>p.name===pack).type==='Actor'){await buildActors(pack);continue;}
 if(manifest.packs.find(p=>p.name===pack).type==='RollTable'){await buildTables(pack);continue;}
-const source=JSON.parse(await readFile(`data/${pack}.json`,'utf8'));
+const source=JSON.parse(await readFile(join(base,`data/${pack}.json`),'utf8'));
 await mkdir(packRoot,{recursive:true});
 const database=new ClassicLevel(resolve(packRoot,pack),{keyEncoding:'utf8',valueEncoding:'json'});
 await database.open();await database.clear();
@@ -45,7 +48,7 @@ await database.close();console.log(`${pack}: built and read back ${source.items.
 // Actor packs (the 2.1 Bestiary): data/<pack>.json holds {folders, actors}; each actor's Items and their Effects are embedded,
 // stored the way Foundry's server stores them: actors / actors.items (actorId.itemId) / actors.items.effects (actorId.itemId.effectId).
 async function buildActors(pack){
-const source=JSON.parse(await readFile(`data/${pack}.json`,'utf8'));
+const source=JSON.parse(await readFile(join(base,`data/${pack}.json`),'utf8'));
 await mkdir(packRoot,{recursive:true});
 const database=new ClassicLevel(resolve(packRoot,pack),{keyEncoding:'utf8',valueEncoding:'json'});
 await database.open();await database.clear();
@@ -74,7 +77,7 @@ await database.close();console.log(`${pack}: built and read back ${source.actors
 // RollTable packs (the 2.2 Intercessor tables): data/<pack>.json holds {folders, tables}; each table's results are embedded,
 // stored as tables / tables.results (tableId.resultId).
 async function buildTables(pack){
-const source=JSON.parse(await readFile(`data/${pack}.json`,'utf8'));
+const source=JSON.parse(await readFile(join(base,`data/${pack}.json`),'utf8'));
 await mkdir(packRoot,{recursive:true});
 const database=new ClassicLevel(resolve(packRoot,pack),{keyEncoding:'utf8',valueEncoding:'json'});
 await database.open();await database.clear();
