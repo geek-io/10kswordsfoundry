@@ -41,7 +41,7 @@ M={
 '66':[('Appearance to persuade, charm, or influence',[check()])]
 }
 def apply():
- p=Path('data/grimoire-traits.json');catalog=json.loads(p.read_text(encoding='utf-8'))
+ p=Path('modules/10kswords-203/data/grimoire-traits.json');catalog=json.loads(p.read_text(encoding='utf-8'))
  for item in catalog['items']:
   code=item['system']['source'].split('Trait ')[-1]
   item['system']['active']=code=='24'

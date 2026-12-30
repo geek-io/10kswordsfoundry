@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const {SwordsActorData,SwordsTraitData}=await import('../scripts/data-models.mjs');
 const {SwordsActiveEffect}=await import('../scripts/documents.mjs');
-const catalog=JSON.parse(await readFile('data/grimoire-traits.json','utf8'));
+const catalog=JSON.parse(await readFile('modules/10kswords-203/data/grimoire-traits.json','utf8'));
 let changes=0;
 for(const item of catalog.items)for(const effect of item.effects)for(const level of [1,3]){
  assert.equal(effect.transfer,true);assert.equal(effect.disabled,item.effects.indexOf(effect)>0);

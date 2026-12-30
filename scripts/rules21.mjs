@@ -2,10 +2,10 @@
 // for deterministic testing. Older page references use the manuscript's PDF page numbers; "Alpha p." marks the 2.1 Alpha.
 // The 2.0.3 rules never import this module.
 
-import {mealActive22, activeBuffs22, mealHp22, hygieneTier22, HUNGRY_22, RUINED_22} from "./survival22.mjs?v=0.3.26";
+import {mealActive22, activeBuffs22, mealHp22, hygieneTier22, HUNGRY_22, RUINED_22} from "./survival22.mjs?v=0.4.0";
 
 export const RULES_SETTING = "rulesVersion";
-export const RULES_CHOICES = Object.freeze({"2.1": "2.2 — current rulebook (default)", "2.0": "2.0.3 — earlier rulebook"});
+export const RULES_CHOICES = Object.freeze({"2.1": "2.2 — current rulebook (default)", "2.1-book": "2.1 — the rulebook before it", "2.0": "2.0.3 — retired rulebook (needs its module)"});
 
 // p.5: six Cores replace the six 2.0 Cultivations, one to one. The 2026-11 test run renamed Voice to Face and
 // Spirit to Heart (the 2.1 sect spoilers already print FACE and HEART). The data keys stay voc and spi.

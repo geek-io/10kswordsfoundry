@@ -1,0 +1,9 @@
+<header class="mast">
+  <i class="wheel" aria-hidden="true"></i>
+  <span class="portrait"><img src="{{item.img}}" alt="Picture of {{item.name}}" {{#if editable}}data-action="editImage" data-edit="img" data-tooltip="Choose another picture"{{/if}}></span>
+  <div class="who">
+    <p class="kind">{{ink.kind}}{{#if ink.rarity}} · {{ink.rarity}}{{/if}}</p>
+    <input class="name" name="name" value="{{item.name}}" aria-label="Name" data-tooltip="{{item.name}}{{#if editable}}: click to change the name{{/if}}" autocomplete="off" spellcheck="false">
+    {{#if ink.line}}<p class="line">{{ink.line}}</p>{{/if}}
+  </div>
+</header>

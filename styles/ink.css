@@ -1,0 +1,186 @@
+/* The character and World Being sheet (Rules 2.2 and 2.1). Only variables from ink-tokens.css and ink-jobs.css are used for colour. */
+.tenk-sheet { background: var(--ground); color: var(--ink); border: 0; border-radius: 0; font: 13px/1.35 var(--text); scrollbar-width: thin; scrollbar-color: var(--jobline) transparent; }
+.tenk-sheet > .window-header { background: var(--job); color: var(--onjob); border: 0; --button-text-color: var(--onjob); font-family: var(--type); font-size: 12px; }
+.tenk-sheet > .window-header :is(.window-title, button) { color: var(--onjob); text-shadow: none; }
+.tenk-sheet .tenk-body { padding: 0; gap: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--ground); color: var(--ink); container: sheet / inline-size; position: relative; }
+
+/* Masthead */
+.tenk .mast { position: relative; flex: none; display: flex; gap: 15px; padding: 12px 16px 13px; overflow: hidden; background: var(--job); color: var(--onjob); }
+.tenk .wheel { position: absolute; right: -34px; top: -56px; width: 236px; height: 236px; background: var(--onjob); opacity: .93; mask: url("../assets/look/wheel.svg") center / contain no-repeat; pointer-events: none; }
+.tenk .portrait { flex: none; width: 96px; height: 108px; padding: 0; border: 2px solid var(--onjob); background: #000; overflow: hidden; z-index: 1; }
+.tenk .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 0; border-radius: 0; display: block; }
+.tenk .portrait:focus-visible { outline-color: var(--onjob); }
+.tenk .who { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.tenk .who .name { width: calc(100% - 150px); font: italic 400 50px/1 var(--title); letter-spacing: -.05em; padding: 0 4px 4px 0; text-overflow: ellipsis; color: var(--onjob); }
+.tenk .who .name:hover, .tenk .who .name:focus { box-shadow: inset 0 -2px 0 var(--onjob); outline: 0; }
+.tenk .who .line { font: 12px/1.3 var(--type); letter-spacing: -.02em; width: calc(100% - 150px); }
+.tenk .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tenk .chip { background: #000; color: #fff; font: 600 11px/1 var(--type); padding: 5px 7px 4px; letter-spacing: -.01em; }
+
+/* Tabs */
+.tenk .tabs { flex: none; display: flex; flex-wrap: wrap; background: var(--card); border-bottom: 2px solid var(--line); }
+.tenk .tabs button { font: italic 22px/1 var(--title); letter-spacing: -.035em; padding: 8px 14px 9px; color: var(--ink); }
+.tenk .tabs button:hover { background: var(--field); }
+.tenk .tabs button.on { background: var(--line); color: var(--ground); }
+.tenk .tabs button:focus-visible { outline-offset: -3px; }
+
+/* Pages: cards in two columns over the riot */
+.tenk .page { position: relative; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 13px 14px 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-content: start; align-items: start; grid-auto-rows: max-content; }
+.tenk .page[hidden] { display: none; }
+.tenk-sheet .tenk-body::before { content: ""; position: absolute; inset: 0; background: var(--riot); mask: url("../assets/look/riot.svg") center / cover no-repeat; pointer-events: none; }
+.tenk-sheet .tenk-body > * { position: relative; }
+.tenk .wide { grid-column: 1 / -1; }
+.tenk .stack { display: grid; gap: 12px; min-width: 0; }
+.tenk .card { background: var(--card); border: 1.5px solid var(--line); min-width: 0; }
+.tenk .card > h2, .tenk .shelf > h2 { display: flex; align-items: center; gap: 8px; font: 400 25px/1 var(--title); letter-spacing: -.04em; text-transform: uppercase; padding: 7px 10px 5px; }
+.tenk .card > h2 small { margin-left: auto; font: 11px/1.2 var(--type); letter-spacing: -.02em; text-transform: none; text-align: right; color: var(--soft); }
+.tenk .card.job > h2, .tenk .board > h2 { background: var(--job); color: var(--onjob); }
+.tenk .card.job > h2 small, .tenk .board > h2 small { color: var(--onjob); }
+.tenk .card h3 { font: italic 21px/1 var(--title); letter-spacing: -.03em; padding: 10px 10px 2px; }
+.tenk button.why { flex: none; width: 18px; height: 18px; display: inline-grid; place-items: center; font: 600 11px/1 var(--type); letter-spacing: 0; border: 1.5px solid currentColor; cursor: help; opacity: .8; }
+.tenk .why:is(:hover, :focus-visible) { opacity: 1; }
+.tenk .none { padding: 7px 10px; color: var(--soft); font-style: italic; }
+.tenk .note { padding: 6px 10px; font-size: 12px; color: var(--soft); }
+.tenk .note b, .tenk .row-main b { color: var(--ink); }
+.tenk .hot { color: var(--jobline); }
+.tenk .note .hot { color: var(--jobline); }
+.tenk .alarm, .tenk .warnings p { padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--alarm); }
+.tenk .warnings { background: var(--card); border: 1.5px solid var(--alarm); }
+
+/* Buttons */
+.tenk .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px 10px; }
+.tenk .acts.end { justify-content: center; }
+.tenk :where(.acts, .rows, .casting, .part, .fields, .note, .core, .meridian-grid, .board > h2) button:where(:not(.open, .roll, .core-roll, .pips *)) { font: 600 11.5px/1.15 var(--type); letter-spacing: -.02em; padding: 5px 8px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); white-space: nowrap; }
+.tenk :where(.acts, .rows, .casting, .part, .fields, .note, .core, .meridian-grid) button:where(:not(.open, .roll, .core-roll, .pips *)):where(:not(:disabled)):hover { background: var(--line); color: var(--ground); }
+.tenk :is(.acts, .rows) button.solid { background: var(--line); color: var(--ground); }
+.tenk :is(.acts, .rows) button.solid:hover:not(:disabled) { background: var(--job); color: var(--onjob); border-color: var(--job); }
+.tenk :is(.acts, .rows) button.go { background: var(--job); color: var(--onjob); border-color: var(--job); }
+.tenk .acts button:disabled, .tenk .rows button:disabled { opacity: 1; background: transparent; color: var(--soft); border: 1.5px dashed var(--soft); }
+.tenk :is(.acts, .rows) button.x { border-color: transparent; background: transparent; padding: 5px 6px; color: var(--soft); }
+.tenk .acts > button.x { margin-left: auto; }
+.tenk button.up { border-color: var(--jobline) !important; color: var(--jobline); background: transparent; padding: 3px 5px; font: 600 11px/1.1 var(--type); }
+.tenk button.up:hover:not(:disabled) { background: var(--jobline); color: var(--ground); }
+
+/* Fields: what you can type in has a filled box; what the sheet works out does not */
+.tenk .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 6px 10px 11px; align-items: end; }
+.tenk .fields.line { grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--hair); padding-top: 9px; }
+.tenk .fields.two { grid-template-columns: 1fr 1fr; } .tenk .fields .broad { grid-column: span 2; }
+.tenk .fields label { display: flex; flex-direction: column; gap: 3px; font: 11px/1.2 var(--type); letter-spacing: -.02em; color: var(--soft); min-width: 0; }
+.tenk :where(.fields, .rows, .part-fields, .skill-list) :is(input:where(:not([type=checkbox])), select), .tenk .shelf select { width: 100%; min-width: 0; background: var(--field); color: var(--ink); border-bottom: 1.5px solid var(--line); padding: 4px 6px; font: 600 13px/1.3 var(--type); text-align: left; }
+.tenk .fields input[type="number"] { font-size: 15px; }
+.tenk select option, .tenk select optgroup { background: var(--card); color: var(--ink); }
+.tenk .ticks { display: flex; flex-wrap: wrap; gap: 7px 16px; padding: 6px 10px 8px; }
+.tenk .ticks label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+
+/* Rows */
+.tenk .rows > li { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-top: 1px solid var(--hair); }
+.tenk .card > .rows:first-of-type > li:first-child { border-top: 1.5px solid var(--line); }
+.tenk .rows > li.none { border-top: 0 !important; }
+.tenk .row-main { flex: 1; min-width: 0; }
+.tenk .row-main strong { font-weight: 600; }
+.tenk .row-main small { display: block; font: 11.5px/1.35 var(--type); letter-spacing: -.03em; color: var(--soft); }
+.tenk .row-main em { font-style: normal; } .tenk .row-main em.out { color: var(--alarm); font-weight: 600; }
+.tenk .row-main button.open { font: 600 13px/1.3 var(--text); text-align: left; padding: 0; display: inline; white-space: normal; }
+.tenk .row-main button.open:hover { color: var(--jobline); text-decoration: underline; text-underline-offset: 3px; }
+.tenk button.open.big { font: italic 26px/1 var(--title); letter-spacing: -.03em; padding: 6px 10px 8px; }
+.tenk .rows > li.worn { box-shadow: inset 5px 0 0 var(--jobline); }
+.tenk .rows > li.off { opacity: .75; }
+.tenk .eso { flex-wrap: wrap; }
+.tenk .eso .row-main { flex: 1 1 130px; } .tenk .eso input[type="number"] { width: 34px; text-align: center; } .tenk .eso select { width: 92px; }
+.tenk .attachment input { font: italic 19px/1.15 var(--title); letter-spacing: -.02em; }
+.tenk .attachment select { width: 118px; flex: none; }
+.tenk .attachment.s2 { box-shadow: inset 5px 0 0 var(--soft); } .tenk .attachment.s3 { box-shadow: inset 5px 0 0 var(--jobline); }
+.tenk .old-asset { display: grid !important; grid-template-columns: 1.2fr 1fr 44px 1fr auto; }
+.tenk .stars { color: var(--jobline); font-size: 11px; letter-spacing: -1px; white-space: nowrap; }
+
+/* Self */
+.tenk .cores { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1.5px solid var(--line); background: var(--card); }
+.tenk .core { position: relative; min-height: 118px; border-right: 1.5px solid var(--line); padding: 7px 8px 6px; display: grid; grid-template: 26px 1fr auto auto / 1fr; }
+.tenk .core:last-child { border-right: 0; }
+.tenk .core-roll { display: contents; }
+.tenk .core-roll img { grid-area: 1 / 1; width: 25px; height: 25px; object-fit: contain; border: 0; filter: var(--artflip); cursor: pointer; }
+.tenk .core-roll span { grid-area: 3 / 1; font: 400 18px/1 var(--title); letter-spacing: -.03em; text-transform: uppercase; text-align: left; cursor: pointer; }
+.tenk .core-roll:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 3px; }
+.tenk .core input { grid-area: 1 / 1 / 3 / 1; justify-self: end; width: 62px; height: 62px; margin: -6px -5px 0 0; font: 400 66px/.9 var(--title); letter-spacing: -.06em; text-align: right; padding: 0 6px 0 0; }
+.tenk .core input:hover { background: var(--field); }
+.tenk .core-foot { grid-area: 4 / 1; font: 11px/1.7 var(--type); color: var(--soft); } .tenk .core-foot b { color: var(--jobline); font-weight: 600; }
+.tenk .core .up { grid-area: 4 / 1; justify-self: end; align-self: end; padding: 2px 4px; font-size: 10.5px; }
+.tenk .core.best { background: var(--job); color: var(--onjob); }
+.tenk .core.best :is(.core-foot, .core-foot b) { color: var(--onjob); } .tenk .core.best img { filter: brightness(0) invert(var(--artlight, 1)); }
+.tenk .core.best .up { border-color: var(--onjob) !important; color: var(--onjob); } .tenk .core.best .up:hover:not(:disabled) { background: var(--onjob); color: var(--job); }
+.tenk .core.best input:hover { background: transparent; box-shadow: inset 0 -2px 0 var(--onjob); }
+.tenk .vitals { display: grid; grid-template-columns: 1.15fr 1.15fr .8fr 1fr 1.1fr; background: var(--card); border: 1.5px solid var(--line); }
+.tenk .vitals > div { padding: 6px 10px 8px; border-right: 1.5px solid var(--line); min-width: 0; display: flex; flex-direction: column; }
+.tenk .vitals > div:last-child { border-right: 0; }
+.tenk .vitals small { font: 11px/1.3 var(--type); color: var(--soft); }
+.tenk .vitals strong { font: 400 40px/.95 var(--title); letter-spacing: -.05em; white-space: nowrap; } .tenk .vitals strong i { font-size: 21px; font-style: normal; letter-spacing: -.03em; margin-left: 2px; }
+.tenk .vitals span:not(.flames, .marks) { font: 11px/1.3 var(--type); letter-spacing: -.03em; color: var(--soft); margin-top: auto; }
+.tenk .flames, .tenk .marks { display: flex; flex-wrap: wrap; gap: 3px; margin-top: auto; padding-top: 5px; }
+.tenk .flames i { width: 10px; height: 13px; background: var(--jobline); clip-path: polygon(50% 0, 100% 62%, 74% 100%, 26% 100%, 0 62%); }
+.tenk .flames i.temp { background: var(--ink); } .tenk .flames i.held { background: linear-gradient(var(--soft), var(--soft)) center / 100% 3px no-repeat, linear-gradient(135deg, var(--jobline) 50%, var(--soft) 50%); }
+.tenk .flames i.burnt { background: repeating-linear-gradient(135deg, var(--soft) 0 1.5px, transparent 1.5px 4px); } .tenk .flames i.scorch { background: var(--alarm); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.tenk .flames.big { padding: 9px 10px 5px; gap: 5px; } .tenk .flames.big i { width: 19px; height: 25px; }
+.tenk .marks button { width: 12px; height: 12px; padding: 0; border: 1.5px solid var(--line); background: transparent; transform: rotate(45deg) scale(.78); }
+.tenk .marks button.on { background: var(--jobline); border-color: var(--jobline); }
+.tenk .marks.big { align-items: center; gap: 6px; padding: 9px 12px 6px; } .tenk .marks.big button { width: 19px; height: 19px; } .tenk .marks.big b { font: 400 25px/1 var(--title); margin-left: 8px; } .tenk .marks.big span { font: 12px var(--type); color: var(--soft); }
+
+/* Body */
+.tenk .part { display: grid; grid-template-columns: 76px minmax(0, 1fr) 82px; align-items: center; gap: 8px; padding: 4px 10px; border-top: 1px solid var(--hair); }
+.tenk .part-name { font: 400 18px/1 var(--title); letter-spacing: -.03em; text-transform: uppercase; } .tenk .part-name small { display: block; margin-top: 2px; font: 11px/1.3 var(--type); letter-spacing: -.03em; text-transform: none; color: var(--soft); }
+.tenk .part-hp { font: 600 12.5px/1 var(--type); letter-spacing: -.03em; text-align: right; white-space: nowrap; } .tenk .part-hp i { font-style: normal; font-weight: 400; color: var(--soft); }
+.tenk .pips { display: flex; gap: 2px; min-width: 0; }
+.tenk .pips button { flex: 1 1 0; min-width: 3px; max-width: 26px; height: 15px; padding: 0; border: 1.5px solid var(--line); background: var(--line); }
+.tenk .pips .taken { background: repeating-linear-gradient(135deg, var(--jobline) 0 2px, transparent 2px 4.5px); border-color: var(--jobline); }
+.tenk .pips .cleave { height: 9px; align-self: center; background: transparent; border-color: var(--soft); } .tenk .pips .cleave.taken { background: var(--jobline); border-color: var(--jobline); }
+.tenk .pips button:hover { outline: 1.5px solid var(--jobline); outline-offset: 1px; }
+.tenk .part.disabled { box-shadow: inset 5px 0 0 var(--jobline); } .tenk .part.cleaved { box-shadow: inset 5px 0 0 var(--alarm); } .tenk .part:is(.disabled, .cleaved) .part-hp { color: var(--alarm); }
+.tenk .part.full { grid-template-columns: 128px minmax(0, 1fr) 76px auto auto; padding: 6px 10px; }
+.tenk .part.full .pips button { height: 20px; } .tenk .part.full .pips .cleave { height: 12px; }
+.tenk .part-fields { display: flex; gap: 5px; } .tenk .part-fields label { display: flex; flex-direction: column; font: 10.5px/1.2 var(--type); letter-spacing: -.03em; color: var(--soft); } .tenk .part-fields input { width: 42px; text-align: center; padding: 2px; }
+.tenk .tags { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 10px 10px; border-top: 1px solid var(--hair); } .tenk .tags span { background: var(--job); color: var(--onjob); font: 600 11.5px/1 var(--type); padding: 5px 7px; }
+
+/* Cultivations */
+.tenk .skill-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto 34px 28px 38px; align-items: center; gap: 7px; padding: 3px 10px; border-top: 1px solid var(--hair); }
+.tenk .roll { text-align: left; font: 600 13px/1.25 var(--text); padding: 1px 0; justify-content: flex-start; white-space: normal; } .tenk .roll:hover { color: var(--jobline); text-decoration: underline; text-underline-offset: 3px; }
+.tenk .skill-list input { text-align: center; padding: 1px 2px; } .tenk .dice { font: 600 14px/1 var(--type); text-align: right; }
+.tenk .skills details .dice { color: var(--soft); } .tenk .skills details .roll { font-weight: 400; }
+.tenk summary { cursor: pointer; font: italic 19px/1 var(--title); letter-spacing: -.03em; padding: 8px 10px; } .tenk .skills summary { border-top: 1.5px solid var(--line); } .tenk summary:hover { color: var(--jobline); }
+.tenk .fold > summary { font-size: 21px; }
+
+/* Violence */
+.tenk .shelf { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 4px; } .tenk .shelf > h2 { font-size: 32px; background: var(--card); border: 1.5px solid var(--line); padding: 6px 12px 4px; } .tenk .shelf .acts { padding: 0; } .tenk .shelf select { width: 170px; border: 1.5px solid var(--line); background: var(--card); }
+.tenk .yantras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; } .tenk .yantras > .none { grid-column: 1 / -1; background: var(--card); }
+.tenk .yantra { background: var(--card); border: 1.5px solid var(--job); display: flex; flex-direction: column; } .tenk .yantra > header { background: var(--job); color: var(--onjob); padding: 8px 10px 7px; }
+.tenk .yantra h3 { font: italic 25px/.95 var(--title); letter-spacing: -.035em; text-transform: uppercase; padding: 0; } .tenk .yantra header p { font: 11.5px/1.3 var(--type); letter-spacing: -.03em; margin-top: 4px; }
+.tenk .yantra-body { padding: 7px 0 0; font: 12px/1.42 var(--type); letter-spacing: -.02em; } .tenk .yantra-body > p { padding: 0 10px 4px; } .tenk .yantra-body > .alarm { padding: 0 10px 4px; font: 600 12px/1.35 var(--type); } .tenk .yantra em { font: italic 19px/1 var(--title); color: var(--jobline); margin-right: 3px; }
+.tenk .yantra summary { font: 600 12px/1 var(--type); padding: 3px 10px 6px; text-decoration: underline; text-underline-offset: 3px; } .tenk .prose { padding: 2px 10px 6px; } .tenk .prose p { margin: 0 0 7px; }
+.tenk .yantra.blocked { border-style: dashed; border-color: var(--soft); } .tenk .yantra.blocked > header { background: transparent; color: var(--ink); border-bottom: 1.5px dashed var(--soft); } .tenk .yantra.live { outline: 3px solid var(--jobline); outline-offset: 2px; }
+.tenk .casting { background: var(--job); color: var(--onjob); padding: 9px 12px; }
+.tenk .conditions { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 10px 10px; } .tenk .conditions label { cursor: pointer; border: 1.5px solid var(--soft); padding: 5px 8px; font: 600 12px/1 var(--type); letter-spacing: -.02em; } .tenk .conditions input { position: absolute; opacity: 0; pointer-events: none; }
+.tenk .conditions label:hover { border-color: var(--line); } .tenk .conditions label.on, .tenk .conditions label:has(:checked) { background: var(--job); color: var(--onjob); border-color: var(--job); } .tenk .conditions label:has(:focus-visible) { outline: 2px solid var(--jobline); outline-offset: 2px; }
+.tenk .meridian-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--line); } .tenk .meridian-grid li { padding: 7px 10px 8px; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); display: flex; flex-direction: column; gap: 2px; align-items: flex-start; } .tenk .meridian-grid b { font: 400 19px/1 var(--title); letter-spacing: -.03em; text-transform: uppercase; } .tenk .meridian-grid small { font: 11px/1.3 var(--type); letter-spacing: -.02em; color: var(--soft); }
+.tenk .meridian-grid .full { box-shadow: inset 5px 0 0 var(--jobline); } .tenk .meridian-grid .shut b { color: var(--soft); }
+.tenk .key { padding: 2px 10px 10px; font: 12px/1.4 var(--type); letter-spacing: -.02em; } .tenk .key li { margin-top: 4px; }
+
+/* Figures the sheet works out */
+.tenk .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); padding: 2px 10px 9px; gap: 6px 12px; } .tenk .figures dt { font: 11px/1.3 var(--type); color: var(--soft); } .tenk .figures dd { font: 400 27px/1 var(--title); letter-spacing: -.04em; }
+.tenk .slots { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding-top: 8px; } .tenk .slots dd { font: 600 13px/1.3 var(--text); letter-spacing: 0; }
+.tenk .money { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } .tenk .money dt { font: 400 19px/1.05 var(--title); letter-spacing: -.03em; color: var(--ink); } .tenk .money dd { font: 12px/1.4 var(--type); letter-spacing: -.03em; color: var(--soft); margin-top: 3px; } .tenk .money .hot { color: var(--alarm); }
+
+/* License Boards: each wears its own Job's colours */
+.tenk .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .tenk .tile { border-right: 1.5px solid var(--line); border-top: 1.5px solid var(--line); padding: 8px 9px; min-height: 104px; display: flex; flex-direction: column; gap: 3px; } .tenk .tile:nth-child(3n) { border-right: 0; }
+.tenk .tile strong { font: italic 400 21px/1 var(--title); letter-spacing: -.03em; } .tenk .tile small { font: 11px/1.3 var(--type); letter-spacing: -.03em; color: var(--soft); } .tenk .tile .acts { padding: 4px 0 0; margin-top: auto; }
+.tenk .tile.licensed { background: var(--job); color: var(--onjob); } .tenk .tile.licensed small { color: var(--onjob); } .tenk .tile.available { box-shadow: inset 0 0 0 3px var(--jobline); } .tenk .tile.locked strong { color: var(--soft); } .tenk .tile.licensed .acts button.x { color: var(--onjob); }
+.tenk .board > h2 .small { margin-left: 6px; }
+
+/* Notes */
+.tenk .notes prose-mirror { min-height: 220px; padding: 4px 10px 10px; --menu-background: var(--field); } .tenk .notes prose-mirror.inactive { min-height: 60px; } .tenk .notes .prose { padding: 4px 10px 10px; }
+.tenk-tip { max-width: 400px; text-align: left; }
+
+@container sheet (max-width: 640px) {
+  .tenk .page { grid-template-columns: minmax(0, 1fr); padding: 10px 9px 22px; } .tenk .cores { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tenk .core:nth-child(3n) { border-right: 0; } .tenk .core:nth-child(n+4) { border-top: 1.5px solid var(--line); }
+  .tenk .vitals { grid-template-columns: repeat(6, 1fr); } .tenk .vitals > div { grid-column: span 2; } .tenk .vitals > div:nth-child(-n+2) { grid-column: span 3; border-bottom: 1.5px solid var(--line); } .tenk .vitals > div:nth-child(2) { border-right: 0; }
+  .tenk .yantras, .tenk .tiles { grid-template-columns: minmax(0, 1fr); } .tenk .tile { border-right: 0; min-height: 0; } .tenk .meridian-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tenk .part.full { grid-template-columns: 100px minmax(0, 1fr) 76px; } .tenk .part.full .part-fields { grid-column: 1 / 3; } .tenk .who .name { font-size: 38px; width: calc(100% - 70px); } .tenk .who .line { width: calc(100% - 90px); } .tenk .wheel { width: 180px; height: 180px; } .tenk .tabs button { padding: 7px 10px 8px; font-size: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) { .tenk .marks button, .tenk .conditions label, .tenk .tabs button { transition: background-color .12s, color .12s; } }

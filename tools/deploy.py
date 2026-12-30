@@ -85,7 +85,7 @@ print('Installed system; previous version backed up at '+str(backup))
             run('pm2 restart 0')
             raise
         print('Running sh /exd/updatepush.sh (includes a 120-second wait).', flush=True)
-        run('sh /exd/updatepush.sh')
+        run(f"sh /exd/updatepush.sh {shlex.quote(target)}")
         run("pm2 jlist | python3 -c "+shlex.quote("import json,sys; p=next(p for p in json.load(sys.stdin) if p['pm_id']==0); print('Foundry PM2 status:',p['pm2_env']['status']); assert p['pm2_env']['status']=='online'"))
         run('python3 -c '+shlex.quote(f"import json,pathlib; p=pathlib.Path({target!r})/'system.json'; v=json.loads(p.read_text())['version']; print('Installed system version:',v); assert v=={manifest['version']!r}; pathlib.Path({remote!r}).unlink(); print('Uploaded ZIP deleted.')"))
 finally:

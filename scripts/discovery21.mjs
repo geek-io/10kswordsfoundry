@@ -1,15 +1,16 @@
 // Cultivator Discovery tool (Rules 2.2 p.56): the starting Sidhi and the Sutras in one window, opened from the Actors tab.
 // Nothing is written to the world while a draft is being worked on. "Save to chat" puts the draft on a whispered chat
 // card; the player who saved it and any GM can reopen it from there, and a GM turns the finished draft into an Actor.
-import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21, companions22} from "./rules21.mjs?v=0.3.26";
+import {CORES, CORE_KEYS, CULTIVATIONS_21, CULTIVATION_KEYS_21, ASSETS_21, ATTACHMENT_STRENGTHS, PARTS, PART_KEYS, PROFILES, derive21, companions22} from "./rules21.mjs?v=0.4.0";
 import {CLASSES_21, CLASS_KEYS_21, STEPS_21, SUTRA_KEYS_21, stars21, rollLabel21, classFromRoll21, subtypeFromRoll21, startingMacca21,
   nameSyllable21, nameFromSyllables21, emptyDraft21, normalizeDraft21, corePool21, cultivationPool21, assetBudget21, supplyBudget21, discoveryCheck21, actorSystem21,
   discoveryCard21, canOpenDiscovery21, carryCheck21, coreChoices21, cultivationChoices21, AJNA_FORMS_21, SIDHI_COLORS_21, shuffle21, randomCores21, randomCultivations21,
   FIRST_STEP_21, SIDHI_STAGES_21, MAX_START_XP_21, xpBudget21, finalCores21, finalSkills21, sectStars21, nextStarCost21, sectStarsFor21, freeLicenses21, MAX_EXTRA_SECTS_21,
-  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.3.26";
-import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.3.26";
-import {usesRules21} from "./rules-version.mjs?v=0.3.26";
-import {escapeHTML} from "./resolution.mjs?v=0.3.26";
+  spendXpRandom21, bookPage21, boardOrder22, advancedStart22, basicStart22, sectBase21, startLicenses21, openTiles22, yantraCount22, licenseRow22} from "./discovery-rules21.mjs?v=0.4.0";
+import {JOB_BOARDS_22, BASIC_JOBS_22, jobInfo22} from "./licenses22.mjs?v=0.4.0";
+import {usesRules21} from "./rules-version.mjs?v=0.4.0";
+import {InkDiscovery} from "./ink-discovery.mjs?v=0.4.0";
+import {escapeHTML} from "./resolution.mjs?v=0.4.0";
 
 const SYSTEM = "10kswordsfoundry";
 const FLAG = "discovery21";
@@ -84,16 +85,16 @@ function draftFromFlags(flags) {
   try { return normalizeDraft21(JSON.parse(flags?.draftJSON ?? "null")); } catch { return emptyDraft21(); }
 }
 
-const HandlebarsApp = foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2);
-export class Discovery21 extends HandlebarsApp {
-  static DEFAULT_OPTIONS = {classes: ["swords", "discovery21"], window: {title: "Cultivator Discovery · Rules 2.2", resizable: true}, position: {width: 900, height: 760},
+// The window itself (parts, layout, listeners) is shared by both rulebooks: ink-discovery.mjs. This class holds the choices, dice and rules.
+const Window = InkDiscovery(foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2));
+export class Discovery21 extends Window {
+  static DEFAULT_OPTIONS = {window: {title: "Cultivator Discovery · Rules 2.2"},
     actions: {goto: Discovery21.goto, rollClass: Discovery21.rollClass, rollSubtype: Discovery21.rollSubtype, clearCores: Discovery21.clearCores, clearCultivations: Discovery21.clearCultivations,
       addAsset: Discovery21.addAsset, rollAsset: Discovery21.rollAsset, removeAsset: Discovery21.removeAsset, rollMacca: Discovery21.rollMacca, addSupply: Discovery21.addSupply,
       removeSupply: Discovery21.removeSupply, randomSupply: Discovery21.randomSupply, inspect: Discovery21.inspect, rollSyllable: Discovery21.rollSyllable, rollCulture: Discovery21.rollCulture,
       rollAlignment: Discovery21.rollAlignment, addAttachment: Discovery21.addAttachment, removeAttachment: Discovery21.removeAttachment, toggleLicense: Discovery21.toggleLicense,
       addSect: Discovery21.addSect, rollBasicJob: Discovery21.rollBasicJob, removeSect: Discovery21.removeSect, rollStep: Discovery21.rollStep,
       rollEverything: Discovery21.rollEverything, save: Discovery21.save, createActor: Discovery21.createActor, openActor: Discovery21.openActor}};
-  static PARTS = {main: {template: `systems/${SYSTEM}/templates/discovery-21.hbs`, scrollable: [".discovery21-main"]}};
 
   constructor({message = null, ...options} = {}) {
     super({...options, id: `discovery21-${message?.id ?? foundry.utils.randomID()}`});
@@ -238,38 +239,8 @@ export class Discovery21 extends HandlebarsApp {
         extraSects: draft.extraSects.map(row => `${row.sect} · ${row.cultivation} ${stars21(row.stars)} · Barang: ${row.barang} (carried, not ingested)`).join("; "),
         licenses: draft.licenses.map(row => `${row.name} ${stars21(row.stars)}`).join(", "), subtype: draft.subtype, log: draft.log, gmNote: this.gmNote, hasActor: !!this.actorUuid};
     }
-    return context;
-  }
-
-  async _onRender(context, options) {
-    await super._onRender(context, options);
-    this._listeners?.abort();
-    this._listeners = new AbortController();
-    const signal = this._listeners.signal, root = this.element;
-    for (const input of root.querySelectorAll("[data-field]")) {
-      const typed = input.tagName === "TEXTAREA" || (input.tagName === "INPUT" && ["text", "search"].includes(input.type));
-      input.addEventListener(typed ? "input" : "change", () => {
-        if (this.locked) return;
-        const value = input.type === "checkbox" ? input.checked : input.dataset.number !== undefined ? int(input.value) : input.value;
-        const before = carryCheck21(this.draft).tier;
-        this.setField(input.dataset.field, value);
-        this.touch();
-        this.warnCarry(before);
-        if (typed) this.refreshBadges(); else this.render();
-      }, {signal});
-    }
-    for (const input of root.querySelectorAll("[data-shop]")) input.addEventListener(input.type === "search" ? "input" : "change", () => {
-      this.shop[input.dataset.shop] = input.type === "checkbox" ? input.checked : input.value;
-      if (input.type !== "search") return this.render();
-      this._cursor = input.selectionStart;
-      clearTimeout(this._searchTimer);
-      this._searchTimer = setTimeout(() => { this._focusShop = true; this.render(); }, 200);
-    }, {signal});
-    if (this._focusShop) { const input = root.querySelector('[data-shop="query"]'); input?.focus(); if (input && this._cursor !== null) input.setSelectionRange(this._cursor, this._cursor); this._focusShop = false; }
-    const pick = root.querySelector("[data-asset-pick]");
-    pick?.addEventListener("change", () => { this.assetPick = pick.value; this.render(); }, {signal});
-    const note = root.querySelector("[data-gm-note]");
-    note?.addEventListener("input", () => { this.gmNote = note.value; this.touch(); }, {signal});
+    return this.dress(context, {first: false, cores: finalCores21(draft), skills: finalSkills21(draft), CORES, CULTIVATIONS: CULTIVATIONS_21, sectStars: sectStars21(draft), money: supplyBudget21(draft), carry: carryCheck21(draft),
+      assets: [...info.grants, ...draft.assets].map(row => `${ASSETS_21[row.key].label} ${stars21(row.stars)}`)});
   }
 
   /** Drops what a Class or Sutra 9 change took away: the Advanced Job of a start that has none, an XP raise past the new cap. */
@@ -300,19 +271,11 @@ export class Discovery21 extends HandlebarsApp {
     foundry.utils.setProperty(this.draft, path, value);
   }
 
+  carryTier() { return carryCheck21(this.draft).tier; }
   /** A visible warning when the Supply first goes over the Carry Limit, or climbs a tier (p.315). Nothing is refused. */
   warnCarry(before = 0) {
     const carry = carryCheck21(this.draft);
     if (carry.tier > before) ui.notifications.warn(`Over Carry. ${carry.text} You can still take it.`, {permanent: false});
-  }
-
-  refreshBadges() {
-    const check = discoveryCheck21(this.draft);
-    for (const badge of this.element.querySelectorAll("[data-badge]")) {
-      const key = badge.dataset.badge, count = key === "review" ? check.count : check.issues[key]?.length ?? 0;
-      badge.textContent = count ? String(count) : "✓";
-      badge.classList.toggle("todo", !!count); badge.classList.toggle("done", !count);
-    }
   }
 
   async close(options = {}) {
@@ -321,7 +284,6 @@ export class Discovery21 extends HandlebarsApp {
       if (!leave) return this;
     }
     clearTimeout(this._searchTimer);
-    this._listeners?.abort();
     return super.close(options);
   }
 
@@ -481,7 +443,7 @@ export class Discovery21 extends HandlebarsApp {
   static clearCultivations() { this.draft.skills = {}; this.touch(); return this.render(); }
 
   static addAsset(event, target) {
-    const key = target.closest("[data-asset-add]")?.querySelector("select")?.value;
+    const key = this.assetPick;
     if (!ASSETS_21[key]?.code) return;
     this.draft.assets.push({key, stars: ASSETS_21[key].min, detail: ""}); this.touch();
     return this.render();
@@ -588,7 +550,7 @@ export class Discovery21 extends HandlebarsApp {
   static addSect(event, target) {
     const value = target.closest("[data-sect-add]")?.querySelector("select")?.value, row = this.catalog.sects.find(entry => entry.sect === value), draft = this.draft;
     if (!row || (advancedStart22(draft) && row.sect === draft.sect) || draft.extraSects.some(extra => extra.sect === row.sect) || draft.extraSects.length >= MAX_EXTRA_SECTS_21) return;
-    if (!xpBudget21(draft).start) return ui.notifications.warn("Another Advanced Job is bought with XP; agree on starting XP in step 1 first.");
+    if (!xpBudget21(draft).start) return ui.notifications.warn("Another Advanced Job is bought with XP; agree on starting XP under Starting Sidhi first.");
     draft.extraSects.push({sect: row.sect, cultivation: row.cultivation, barang: row.barang, stars: 1});
     this.log(`Another Advanced Job: ${row.sect} (${row.cultivation} ✦)`); this.touch();
     return this.render();
@@ -739,7 +701,7 @@ export async function exportDiscovery21(input, catalog, {ownerId = ""} = {}) {
 const open = new Map();
 /** Opens the tool: a blank Discovery, or the draft saved on a chat card. */
 export function openDiscovery21({message = null} = {}) {
-  if (!usesRules21()) return ui.notifications.warn("Cultivator Discovery follows the 2.1 rules. A GM can switch this world to Rules 2.1 in the system settings.");
+  if (!usesRules21()) return ui.notifications.warn("Cultivator Discovery follows the 2.2 rules. A GM can switch this world to Rules 2.2 in the system settings.");
   if (message) {
     const flags = discoveryFlags(message);
     if (!flags) return ui.notifications.warn("That card holds no Discovery.");

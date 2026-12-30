@@ -6,7 +6,7 @@ Run after extract-sects.py; IDs and license links do not change.
 from pathlib import Path
 import json, re
 
-path=Path('data/sect-technicks.json')
+path=Path('modules/10kswords-203/data/sect-technicks.json')
 catalog=json.loads(path.read_text(encoding='utf-8'))
 # These grant passive benefits or modify another named action, rather than an
 # independently payable action. Keep their rules text, not a misleading free roll.

@@ -1,0 +1,57 @@
+<section class="page" data-tab="overview">
+  <div class="cores wide">{{#each ink.cores}}<div class="core {{#if best}}best{{/if}}">
+    <button type="button" class="core-roll" data-action="check21" data-core="{{key}}" aria-label="Roll {{label}}" data-tooltip="Roll a Check with {{label}}: pick a Cultivation and a Demand in the next window."><img src="{{icon}}" alt=""><span>{{label}}</span></button>
+    <input type="number" min="0" step="1" name="system.cores.{{key}}" value="{{base}}" aria-label="{{label}} rating" data-tooltip="{{tip}}">
+    <span class="core-foot">{{#unless modified}}{{abbr}}{{/unless}}{{#if modified}}<b data-tooltip="Active Effects change this Core; rolls use {{value}}.">now {{value}}</b>{{/if}}</span>
+    {{#if cost}}<button type="button" class="up" data-action="advance21" data-kind="core" data-key="{{key}}" data-tooltip="Raise {{label}} by 1 for {{cost}} XP (5 × the new rating).{{gain}}">+{{cost}} XP</button>{{/if}}
+  </div>{{/each}}</div>
+
+  <div class="vitals wide">
+    <div data-tooltip="{{ink.flame.tip}}"><small>Flame</small><strong>{{ink.flame.free}}<i>/{{ink.flame.max}}{{#if ink.flame.temp}} +{{ink.flame.temp}}{{/if}}</i></strong><span class="flames" aria-hidden="true">{{#each ink.flame.marks}}<i class="{{this}}"></i>{{/each}}</span></div>
+    <div><small data-tooltip="Morale: the will to go on. At 0 you are Shattered. Click a mark to set it.">Morale</small><strong>{{morale.value}}<i>/{{morale.max}}</i></strong><span class="marks">{{#each morale.boxes}}<button type="button" class="{{#if filled}}on{{/if}}" data-action="setMorale21" data-value="{{value}}" aria-pressed="{{filled}}" aria-label="Set Morale to {{value}}" data-tooltip="Set Morale to {{value}}"></button>{{/each}}</span></div>
+    <div data-tooltip="{{ink.recoveryTip}}"><small>Recovery</small><strong>{{ticks21.recovery}}</strong><span>Ticks to READY</span></div>
+    <div data-tooltip="{{ink.moveTip}}"><small>Move</small><strong>{{movement21.basic}}<i>m/s</i></strong><span>Dash {{movement21.dash}} · Step {{movement21.step}}</span></div>
+    <div data-tooltip="Items {{itemKg}} kg + other {{system.carriedKg}} kg. The limit is 10 kg + Physique × 10; past it you slow down and lose dice."><small>Carrying</small><strong>{{carriedTotal}}<i>/{{carryLimit}} kg</i></strong><span>{{#if movement21.encumbrance}}Over the limit{{else}}Within the limit{{/if}}</span></div>
+  </div>
+  {{#if ink.warnings.length}}<div class="wide warnings">{{#each ink.warnings}}<p>{{this}}</p>{{/each}}</div>{{/if}}
+
+  <div class="stack">
+    <article class="card"><h2>Body <small>HP · Soak</small></h2>
+      {{#each ink.parts}}<div class="part {{tone}}"><span class="part-name" data-tooltip="{{label}}: {{status}}. {{hp}} of {{max}} HP{{#if soakMax}}, Soak {{soak}} of {{soakMax}} takes damage first{{/if}}.{{#if healing}} Rest: {{healing}}.{{/if}}">{{label}}</span>
+        <span class="pips">{{#each boxes}}<button type="button" class="{{#if cleave}}cleave{{/if}} {{#if taken}}taken{{/if}}" data-action="setPart21" data-part="{{../key}}" data-value="{{value}}" aria-pressed="{{taken}}" aria-label="{{../label}}: {{value}} damage" data-tooltip="{{#if cleave}}Cleave track: {{/if}}{{value}} damage"></button>{{/each}}</span>
+        <span class="part-hp">{{hp}}/{{max}} <i>⛨{{soak}}</i></span></div>{{/each}}
+      {{#if ink.conditions.length}}<p class="tags">{{#each ink.conditions}}<span data-tooltip="{{text}}">{{label}}</span>{{/each}}</p>{{/if}}
+    </article>
+    <article class="card job"><h2>In hand <small>{{ink.engine}}</small></h2>
+      <ul class="rows">{{#each weaponRows21}}<li data-item-id="{{id}}"><span class="row-main"><strong>{{name}}</strong><small>{{profile}} · {{damage}} dmg{{#if ranged}} · {{range}} m{{/if}}{{#if ammo}} · <em class="{{#if ammoOut}}out{{/if}}">⦾ {{ammo}}</em>{{/if}}</small></span><button type="button" class="go" data-action="ktb21" data-item-id="{{id}}" data-tooltip="KILL THE BUDDHA with {{name}}: target a token first (T).">Strike</button></li>{{else}}<li class="none">Nothing in hand. You still have your fists.</li>{{/each}}</ul>
+      <p class="acts"><button type="button" class="solid" data-action="ktb21" data-tooltip="Attack with any weapon in hand or an Empty Hand. Target a token first (T).">Kill the Buddha</button><button type="button" data-action="opening21" data-tooltip="Combat Maneuvers: Feint, Control, Disarm, Onslaught, Volley and the rest.">Find an Opening</button></p>
+    </article>
+    <details class="card fold" data-sync="adjust"><summary>Adjustments</summary><div class="fields">
+      <label data-tooltip="Weight that is not an item on this sheet: a comrade, a crate">Other carried (kg)<input type="number" min="0" step="0.1" name="system.carriedKg" value="{{system.carriedKg}}"></label>
+      <label data-tooltip="Added to Recovery: a positive number is slower, a negative one faster">Speed modifier<input type="number" step="1" name="system.speedBonus" value="{{system.speedBonus}}"></label>
+      <label data-tooltip="Added to Basic Move, in meters per second">Movement bonus<input type="number" step="1" name="system.moveBonus" value="{{system.moveBonus}}"></label>
+    </div></details>
+  </div>
+
+  <div class="stack">
+  <article class="card skills"><h2>Cultivations {{> systems/10kswordsfoundry/templates/sheet/why.hbs label="Cultivations" tip=ink.why.skills}}</h2>
+    {{#each ink.skillGroups}}{{#if fold}}<details data-sync="skills" {{#if open}}open{{/if}}><summary>{{title}}</summary>{{/if}}
+    <ul class="skill-list">{{#each rows}}<li>
+      <button type="button" class="roll" data-action="check21" data-skill="{{key}}" data-tooltip="{{tip}}">{{label}}</button>
+      <span class="stars" aria-hidden="true">{{stars}}</span>
+      <input type="number" min="0" max="5" step="1" name="system.skills.{{key}}" value="{{base}}" aria-label="{{label}} Stars" data-tooltip="{{label}} {{base}}: {{word}}. Stars go from 0 to 5.{{#if modified}} Active Effects make it {{value}} in rolls.{{/if}}">
+      <b class="dice" data-tooltip="{{dice}} dice: {{coreLabel}} {{coreValue}} + {{value}} Stars. Another Core can be picked when rolling.">{{dice}}d</b>
+      {{#unless maxed}}<button type="button" class="up" data-action="advance21" data-kind="cultivation" data-key="{{key}}" data-tooltip="Raise {{label}} by one Star for {{cost}} XP (3 × the new rating)">+{{cost}}</button>{{else}}<span></span>{{/unless}}
+    </li>{{/each}}</ul>{{#if fold}}</details>{{/if}}{{/each}}
+  </article>
+    <article class="card"><h2>Esoteric {{> systems/10kswordsfoundry/templates/sheet/why.hbs label="Esoteric Cultivations" tip=ink.why.esoteric}}</h2>
+      <ul class="rows">{{#each esotericRows}}<li class="eso"><span class="row-main">{{#if ../book21}}<input name="system.esoteric.{{index}}.name" value="{{name}}" placeholder="Cultivation name" aria-label="Esoteric Cultivation name" data-tooltip="The Cultivation's name, as its Technicks print it">{{else}}<button type="button" class="roll" data-action="check21" data-skill="eso:{{index}}" data-core="{{core}}" data-tooltip="Roll a Check with {{name}}">{{#if name}}{{name}}{{else}}(unnamed){{/if}}</button><input type="hidden" name="system.esoteric.{{index}}.name" value="{{name}}">{{/if}}</span>
+        <input type="number" min="0" max="5" step="1" name="system.esoteric.{{index}}.value" value="{{value}}" aria-label="{{name}} Stars" data-tooltip="Stars in {{name}}, 0 to 5. A License needs this Cultivation at its printed Stars.">
+        <select name="system.esoteric.{{index}}.core" aria-label="Usual Core for {{name}}" data-tooltip="The Core this Cultivation is usually rolled with">{{selectOptions coreChoices selected=core}}</select>
+        {{#if ../book21}}<button type="button" data-action="check21" data-skill="eso:{{index}}" data-core="{{core}}" data-tooltip="Roll a Check with {{name}}">Roll</button>{{/if}}
+        {{#unless maxed}}<button type="button" class="up" data-action="advanceEso21" data-index="{{index}}" data-tooltip="Raise by one Star for {{cost}} XP (3 × the new rating)">+{{cost}}</button>{{/unless}}
+        <button type="button" class="x" data-action="removeRow21" data-list="esoteric" data-index="{{index}}" aria-label="Remove {{name}}" data-tooltip="Remove this Cultivation from the sheet">✕</button></li>{{else}}<li class="none">None yet. Ingest a Barang to begin one.</li>{{/each}}</ul>
+      <p class="acts">{{#if book21}}<button type="button" data-action="addRow21" data-list="esoteric" data-tooltip="Add an empty row to fill in">Add one</button>{{else}}<button type="button" data-action="addEsoteric22" data-tooltip="Add a Job's Cultivation by name">Add one</button>{{/if}}</p>
+    </article>
+  </div>
+</section>

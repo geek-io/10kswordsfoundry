@@ -6,7 +6,7 @@ import {technickActionPatch} from '../scripts/technick-repair.mjs';
 import {resolveDefense} from '../scripts/resolution.mjs';
 import {inflictedConditions} from '../scripts/mod-conditions.mjs';
 import {useAbility} from '../scripts/abilities.mjs';
-const catalog=JSON.parse(await readFile(new URL('../data/sect-technicks.json',import.meta.url),'utf8'));
+const catalog=JSON.parse(await readFile(new URL('../modules/10kswords-203/data/sect-technicks.json',import.meta.url),'utf8'));
 const stock=name=>structuredClone(catalog.items.find(i=>i.name===name));
 const action=name=>stock(name).system.specialAttacks[0];
 const sword=()=>({id:'sword',name:'Great Sword',type:'weapon',system:{equipped:true,gearSlot:'both',weaponType:'melee',bonus:1,upgrade:'refined',range:1,damageType:'cut',properties:{great:true},ammo:{type:'Test ammo',quantity:2}}});

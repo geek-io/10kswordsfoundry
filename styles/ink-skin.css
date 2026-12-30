@@ -1,0 +1,61 @@
+/* Dialogs and chat cards (Rules 2.2 and 2.1). Their markup is written by the rules code; ink-skin.mjs hangs these classes on it. */
+.tenk-dialog { background: var(--ground); color: var(--ink); border: 1.5px solid var(--line); border-radius: 0; font: 13px/1.4 var(--text); max-height: calc(100dvh - 24px); max-width: calc(100vw - 24px); scrollbar-width: thin; scrollbar-color: var(--jobline) transparent; }
+.tenk-dialog > .window-header { background: var(--job); color: var(--onjob); border: 0; height: auto; min-height: 40px; --button-text-color: var(--onjob); }
+.tenk-dialog > .window-header .window-title { font: italic 400 23px/1.1 var(--title); letter-spacing: -.03em; color: var(--onjob); text-shadow: none; } .tenk-dialog > .window-header button { color: var(--onjob); text-shadow: none; } .tenk-dialog > .window-header .window-icon { display: none; }
+.tenk-dialog .window-content { background: var(--ground); color: var(--ink); padding: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.tenk-dialog .dialog-form { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0; overflow: hidden; }
+.tenk-dialog .dialog-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 10px; }
+.tenk-dialog .dialog-content > * { flex: none; }
+.tenk-dialog .form-footer { flex: none; display: flex; gap: 8px; padding: 10px 15px 13px; background: var(--card); border-top: 1.5px solid var(--line); margin: 0; }
+.tenk-dialog .form-footer button { flex: 1; padding: 9px 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: 600 13px/1.1 var(--type); letter-spacing: -.02em; }
+.tenk-dialog .form-footer button:first-child { background: var(--job); color: var(--onjob); border-color: var(--job); }
+.tenk-dialog .form-footer button:hover { background: var(--line); color: var(--ground); border-color: var(--line); }
+.tenk-dialog .dialog-content label { display: flex; flex-direction: column; gap: 3px; min-width: 0; font: 11.5px/1.3 var(--type); letter-spacing: -.02em; color: var(--soft); text-align: left; }
+.tenk-dialog .dialog-content label:is(.attack-option, .checkbox, :has(> input:is([type=checkbox], [type=radio]))) { flex-direction: row; align-items: flex-start; gap: 8px; color: var(--ink); font: 13px/1.4 var(--text); letter-spacing: 0; cursor: pointer; }
+.tenk-dialog .dialog-content label:is(.attack-option, .checkbox, :has(> input:is([type=checkbox], [type=radio]))) input { margin-top: 1px; }
+.tenk-dialog .dialog-content :is(input:where(:not([type=checkbox], [type=radio])), select, textarea) { width: 100%; min-width: 0; background: var(--field); color: var(--ink); border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; padding: 6px 8px; font: 600 14px/1.3 var(--type); text-align: left; box-shadow: none; }
+.tenk-dialog .dialog-content textarea { min-height: 64px; resize: vertical; font-weight: 400; } .tenk-dialog .dialog-content textarea:focus-visible { outline: 2px solid var(--jobline); outline-offset: 2px; }
+.tenk-dialog .dialog-content label > :is(input, select):is([type=number], select) { max-width: none; }
+.tenk input[type="radio"] { appearance: none; flex: none; width: 15px; height: 15px; margin: 0; border: 1.5px solid var(--line); border-radius: 50%; cursor: pointer; } .tenk input[type="radio"]::before, .tenk input[type="radio"]::after { content: none; } .tenk input[type="radio"]:checked { background: radial-gradient(var(--jobline) 45%, transparent 50%); } .tenk input[type="radio"]:focus-visible { outline: 2px solid var(--jobline); outline-offset: 2px; }
+.tenk-dialog fieldset { border: 1.5px solid var(--line); background: var(--card); padding: 8px 12px 13px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tenk-dialog legend { padding: 0 6px; margin-left: -6px; font: 400 21px/1 var(--title); letter-spacing: -.035em; text-transform: uppercase; color: var(--ink); }
+.tenk-dialog :is(h2, h3, h4) { font: italic 400 21px/1 var(--title); letter-spacing: -.03em; }
+.tenk-dialog .attack-summary { font-size: 14px; } .tenk-dialog .attack-summary strong { font: italic 400 22px/1.1 var(--title); letter-spacing: -.03em; }
+.tenk-dialog .attack-fields, .tenk-dialog .attack-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+.tenk-dialog .attack-fields + .attack-options { border-top: 1px solid var(--hair); padding-top: 10px; }
+.tenk-dialog .dialog-content ul { display: grid; gap: 4px; padding: 0; } .tenk-dialog .dialog-content ol { display: grid; gap: 4px; padding-left: 20px; list-style: decimal; } .tenk-dialog .dialog-content ol li { list-style: inherit; }
+.tenk-dialog .dialog-content button:where(:not(.form-footer *)) { align-self: flex-start; padding: 6px 9px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: 600 12px/1.15 var(--type); } .tenk-dialog .dialog-content button:where(:not(.form-footer *)):hover { background: var(--line); color: var(--ground); }
+.tenk-dialog .rich-content { max-height: 260px; overflow-y: auto; border: 1px solid var(--hair); padding: 8px 10px; background: var(--card); }
+
+/* Shared by both */
+.tenk:is(.tenk-dialog, .tenk-chat) :is(.hint, .attack-hint) { font-size: 12px; line-height: 1.45; color: var(--soft); opacity: 1; margin: 0; }
+.tenk:is(.tenk-dialog, .tenk-chat) table { width: 100%; border-collapse: collapse; margin: 0; background: none; border: 0; font-size: 12px; } .tenk:is(.tenk-dialog, .tenk-chat) :is(th, td) { padding: 4px 5px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hair); color: var(--ink); background: none; } .tenk:is(.tenk-dialog, .tenk-chat) th { font: 600 11px/1.3 var(--type); color: var(--soft); } .tenk:is(.tenk-dialog, .tenk-chat) thead { background: none; text-shadow: none; }
+.tenk:is(.tenk-dialog, .tenk-chat) :is(.r21-warning, .capacity-warning) { color: var(--alarm); }
+
+/* Chat cards */
+.tenk-chat { display: flex; flex-direction: column; gap: 7px; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); padding: 0 10px 10px; margin: 4px 0 2px; font: 13px/1.42 var(--text); text-align: left; overflow-wrap: anywhere; }
+.tenk-chat > :first-child:not(h3) { margin-top: 9px; }
+.tenk-chat > h3 { margin: 0 -10px 2px; padding: 7px 10px 6px; background: var(--job); color: var(--onjob); font: italic 400 21px/1.02 var(--title); letter-spacing: -.03em; border: 0; overflow-wrap: break-word; }
+.tenk-chat h4 { margin: 0; border: 0; font: 400 18px/1 var(--title); letter-spacing: -.03em; text-transform: uppercase; color: var(--ink); }
+.tenk-chat p { margin: 0; }
+.tenk-chat .r21-result { font-size: 13.5px; color: var(--ink); } .tenk-chat .r21-result > strong:first-child { display: inline-block; font: 400 25px/1 var(--title); letter-spacing: -.035em; margin-right: 3px; vertical-align: -2px; }
+.tenk-chat .r21-result.success { color: var(--ink); box-shadow: -5px 0 0 var(--good); } .tenk-chat .r21-result.failure { color: var(--ink); box-shadow: -5px 0 0 var(--alarm); } .tenk-chat .r21-result.success > strong:first-child { color: var(--good); } .tenk-chat .r21-result.failure > strong:first-child { color: var(--alarm); }
+.tenk-chat .r21-dice { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.tenk-chat .r21-die { width: 26px; height: 28px; border-radius: 0; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: 400 21px/1 var(--title); box-shadow: none; opacity: 1; }
+.tenk-chat .r21-die-whiff { border: 1.5px dashed var(--soft); color: var(--soft); } .tenk-chat .r21-die-quick { background: var(--line); color: var(--ground); } .tenk-chat .r21-die-solid { background: var(--job); color: var(--onjob); border-color: var(--job); } .tenk-chat .r21-die-perfect { background: var(--job); color: var(--onjob); border-color: var(--job); outline: 1.5px solid var(--jobline); outline-offset: 1.5px; }
+.tenk-chat ul { margin: 0; padding: 0; list-style: none; } .tenk-chat .r21-mods { font: 11.5px/1.5 var(--type); letter-spacing: -.025em; color: var(--soft); } .tenk-chat .r21-mods strong { color: var(--ink); }
+.tenk-chat .r21-openings { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; } .tenk-chat .r21-open { border-radius: 0; border: 1.5px solid var(--line); padding: 4px 7px; font: 600 11.5px/1 var(--type); color: var(--ink); background: var(--card); opacity: 1; } .tenk-chat .r21-open.whiff { border: 1.5px dashed var(--soft); color: var(--soft); } .tenk-chat .r21-open.solid, .tenk-chat .r21-open.perfect { background: var(--job); color: var(--onjob); border-color: var(--job); } .tenk-chat .r21-open.quick { background: var(--line); color: var(--ground); }
+.tenk-chat .r21-targets { border-top: 1.5px solid var(--line); margin: 2px -10px 0; padding: 8px 10px 0; } .tenk-chat .r21-targets li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 8px; margin: 5px 0 0; } .tenk-chat .r21-target-name { font-weight: 600; }
+.tenk-chat :is(.r21-target-actions, .r21-x-actions, .r21-head-checks, .r21-x-start, .discovery21-buttons, .r21-x-gm) { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.tenk-chat button { width: auto; min-height: 0; height: auto; padding: 6px 9px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: 600 11.5px/1.15 var(--type); letter-spacing: -.02em; white-space: normal; text-align: center; }
+.tenk-chat button:hover:not(:disabled) { background: var(--job); color: var(--onjob); border-color: var(--job); } .tenk-chat button:disabled { opacity: 1; border: 1.5px dashed var(--soft); color: var(--soft); background: transparent; }
+.tenk-chat .r21-tiers { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font: 600 11.5px/1 var(--type); } .tenk-chat .r21-tier { border: 1.5px solid var(--soft); border-radius: 0; padding: 4px 6px; color: var(--soft); opacity: 1; } .tenk-chat .r21-tier.current { background: var(--job); color: var(--onjob); border-color: var(--job); }
+.tenk-chat .r21-x-table :is(td, th):not(:first-child) { text-align: center; } .tenk-chat .r21-x-table td small { display: block; color: var(--soft); opacity: 1; } .tenk-chat .r21-x-table button { padding: 4px 5px; font-size: 11px; }
+.tenk-chat .r21-x-maneuvers { margin: 0; padding-left: 18px; font-size: 12px; } .tenk-chat .r21-x-maneuvers li { list-style: decimal; }
+.tenk-chat .discovery21-status { color: var(--ink) !important; font-weight: 600; }
+.tenk-chat a.content-link { background: var(--field); color: var(--ink); border: 1px solid var(--hair); }
+/* The card says what the dice did; Foundry's own total under it stays small. A click still shows every die. */
+.tenk-message .dice-roll .dice-result { display: flex; flex-wrap: wrap; align-items: center; gap: 0; } .tenk-message .dice-roll .dice-tooltip { flex: 1 0 100%; order: 3; }
+.tenk-message .dice-roll :is(.dice-formula, .dice-total) { flex: 1 1 auto; margin: 0; padding: 3px 8px; border: 0; border-radius: 0; box-shadow: none; background: #000; color: #f4f1ee; font: 600 11.5px/1.5 "Tenk Type", monospace; text-align: left; } .tenk-message .dice-roll .dice-total { text-align: right; flex: 0 0 auto; }
+@media (max-width: 560px) { .tenk-dialog .attack-fields, .tenk-dialog .attack-options { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) { .tenk-dialog button, .tenk-chat button { transition: background-color .12s, color .12s; } }

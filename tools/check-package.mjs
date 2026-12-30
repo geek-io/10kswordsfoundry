@@ -27,9 +27,13 @@ await checkModule(resolve("scripts/browser.mjs"));
 await checkModule(resolve("scripts/importer.mjs"));
 await checkModule(resolve("scripts/item-creator.mjs"));
 for(const font of ["Inter-Variable.ttf","Inter-OFL.txt"]) await access(`assets/fonts/${font}`);
-for (const path of [...manifest.esmodules, ...manifest.styles, ...manifest.languages.map(l => l.path), "templates/actor.hbs", "templates/actor-21.hbs", "templates/item.hbs"]) await access(path);
+for (const file of ["ink-tokens.css", "ink.css", "ink-item.css", "ink-skin.css", "ink-browser.css", "ink-discovery.css", "ink-being.css"]) for (const [, url] of (await readFile(`styles/${file}`, "utf8")).matchAll(/url\(["']?([^"')]+)/g)) if (!url.startsWith("data:")) await access(resolve("styles", url));
+for (const name of ["OFL-Instrument-Serif.txt", "OFL-IBM-Plex-Mono.txt"]) await access(`LICENSES/${name}`);
+for (const path of [...manifest.esmodules, ...manifest.styles, ...manifest.languages.map(l => l.path), "templates/actor.hbs", ...(await readdir("templates/sheet")).map(name => `templates/sheet/${name}`), ...(await readdir("templates/item-sheet")).map(name => `templates/item-sheet/${name}`), ...(await readdir("templates/browser")).map(name => `templates/browser/${name}`), ...(await readdir("templates/discovery")).map(name => `templates/discovery/${name}`), ...(await readdir("templates/being")).map(name => `templates/being/${name}`), "templates/sheet/mast.hbs", "assets/look/riot.svg", "assets/look/wheel.svg", "templates/item.hbs"]) await access(path);
 for (const path of manifest.languages.map(l => l.path)) JSON.parse(await readFile(path, "utf8"));
 for (const file of await readdir("scripts")) if (file.endsWith(".mjs")) execFileSync(process.execPath, ["--check", `scripts/${file}`]);
 console.log("Manifest references, JSON, versions, and JavaScript syntax passed. Foundry runtime testing remains required.");
 
 for(const pack of manifest.packs??[]) {assert.ok(['Item','Actor','RollTable'].includes(pack.type));await access(`${pack.path}/CURRENT`);}
+
+const module203=JSON.parse(await readFile('modules/10kswords-203/module.json','utf8'));assert.equal(module203.version,manifest.version);for(const pack of module203.packs)await access(`modules/10kswords-203/${pack.path}/CURRENT`);

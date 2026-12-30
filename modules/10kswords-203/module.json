@@ -1,0 +1,121 @@
+{
+  "id": "10kswords-203",
+  "title": "10,000 Swords Against Heaven · Rules 2.0.3 Compendiums",
+  "description": "The eight Rules 2.0.3 compendiums for worlds that play 10,000 Swords Against Heaven with the earlier 2.0.3 rulebook. Worlds on Rules 2.2 do not need this module.",
+  "version": "0.4.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {
+      "name": "Dragos_kai"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "10kswordsfoundry",
+        "type": "system",
+        "manifest": "https://github.com/geek-io/10kswordsfoundry/releases/latest/download/system.json",
+        "compatibility": {
+          "minimum": "0.4.0"
+        }
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "non-sect-items",
+      "label": "Non-Sect Items · Rules 2.0.3",
+      "path": "packs/non-sect-items",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "grimoire-traits",
+      "label": "Grimoire Traits · Rules 2.0.3",
+      "path": "packs/grimoire-traits",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sect-licenses",
+      "label": "Sect Licenses · Rules 2.0.3",
+      "path": "packs/sect-licenses",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sect-technicks",
+      "label": "Sect Technicks · Rules 2.0.3",
+      "path": "packs/sect-technicks",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sect-magicks",
+      "label": "Sect Magicks · Rules 2.0.3",
+      "path": "packs/sect-magicks",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "worldbeing-traits",
+      "label": "World Being Traits · Rules 2.0.3",
+      "path": "packs/worldbeing-traits",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sect-equipment",
+      "label": "Sect Fashion & Gear · Rules 2.0.3",
+      "path": "packs/sect-equipment",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "jobs",
+      "label": "Jobs · Rules 2.0.3",
+      "path": "packs/jobs",
+      "type": "Item",
+      "system": "10kswordsfoundry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "url": "https://github.com/geek-io/10kswordsfoundry",
+  "manifest": "https://github.com/geek-io/10kswordsfoundry/releases/latest/download/module.json",
+  "download": "https://github.com/geek-io/10kswordsfoundry/releases/download/v0.4.0/10kswords-203-0.4.0.zip",
+  "bugs": "https://github.com/geek-io/10kswordsfoundry/issues"
+}

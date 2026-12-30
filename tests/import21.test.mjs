@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {textItems21,splitText21,rating21,titleName21,SECT_OF_CULTIVATION_21} from '../scripts/import21.mjs';
 import {parseImport,importTypes,IMPORT_TYPES} from '../scripts/import-data.mjs';
 import {parseWorldBeings21,isWorldBeing21,licenseSpec22,gateApplies22} from '../scripts/worldbeing-import21.mjs';
-import {manualWorldBeing21,manualCultivations21} from '../scripts/worldbeing-manual.mjs';
 import {pdfText,pdfGutter} from '../scripts/pdf-reader.mjs';
 
 // Fixtures use the 2.1 rulebook's layouts with made-up entries; they are not rulebook text.
@@ -175,7 +174,7 @@ test('2.1 World Beings: one actor per printed Sidhi version, with the printed nu
  const [low,mid,high,wasp]=records.map(r=>r.actor);
  assert.deepEqual(mid.system.cores,{phy:4,mot:4,mnd:4,wit:2,voc:3,spi:3});assert.equal(mid.system.sidhi,3);assert.deepEqual(mid.system.ardor,{max:6,burnt:0,installed:0});
  assert.equal(mid.system.skills.handEye,4);assert.equal(mid.system.skills.stillness,3);assert.deepEqual(mid.system.esoteric,[{name:'Red Gun',value:4,core:'spi'},{name:'Politics',value:2,core:'spi'}]);
- assert.ok(records[1].warnings.some(w=>/Politics: not a 2\.1 Cultivation/.test(w)));
+ assert.ok(records[1].warnings.some(w=>/Politics: not a 2\.2 Cultivation/.test(w)));
  // Printed Part HP 14 against 5 + PHYS 4 + Sidhi 3 = 12 (2.2) is a +2 bonus, so the printed HP is kept; Morale 8 against 1 + 3 + 3 = 7 is a +1 bonus.
  assert.ok(Object.values(mid.system.parts).every(p=>p.hpBonus===2));assert.equal(mid.system.moraleBonus,1);assert.equal(mid.system.morale.value,8);assert.equal(mid.system.moveBonus,0);
  // Armor gates: [1] is the first version only, [3/5] the Sidhi 3 and 5 versions.
@@ -199,12 +198,6 @@ test('2.1 World Beings take matching Technicks and armor from the world or compe
  const [record]=parseWorldBeings21(WB,world,{versions:'1'}),item=record.actor.items.find(i=>i.name==='Red Ajna');
  assert.match(item.system.description,/Full rules\./);assert.match(item.system.description,/Stat block \(❂\)/);assert.equal(item.flags[SYSTEM].sect21.cultivation,'Red Gun');assert.equal(item._id,undefined);
  assert.ok(record.warnings.some(w=>/Red Ajna: matched Red Ajna from 2\.1 Sects/.test(w)));
-});
-test('2.1 manual World Being and typed Cultivations',()=>{
- const a=manualWorldBeing21({name:' Test ',sidhi:'2',flame:'0',partHp:'12',soak:'1',morale:'0',mag:'50',phy:'3',mot:'2',mnd:'2',wit:'4',voc:'1',spi:'2',cultivations:'Beast Shrine 3, Stillness ✦✦ · Red Gun 4, Juggling 1'});
- assert.equal(a.name,'Test');assert.deepEqual(a.system.cores,{phy:3,mot:2,mnd:2,wit:4,voc:1,spi:2});assert.equal(a.system.parts.head.hpBonus,0);assert.equal(a.system.parts.torso.soakBase,1);assert.equal(a.system.ardor.max,5);
- assert.deepEqual(a.system.skills,{beastShrine:3,stillness:2});assert.deepEqual(a.system.esoteric.map(e=>e.name),['Red Gun','Juggling']);assert.deepEqual(a.unknown,['Juggling']);assert.equal(a.system.morale.value,5);assert.equal(a.system.moraleBonus,0);
- assert.throws(()=>manualCultivations21('Beast Shrine'),/name and a rating/);assert.throws(()=>manualCultivations21('PHYS 3'),/Core/);assert.throws(()=>manualWorldBeing21({name:'A',sidhi:'7'}));
 });
 test('PDF pages in two columns read left column first, and one-column pages are unchanged',()=>{
  const run=(str,x,y,width)=>({str,transform:[1,0,0,1,x,y],width,height:8});

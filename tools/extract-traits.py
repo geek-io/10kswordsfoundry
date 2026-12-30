@@ -30,7 +30,7 @@ assert len(items)==36
 assert [re.search(r'Trait (\d+)$',i['system']['source'])[1] for i in items]==[str(a)+str(b) for a in range(1,7) for b in range(1,7)]
 assert all('TRAITS ARE DYNAMIC' not in i['system']['description'] for i in items)
 catalog={'folders':[{'_id':folder,'name':'Traits','type':'Item','folder':None,'sorting':'a','color':None}],'items':items}
-Path('data/grimoire-traits.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+Path('modules/10kswords-203/data/grimoire-traits.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(f'Extracted {len(items)} Traits from pp.114–120.')
 
 # Reapply the maintained mechanic mappings after extracting prose.

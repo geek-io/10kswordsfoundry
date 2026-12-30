@@ -32,7 +32,7 @@ test('replacing Jobs swaps only their own grants and reverses equipment resource
  await applyJobToActor(actor,state.items.find(i=>i.type==='job'));assert.equal(state.items.filter(i=>i.flags?.['10kswordsfoundry']?.jobGrantId).length,1);assert.equal(state.system.carry,6);
 });
 test('Grimoire catalog contains exactly 36 complete distinct Traits with source pages and Level effects',()=>{
- const {items}=JSON.parse(readFileSync('data/grimoire-traits.json','utf8'));assert.equal(items.length,36);assert.equal(new Set(items.map(i=>i.name)).size,36);
+ const {items}=JSON.parse(readFileSync('modules/10kswords-203/data/grimoire-traits.json','utf8'));assert.equal(items.length,36);assert.equal(new Set(items.map(i=>i.name)).size,36);
  for(const item of items){assert.equal(item.type,'trait');assert.match(item.system.source,/p\.1(?:1[4-9]|20);/);assert.ok(!item.system.description.includes('TRAITS ARE DYNAMIC'));assert.ok(!item.system.description.includes('\n'));}
  assert.equal(items.find(i=>i.name==='Primafascist').system.description.includes('Requires table consent'),true);
  assert.equal(items.find(i=>i.name==='Animal Magnetism').effects[0].system.changes[0].value,'@system.level');assert.equal(items.find(i=>i.name==='Adamance').effects[0].system.changes[0].key,'system.health.max');

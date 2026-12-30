@@ -1,28 +1,29 @@
 // Rules 2.1 Technick activation: License and weapon checks, burning (✹) or installing (❂) Flame, areas and targets.
 // The 2.1 manuscript has no separate Technick chapter; costs and Licenses follow the Sect entries (NEEDS, LICENSE) and pp.100–101.
-import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.3.26";
-import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.3.26";
-import {escapeHTML} from "./resolution.mjs?v=0.3.26";
-import {saveChanges} from "./save-changes.mjs?v=0.3.26";
-import {occupiedSlots} from "./slots.mjs?v=0.3.26";
-import {installationChanges} from "./ability-state.mjs?v=0.3.26";
-import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.3.26";
-import {collectTargets} from "./targeting21.mjs?v=0.3.26";
-import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.3.26";
+import {rulesItems} from "./rules-version.mjs?v=0.4.0";
+import {technickInfo21, licenseMet21, weaponRequirement21, bracketValues21, spendFlame21, recoverFlame21, selfFlame21} from "./rules21.mjs?v=0.4.0";
+import {confirmScorch21, deviationCheck21} from "./scorch21.mjs?v=0.4.0";
+import {escapeHTML} from "./resolution.mjs?v=0.4.0";
+import {saveChanges} from "./save-changes.mjs?v=0.4.0";
+import {occupiedSlots} from "./slots.mjs?v=0.4.0";
+import {installationChanges} from "./ability-state.mjs?v=0.4.0";
+import {abilityArea, placeAbilityArea, AREA_SHAPES} from "./areas.mjs?v=0.4.0";
+import {collectTargets} from "./targeting21.mjs?v=0.4.0";
+import {targetsHTML, killTheBuddha} from "./roll21.mjs?v=0.4.0";
 
 const SYSTEM = "10kswordsfoundry";
 const int = value => Math.trunc(Number(value) || 0);
 const stars = count => "✦".repeat(Math.max(0, count));
 
 function hasFreeHand(actor) {
-  const occupied = new Set((actor.items?.contents ?? []).flatMap(item => occupiedSlots(item)));
+  const occupied = new Set(rulesItems(actor).flatMap(item => occupiedSlots(item)));
   return !occupied.has("left") || !occupied.has("right");
 }
 
 /** Everything the sheet and the activation need to know about one Technick for this character. */
 export function technickState21(actor, item) {
   const info = technickInfo21(item);
-  const weapons = (actor.items?.contents ?? []).filter(entry => entry.type === "weapon" && entry.system.equipped).map(entry => entry.system);
+  const weapons = rulesItems(actor).filter(entry => entry.type === "weapon" && entry.system.equipped).map(entry => entry.system);
   const license = licenseMet21(actor.system, info);
   const weapon = weaponRequirement21(info.weapon, weapons, {freeHand: hasFreeHand(actor)});
   const problems = [];
@@ -116,7 +117,7 @@ export async function releaseTechnick21(actor, item) {
 
 /** Sheet rows for the 2.1 Technick list. */
 export function technickRows21(actor) {
-  return (actor.items?.contents ?? []).filter(item => item.type === "technique").toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0)).map(item => {
+  return rulesItems(actor).filter(item => item.type === "technique").toSorted((a, b) => (a.sort ?? 0) - (b.sort ?? 0)).map(item => {
     const {info, license, weapon, problems} = technickState21(actor, item);
     const needs = [info.burn ? "✹".repeat(info.burn) : "", info.install ? "❂".repeat(info.install) : ""].filter(Boolean).join(" ") || "—";
     const card = item.flags?.["10kswordsfoundry"]?.sect21 ?? {};

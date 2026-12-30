@@ -11,7 +11,7 @@ const {chromium}=createRequire('C:/Users/drago/.cache/codex-runtimes/codex-prima
 const browser=await chromium.launch({headless:true,channel:'msedge'});
 try{
  const page=await browser.newPage({viewport:{width:900,height:900}});
- const catalog=JSON.parse(await readFile('data/sect-technicks.json','utf8'));
+ const catalog=JSON.parse(await readFile('modules/10kswords-203/data/sect-technicks.json','utf8'));
  const item=catalog.items.find(i=>i.name==='Six Demon Cutting Sword');item.id=item._id;
  const fields={editable:true,item,system:item.system,hasSpecialAttacks:true,specialAttacks:item.system.specialAttacks.map(a=>({range:0,criticalExtra:0,allCritical:false,effectValue:0,...a})),weaponRequirements:WEAPON_REQUIREMENTS,abilityModes:{attack:'Attack',check:'Check',automatic:'Automatic'},poolChoices:{vio:'Violence',grc:'Grace'},damageChoices:{cut:'Cut',impact:'Impact',burn:'Burn'},targetEffectChoices:{'':'None'}};
  const content=h.compile(await readFile('templates/item.hbs','utf8'))(fields);

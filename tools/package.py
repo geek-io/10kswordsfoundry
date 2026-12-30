@@ -31,7 +31,7 @@ if args.release:
 destination = root / 'dist' / filename
 destination.parent.mkdir(exist_ok=True)
 files = [root / name for name in ('system.json', 'README.md', 'LICENSE')]
-for folder in ('scripts', 'templates', 'styles', 'lang', 'docs', 'assets', 'packs', 'data'):
+for folder in ('scripts', 'templates', 'styles', 'lang', 'docs', 'assets', 'packs', 'data', 'LICENSES'):
     files.extend(p for p in (root / folder).rglob('*') if p.is_file()
                  and not (folder == 'packs' and p.name in {'LOCK', 'LOG', 'LOG.old'}))
 files.sort(key=lambda p: p.relative_to(root).as_posix())
@@ -49,7 +49,26 @@ with ZipFile(destination) as archive:
     assert all(n.startswith(manifest['id'] + '/') and '..' not in n.split('/') for n in names)
 manifest_path = destination.parent / 'system.json'
 manifest_path.write_bytes(manifest_bytes)
+# The Rules 2.0.3 compendiums: a module of their own, released beside the system with the same version.
+module_root = root / 'modules' / '10kswords-203'
+module_bytes = (module_root / 'module.json').read_bytes()
+module = json.loads(module_bytes)
+if module['version'] != manifest['version']:
+    raise SystemExit('module.json and system.json versions differ.')
+module_zip = destination.parent / f"{module['id']}-{module['version']}.zip"
+if args.release and module['download'] != f"{manifest['url'].rstrip('/')}/releases/download/v{module['version']}/{module_zip.name}":
+    raise SystemExit('Update module.json download.')
+module_files = sorted((p for p in module_root.rglob('*') if p.is_file() and p.name not in {'LOCK', 'LOG', 'LOG.old'}), key=lambda p: p.relative_to(module_root).as_posix())
+with ZipFile(module_zip, 'w', ZIP_DEFLATED) as archive:
+    for path in module_files:
+        archive.write(path, f"{module['id']}/{path.relative_to(module_root).as_posix()}")
+with ZipFile(module_zip) as archive:
+    assert archive.testzip() is None
+    for pack in module['packs']:
+        assert f"{module['id']}/{pack['path']}/CURRENT" in archive.namelist()
+module_manifest = destination.parent / 'module.json'
+module_manifest.write_bytes(module_bytes)
 checksums = destination.parent / 'SHA256SUMS.txt'
 checksums.write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n'
-                             for p in [manifest_path, destination]), encoding='utf-8')
-print(f'Prepared {destination} ({len(files)} files), system.json, and SHA256SUMS.txt. Nothing uploaded.')
+                             for p in [manifest_path, destination, module_manifest, module_zip]), encoding='utf-8')
+print(f'Prepared {destination} ({len(files)} files), {module_zip.name} ({len(module_files)} files), both manifests, and SHA256SUMS.txt. Nothing uploaded.')

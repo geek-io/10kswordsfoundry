@@ -1,0 +1,9 @@
+<nav class="rail" aria-label="Shelves and filters">
+  <ul class="shelves">{{#each shelves}}<li><button type="button" data-action="shelf" data-shelf="{{key}}" class="{{#if on}}on{{/if}} {{#unless n}}bare{{/unless}}" aria-pressed="{{on}}" data-tooltip="{{tip}}">{{label}}<small>{{n}}</small></button></li>{{/each}}</ul>
+  {{#if who}}<label class="reach tenk" data-job="{{job}}" data-tooltip="Show only what {{who}} could have today: Licenses within reach that the XP pays for, and things the Macca in {{who}}'s pocket can buy"><input type="checkbox" name="within" {{checked f.within}}> {{who}} can have it now</label>{{/if}}
+  {{#if jobs.length}}<h3>Job</h3><div class="swatches">{{#each jobs}}<button type="button" class="tenk {{#if on}}on{{/if}}" data-job="{{job}}" data-pick="{{job}}" data-action="job" aria-pressed="{{on}}" aria-label="{{job}}" data-tooltip="{{job}}{{#if on}}: click to show every Job again{{else}}: only what belongs to this Job{{/if}}"></button>{{/each}}</div>{{#if f.job}}<p class="picked">{{f.job}}</p>{{/if}}{{/if}}
+  {{#if stars.length}}<h3>Stars</h3><div class="stars-pick">{{#each stars}}<button type="button" class="{{#if on}}on{{/if}}" data-action="star" data-star="{{star}}" aria-pressed="{{on}}" data-tooltip="{{star}} Stars. Pick several to see them together">{{label}}</button>{{/each}}</div>{{/if}}
+  {{#if kinds}}<label class="pick" data-tooltip="Narrow this shelf down to one kind">Kind<select name="kind">{{selectOptions kinds selected=f.kind}}</select></label>{{/if}}
+  {{#if places}}<label class="pick" data-tooltip="The printed compendiums, or what was made for this world">Where<select name="place">{{selectOptions places selected=f.place}}</select></label>{{/if}}
+  {{#if anyFilter}}<button type="button" class="clear" data-action="clear" data-tooltip="Take off every filter and the search words; the shelf stays">Clear filters</button>{{/if}}
+</nav>

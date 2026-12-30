@@ -102,3 +102,7 @@
 .swords label.special-hostile { flex-direction:row; align-items:center; align-self:center; gap:.5rem; }
 .swords .special-hostile input[type=checkbox] { appearance:auto; width:18px; height:18px; flex:0 0 18px; }
 .swords .special-hostile input[type=checkbox]::before,.swords .special-hostile input[type=checkbox]::after { content:none; }
+
+/* Sidebar: entries of a rulebook this world does not play (Foundry's search filter sets display inline), and the system's own buttons. */
+.directory-item.swords-other-rules { display: none !important; }
+[data-swords-tools] > button { flex: 1 1 auto; white-space: nowrap; }

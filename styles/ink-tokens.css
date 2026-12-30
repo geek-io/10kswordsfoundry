@@ -1,0 +1,37 @@
+/* The inked look: black cards pinned over a riot, in your Job's colour. Colours, fonts and shapes live here; ink-jobs.css sets --job and its kin per Job. */
+@font-face { font-family: "Tenk Title"; font-display: swap; src: url("../assets/fonts/instrument-serif-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Tenk Title"; font-display: swap; src: url("../assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Tenk Title"; font-style: italic; font-display: swap; src: url("../assets/fonts/instrument-serif-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Tenk Title"; font-style: italic; font-display: swap; src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Tenk Type"; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Tenk Type"; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Tenk Type"; font-weight: 600; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: "Tenk Type"; font-weight: 600; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+
+.tenk {
+  --title: "Tenk Title", "Times New Roman", serif; --type: "Tenk Type", "Courier New", monospace; --text: "Swords Inter", Inter, Arial, sans-serif;
+  /* The page, cards on it, writing, quieter writing, lines. */
+  --ground: #0b0a0c; --card: #000000; --ink: #f4f1ee; --soft: #b9b1b3; --line: #f4f1ee; --hair: #4a4447; --field: #1b181b;
+  --jobline: var(--jobdark); --riot: var(--riotdark); --alarm: #ff8f7a; --good: #7fdca2; --artflip: brightness(0) invert(1);
+}
+body.theme-light .tenk:not(.theme-dark), .tenk.theme-light, .tenk.theme-light .tenk {
+  --ground: #f6f3f1; --card: #ffffff; --ink: #100d0f; --soft: #5b5256; --line: #100d0f; --hair: #c9c0c2; --field: #f1ecea;
+  --jobline: var(--joblight); --riot: var(--riotlight); --alarm: #a01c0c; --good: #0b6a37; --artflip: brightness(0);
+}
+body.theme-light .tenk.theme-dark .tenk {
+  --ground: #0b0a0c; --card: #000000; --ink: #f4f1ee; --soft: #b9b1b3; --line: #f4f1ee; --hair: #4a4447; --field: #1b181b;
+  --jobline: var(--jobdark); --riot: var(--riotdark); --alarm: #ff8f7a; --good: #7fdca2; --artflip: brightness(0) invert(1);
+}
+
+/* Everything of ours starts from nothing: no rounding, no soft shadows, no borrowed button faces. No weight of its own, so any rule can restyle a control. */
+:where(.tenk) :where(button, input, select, fieldset, h2, h3, p, ul, ol, li, dl, dd, dt):where(:not(.header-control, prose-mirror *, .prose *)) {
+  border-radius: 0; box-shadow: none; outline: 0; text-shadow: none; font: inherit; color: inherit; background: none; border: 0; min-height: 0; height: auto; margin: 0; padding: 0; line-height: inherit; list-style: none; letter-spacing: inherit;
+}
+.tenk button:where(:not(.header-control)) { cursor: pointer; width: auto; justify-content: center; }
+.tenk button:disabled { cursor: default; }
+.tenk :is(button, input, select, summary, prose-mirror):focus-visible { outline: 2px solid var(--jobline); outline-offset: 2px; }
+.tenk input[type="number"] { appearance: textfield; -moz-appearance: textfield; text-align: center; }
+.tenk input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+.tenk input[type="checkbox"] { appearance: none; flex: none; width: 15px; height: 15px; margin: 0; border: 1.5px solid var(--line); display: inline-grid; place-items: center; cursor: pointer; }
+.tenk input[type="checkbox"]::before, .tenk input[type="checkbox"]::after { content: none; }
+.tenk input[type="checkbox"]:checked { background: linear-gradient(var(--jobline), var(--jobline)) center / 9px 9px no-repeat; }

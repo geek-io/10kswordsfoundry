@@ -1,10 +1,10 @@
-import {qualifiesForLicense,LICENSE_DENIED} from "./licenses.mjs?v=0.3.26";
-import {usesRules21} from "./rules-version.mjs?v=0.3.26";
-import {qualifiesForLicense21} from "./rules21.mjs?v=0.3.26";
-import { itemCosts, assignSlot } from "./slots.mjs?v=0.3.26";
-import { selectedAmmo } from "./ammunition.mjs?v=0.3.26";
-import { fashionResources } from "./fashion.mjs?v=0.3.26";
-import {isAbility,isInternalized,refundInstallation} from './ability-state.mjs?v=0.3.26';
+import {qualifiesForLicense,LICENSE_DENIED} from "./licenses.mjs?v=0.4.0";
+import {usesRules21} from "./rules-version.mjs?v=0.4.0";
+import {qualifiesForLicense21} from "./ruleset.mjs?v=0.4.0";
+import { itemCosts, assignSlot } from "./slots.mjs?v=0.4.0";
+import { selectedAmmo } from "./ammunition.mjs?v=0.4.0";
+import { fashionResources } from "./fashion.mjs?v=0.4.0";
+import {isAbility,isInternalized,refundInstallation} from './ability-state.mjs?v=0.4.0';
 
 export const EQUIPMENT_TYPES = ["salvage", "license", "fashion", "gear", "technique", "magick", "weapon", "accessory", "ammunition", "armor"];
 const whole = value => {
@@ -96,9 +96,11 @@ export function useWeapon(actor, weaponId, action, ammoId="", amount=1) {
     }
   });
 }
-import { weaponDetails, validateWeapon, ammoAfterUse } from "./weapons.mjs?v=0.3.26";
+import { weaponDetails, validateWeapon, ammoAfterUse } from "./weapons.mjs?v=0.4.0";
 
+/** Carry points and Open Meridians are Rules 2.0.3 limits: Rules 2.2 and 2.1 weigh gear in kilograms, so there these counts never refuse an item. */
 export function reconcileCosts(source,oldItems,{allowOverage=false}={}) {
+  allowOverage||=usesRules21();
   const beforeCarry=source.system.carry-(source.system.carryOverage??0);
   let carry=beforeCarry+oldItems.reduce((sum,item)=>sum+(item.system.paidCarry??0),0);
   const beforeMeridians=source.system.meridians-(source.system.meridianOverage??0);
